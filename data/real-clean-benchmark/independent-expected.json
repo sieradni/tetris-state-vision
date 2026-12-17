@@ -1,0 +1,907 @@
+{
+ "format": "real-clean-independent-1",
+ "image_root": "data/real-clean-benchmark/independent",
+ "frozen_parser": {
+  "head": "d957b3999ada181398af19e16d0f323c08f175d1",
+  "clean_py_sha256": "3b3770d8afda02d71c809e41b081e872a74b25f0d6724d7763d34531c87935fe",
+  "checkpoint": "src/tetris_vision/example-checkpoint",
+  "note": "Parser frozen before the first run on these frames; labels were read from pixels and frozen before any parser prediction was seen."
+ },
+ "provenance": {
+  "reader": "Freebuff coding agent (image-capable), reading enlarged board overlays and queue crops, with independent pixel-colour checks",
+  "source": "C:/Users/micha/Code/tetrguide/data/flywheel/images (9 PNGs not in this repository's manifest)",
+  "selection": "All 9 flywheel images not covered by data/real-pilot-drafts/manifest.jsonl: one minimal dark flat-skin frame and eight yellow GOAL-UI frames. Different skins, layouts, resolutions, queue lengths and animation phases from the 166-frame fixture.",
+  "method": "Labels were read from the raw images using metadata rects only as reading rulers, not from parser output. Board occupancy was checked against per-cell pixel colour statistics; active and ghost cells were checked against their pixel colours. Queue labels were read from enlarged queue crops. Yellow frames have no hold panel, so hold is 'empty'. Locked gray blocks are normal locked minos, not garbage; garbage_cells is empty for all frames. Row 0 columns 3-7 of 20260910_180257_daef9b are fully covered by an opaque banner and are marked occupied by inference; the scorer reports both all-cell and visible-only board scores.",
+  "blindness": "The parser was not run on any of these 9 images before this fixture and the scorer were committed. The first parser run is the baseline reading; labels are not changed after predictions are seen."
+ },
+ "frames": [
+  {
+   "sample_id": "20260828_233144_935b03",
+   "image": "20260828_233144_935b03.png",
+   "client_family": "flywheel-minimal-dark",
+   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\flywheel\\images\\20260828_233144_935b03.png",
+   "source_image_sha256": "4cbac6c198f9c1f3fb097c63ba5beeac0498e292b6bf21e2d1d1a38969a748c6",
+   "source_metadata": "C:\\Users\\micha\\Code\\tetrguide\\data\\flywheel\\metadata\\20260828_233144_935b03.json",
+   "source_metadata_sha256": "ab081bedd43a7c4573a4464f2fa15ff3ae23b99e435392473f7eeda993df2106",
+   "image_shape": [
+    926,
+    766
+   ],
+   "board_rect": [
+    192.21812012990316,
+    55.37541179656982,
+    422.8958333333333,
+    839.4083333333333
+   ],
+   "board_rows_bottom_first": [
+    "####.#####",
+    "###..#####",
+    ".....##.##",
+    ".....##.##",
+    ".....##...",
+    ".....#....",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "S",
+    "I",
+    "O",
+    "L",
+    "Z"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "J",
+    "cells": [
+     [
+      3,
+      19
+     ],
+     [
+      3,
+      18
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      5,
+      18
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "J",
+    "cells": [
+     [
+      3,
+      7
+     ],
+     [
+      3,
+      6
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      5,
+      6
+     ]
+    ]
+   },
+   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay and queue crop; pixel colour checks confirmed occupied cells and active/ghost cells."
+  },
+  {
+   "sample_id": "20260910_174836_b5460e",
+   "image": "20260910_174836_b5460e.png",
+   "client_family": "flywheel-yellow-goal",
+   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\flywheel\\images\\20260910_174836_b5460e.png",
+   "source_image_sha256": "2514df442bba017dc5389666645ec1adaa92c495ecdb2ffc7a923adb997f33d8",
+   "source_metadata": "C:\\Users\\micha\\Code\\tetrguide\\data\\flywheel\\metadata\\20260910_174836_b5460e.json",
+   "source_metadata_sha256": "61e8b81364a01758b703364c56b928e7a6312c4e794d6eecf63f5680fee3d0a8",
+   "image_shape": [
+    1202,
+    1402
+   ],
+   "board_rect": [
+    35.903395313653746,
+    21.927527157148766,
+    583.1292097343927,
+    1166.2584194687854
+   ],
+   "board_rows_bottom_first": [
+    "##.#######",
+    "#...######",
+    ".....#.###",
+    "........##",
+    ".......###",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "O",
+    "L",
+    "T",
+    "T"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "J",
+    "cells": [
+     [
+      3,
+      19
+     ],
+     [
+      3,
+      18
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      5,
+      18
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "J",
+    "cells": [
+     [
+      3,
+      4
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      3
+     ]
+    ]
+   },
+   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay and queue crop; pixel colour checks confirmed occupied cells and active/ghost cells."
+  },
+  {
+   "sample_id": "20260910_175047_b11850",
+   "image": "20260910_175047_b11850.png",
+   "client_family": "flywheel-yellow-goal",
+   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\flywheel\\images\\20260910_175047_b11850.png",
+   "source_image_sha256": "4ae83d2141e9d7d428fa8e0ebac266bc3708743679faca2551ff2578f5c9b72b",
+   "source_metadata": "C:\\Users\\micha\\Code\\tetrguide\\data\\flywheel\\metadata\\20260910_175047_b11850.json",
+   "source_metadata_sha256": "6d3a71927b43f03eddac785d93e0ebff5ee2e2e1687bf95dfd55d3058fa18711",
+   "image_shape": [
+    1204,
+    1314
+   ],
+   "board_rect": [
+    20.099557242464066,
+    21.680381027230634,
+    582.6617218922081,
+    1160.806686250368
+   ],
+   "board_rows_bottom_first": [
+    "##.#######",
+    "#...######",
+    "#...######",
+    "#.....####",
+    "#.....####",
+    "#........#",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "S",
+    "J",
+    "T",
+    "I",
+    "I"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "Z",
+    "cells": [
+     [
+      3,
+      19
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      5,
+      18
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "Z",
+    "cells": [
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      3
+     ]
+    ]
+   },
+   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay and queue crop; pixel colour checks confirmed occupied cells and active/ghost cells."
+  },
+  {
+   "sample_id": "20260910_175308_c7b83d",
+   "image": "20260910_175308_c7b83d.png",
+   "client_family": "flywheel-yellow-goal",
+   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\flywheel\\images\\20260910_175308_c7b83d.png",
+   "source_image_sha256": "3630adde4a209cda6829f32e8042786fdc13f62feddb4c819b212cbe2a8dade9",
+   "source_metadata": "C:\\Users\\micha\\Code\\tetrguide\\data\\flywheel\\metadata\\20260910_175308_c7b83d.json",
+   "source_metadata_sha256": "ca7ce876d0f7104e45a47d4f713ad214554dfd1c82799554fecc573f13229850",
+   "image_shape": [
+    1212,
+    1186
+   ],
+   "board_rect": [
+    7.869250312370319,
+    21.680381027230634,
+    582.6617218922081,
+    1160.806686250368
+   ],
+   "board_rows_bottom_first": [
+    "###.######",
+    "###.######",
+    "###.######",
+    "#####.####",
+    "#####..###",
+    "###....###",
+    "###.......",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "Z",
+    "Z",
+    "S",
+    "I"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "T",
+    "cells": [
+     [
+      4,
+      19
+     ],
+     [
+      3,
+      18
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      5,
+      18
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "T",
+    "cells": [
+     [
+      4,
+      6
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      5,
+      5
+     ]
+    ]
+   },
+   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay and queue crop; pixel colour checks confirmed occupied cells and active/ghost cells."
+  },
+  {
+   "sample_id": "20260910_175436_61eda9",
+   "image": "20260910_175436_61eda9.png",
+   "client_family": "flywheel-yellow-goal",
+   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\flywheel\\images\\20260910_175436_61eda9.png",
+   "source_image_sha256": "ce9f91df01a2c7a83a4fb3bada4799b7fce5192ceb4cadaa99750f20c3280ffd",
+   "source_metadata": "C:\\Users\\micha\\Code\\tetrguide\\data\\flywheel\\metadata\\20260910_175436_61eda9.json",
+   "source_metadata_sha256": "1489cb40b55b33bce2d6ce0d75b5b940585119b9eb09322a0483bf658fddd867",
+   "image_shape": [
+    1204,
+    1290
+   ],
+   "board_rect": [
+    21.172029351005186,
+    12.81186166814076,
+    582.6617218922081,
+    1160.806686250368
+   ],
+   "board_rows_bottom_first": [
+    "#####.#...",
+    "#####.#...",
+    "##.##.....",
+    "#.........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "O",
+    "J",
+    "L",
+    "T"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "S",
+    "cells": [
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      19
+     ],
+     [
+      3,
+      18
+     ],
+     [
+      4,
+      18
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "S",
+    "cells": [
+     [
+      4,
+      4
+     ],
+     [
+      5,
+      4
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      3
+     ]
+    ]
+   },
+   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay and queue crop; pixel colour checks confirmed occupied cells and active/ghost cells."
+  },
+  {
+   "sample_id": "20260910_180000_0b7e18",
+   "image": "20260910_180000_0b7e18.png",
+   "client_family": "flywheel-yellow-goal",
+   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\flywheel\\images\\20260910_180000_0b7e18.png",
+   "source_image_sha256": "14e953d59243b47849b1fc062e45354c31502f7b78a5d567d85d84ea5182039e",
+   "source_metadata": "C:\\Users\\micha\\Code\\tetrguide\\data\\flywheel\\metadata\\20260910_180000_0b7e18.json",
+   "source_metadata_sha256": "d9d922f5b654d9fd7a6d7708b6f5e30b038789c2ffd7536937df0fc06196fd48",
+   "image_shape": [
+    1202,
+    1224
+   ],
+   "board_rect": [
+    8.070027334811606,
+    12.81186166814076,
+    582.6617218922081,
+    1160.806686250368
+   ],
+   "board_rows_bottom_first": [
+    "###.######",
+    "###..#####",
+    "###.######",
+    "##.....###",
+    "#.......##",
+    "#........#",
+    "........##",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "I",
+    "L",
+    "T",
+    "T"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "Z",
+    "cells": [
+     [
+      3,
+      19
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      5,
+      18
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "Z",
+    "cells": [
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      3
+     ]
+    ]
+   },
+   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay and queue crop; pixel colour checks confirmed occupied cells and active/ghost cells."
+  },
+  {
+   "sample_id": "20260910_180144_93ee52",
+   "image": "20260910_180144_93ee52.png",
+   "client_family": "flywheel-yellow-goal",
+   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\flywheel\\images\\20260910_180144_93ee52.png",
+   "source_image_sha256": "783c8dd9e6c129070d6d6ae82c8f18ef5d79c891f8f6f64b9bc554061e7d81aa",
+   "source_metadata": "C:\\Users\\micha\\Code\\tetrguide\\data\\flywheel\\metadata\\20260910_180144_93ee52.json",
+   "source_metadata_sha256": "e5d69c2f558362809fccc92cb83e42748a1c4e8fc4007181ef420823d08b0319",
+   "image_shape": [
+    1226,
+    1270
+   ],
+   "board_rect": [
+    18.265825472413233,
+    26.406259184943007,
+    582.6617218922081,
+    1160.806686250368
+   ],
+   "board_rows_bottom_first": [
+    "####.#####",
+    ".......###",
+    ".......###",
+    ".......###",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "I",
+    "L",
+    "Z",
+    "T",
+    "T"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "J",
+    "cells": [
+     [
+      3,
+      19
+     ],
+     [
+      3,
+      18
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      5,
+      18
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "J",
+    "cells": [
+     [
+      3,
+      2
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      5,
+      1
+     ]
+    ]
+   },
+   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay and queue crop; pixel colour checks confirmed occupied cells and active/ghost cells."
+  },
+  {
+   "sample_id": "20260910_180257_daef9b",
+   "image": "20260910_180257_daef9b.png",
+   "client_family": "flywheel-yellow-goal",
+   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\flywheel\\images\\20260910_180257_daef9b.png",
+   "source_image_sha256": "49e7b11503d23bf83e37660a3fa794ef7ffb328ef6e1c27468edf4d75840e683",
+   "source_metadata": "C:\\Users\\micha\\Code\\tetrguide\\data\\flywheel\\metadata\\20260910_180257_daef9b.json",
+   "source_metadata_sha256": "ee99dee43c4658ac3e65ffa95d8108608ab6e7e0c59660b642ab3732ca49413c",
+   "image_shape": [
+    1180,
+    1298
+   ],
+   "board_rect": [
+    31.651102365551274,
+    4.097464363046253,
+    582.6617218922081,
+    1160.806686250368
+   ],
+   "board_rows_bottom_first": [
+    ".#########",
+    ".#########",
+    ".#########",
+    ".#########",
+    "##.#######",
+    "#...######",
+    "...#######",
+    "......####",
+    "......#...",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "T",
+    "Z",
+    "I",
+    "J",
+    "T"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "S",
+    "cells": [
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      19
+     ],
+     [
+      3,
+      18
+     ],
+     [
+      4,
+      18
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "S",
+    "cells": [
+     [
+      4,
+      8
+     ],
+     [
+      5,
+      8
+     ],
+     [
+      3,
+      7
+     ],
+     [
+      4,
+      7
+     ]
+    ]
+   },
+   "reading_notes": "Row 0 columns 3-7 are fully covered by the opaque 'NOTHING TO UNDO' banner; truth marks them occupied by inference from the full row 1 and visible row 0 cells 1,2,8,9. Visible-only board score is also reported.",
+   "occluded_cells": [
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     7,
+     0
+    ]
+   ],
+   "inferred_cells": [
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     7,
+     0
+    ]
+   ]
+  },
+  {
+   "sample_id": "20260910_180710_8fe9e3",
+   "image": "20260910_180710_8fe9e3.png",
+   "client_family": "flywheel-yellow-goal",
+   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\flywheel\\images\\20260910_180710_8fe9e3.png",
+   "source_image_sha256": "25d12a283c31358756c7735c5f71a7439df15cb9e6b36b3860ebd41537aa7744",
+   "source_metadata": "C:\\Users\\micha\\Code\\tetrguide\\data\\flywheel\\metadata\\20260910_180710_8fe9e3.json",
+   "source_metadata_sha256": "d2756e401f2b8c1a7b393d0c2a551c206a331658ed3329694da46ab2f6f19657",
+   "image_shape": [
+    1226,
+    1362
+   ],
+   "board_rect": [
+    38.005690385711965,
+    42.224992484010286,
+    582.6617218922081,
+    1160.806686250368
+   ],
+   "board_rows_bottom_first": [
+    "#####.####",
+    "##......##",
+    "#.......##",
+    "#.......##",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "S",
+    "L",
+    "S",
+    "Z",
+    "T",
+    "I",
+    "Z"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "L",
+    "cells": [
+     [
+      5,
+      19
+     ],
+     [
+      3,
+      18
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      5,
+      18
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "L",
+    "cells": [
+     [
+      5,
+      2
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      5,
+      1
+     ]
+    ]
+   },
+   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay and queue crop; pixel colour checks confirmed occupied cells and active/ghost cells."
+  }
+ ]
+}
