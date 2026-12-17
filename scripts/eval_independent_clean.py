@@ -188,6 +188,7 @@ def score_frame(frame, document):
     record = {
         "sample_id": frame["sample_id"],
         "client_family": frame["client_family"],
+        "confidence": document.get("confidence"),
         "frame_error_cells": corner_error(document, frame.get("board_rect")),
         "board": board,
         "queue": {"expected": queue_expected, "predicted": queue_predicted,
@@ -292,6 +293,28 @@ def aggregate(records):
             entry = taxonomy.setdefault(failure, {"frames": 0, "sample_ids": []})
             entry["frames"] += 1
             entry["sample_ids"].append(record["sample_id"])
+    conf_rows = [(record, record.get("confidence")) for record in records if record.get("confidence")]
+    if conf_rows:
+        verdicts = {}
+        for record, confidence in conf_rows:
+            verdict = confidence.get("verdict")
+            entry = verdicts.setdefault(verdict, {"frames": 0, "exact": 0, "sample_ids": []})
+            entry["frames"] += 1
+            entry["exact"] += int(bool(record["exact"]))
+            entry["sample_ids"].append(record["sample_id"])
+        inside = [(record, confidence) for record, confidence in conf_rows
+                  if confidence.get("in_envelope")]
+        summary["confidence"] = {
+            "frames": len(conf_rows),
+            "verdicts": verdicts,
+            "in_envelope": len(inside),
+            "in_envelope_exact": sum(1 for record, _ in inside if record["exact"]),
+            "false_confident": [record["sample_id"] for record, _ in inside if not record["exact"]],
+            "uncertain": sum(1 for _, c in conf_rows if c.get("verdict") == "uncertain"),
+            "refused": sum(1 for _, c in conf_rows if c.get("verdict") == "refused"),
+            "mean_confidence_in_envelope": (sum(float(c.get("confidence", 0.0)) for _, c in inside)
+                                            / max(1, len(inside))),
+        }
     return summary, taxonomy
 
 

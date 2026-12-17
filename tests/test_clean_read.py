@@ -565,6 +565,58 @@ class CleanReadTests(unittest.TestCase):
         self.assertEqual((state.ghost.piece, set(state.ghost.cells)),
                          (plain_state.ghost.piece, set(plain_state.ghost.cells)))
 
+    def test_a_rotation_beyond_five_degrees_is_deskewed_and_read_like_the_plain_frame(self):
+        plain = clean_scene()
+        draw = ImageDraw.Draw(plain)
+        for column in range(11):
+            x = LEFT + column * CELL
+            draw.line((x, TOP - 2 * CELL, x, BOTTOM), fill=(20, 20, 20), width=2)
+        for row in range(23):
+            y = BOTTOM - row * CELL
+            draw.line((LEFT, y, RIGHT, y), fill=(20, 20, 20), width=2)
+        plain_state, _ = read_clean(plain)
+        rotated = plain.rotate(-6.5, resample=Image.BICUBIC, expand=False, fillcolor=(0, 0, 0))
+        state, info = read_clean(rotated)
+        self.assertIsNotNone(state)
+        self.assertEqual([[cell.occupied for cell in row] for row in state.board.rows],
+                         [[cell.occupied for cell in row] for row in plain_state.board.rows])
+        self.assertEqual([item.piece for item in state.queue.items],
+                         [item.piece for item in plain_state.queue.items])
+        self.assertEqual((state.hold.status, state.hold.piece),
+                         (plain_state.hold.status, plain_state.hold.piece))
+        self.assertEqual((state.active.piece, set(state.active.cells)),
+                         (plain_state.active.piece, set(plain_state.active.cells)))
+        self.assertEqual((state.ghost.piece, set(state.ghost.cells)),
+                         (plain_state.ghost.piece, set(plain_state.ghost.cells)))
+
+    def test_a_board_only_frame_padded_with_a_uniform_border_has_no_queue_panel(self):
+        image = clean_scene().crop((185, 0, 455, 640))
+        padded = Image.new("RGB", (image.size[0] + 240, image.size[1] + 20), (0, 0, 0))
+        padded.paste(image, (120, 10))
+        state, info = read_clean(padded)
+        self.assertIsNotNone(state)
+        self.assertTrue(info["board_only"])
+        self.assertEqual(state.queue.visibility, "absent")
+        self.assertEqual(state.hold.status, "empty")
+
+    def test_the_confidence_verdict_is_calibrated_and_refuses_an_unvalidated_fallback(self):
+        from tetris_vision.clean_confidence import FEATURES, MEAN, evaluate
+        inside = evaluate({name: MEAN[name] for name in FEATURES})
+        self.assertTrue(inside["in_envelope"])
+        self.assertEqual(inside["verdict"], "in_envelope")
+        self.assertTrue(0.0 <= inside["confidence"] <= 1.0)
+        low = dict({name: MEAN[name] for name in FEATURES})
+        low.update({"active_present": 0.0, "ghost_without_active": 1.0,
+                    "partial_fraction": 0.5, "offgrid_edge_fraction": 0.6})
+        uncertain = evaluate(low)
+        self.assertFalse(uncertain["in_envelope"])
+        self.assertEqual(uncertain["verdict"], "uncertain")
+        self.assertEqual(uncertain["reasons"], ["failure-probability-at-or-above-threshold"])
+        refused = evaluate(None, "no-clean-lattice")
+        self.assertFalse(refused["in_envelope"])
+        self.assertEqual(refused["verdict"], "refused")
+        self.assertEqual(refused["reasons"], ["no-clean-lattice"])
+
     def test_the_learned_read_stays_the_fallback_without_a_queue(self):
         image = Image.new("RGB", (160, 192), (10, 20, 30))
         parser = ImageParser.from_checkpoint(example.example_checkpoint())
@@ -572,6 +624,13 @@ class CleanReadTests(unittest.TestCase):
         self.assertEqual(state.decision, "needs_review")
         self.assertEqual(state.model_id, parser.record["weights_sha256"])
         self.assertNotEqual(state.producer, "clean-structure")
+        _, confidence = parser.parse_image_with_confidence(image)
+        self.assertEqual(confidence["verdict"], "refused")
+        self.assertEqual(confidence["reasons"], ["no-clean-lattice"])
+        from tetris_vision.tool import read_image
+        document = read_image(parser, image, threads=1)
+        self.assertEqual(document["confidence"]["verdict"], "refused")
+        self.assertFalse(document["confidence"]["in_envelope"])
 
 
 if __name__ == "__main__":

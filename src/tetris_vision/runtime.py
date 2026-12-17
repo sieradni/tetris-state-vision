@@ -6,6 +6,7 @@ import torch
 from torch.nn import functional as F
 
 from .checkpoint import load_checkpoint
+from .clean_confidence import evaluate as evaluate_confidence
 from .losses import PIECE_NAMES, TYPE_NAMES
 from .panelread import find_panel_reader
 from .preprocess import prepare_image
@@ -225,6 +226,32 @@ class ImageParser:
         return self.panel.read(prepared, geometry)
 
     @torch.no_grad()
+    def parse_image_with_confidence(self, image, lattice=None):
+        """Read one image and return `(state, confidence)` with the calibrated clean verdict."""
+        fallback_reason = "learned-read-uncalibrated"
+        if lattice is None and getattr(self, "clean_read", True):
+            # A clean screenshot has a structural read; its calibrated confidence decides whether
+            # the frame is inside the validated envelope or must be reported uncertain/refused.
+            from .clean import read_clean
+            clean_state, clean_info = read_clean(image)
+            if clean_state is not None:
+                confidence = evaluate_confidence(clean_info.get("features"))
+                return replace(clean_state, model_id=self.record["weights_sha256"]), confidence
+            fallback_reason = "no-clean-lattice"
+        prepared = prepare_image(image, max_side=self.max_side)
+        if not bool(prepared.valid.any()):
+            state = VisionState(None, FallingPiece("unknown"), FallingPiece("unknown"),
+                                Queue((), "unknown", False, False), Icon("unknown"), "unsupported",
+                                producer="TetrisStateNet-M2-uncalibrated", model_id=self.record["weights_sha256"])
+            return state, evaluate_confidence(None, fallback_reason)
+        output = run_model(self.model, prepared,
+                           None if lattice is None else granted_tensor(lattice, prepared))
+        state = decode_partial(output, prepared, model_id=self.record["weights_sha256"],
+                               components_admitted=self.component_read == "admitted",
+                               panel=self.panels(output, prepared))
+        return state, evaluate_confidence(None, fallback_reason)
+
+    @torch.no_grad()
     def parse_image(self, image, lattice=None):
         """Read one image, optionally at a granted lattice in source-image pixels.
 
@@ -233,25 +260,7 @@ class ImageParser:
         the only difference: the weights, the threshold and the document are unchanged, and the
         returned document carries the granted lattice, so what was sampled is verifiable.
         """
-        if lattice is None and getattr(self, "clean_read", True):
-            # A clean, unrotated screenshot has an exact structural read: detect the playfield
-            # rectangle, classify cells and match tetromino shapes beside and above it. It is
-            # used only when the structural read also finds the queue panel; otherwise the
-            # learned read runs unchanged (blurry, rotated, synthetic or unclear images).
-            from .clean import read_clean
-            clean_state, clean_info = read_clean(image)
-            if clean_state is not None and (clean_info.get("queue") or clean_info.get("board_only")):
-                return replace(clean_state, model_id=self.record["weights_sha256"])
-        prepared = prepare_image(image, max_side=self.max_side)
-        if not bool(prepared.valid.any()):
-            return VisionState(None, FallingPiece("unknown"), FallingPiece("unknown"),
-                               Queue((), "unknown", False, False), Icon("unknown"), "unsupported",
-                               producer="TetrisStateNet-M2-uncalibrated", model_id=self.record["weights_sha256"])
-        output = run_model(self.model, prepared,
-                           None if lattice is None else granted_tensor(lattice, prepared))
-        return decode_partial(output, prepared, model_id=self.record["weights_sha256"],
-                              components_admitted=self.component_read == "admitted",
-                              panel=self.panels(output, prepared))
+        return self.parse_image_with_confidence(image, lattice=lattice)[0]
 
 
 @torch.no_grad()

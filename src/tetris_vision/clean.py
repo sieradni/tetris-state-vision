@@ -43,7 +43,7 @@ EDGE_BRIGHT = 0.08
 # highlighted panel slot into one large component.
 PANEL_COLOR_VALUE = 110.0
 PANEL_NEUTRAL_FLOOR = 18.0
-SKEW_LIMIT = 5.0
+SKEW_LIMIT = 8.0
 SKEW_MIN = 0.35
 
 
@@ -66,14 +66,8 @@ def _rotate_array(array, angle, fill=None):
     return np.asarray(rotated).astype(np.float32)
 
 
-def _skew_angle(array):
-    """Estimate the rotation angle that makes the dominant grid lines axis-aligned.
-
-    A small downscaled grayscale copy is rotated through candidate angles; the angle that
-    maximises the peakiness of the horizontal/vertical edge projections has the sharpest
-    axis-aligned lines.  Rotation of the full image is done only when the angle is outside the
-    unrotated tolerance, so unrotated frames take the unchanged path.
-    """
+def _skew_search(array):
+    """Estimate the deskew angle plus measurable sharpness diagnostics."""
     gray = np.clip(array.mean(2), 0, 255).astype(np.uint8)
     height, width = gray.shape
     scale = min(1.0, 520.0 / max(1, height, width))
@@ -94,19 +88,33 @@ def _skew_angle(array):
         return float(top_x.dot(top_x) + top_y.dot(top_y))
 
     best_angle = 0.0
-    best_score = sharpness(0.0)
-    for angle in np.arange(-SKEW_LIMIT, SKEW_LIMIT + 0.01, 0.5):
+    initial = sharpness(0.0)
+    best_score = initial
+    for angle in np.arange(-SKEW_LIMIT, SKEW_LIMIT + 0.01, 1.0):
         score = sharpness(angle)
         if score > best_score:
             best_score, best_angle = score, float(angle)
     coarse = best_angle
-    for angle in np.arange(coarse - 0.5, coarse + 0.51, 0.1):
+    for angle in np.arange(coarse - 1.0, coarse + 1.01, 0.1):
         score = sharpness(angle)
         if score > best_score:
             best_score, best_angle = score, float(angle)
-    if abs(best_angle) < SKEW_MIN:
-        return 0.0
-    return best_angle
+    clamped = abs(best_angle) >= SKEW_LIMIT - 0.01
+    applied = 0.0 if abs(best_angle) < SKEW_MIN else float(best_angle)
+    return {"angle": applied, "raw_angle": float(best_angle),
+            "peak_ratio": float(best_score / max(initial, 1.0) - 1.0),
+            "clamped": bool(clamped)}
+
+
+def _skew_angle(array):
+    """Estimate the rotation angle that makes the dominant grid lines axis-aligned.
+
+    A small downscaled grayscale copy is rotated through candidate angles; the angle that
+    maximises the peakiness of the horizontal/vertical edge projections has the sharpest
+    axis-aligned lines.  Rotation of the full image is done only when the angle is outside the
+    unrotated tolerance, so unrotated frames take the unchanged path.
+    """
+    return _skew_search(array)["angle"]
 
 
 def _map_lattice_back(lattice, skew, width, height):
@@ -1150,10 +1158,203 @@ def _find_embedded_ghost(active_piece, active_full, solid, kinds, features):
     return set()
 
 
+def _class_margin(feature):
+    """Distance of one cell's features from the nearest core classification gate."""
+    distances = (
+        abs(feature["fill"] - SOLID_FILL), abs(feature["colored"] - SOLID_COLOR),
+        abs(feature["fill"] - GARBAGE_FILL), abs(feature["strong"] - 0.50),
+        abs(feature["strong"] - GARBAGE_STRONG), abs(feature["fill"] - GARBAGE_STRONG_FILL),
+        abs(feature["center"] - GARBAGE_CENTRE) / 100.0,
+        abs(feature["center"] - GHOST_CENTRE) / 100.0,
+        abs(feature["center"] - 150.0) / 100.0, abs(feature["center"] - 100.0) / 100.0,
+        abs(feature["center_std"] - 18.0) / 20.0, abs(feature["center_std"] - 12.0) / 20.0,
+        abs(feature["center_std"] - 10.0) / 20.0, abs(feature["edge_bright"] - EDGE_BRIGHT),
+        abs(feature["edge_bright"] - 0.25), abs(feature["top_fill"] - GARBAGE_TOP_FILL),
+        abs(feature.get("neutral", 0.0) - NEUTRAL_GARBAGE),
+        abs(feature.get("neutral", 0.0) - 0.50), abs(feature["colored"] - 0.45) / 2.0,
+        abs(feature.get("grayish", 0.0) - 0.80),
+    )
+    return float(min(distances))
+
+
+def _grid_diagnostics(array, lattice):
+    """Measurable frame-strength and compression/blur diagnostics around a lattice."""
+    height, width, _ = array.shape
+    gray = array.mean(2)
+    ox, oy = lattice.origin
+    ux, uy = lattice.u
+    vx, vy = lattice.v
+    step_x = max(1.0, abs(ux))
+    step_y = max(1.0, abs(vy))
+    left = ox
+    right = ox + COLUMNS * ux
+    bottom = oy
+    top = oy + ROWS * vy
+    x0, x1 = sorted((max(0.0, min(float(width - 1), left)), max(0.0, min(float(width - 1), right))))
+    y0, y1 = sorted((max(0.0, min(float(height - 1), top)), max(0.0, min(float(height - 1), bottom))))
+    dx = np.zeros((height, width), dtype=np.float32)
+    dy = np.zeros((height, width), dtype=np.float32)
+    dx[:, :-1] = np.abs(np.diff(gray, axis=1))
+    dy[:-1, :] = np.abs(np.diff(gray, axis=0))
+
+    def vline(x, ya, yb):
+        if yb <= ya or x < 0 or x >= width:
+            return 0.0
+        lo, hi = max(0, int(ya)), min(height, int(yb))
+        if hi <= lo:
+            return 0.0
+        band = dx[lo:hi, max(0, int(round(x)) - 2):min(width, int(round(x)) + 3)]
+        return float((band.max(1) > EDGE_THRESHOLD).mean()) if band.size else 0.0
+
+    def hline(y, xa, xb):
+        if xb <= xa or y < 0 or y >= height:
+            return 0.0
+        lo, hi = max(0, int(xa)), min(width, int(xb))
+        if hi <= lo:
+            return 0.0
+        band = dy[max(0, int(round(y)) - 2):min(height, int(round(y)) + 3), lo:hi]
+        return float((band.max(0) > EDGE_THRESHOLD).mean()) if band.size else 0.0
+
+    internal_vertical = [vline(left + k * ux, top, bottom) for k in range(1, COLUMNS)]
+    internal_horizontal = [hline(bottom - k * step_y, left, right) for k in range(1, ROWS)]
+    grid_support = float(np.mean(internal_vertical + internal_horizontal)) if internal_vertical else 0.0
+    side_support = [vline(left, top, bottom), vline(right, top, bottom),
+                    hline(bottom, left, right)]
+    frame_support_min = float(min(side_support))
+    # Block-boundary discontinuity ratio: JPEG quantisation creates 8x8 block steps.
+    if height > 16 and width > 16:
+        boundary_x = dx[:, 7::8].mean()
+        other_x = np.delete(dx[:, :dx.shape[1]], np.s_[7::8], axis=1).mean()
+        boundary_y = dy[7::8, :].mean()
+        other_y = np.delete(dy[:dy.shape[0], :], np.s_[7::8], axis=0).mean()
+        blockiness = float((boundary_x / max(other_x, 1e-3) + boundary_y / max(other_y, 1e-3)) / 2.0)
+    else:
+        blockiness = 1.0
+    roi = gray[max(0, int(y0)):min(height, int(y1) + 1), max(0, int(x0)):min(width, int(x1) + 1)]
+    if roi.size > 4:
+        sharpness = float(np.abs(np.diff(roi, axis=0)).mean() + np.abs(np.diff(roi, axis=1)).mean())
+    else:
+        sharpness = 0.0
+    return {
+        "grid_support": grid_support,
+        "frame_support_min": frame_support_min,
+        "blockiness": blockiness,
+        "board_sharpness": sharpness,
+    }
+
+
+def _confidence_features(array, work, lattice, kinds, features, queue_pieces, hold_piece,
+                        active_piece, ghost_piece, board_only, skew_metrics, lattice_confidence):
+    """Measurable frame properties used only by the calibrated confidence signal."""
+    height, width, _ = work.shape
+    ox, oy = lattice.origin
+    ux, uy = lattice.u
+    vx, vy = lattice.v
+    pitch_x = max(1e-3, abs(ux))
+    pitch_y = max(1e-3, abs(vy))
+    pitch = math.sqrt(max(1e-6, abs(ux * vy - uy * vx)))
+    right = ox + COLUMNS * ux
+    top = oy + ROWS * vy
+    left_margin = ox / pitch_x
+    right_margin = (width - right) / pitch_x
+    bottom_margin = (height - oy) / pitch_y
+    top_margin = top / pitch_y
+    corners = [(ox, oy), (right, oy), (ox, top), (right, top)]
+    outside = sum(1 for x, y in corners if x < -0.5 or x > width + 0.5 or y < -0.5 or y > height + 0.5)
+    diag = _grid_diagnostics(work, lattice)
+    # Panel-side texture: a uniform border/padding has a low luminance spread.
+    def side_std(xa, xb):
+        xa, xb = int(max(0, round(xa))), int(min(width, round(xb)))
+        ya, yb = int(max(0, round(min(top, oy)))), int(min(height, round(max(top, oy))))
+        if xb <= xa or yb <= ya:
+            return 0.0
+        return float(work[ya:yb, xa:xb].mean(2).std())
+    side_right_std = side_std(right + 0.5 * pitch_x, width)
+    side_left_std = side_std(0, ox - 0.5 * pitch_x)
+    visible = [f for cell, f in features.items() if cell[1] < ROWS]
+    cell_margin = min((_class_margin(f) for f in visible), default=0.0)
+    margins = [_class_margin(f) for f in visible]
+    mean_cell_margin = float(np.mean(margins)) if margins else 0.0
+    occupied = [f for cell, f in features.items()
+                if cell[1] < ROWS and (_classify(f) in ("colored", "garbage", "ghost")
+                                       or f["fill"] > 0.35 or f["colored"] > 0.12)]
+    occupied_margin = min((_class_margin(f) for f in occupied), default=1.0)
+    cell_texture = float(np.median([f["center_std"] for f in visible])) if visible else 0.0
+    occupied_texture = (float(np.median([f["center_std"] for f in occupied])) if occupied else 0.0)
+    solid = [f for cell, f in features.items()
+             if cell[1] < ROWS and _classify(f) == "colored"]
+    solid_color_margin = (float(np.percentile([min(f["fill"] - SOLID_FILL,
+                                                    f["colored"] - SOLID_COLOR) for f in solid], 10))
+                          if solid else 0.0)
+    ghost = [f for cell, f in features.items()
+             if cell[1] < ROWS and _classify(f) == "ghost"]
+    ghost_margin = (float(np.percentile([f["center_std"] for f in ghost], 10)) if ghost else 0.0)
+    partial_cells = sum(1 for cell, f in features.items()
+                        if cell[1] < ROWS and _is_partial_colored(f) and _classify(f) != "colored")
+    partial_fraction = float(partial_cells) / max(1, len(visible))
+    # Long edges that do not follow the cell lattice indicate an overlay, perspective warp or
+    # non-grid UI mark crossing the board; ordinary minos and grid lines lie on grid lines.
+    gray = work.mean(2)
+    bx0, bx1 = sorted((max(0, int(round(min(ox, right)))), min(work.shape[1] - 1, int(round(max(ox, right))))))
+    by0, by1 = sorted((max(0, int(round(min(oy, top)))), min(work.shape[0] - 1, int(round(max(oy, top))))))
+    offgrid = total = 0
+    if bx1 > bx0 and by1 > by0:
+        strong_x = np.abs(np.diff(gray[by0:by1 + 1, bx0:bx1 + 1], axis=1)) > EDGE_THRESHOLD
+        strong_y = np.abs(np.diff(gray[by0:by1 + 1, bx0:bx1 + 1], axis=0)) > EDGE_THRESHOLD
+        total = int(strong_x.sum() + strong_y.sum())
+        if total:
+            xs = np.arange(bx0, bx1)
+            ys = np.arange(by0, by1)
+            grid_x = ox + np.arange(COLUMNS + 1) * ux
+            grid_y = oy + np.arange(ROWS + 1) * vy
+            dist_x = np.min(np.abs(xs[:, None] - grid_x[None, :]), axis=1)
+            dist_y = np.min(np.abs(ys[:, None] - grid_y[None, :]), axis=1)
+            offgrid = int(strong_x[:, dist_x > 0.22 * pitch_x].sum()
+                          + strong_y[dist_y > 0.22 * pitch_y, :].sum())
+    offgrid_fraction = float(offgrid) / max(1, total)
+    offgrid_density = float(offgrid) / max(1, (bx1 - bx0 + 1) * (by1 - by0 + 1))
+    queue_missing = float((not board_only) and right_margin >= 1.2 and len(queue_pieces) == 0)
+    return {
+        "pitch_px": float(pitch),
+        "rotation_abs_deg": float(abs(skew_metrics["raw_angle"])),
+        "rotation_peak_ratio": float(skew_metrics["peak_ratio"]),
+        "rotation_clamped": float(skew_metrics["clamped"]),
+        "lattice_confidence": float(lattice_confidence),
+        "grid_support": float(diag["grid_support"]),
+        "frame_support_min": float(diag["frame_support_min"]),
+        "blockiness": float(diag["blockiness"]),
+        "board_sharpness": float(diag["board_sharpness"]),
+        "cell_texture": float(cell_texture),
+        "occupied_texture": float(occupied_texture),
+        "min_cell_margin": float(cell_margin),
+        "mean_cell_margin": float(mean_cell_margin),
+        "occupied_margin": float(occupied_margin),
+        "partial_fraction": float(partial_fraction),
+        "offgrid_edge_fraction": float(offgrid_fraction),
+        "offgrid_edge_density": float(offgrid_density),
+        "solid_color_margin": float(solid_color_margin),
+        "ghost_center_spread": float(ghost_margin),
+        "crop_margin_cells": float(min(left_margin, right_margin, top_margin, bottom_margin)),
+        "left_room_cells": float(left_margin),
+        "right_room_cells": float(right_margin),
+        "board_outside_corners": float(outside),
+        "right_side_std": float(side_right_std),
+        "left_side_std": float(side_left_std),
+        "queue_len": float(len(queue_pieces)),
+        "hold_present": float(hold_piece != "empty"),
+        "board_only": float(bool(board_only)),
+        "queue_missing": float(queue_missing),
+        "active_present": float(active_piece is not None),
+        "ghost_present": float(ghost_piece is not None),
+        "ghost_without_active": float(ghost_piece is not None and active_piece is None),
+    }
+
+
 def read_clean(image):
     """Return `(VisionState, info)` for a clean screenshot, or `(None, info)` when unclear."""
     array = _rgb(image)
-    skew = _skew_angle(array)
+    skew_metrics = _skew_search(array)
+    skew = skew_metrics["angle"]
     if skew != 0.0:
         work = _rotate_array(array, skew)
         work_lattice, confidence = _detect_lattice_array(work)
@@ -1229,8 +1430,16 @@ def read_clean(image):
     queue_pieces, hold_piece = _panel_read(work, work_lattice)
     pitch = abs(work_lattice.u[0])
     right_margin = work.shape[1] - (work_lattice.origin[0] + COLUMNS * work_lattice.u[0])
-    # A tightly cropped board-only frame has no room beside the playfield for a queue panel.
+    # A tightly cropped board-only frame has no room beside the playfield for a queue panel;
+    # a board-only frame padded with a uniform border has room but no panel content.
     board_only = right_margin < 1.2 * pitch
+    if not board_only and not queue_pieces:
+        xa = int(max(0, round(work_lattice.origin[0] + COLUMNS * work_lattice.u[0] + 0.5 * pitch)))
+        xb = work.shape[1]
+        ya = int(max(0, round(work_lattice.origin[1] + ROWS * work_lattice.v[1])))
+        yb = int(min(work.shape[0], round(work_lattice.origin[1])))
+        if xb > xa and yb > ya:
+            board_only = float(work[ya:yb, xa:xb].mean(2).std()) < 20.0
     if board_only:
         queue = Queue((), "absent", False, False)
     else:
@@ -1239,6 +1448,9 @@ def read_clean(image):
     hold = Icon("observed", hold_piece) if hold_piece != "empty" else Icon("empty")
     state = VisionState(Board(tuple(board_rows), lattice), active, ghost, queue, hold,
                         "needs_review", producer="clean-structure", model_id=None)
+    confidence_features = _confidence_features(
+        array, work, work_lattice, kinds, features, queue_pieces, hold_piece,
+        active_piece, ghost_piece, board_only, skew_metrics, confidence)
     info = {
         "confidence": confidence,
         "lattice": lattice,
@@ -1249,5 +1461,6 @@ def read_clean(image):
         "queue": queue_pieces,
         "hold": hold_piece,
         "board_only": bool(board_only),
+        "features": confidence_features,
     }
     return state, info

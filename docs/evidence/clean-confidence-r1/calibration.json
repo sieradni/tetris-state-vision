@@ -1,0 +1,199 @@
+{
+ "format": "clean-confidence-calibration-1",
+ "calibration_fixture": "data\\real-clean-benchmark\\calibration-r1-expected.json",
+ "rows_with_clean_state": 61,
+ "rows_no_clean_state": 1,
+ "features": [
+  "pitch_px",
+  "rotation_abs_deg",
+  "rotation_clamped",
+  "lattice_confidence",
+  "grid_support",
+  "frame_support_min",
+  "blockiness",
+  "board_sharpness",
+  "mean_cell_margin",
+  "ghost_center_spread",
+  "crop_margin_cells",
+  "right_room_cells",
+  "queue_len",
+  "hold_present",
+  "board_only",
+  "active_present",
+  "ghost_present",
+  "ghost_without_active",
+  "queue_missing",
+  "partial_fraction",
+  "offgrid_edge_fraction"
+ ],
+ "lambda_l2": 2.0,
+ "grouped_folds": 5,
+ "groups": 14,
+ "threshold_rule": "maximise accepted count in grouped 5-fold CV subject to accepted error <= 0.05",
+ "threshold": 0.21,
+ "cv": {
+  "auc": 0.9211,
+  "brier": 0.0911,
+  "ece_5bin": 0.0591,
+  "reliability_bins": [
+   {
+    "bin": [
+     0.0,
+     0.2
+    ],
+    "n": 39,
+    "mean_predicted_failure": 0.06420906884313339,
+    "observed_failure": 0.05128205128205128
+   },
+   {
+    "bin": [
+     0.2,
+     0.4
+    ],
+    "n": 8,
+    "mean_predicted_failure": 0.25221678075261544,
+    "observed_failure": 0.375
+   },
+   {
+    "bin": [
+     0.4,
+     0.6
+    ],
+    "n": 4,
+    "mean_predicted_failure": 0.4729190241978042,
+    "observed_failure": 0.75
+   },
+   {
+    "bin": [
+     0.6,
+     0.8
+    ],
+    "n": 2,
+    "mean_predicted_failure": 0.7800837772930073,
+    "observed_failure": 0.5
+   },
+   {
+    "bin": [
+     0.8,
+     1.0
+    ],
+    "n": 8,
+    "mean_predicted_failure": 0.9438346988153543,
+    "observed_failure": 1.0
+   }
+  ],
+  "accepted": 41,
+  "accepted_exact": 39,
+  "false_confident": 2,
+  "accepted_error_rate": 0.0488,
+  "coverage": 0.6721,
+  "exact_coverage": 0.8864,
+  "refused": 20,
+  "refused_failures": 15,
+  "failure_refusal_rate": 0.8824,
+  "exact_refused": 5
+ },
+ "in_sample": {
+  "auc": 0.9799,
+  "brier": 0.048,
+  "threshold": 0.21,
+  "accepted": 40,
+  "false_confident": 1
+ },
+ "univariate_auc": {
+  "pitch_px": 0.619,
+  "rotation_abs_deg": 0.5147,
+  "rotation_clamped": 0.5114,
+  "lattice_confidence": 0.7467,
+  "grid_support": 0.7741,
+  "frame_support_min": 0.7233,
+  "blockiness": 0.5174,
+  "board_sharpness": 0.5749,
+  "mean_cell_margin": 0.633,
+  "ghost_center_spread": 0.6705,
+  "crop_margin_cells": 0.635,
+  "right_room_cells": 0.7934,
+  "queue_len": 0.6243,
+  "hold_present": 0.5575,
+  "board_only": 0.625,
+  "active_present": 0.7059,
+  "ghost_present": 0.6176,
+  "ghost_without_active": 0.6471,
+  "queue_missing": 0.518,
+  "partial_fraction": 0.8115,
+  "offgrid_edge_fraction": 0.758
+ },
+ "coefficients": {
+  "bias": -1.39207854,
+  "standardised_weights": {
+   "pitch_px": 0.21073098,
+   "rotation_abs_deg": -0.33507713,
+   "rotation_clamped": -0.03975217,
+   "lattice_confidence": -0.19124511,
+   "grid_support": -0.41207808,
+   "frame_support_min": 0.21103589,
+   "blockiness": 0.28967414,
+   "board_sharpness": -0.1672021,
+   "mean_cell_margin": -0.57742946,
+   "ghost_center_spread": -0.11545842,
+   "crop_margin_cells": -0.02504535,
+   "right_room_cells": 0.84108791,
+   "queue_len": -0.09992261,
+   "hold_present": 0.05031974,
+   "board_only": -0.30396604,
+   "active_present": -0.62451397,
+   "ghost_present": -0.63497444,
+   "ghost_without_active": 0.56657033,
+   "queue_missing": 0.24980873,
+   "partial_fraction": 0.74702618,
+   "offgrid_edge_fraction": -0.0218569
+  },
+  "feature_mean": {
+   "pitch_px": 43.51082491,
+   "rotation_abs_deg": 0.62459016,
+   "rotation_clamped": 0.01639344,
+   "lattice_confidence": 0.96509742,
+   "grid_support": 0.62358646,
+   "frame_support_min": 0.874943,
+   "blockiness": 0.98343358,
+   "board_sharpness": 5.7882209,
+   "mean_cell_margin": 0.04186446,
+   "ghost_center_spread": 2.45872532,
+   "crop_margin_cells": 1.72956816,
+   "right_room_cells": 10.27191088,
+   "queue_len": 3.81967213,
+   "hold_present": 0.62295082,
+   "board_only": 0.18032787,
+   "active_present": 0.8852459,
+   "ghost_present": 0.93442623,
+   "ghost_without_active": 0.08196721,
+   "queue_missing": 0.03278689,
+   "partial_fraction": 0.00803279,
+   "offgrid_edge_fraction": 0.10185066
+  },
+  "feature_scale": {
+   "pitch_px": 13.71909346,
+   "rotation_abs_deg": 1.59545006,
+   "rotation_clamped": 0.12698306,
+   "lattice_confidence": 0.06067972,
+   "grid_support": 0.3350342,
+   "frame_support_min": 0.20495156,
+   "blockiness": 0.1589371,
+   "board_sharpness": 3.27901575,
+   "mean_cell_margin": 0.003744,
+   "ghost_center_spread": 5.83582375,
+   "crop_margin_cells": 1.58334048,
+   "right_room_cells": 6.91977875,
+   "queue_len": 2.07647397,
+   "hold_present": 0.48464739,
+   "board_only": 0.38446031,
+   "active_present": 0.31872495,
+   "ghost_present": 0.24753556,
+   "ghost_without_active": 0.27431476,
+   "queue_missing": 0.17807837,
+   "partial_fraction": 0.02045144,
+   "offgrid_edge_fraction": 0.11865206
+  }
+ },
+ "note": "Failure probability is P(clean read is not frame-exact). Calibration rows are robustness-r1 plus stress variants from robustness-r1 bases; holdout-r1 was not read."
+}

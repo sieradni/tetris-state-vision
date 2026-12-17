@@ -21,6 +21,7 @@ from PIL import Image, UnidentifiedImageError
 
 from . import __version__
 from .adapter import solver_refusals
+from .clean_confidence import evaluate as evaluate_confidence
 from .contract import DOCUMENT_SCHEMA
 from .reasons import (DecodeError, InputError, READ_REASONS, REASON_DOCUMENTS, REASON_EXITS,
                        ReadError)
@@ -208,7 +209,12 @@ def read_image(parser, image: Image.Image, *, solver_hold: str | None = None,
     torch.set_num_threads(threads)
     started = time.perf_counter()
     with torch.no_grad():
-        state = parser.parse_image(image)
+        reader = getattr(parser, "parse_image_with_confidence", None)
+        if reader is None:
+            state = parser.parse_image(image)
+            confidence = evaluate_confidence(None, "uncalibrated-parser")
+        else:
+            state, confidence = reader(image)
     latency_ms = (time.perf_counter()-started)*1000.
     if state.decision not in DECISIONS:
         raise ReadError(f"the reader returned a decision it cannot support: {state.decision}")
@@ -230,6 +236,7 @@ def read_image(parser, image: Image.Image, *, solver_hold: str | None = None,
                 "schema_version": DOCUMENT_SCHEMA, "model_id": state.model_id,
                 "decision": state.decision, "reason": reason, "detail": detail,
                 "abstentions": abstention_counts(state),
+                "confidence": confidence,
                 "solver": solver,
                 "runtime": {"device": "cpu", "threads": threads,
                             "latency_ms": round(latency_ms, 3),
