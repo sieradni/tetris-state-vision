@@ -160,6 +160,12 @@ class CleanReadTests(unittest.TestCase):
                            edge_bright=0.60, center_std=3.0)
         self.assertEqual(_classify(bright), "ghost")
         self.assertEqual(_ghost_evidence({(0, 0): bright}, {(0, 0): bright}), 1)
+        # A pale ghost cell whose outline pushes the tinted fraction just past the solid-mino
+        # threshold stays a ghost instead of becoming a locked block.
+        pale = _features(center=213.3, fill=1.0, strong=1.0, neutral=0.0, colored=0.315,
+                         edge_bright=1.0, center_std=0.0)
+        self.assertEqual(_classify(pale), "ghost")
+        self.assertEqual(_ghost_evidence({(0, 0): pale}, {(0, 0): pale}), 1)
 
     def test_a_large_coloured_background_is_not_an_active_piece(self):
         kinds = {(c, r): "colored" for c in range(4) for r in (20, 21, 22)}

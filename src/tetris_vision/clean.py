@@ -384,6 +384,10 @@ def _features(array, lattice, column, row):
 
 
 def _is_colored(features):
+    # A pale translucent ghost cell can have enough tinted pixels to pass the solid-colour
+    # fraction on a bright panel; the bright-ghost gate distinguishes it from a solid mino.
+    if _is_bright_ghost(features):
+        return False
     # A solid mino fills the cell with saturated colour.  Score popups leave dark gaps, so
     # their glyphs (even saturated ones) have a lower fill fraction and stay empty.  A
     # saturated score glyph drawn over a neutral grey garbage cell leaves most of the cell
@@ -432,7 +436,7 @@ def _is_bright_ghost(features):
             and features["fill"] > 0.90
             and features["strong"] > 0.80
             and features.get("neutral", 0.0) < 0.15
-            and 0.05 < features["colored"] < 0.35
+            and 0.05 < features["colored"] < 0.45
             and features["edge_bright"] > 0.50
             and features["center_std"] < 10.0)
 
