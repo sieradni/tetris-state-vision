@@ -1,0 +1,3346 @@
+{
+ "format": "real-clean-independent-2",
+ "image_root": "data/real-clean-benchmark/independent-r2",
+ "frozen_parser": {
+  "head": "53c84fab863bed816183c32deec885a61da66011",
+  "clean_py_sha256": "802064d948e16df20b5255a8c73a42656d0bb46413064ba55be9099b59878241",
+  "checkpoint": "src/tetris_vision/example-checkpoint",
+  "note": "Parser frozen before the first run on these 30 frames; labels were read from pixels and frozen before any parser prediction was seen."
+ },
+ "provenance": {
+  "reader": "Freebuff coding agent (image-capable), reading enlarged board overlays and queue/hold crops, with independent pixel-colour checks",
+  "source": "C:/Users/micha/Code/tetrguide/data/regions/review (30 PNG screenshots from the 76-file review folder, copied with cleaned names)",
+  "selection": "Deterministic selection from the sorted 76-file review list before any parser run: all 3 40L frames at sorted indices 0,1,2; all 6 rare-family frames at sorted indices 70,71 (TETR.IO spectator/overlays) and 72,73,74,75 (bright flat Jstris-like skin); and 21 evenly spaced main-neon TETR.IO frames at sorted indices 3,6,10,13,16,20,23,26,30,33,36,40,43,46,50,53,56,60,63,66,69. Total 30 frames: 3 40L, 21 main solo, 2 spectator, 4 flat.",
+  "method": "Labels were read from the raw images using metadata board rects only as reading rulers, not from parser output. Locked occupancy was checked against per-cell pixel-colour fractions (solid colored cells, gray garbage cells, and honestly handled faint watermarks/text and hollow ghost outlines). Active and ghost cells and pieces were checked from their solid/hollow pixel shape and colour. Queue and hold were read from enlarged panel crops and checked with colour-component extraction. Rows are bottom-first; row 0 is the bottom row. Garbage cells are listed in garbage_cells and marked 'G' in the rows. Frames 20260713_231359 and 20260714_000913 show no visible active piece or ghost, so both are null/empty. In 20260629_030520 the screenshot is cropped at the top and the active piece is outside the visible image, so active is null/empty; its visible ghost is O.",
+  "independence": "The 30 source PNG hashes were checked not to exist in this repository's committed data, including the 166-frame corpus manifest, the flywheel images, and the earlier 9-frame independent fixture. They are independent screenshot pixels from the neighboring tetrguide review folder, not generated from this repository's annotations or rules. No clean-parser rule was fitted on them.",
+  "limits": "Small n=30. Most frames are one player's TETR.IO default neon skin at varied resolutions and animation phases; only 2 spectator-overlay frames and 4 bright flat-skin frames cover non-main layouts. All images are clean, unrotated screenshots; there is no blur, low resolution or distortion coverage. Source is a single review folder from one capture collection. Labels are one agent reading of pixels, not independent person-consensus annotation. The 4 flat frames have no gray garbage; only the 2 spectator frames contain gray garbage.",
+  "blindness": "The parser was not run on any of these 30 images before this fixture was committed. The first parser run is the baseline reading; labels are not changed after predictions are seen."
+ },
+ "frames": [
+  {
+   "sample_id": "20260629_030459",
+   "image": "20260629_030459.png",
+   "client_family": "tetrio-40l",
+   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-06-29 030459.png",
+   "source_image_sha256": "9a484a397292a2f59dfa269f697d2755e51f031669eb649a8f30d98461569483",
+   "image_shape": [
+    1074,
+    1430
+   ],
+   "board_rect": [
+    315.0,
+    70.0,
+    471.5,
+    937.0
+   ],
+   "board_rows_bottom_first": [
+    "####.#####",
+    "####.#####",
+    "####.#####",
+    "####.#####",
+    "##....###.",
+    "##.....#..",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "T",
+    "I",
+    "O",
+    "J",
+    "T"
+   ],
+   "hold": "J",
+   "active": {
+    "piece": "L",
+    "cells": [
+     [
+      3,
+      19
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      19
+     ],
+     [
+      5,
+      20
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "L",
+    "cells": [
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      5,
+      4
+     ],
+     [
+      5,
+      5
+     ]
+    ]
+   },
+   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay, queue and hold crops, with independent pixel-colour checks. Faint large timer / 40L / ALL CLEAR text inside the board and hollow ghost cells are not locked occupancy."
+  },
+  {
+   "sample_id": "20260629_030520",
+   "image": "20260629_030520.png",
+   "client_family": "tetrio-40l",
+   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-06-29 030520.png",
+   "source_image_sha256": "f279fb90811d72377763e95b97cbe0a3080d637e8280635c90f70b6eac4bc858",
+   "image_shape": [
+    1348,
+    1372
+   ],
+   "board_rect": [
+    317.0,
+    -37.0,
+    681.0,
+    1352.0
+   ],
+   "board_rows_bottom_first": [
+    "######.###",
+    "######.###",
+    ".#####.###",
+    "...###.###",
+    "...###...#",
+    "....#....#",
+    ".........#",
+    ".........#",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "T",
+    "L",
+    "L",
+    "S",
+    "Z"
+   ],
+   "hold": "Z",
+   "active": {
+    "piece": null,
+    "cells": []
+   },
+   "ghost": {
+    "piece": "O",
+    "cells": [
+     [
+      8,
+      8
+     ],
+     [
+      9,
+      8
+     ],
+     [
+      8,
+      9
+     ],
+     [
+      9,
+      9
+     ]
+    ]
+   },
+   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay, queue and hold crops, with independent pixel-colour checks. The top of this screenshot is cropped; the active piece is outside the visible image, so active is null/empty. The white hollow O cells at rows 8-9 are the ghost; the faint timer text is not occupancy."
+  },
+  {
+   "sample_id": "20260629_030622",
+   "image": "20260629_030622.png",
+   "client_family": "tetrio-40l",
+   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-06-29 030622.png",
+   "source_image_sha256": "9d03708842e41111c7207a646f5e7761e811014438be33294b2beec764cb11d8",
+   "image_shape": [
+    1168,
+    1202
+   ],
+   "board_rect": [
+    297.0,
+    75.0,
+    472.5,
+    938.0
+   ],
+   "board_rows_bottom_first": [
+    "#######.##",
+    "#######.##",
+    "#######.##",
+    "#######.##",
+    "#######.##",
+    "#######.##",
+    "..##....##",
+    "........##",
+    "........##",
+    "........##",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "Z",
+    "O",
+    "S",
+    "O",
+    "Z"
+   ],
+   "hold": "T",
+   "active": {
+    "piece": "J",
+    "cells": [
+     [
+      3,
+      19
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      19
+     ],
+     [
+      3,
+      20
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "J",
+    "cells": [
+     [
+      3,
+      7
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      5,
+      7
+     ],
+     [
+      3,
+      8
+     ]
+    ]
+   },
+   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay, queue and hold crops, with independent pixel-colour checks. Faint large timer / 40L / ALL CLEAR text inside the board and hollow ghost cells are not locked occupancy."
+  },
+  {
+   "sample_id": "20260713_005941",
+   "image": "20260713_005941.png",
+   "client_family": "tetrio-solo-neon",
+   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-07-13 005941.png",
+   "source_image_sha256": "ce4cee1dd74990111082ac8d39b87a01de579c0e64cdecd3fd9abb13073e853b",
+   "image_shape": [
+    1086,
+    1304
+   ],
+   "board_rect": [
+    381.0,
+    58.0,
+    472.5,
+    938.0
+   ],
+   "board_rows_bottom_first": [
+    "######...#",
+    "#.########",
+    "#.###.....",
+    ".####.....",
+    "..#.......",
+    "..#.......",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "I",
+    "L",
+    "Z",
+    "T",
+    "T"
+   ],
+   "hold": "S",
+   "active": {
+    "piece": "O",
+    "cells": [
+     [
+      4,
+      11
+     ],
+     [
+      5,
+      11
+     ],
+     [
+      4,
+      12
+     ],
+     [
+      5,
+      12
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "O",
+    "cells": [
+     [
+      4,
+      4
+     ],
+     [
+      5,
+      4
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      5,
+      5
+     ]
+    ]
+   },
+   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay, queue and hold crops, with independent pixel-colour checks. Faint large timer / 40L / ALL CLEAR text inside the board and hollow ghost cells are not locked occupancy."
+  },
+  {
+   "sample_id": "20260713_152340",
+   "image": "20260713_152340.png",
+   "client_family": "tetrio-solo-neon",
+   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-07-13 152340.png",
+   "source_image_sha256": "5e027af37854c61b72850c8ad0194c9ffe947a8e8807597f7ae917c3864e9072",
+   "image_shape": [
+    1162,
+    1146
+   ],
+   "board_rect": [
+    272.0,
+    157.0,
+    471.5,
+    937.0
+   ],
+   "board_rows_bottom_first": [
+    "###...####",
+    "#######.##",
+    "###......#",
+    "#.......##",
+    "........#.",
+    "......####",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "L",
+    "J",
+    "Z",
+    "T",
+    "O"
+   ],
+   "hold": "S",
+   "active": {
+    "piece": "T",
+    "cells": [
+     [
+      8,
+      18
+     ],
+     [
+      7,
+      19
+     ],
+     [
+      8,
+      19
+     ],
+     [
+      9,
+      19
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "T",
+    "cells": [
+     [
+      8,
+      6
+     ],
+     [
+      7,
+      7
+     ],
+     [
+      8,
+      7
+     ],
+     [
+      9,
+      7
+     ]
+    ]
+   },
+   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay, queue and hold crops, with independent pixel-colour checks. Faint large timer / 40L / ALL CLEAR text inside the board and hollow ghost cells are not locked occupancy."
+  },
+  {
+   "sample_id": "20260713_190755",
+   "image": "20260713_190755.png",
+   "client_family": "tetrio-solo-neon",
+   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-07-13 190755.png",
+   "source_image_sha256": "e582eaf37a78174f86ad113965289493991532145ecac3dcee77d88220dd5e6d",
+   "image_shape": [
+    1162,
+    1126
+   ],
+   "board_rect": [
+    297.0,
+    131.0,
+    472.5,
+    938.0
+   ],
+   "board_rows_bottom_first": [
+    "###...####",
+    "#######.##",
+    "###.....#.",
+    "#.......##",
+    "........#.",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "O",
+    "L",
+    "J",
+    "S",
+    "I"
+   ],
+   "hold": "Z",
+   "active": {
+    "piece": "S",
+    "cells": [
+     [
+      9,
+      18
+     ],
+     [
+      8,
+      19
+     ],
+     [
+      9,
+      19
+     ],
+     [
+      8,
+      20
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "S",
+    "cells": [
+     [
+      9,
+      4
+     ],
+     [
+      8,
+      5
+     ],
+     [
+      9,
+      5
+     ],
+     [
+      8,
+      6
+     ]
+    ]
+   },
+   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay, queue and hold crops, with independent pixel-colour checks. Faint large timer / 40L / ALL CLEAR text inside the board and hollow ghost cells are not locked occupancy."
+  },
+  {
+   "sample_id": "20260713_194420",
+   "image": "20260713_194420.png",
+   "client_family": "tetrio-solo-neon",
+   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-07-13 194420.png",
+   "source_image_sha256": "b468a097961cb3ba208bd5c193ebce098b4e54fe8c15e6a40dc18e24581779ee",
+   "image_shape": [
+    1226,
+    1488
+   ],
+   "board_rect": [
+    526.0,
+    214.0,
+    472.5,
+    937.0
+   ],
+   "board_rows_bottom_first": [
+    "###...####",
+    "###...####",
+    "####....##",
+    ".#......#.",
+    ".......##.",
+    ".......##.",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "Z",
+    "L",
+    "S",
+    "I",
+    "L"
+   ],
+   "hold": "I",
+   "active": {
+    "piece": "T",
+    "cells": [
+     [
+      0,
+      14
+     ],
+     [
+      1,
+      14
+     ],
+     [
+      2,
+      14
+     ],
+     [
+      1,
+      15
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "T",
+    "cells": [
+     [
+      0,
+      4
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      1,
+      5
+     ]
+    ]
+   },
+   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay, queue and hold crops, with independent pixel-colour checks. Faint large timer / 40L / ALL CLEAR text inside the board and hollow ghost cells are not locked occupancy."
+  },
+  {
+   "sample_id": "20260713_230831",
+   "image": "20260713_230831.png",
+   "client_family": "tetrio-solo-neon",
+   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-07-13 230831.png",
+   "source_image_sha256": "c6e6a2adfc2fe36bed2aea514ee7454f725ef8ebffd617ffd523245470b58385",
+   "image_shape": [
+    1092,
+    1278
+   ],
+   "board_rect": [
+    446.0,
+    85.0,
+    472.5,
+    937.0
+   ],
+   "board_rows_bottom_first": [
+    "###..#####",
+    "##...#####",
+    "##...#####",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "Z",
+    "O",
+    "Z",
+    "J",
+    "S"
+   ],
+   "hold": "S",
+   "active": {
+    "piece": "J",
+    "cells": [
+     [
+      3,
+      18
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      5,
+      18
+     ],
+     [
+      3,
+      19
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "J",
+    "cells": [
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      3,
+      4
+     ]
+    ]
+   },
+   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay, queue and hold crops, with independent pixel-colour checks. Faint large timer / 40L / ALL CLEAR text inside the board and hollow ghost cells are not locked occupancy."
+  },
+  {
+   "sample_id": "20260713_231359",
+   "image": "20260713_231359.png",
+   "client_family": "tetrio-solo-neon",
+   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-07-13 231359.png",
+   "source_image_sha256": "44e6469afe2d460948c2655ffda9e4e52e21d31eb5ec827cbab408a94c4ce83f",
+   "image_shape": [
+    1072,
+    1184
+   ],
+   "board_rect": [
+    292.0,
+    88.0,
+    472.5,
+    938.0
+   ],
+   "board_rows_bottom_first": [
+    "...##.....",
+    "..####....",
+    "....##....",
+    "...###....",
+    "...#......",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "L",
+    "T",
+    "I",
+    "L",
+    "Z"
+   ],
+   "hold": "S",
+   "active": {
+    "piece": null,
+    "cells": []
+   },
+   "ghost": {
+    "piece": null,
+    "cells": []
+   },
+   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay, queue and hold crops, with independent pixel-colour checks. No active piece or ghost is visible in this frame; faint timer text is not occupancy."
+  },
+  {
+   "sample_id": "20260713_232245",
+   "image": "20260713_232245.png",
+   "client_family": "tetrio-solo-neon",
+   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-07-13 232245.png",
+   "source_image_sha256": "bca0ba776e29b5645cf8cada8b01149a7822aaeccf265813bdace6e31c17aec3",
+   "image_shape": [
+    1044,
+    1214
+   ],
+   "board_rect": [
+    332.0,
+    84.0,
+    471.5,
+    938.0
+   ],
+   "board_rows_bottom_first": [
+    "..##.....#",
+    "...##....#",
+    "........##",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "J",
+    "O",
+    "Z",
+    "S",
+    "Z"
+   ],
+   "hold": "T",
+   "active": {
+    "piece": "I",
+    "cells": [
+     [
+      9,
+      15
+     ],
+     [
+      9,
+      16
+     ],
+     [
+      9,
+      17
+     ],
+     [
+      9,
+      18
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "I",
+    "cells": [
+     [
+      9,
+      3
+     ],
+     [
+      9,
+      4
+     ],
+     [
+      9,
+      5
+     ],
+     [
+      9,
+      6
+     ]
+    ]
+   },
+   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay, queue and hold crops, with independent pixel-colour checks. Faint large timer / 40L / ALL CLEAR text inside the board and hollow ghost cells are not locked occupancy."
+  },
+  {
+   "sample_id": "20260713_234024",
+   "image": "20260713_234024.png",
+   "client_family": "tetrio-solo-neon",
+   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-07-13 234024.png",
+   "source_image_sha256": "3268c4d222c636365c371a038c982aeaecb4032a0fb7b2da975a2c56bcf0287b",
+   "image_shape": [
+    1092,
+    1094
+   ],
+   "board_rect": [
+    298.0,
+    102.0,
+    472.5,
+    937.0
+   ],
+   "board_rows_bottom_first": [
+    "###...####",
+    "#######.##",
+    "###...#..#",
+    "#....#####",
+    "........#.",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "Z",
+    "I",
+    "O",
+    "J",
+    "T"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "L",
+    "cells": [
+     [
+      3,
+      19
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      19
+     ],
+     [
+      5,
+      20
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "L",
+    "cells": [
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      5,
+      4
+     ],
+     [
+      5,
+      5
+     ]
+    ]
+   },
+   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay, queue and hold crops, with independent pixel-colour checks. Faint large timer / 40L / ALL CLEAR text inside the board and hollow ghost cells are not locked occupancy."
+  },
+  {
+   "sample_id": "20260713_234843",
+   "image": "20260713_234843.png",
+   "client_family": "tetrio-solo-neon",
+   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-07-13 234843.png",
+   "source_image_sha256": "638edc40dbf7a551a0b11f468da62002a0618d06abe24e5a6fdc8056dee0ba36",
+   "image_shape": [
+    1024,
+    1184
+   ],
+   "board_rect": [
+    331.0,
+    63.0,
+    472.5,
+    937.0
+   ],
+   "board_rows_bottom_first": [
+    "#######.##",
+    "####...###",
+    "###.......",
+    "#####.....",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "Z",
+    "T",
+    "O",
+    "Z",
+    "T"
+   ],
+   "hold": "L",
+   "active": {
+    "piece": "S",
+    "cells": [
+     [
+      4,
+      12
+     ],
+     [
+      5,
+      12
+     ],
+     [
+      5,
+      13
+     ],
+     [
+      6,
+      13
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "S",
+    "cells": [
+     [
+      4,
+      4
+     ],
+     [
+      5,
+      4
+     ],
+     [
+      5,
+      5
+     ],
+     [
+      6,
+      5
+     ]
+    ]
+   },
+   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay, queue and hold crops, with independent pixel-colour checks. Faint large timer / 40L / ALL CLEAR text inside the board and hollow ghost cells are not locked occupancy."
+  },
+  {
+   "sample_id": "20260713_235326",
+   "image": "20260713_235326.png",
+   "client_family": "tetrio-solo-neon",
+   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-07-13 235326.png",
+   "source_image_sha256": "795ac49e8eef4420a95447961653027f0eb1258a67a35c900eb9798d0bef54fd",
+   "image_shape": [
+    1176,
+    1266
+   ],
+   "board_rect": [
+    398.0,
+    194.0,
+    471.5,
+    938.0
+   ],
+   "board_rows_bottom_first": [
+    "###.##..#.",
+    "#####...##",
+    "#........#",
+    "#.........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "L",
+    "J",
+    "I",
+    "L",
+    "T"
+   ],
+   "hold": "T",
+   "active": {
+    "piece": "S",
+    "cells": [
+     [
+      0,
+      17
+     ],
+     [
+      1,
+      17
+     ],
+     [
+      1,
+      18
+     ],
+     [
+      2,
+      18
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "S",
+    "cells": [
+     [
+      0,
+      4
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      5
+     ]
+    ]
+   },
+   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay, queue and hold crops, with independent pixel-colour checks. Faint large timer / 40L / ALL CLEAR text inside the board and hollow ghost cells are not locked occupancy."
+  },
+  {
+   "sample_id": "20260714_000913",
+   "image": "20260714_000913.png",
+   "client_family": "tetrio-solo-neon",
+   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-07-14 000913.png",
+   "source_image_sha256": "d79869cefb78d258df2b932a0bffb069defe44626bf69ed13011d31046768867",
+   "image_shape": [
+    1142,
+    1314
+   ],
+   "board_rect": [
+    371.0,
+    141.0,
+    472.5,
+    937.0
+   ],
+   "board_rows_bottom_first": [
+    ".#.#.#####",
+    "##.###.###",
+    "##.##...##",
+    ".#.#....##",
+    "####...##.",
+    "..###.....",
+    "....##....",
+    "....##....",
+    "...##.....",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "J",
+    "I",
+    "T",
+    "O",
+    "S"
+   ],
+   "hold": "T",
+   "active": {
+    "piece": null,
+    "cells": []
+   },
+   "ghost": {
+    "piece": null,
+    "cells": []
+   },
+   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay, queue and hold crops, with independent pixel-colour checks. No active piece or ghost is visible in this frame; faint timer text is not occupancy."
+  },
+  {
+   "sample_id": "20260714_002407",
+   "image": "20260714_002407.png",
+   "client_family": "tetrio-solo-neon",
+   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-07-14 002407.png",
+   "source_image_sha256": "b76f82a2a716cd0d20673de1c43b247bbad06743e1a350b82549027582b79433",
+   "image_shape": [
+    1112,
+    1150
+   ],
+   "board_rect": [
+    299.0,
+    180.0,
+    472.5,
+    931.0
+   ],
+   "board_rows_bottom_first": [
+    "##.#######",
+    "##.####..#",
+    "#...###...",
+    "...####...",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "O",
+    "L",
+    "J",
+    "S",
+    "Z"
+   ],
+   "hold": "T",
+   "active": {
+    "piece": "J",
+    "cells": [
+     [
+      3,
+      15
+     ],
+     [
+      4,
+      15
+     ],
+     [
+      5,
+      15
+     ],
+     [
+      3,
+      16
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "J",
+    "cells": [
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      5,
+      4
+     ],
+     [
+      3,
+      5
+     ]
+    ]
+   },
+   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay, queue and hold crops, with independent pixel-colour checks. Faint large timer / 40L / ALL CLEAR text inside the board and hollow ghost cells are not locked occupancy."
+  },
+  {
+   "sample_id": "20260714_003412",
+   "image": "20260714_003412.png",
+   "client_family": "tetrio-solo-neon",
+   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-07-14 003412.png",
+   "source_image_sha256": "4851364282b0143932df65a2ce17df8e4742c22542170f4c2d25f9177528ebbc",
+   "image_shape": [
+    1040,
+    1064
+   ],
+   "board_rect": [
+    254.0,
+    86.0,
+    471.5,
+    937.0
+   ],
+   "board_rows_bottom_first": [
+    "####.#####",
+    "####...###",
+    "####....##",
+    "####....##",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "I",
+    "S",
+    "J",
+    "L",
+    "O"
+   ],
+   "hold": "Z",
+   "active": {
+    "piece": "L",
+    "cells": [
+     [
+      4,
+      15
+     ],
+     [
+      4,
+      16
+     ],
+     [
+      5,
+      16
+     ],
+     [
+      6,
+      16
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "L",
+    "cells": [
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      6,
+      1
+     ]
+    ]
+   },
+   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay, queue and hold crops, with independent pixel-colour checks. Faint large timer / 40L / ALL CLEAR text inside the board and hollow ghost cells are not locked occupancy."
+  },
+  {
+   "sample_id": "20260714_004023",
+   "image": "20260714_004023.png",
+   "client_family": "tetrio-solo-neon",
+   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-07-14 004023.png",
+   "source_image_sha256": "fb3d58c54de3cb6e9a9cf07d9ee056a97ef611633f0760937dcf170e25a1f92c",
+   "image_shape": [
+    1090,
+    1202
+   ],
+   "board_rect": [
+    341.0,
+    112.0,
+    472.5,
+    937.0
+   ],
+   "board_rows_bottom_first": [
+    "###..###..",
+    "####..##..",
+    ".....##...",
+    ".....##...",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "L",
+    "S",
+    "J",
+    "Z",
+    "T"
+   ],
+   "hold": "S",
+   "active": {
+    "piece": "I",
+    "cells": [
+     [
+      5,
+      15
+     ],
+     [
+      5,
+      16
+     ],
+     [
+      5,
+      17
+     ],
+     [
+      5,
+      18
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "I",
+    "cells": [
+     [
+      5,
+      4
+     ],
+     [
+      5,
+      5
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      5,
+      7
+     ]
+    ]
+   },
+   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay, queue and hold crops, with independent pixel-colour checks. Faint large timer / 40L / ALL CLEAR text inside the board and hollow ghost cells are not locked occupancy."
+  },
+  {
+   "sample_id": "20260714_141539",
+   "image": "20260714_141539.png",
+   "client_family": "tetrio-solo-neon",
+   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-07-14 141539.png",
+   "source_image_sha256": "01ac7b56c51e30c576ff42426796ac5d8398ae55d774cf6fef2115bca735840e",
+   "image_shape": [
+    1120,
+    1280
+   ],
+   "board_rect": [
+    393.0,
+    110.0,
+    472.5,
+    938.0
+   ],
+   "board_rows_bottom_first": [
+    "######.###",
+    "####.#####",
+    "###...####",
+    "####..#.##",
+    "####..####",
+    "#######.##",
+    "#...#.#.##",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "L",
+    "Z",
+    "J",
+    "L",
+    "T"
+   ],
+   "hold": "T",
+   "active": {
+    "piece": "S",
+    "cells": [
+     [
+      3,
+      17
+     ],
+     [
+      4,
+      17
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      5,
+      18
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "S",
+    "cells": [
+     [
+      3,
+      7
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      5,
+      8
+     ]
+    ]
+   },
+   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay, queue and hold crops, with independent pixel-colour checks. Faint large timer / 40L / ALL CLEAR text inside the board and hollow ghost cells are not locked occupancy."
+  },
+  {
+   "sample_id": "20260714_141939",
+   "image": "20260714_141939.png",
+   "client_family": "tetrio-solo-neon",
+   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-07-14 141939.png",
+   "source_image_sha256": "fac4b4c7678cd61f661e6993c63959bb4f783226871107db7ca18fba4974bf05",
+   "image_shape": [
+    1040,
+    1258
+   ],
+   "board_rect": [
+    412.0,
+    77.0,
+    471.5,
+    938.0
+   ],
+   "board_rows_bottom_first": [
+    ".###.#####",
+    ".#.....###",
+    "##.....#..",
+    "#.........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "Z",
+    "O",
+    "T",
+    "I",
+    "Z"
+   ],
+   "hold": "J",
+   "active": {
+    "piece": "L",
+    "cells": [
+     [
+      0,
+      17
+     ],
+     [
+      1,
+      17
+     ],
+     [
+      2,
+      17
+     ],
+     [
+      2,
+      18
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "L",
+    "cells": [
+     [
+      0,
+      4
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      2,
+      5
+     ]
+    ]
+   },
+   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay, queue and hold crops, with independent pixel-colour checks. Faint large timer / 40L / ALL CLEAR text inside the board and hollow ghost cells are not locked occupancy."
+  },
+  {
+   "sample_id": "20260714_144645",
+   "image": "20260714_144645.png",
+   "client_family": "tetrio-solo-neon",
+   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-07-14 144645.png",
+   "source_image_sha256": "8b702d567a895f14972f8201303cc5de920cf7dfb98f0892021bd4405e5d9b48",
+   "image_shape": [
+    1018,
+    1254
+   ],
+   "board_rect": [
+    349.0,
+    45.0,
+    472.5,
+    938.0
+   ],
+   "board_rows_bottom_first": [
+    ".#.##.....",
+    ".##.##....",
+    "..####....",
+    "....#.....",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "J",
+    "O",
+    "Z",
+    "I",
+    "S"
+   ],
+   "hold": "L",
+   "active": {
+    "piece": "I",
+    "cells": [
+     [
+      3,
+      19
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      19
+     ],
+     [
+      6,
+      19
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "I",
+    "cells": [
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      5,
+      4
+     ],
+     [
+      6,
+      4
+     ]
+    ]
+   },
+   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay, queue and hold crops, with independent pixel-colour checks. Faint large timer / 40L / ALL CLEAR text inside the board and hollow ghost cells are not locked occupancy."
+  },
+  {
+   "sample_id": "20260715_155232",
+   "image": "20260715_155232.png",
+   "client_family": "tetrio-solo-neon",
+   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-07-15 155232.png",
+   "source_image_sha256": "7eea7a1ebddb6da1ca3d73c0804a52432d4b3eb34cefad99558404b9288f7337",
+   "image_shape": [
+    1090,
+    1150
+   ],
+   "board_rect": [
+    288.0,
+    101.0,
+    472.5,
+    937.0
+   ],
+   "board_rows_bottom_first": [
+    "########.#",
+    "#..#####..",
+    "##.#######",
+    "##.....##.",
+    ".......###",
+    ".......#..",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "Z",
+    "S",
+    "T",
+    "J",
+    "I"
+   ],
+   "hold": "T",
+   "active": {
+    "piece": "I",
+    "cells": [
+     [
+      3,
+      20
+     ],
+     [
+      4,
+      20
+     ],
+     [
+      5,
+      20
+     ],
+     [
+      6,
+      20
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "I",
+    "cells": [
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      6,
+      3
+     ]
+    ]
+   },
+   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay, queue and hold crops, with independent pixel-colour checks. Faint large timer / 40L / ALL CLEAR text inside the board and hollow ghost cells are not locked occupancy."
+  },
+  {
+   "sample_id": "20260716_014207",
+   "image": "20260716_014207.png",
+   "client_family": "tetrio-solo-neon",
+   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-07-16 014207.png",
+   "source_image_sha256": "62b85ff000e66b1fe4edae888e92069779c006c6f2f7560ce6220ffc7cd2c157",
+   "image_shape": [
+    1206,
+    1274
+   ],
+   "board_rect": [
+    407.0,
+    202.0,
+    472.5,
+    938.0
+   ],
+   "board_rows_bottom_first": [
+    "#####.####",
+    "#####...##",
+    "###.#..###",
+    "##.....###",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "T",
+    "I",
+    "L",
+    "Z",
+    "S"
+   ],
+   "hold": "S",
+   "active": {
+    "piece": "J",
+    "cells": [
+     [
+      3,
+      14
+     ],
+     [
+      4,
+      14
+     ],
+     [
+      5,
+      14
+     ],
+     [
+      3,
+      15
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "J",
+    "cells": [
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      3,
+      4
+     ]
+    ]
+   },
+   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay, queue and hold crops, with independent pixel-colour checks. Faint large timer / 40L / ALL CLEAR text inside the board and hollow ghost cells are not locked occupancy."
+  },
+  {
+   "sample_id": "20260718_001426",
+   "image": "20260718_001426.png",
+   "client_family": "tetrio-solo-neon",
+   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-07-18 001426.png",
+   "source_image_sha256": "b5ee6ad4fc4eaceb20ef680685649834f1d5972d268c89eecd13f260f200a45b",
+   "image_shape": [
+    1222,
+    1300
+   ],
+   "board_rect": [
+    341.0,
+    194.0,
+    471.5,
+    937.0
+   ],
+   "board_rows_bottom_first": [
+    "###...####",
+    "###...####",
+    "#....##.##",
+    "#.....####",
+    "###....###",
+    ".......###",
+    ".........#",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "Z",
+    "L",
+    "T",
+    "I",
+    "S"
+   ],
+   "hold": "T",
+   "active": {
+    "piece": "J",
+    "cells": [
+     [
+      3,
+      15
+     ],
+     [
+      4,
+      15
+     ],
+     [
+      5,
+      15
+     ],
+     [
+      3,
+      16
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "J",
+    "cells": [
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      3,
+      4
+     ]
+    ]
+   },
+   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay, queue and hold crops, with independent pixel-colour checks. Faint large timer / 40L / ALL CLEAR text inside the board and hollow ghost cells are not locked occupancy."
+  },
+  {
+   "sample_id": "20260718_002307",
+   "image": "20260718_002307.png",
+   "client_family": "tetrio-solo-neon",
+   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-07-18 002307.png",
+   "source_image_sha256": "f19cdccdd200cac29701291fd9649ecc263e6d82993caaf52f02a481e62666ee",
+   "image_shape": [
+    1012,
+    1156
+   ],
+   "board_rect": [
+    302.0,
+    42.0,
+    471.5,
+    938.0
+   ],
+   "board_rows_bottom_first": [
+    "####...###",
+    "####...###",
+    "##.#.....#",
+    ".#.##.....",
+    "....#.....",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "L",
+    "S",
+    "I",
+    "J",
+    "L"
+   ],
+   "hold": "O",
+   "active": {
+    "piece": "T",
+    "cells": [
+     [
+      3,
+      8
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      5,
+      8
+     ],
+     [
+      4,
+      9
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "T",
+    "cells": [
+     [
+      3,
+      5
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      5,
+      5
+     ],
+     [
+      4,
+      6
+     ]
+    ]
+   },
+   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay, queue and hold crops, with independent pixel-colour checks. Faint large timer / 40L / ALL CLEAR text inside the board and hollow ghost cells are not locked occupancy."
+  },
+  {
+   "sample_id": "20260720_001503",
+   "image": "20260720_001503.png",
+   "client_family": "tetrio-spectator",
+   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-07-20 001503.png",
+   "source_image_sha256": "10e43375e99270cfd0e70a43b61541b210e98452663d1f651360cdafa251adab",
+   "image_shape": [
+    1300,
+    1878
+   ],
+   "board_rect": [
+    484.0,
+    204.0,
+    467.0,
+    935.0
+   ],
+   "board_rows_bottom_first": [
+    "GGGG.GGGGG",
+    "GGGG.GGGGG",
+    "GGGG.GGGGG",
+    "GGGG.GGGGG",
+    "GGGG.GGGGG",
+    "GG.GGGGGGG",
+    "GGGGGG.GGG",
+    "GGGGGGG.GG",
+    "GGGGGGG.GG",
+    "######.###",
+    "######.###",
+    "######.###",
+    "######.###",
+    "######.###",
+    "#.##.#####",
+    "#......###",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     9,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     9,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     9,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     8,
+     5
+    ],
+    [
+     9,
+     5
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     8,
+     6
+    ],
+    [
+     9,
+     6
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     9,
+     7
+    ],
+    [
+     0,
+     8
+    ],
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     8,
+     8
+    ],
+    [
+     9,
+     8
+    ]
+   ],
+   "queue": [
+    "Z",
+    "J",
+    "S",
+    "L",
+    "T"
+   ],
+   "hold": "I",
+   "active": {
+    "piece": "L",
+    "cells": [
+     [
+      4,
+      17
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      5,
+      18
+     ],
+     [
+      6,
+      18
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "L",
+    "cells": [
+     [
+      4,
+      14
+     ],
+     [
+      4,
+      15
+     ],
+     [
+      5,
+      15
+     ],
+     [
+      6,
+      15
+     ]
+    ]
+   },
+   "reading_notes": "Agent reading from enlarged spectator board overlay and panel crops, with independent pixel-colour checks. Gray locked cells are garbage; each garbage row has one hole. Holes under the white score text were checked on non-white pixel fractions. The ghost is a hollow tetromino and is not locked occupancy."
+  },
+  {
+   "sample_id": "20260720_001508",
+   "image": "20260720_001508.png",
+   "client_family": "tetrio-spectator",
+   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-07-20 001508.png",
+   "source_image_sha256": "c383727bbe48c44302859023331fb1aa69ae9a861d271040e0b7831e719f64d6",
+   "image_shape": [
+    1486,
+    2426
+   ],
+   "board_rect": [
+    914.0,
+    332.0,
+    467.0,
+    934.0
+   ],
+   "board_rows_bottom_first": [
+    "G.GGGGGGGG",
+    "G.GGGGGGGG",
+    "G.GGGGGGGG",
+    "G.GGGGGGGG",
+    "GGGG.GGGGG",
+    "GGGG.GGGGG",
+    "GGGG.GGGGG",
+    "GGGG.GGGGG",
+    "GGGG.GGGGG",
+    "######.###",
+    "#####...##",
+    "........##",
+    ".........#",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     9,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     9,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     9,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     8,
+     5
+    ],
+    [
+     9,
+     5
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     8,
+     6
+    ],
+    [
+     9,
+     6
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     9,
+     7
+    ],
+    [
+     0,
+     8
+    ],
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     8,
+     8
+    ],
+    [
+     9,
+     8
+    ]
+   ],
+   "queue": [
+    "O",
+    "Z",
+    "L",
+    "I",
+    "T"
+   ],
+   "hold": "T",
+   "active": {
+    "piece": "I",
+    "cells": [
+     [
+      3,
+      20
+     ],
+     [
+      4,
+      20
+     ],
+     [
+      5,
+      20
+     ],
+     [
+      6,
+      20
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "I",
+    "cells": [
+     [
+      3,
+      11
+     ],
+     [
+      4,
+      11
+     ],
+     [
+      5,
+      11
+     ],
+     [
+      6,
+      11
+     ]
+    ]
+   },
+   "reading_notes": "Agent reading from enlarged spectator board overlay and panel crops, with independent pixel-colour checks. Gray locked cells are garbage; each garbage row has one hole. Holes under the white score text were checked on non-white pixel fractions. The ghost is a hollow tetromino and is not locked occupancy."
+  },
+  {
+   "sample_id": "20260827_155603",
+   "image": "20260827_155603.png",
+   "client_family": "jstris-flat-bright",
+   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-08-27 155603.png",
+   "source_image_sha256": "b44b3ac258b5812f40d04b850e43bb1fcb23635b30b9a6a192b392cb2c25ee9c",
+   "image_shape": [
+    1250,
+    872
+   ],
+   "board_rect": [
+    160.0,
+    127.0,
+    555.0,
+    1110.0
+   ],
+   "board_rows_bottom_first": [
+    "######.###",
+    "######.###",
+    "######.###",
+    "######.###",
+    "######.###",
+    ".#...#.###",
+    "........##",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "L",
+    "S",
+    "T",
+    "J",
+    "Z"
+   ],
+   "hold": "T",
+   "active": {
+    "piece": "O",
+    "cells": [
+     [
+      3,
+      20
+     ],
+     [
+      4,
+      20
+     ],
+     [
+      3,
+      21
+     ],
+     [
+      4,
+      21
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "O",
+    "cells": [
+     [
+      3,
+      5
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      3,
+      6
+     ],
+     [
+      4,
+      6
+     ]
+    ]
+   },
+   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay and queue/hold crops, with independent pixel-colour checks. The active piece sits above the board top rows and the ghost is a white hollow tetromino; neither is locked occupancy."
+  },
+  {
+   "sample_id": "20260828_033620",
+   "image": "20260828_033620.png",
+   "client_family": "jstris-flat-bright",
+   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-08-28 033620.png",
+   "source_image_sha256": "0950a8465679ae5fa12ceaf76f3c87f4e7ab22354054a013d807d425feacfc45",
+   "image_shape": [
+    1256,
+    868
+   ],
+   "board_rect": [
+    155.0,
+    134.0,
+    555.0,
+    1110.0
+   ],
+   "board_rows_bottom_first": [
+    "#######.##",
+    "#######.##",
+    "######..##",
+    "#####...#.",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "O",
+    "L",
+    "Z",
+    "Z",
+    "T"
+   ],
+   "hold": "I",
+   "active": {
+    "piece": "J",
+    "cells": [
+     [
+      3,
+      20
+     ],
+     [
+      4,
+      20
+     ],
+     [
+      5,
+      20
+     ],
+     [
+      3,
+      21
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "J",
+    "cells": [
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      5,
+      4
+     ],
+     [
+      3,
+      5
+     ]
+    ]
+   },
+   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay and queue/hold crops, with independent pixel-colour checks. The active piece sits above the board top rows and the ghost is a white hollow tetromino; neither is locked occupancy."
+  },
+  {
+   "sample_id": "20260828_033903",
+   "image": "20260828_033903.png",
+   "client_family": "jstris-flat-bright",
+   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-08-28 033903.png",
+   "source_image_sha256": "9f8d654bb3f74116f688dd78acb1bd2ea0617ff4a94322c8dd5c695c3710d7f3",
+   "image_shape": [
+    1240,
+    884
+   ],
+   "board_rect": [
+    153.0,
+    117.0,
+    554.0,
+    1108.0
+   ],
+   "board_rows_bottom_first": [
+    "#######.##",
+    "#######.##",
+    "#######.##",
+    "######..##",
+    "##..##..#.",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "O",
+    "I",
+    "L",
+    "Z",
+    "J"
+   ],
+   "hold": "I",
+   "active": {
+    "piece": "S",
+    "cells": [
+     [
+      3,
+      20
+     ],
+     [
+      4,
+      20
+     ],
+     [
+      4,
+      21
+     ],
+     [
+      5,
+      21
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "S",
+    "cells": [
+     [
+      3,
+      5
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      5,
+      6
+     ]
+    ]
+   },
+   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay and queue/hold crops, with independent pixel-colour checks. The active piece sits above the board top rows and the ghost is a white hollow tetromino; neither is locked occupancy."
+  },
+  {
+   "sample_id": "20260828_033914",
+   "image": "20260828_033914.png",
+   "client_family": "jstris-flat-bright",
+   "source_image": "C:\\Users\\micha\\Code\\tetrguide\\data\\regions\\review\\Screenshot 2026-08-28 033914.png",
+   "source_image_sha256": "78fd1b095caddfed9f16614e4ebeca024f11cb682002bd60e09702376b50b120",
+   "image_shape": [
+    1260,
+    882
+   ],
+   "board_rect": [
+    156.0,
+    121.0,
+    554.0,
+    1108.0
+   ],
+   "board_rows_bottom_first": [
+    "#######.##",
+    "#######.##",
+    "#######.##",
+    "##.####.##",
+    "##.##.....",
+    "....#.....",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "O",
+    "S",
+    "L",
+    "T",
+    "S"
+   ],
+   "hold": "I",
+   "active": {
+    "piece": "J",
+    "cells": [
+     [
+      3,
+      20
+     ],
+     [
+      4,
+      20
+     ],
+     [
+      5,
+      20
+     ],
+     [
+      3,
+      21
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "J",
+    "cells": [
+     [
+      3,
+      6
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      3,
+      7
+     ]
+    ]
+   },
+   "reading_notes": "Agent reading from enlarged lattice-ruler board overlay and queue/hold crops, with independent pixel-colour checks. The active piece sits above the board top rows and the ghost is a white hollow tetromino; neither is locked occupancy."
+  }
+ ]
+}
