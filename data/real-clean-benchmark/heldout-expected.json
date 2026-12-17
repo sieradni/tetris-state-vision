@@ -6,7 +6,23 @@
   "method": "Each expected value was read from the held-out screenshot by the agent using magnified ruler-labelled board slices and hold/queue/panel crops built from the owner annotation lattice. The lattice was used only as a ruler; pixel statistics were used only to confirm cell colour/occupancy after reading (for example under text overlays). The parser was not consulted when producing these values.",
   "selection": "Ten real clean unrotated screenshots from data/real-pilot-drafts/manifest.jsonl, disjoint from the ten tuning frames in expected.json, covering all six client families: tetrio-singleplayer (2), tetrio-quickplay (2), tetrio-tetra-league (2), blueprint (2), fourtris (1), fourwide (1).",
   "date": "2026-12-16",
-  "rule": "Expected values are the agent's reading of the image, not a parser output. Rows are bottom-first (row 0 is the bottom row). '#' is a locked block, 'G' is locked garbage, '.' is empty. Active cells and ghost cells are not locked board cells. Cells outside the screenshot are not recorded; 'clipped': true means an active cell lies above the screenshot edge and only visible cells are listed."
+  "rule": "Expected values are the agent's reading of the image, not a parser output. Rows are bottom-first (row 0 is the bottom row). '#' is a locked block, 'G' is locked garbage, '.' is empty. Active cells and ghost cells are not locked board cells. Cells outside the screenshot are not recorded; 'clipped': true means an active cell lies above the screenshot edge and only visible cells are listed.",
+  "corrections": [
+   {
+    "sample_id": "frame-00003-e33aa5f5be95",
+    "field": "board_rows_bottom_first[7]",
+    "from": ".......###",
+    "to": "........##",
+    "reason": "Reading the screenshot shows a white-outline ghost cell at column 7 and locked yellow blocks only at columns 8-9; the original entry counted the ghost cell as locked."
+   },
+   {
+    "sample_id": "frame-00154-262c8f116d36",
+    "field": "board_rows_bottom_first[6]",
+    "from": "..........",
+    "to": "........##",
+    "reason": "Reading the screenshot shows locked yellow blocks at columns 8-9 in row 6; the original entry omitted them."
+   }
+  ]
  },
  "annotation_root": "data/real-clean-benchmark/heldout-annotations",
  "frames": [
@@ -187,7 +203,7 @@
     "##...#####",
     "##.....###",
     ".......###",
-    ".......###",
+    "........##",
     "..........",
     "..........",
     "..........",
@@ -259,7 +275,7 @@
      ]
     ]
    },
-   "reading_notes": "White-outline ghost L; text overlay over middle rows ignored."
+   "reading_notes": "White-outline ghost L; text overlay over middle rows ignored. Correction: row 7 has locked blocks only at columns 8-9; column 7 is the white-outline ghost cell."
   },
   {
    "sample_id": "frame-00015-22e06460d592",
@@ -1207,7 +1223,7 @@
     "######.###",
     "######.###",
     ".#...#.###",
-    "..........",
+    "........##",
     "..........",
     "..........",
     "..........",
@@ -1274,7 +1290,7 @@
      ]
     ]
    },
-   "reading_notes": "Fourtris board; white-outline ghost O."
+   "reading_notes": "Fourtris board; white-outline ghost O. Correction: row 6 has locked yellow blocks at columns 8-9 above the row 5 yellow blocks."
   },
   {
    "sample_id": "frame-00155-5c81862a2f9d",
