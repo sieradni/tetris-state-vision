@@ -284,8 +284,15 @@ def main(argv=None):
     image_root = (arguments.image_root or Path(header["image_root"])
                   if arguments.image_root or "image_root" in header
                   else Path(fixture["image_root"]))
-    annotations = (Path(header["annotation_root"]) if "annotation_root" in header
-                   else arguments.fixture.parent / "annotations")
+    annotation_dirs = []
+    if "annotation_root" in header:
+        annotation_dirs.append(Path(header["annotation_root"]))
+    if fixture.get("annotation_root"):
+        fixture_annotations = Path(fixture["annotation_root"])
+        if not fixture_annotations.is_absolute():
+            fixture_annotations = ROOT / fixture_annotations
+        annotation_dirs.append(fixture_annotations)
+    annotation_dirs.append(arguments.fixture.parent / "annotations")
 
     read = ImageParser.from_checkpoint(arguments.checkpoint)
     if arguments.learned_only:
@@ -297,10 +304,16 @@ def main(argv=None):
         row = manifest.get(sample_id, {})
         image_name = row.get("image") or frame["image"]
         annotation_name = row.get("annotation") or (sample_id + ".json")
-        annotation_path = annotations / annotation_name if annotations is not None else None
+        annotation_path = None
+        for directory in annotation_dirs:
+            for candidate in (directory / annotation_name, directory / (sample_id + ".json")):
+                if candidate.is_file():
+                    annotation_path = candidate
+                    break
+            if annotation_path is not None:
+                break
         annotation = (json.loads(annotation_path.read_text(encoding="utf-8"))
-                      if annotation_path is not None and annotation_path.is_file()
-                      else {"board": {"lattice": None}})
+                      if annotation_path is not None else {"board": {"lattice": None}})
         image = Image.open(image_root / image_name).convert("RGB")
         document = read_image(read, image, threads=1)
         granted_document = None
