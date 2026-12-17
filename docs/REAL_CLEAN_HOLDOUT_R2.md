@@ -1,0 +1,78 @@
+# Clean-read calibrated confidence r2 and blind holdout r2
+
+Date: 2026-12-17. Parser/fixture commit after the frozen blind holdout: `e5df97f`; clean calibration evidence commit: `4e7a3ae`.
+
+## Frozen blind holdout-r2 (before any parser or confidence change)
+
+`data/real-clean-benchmark/holdout-r2-expected.json` plus 36 PNGs under `data/real-clean-benchmark/holdout-r2/` were committed at `5552dbd` before any parser or confidence edit. Fixture SHA-256 `32ffb1add21c6361352245f3285b6d3fde9769f36fa61389e583b87d318a6afc`; frozen parser `clean.py` SHA-256 `fe2b7ef03789af6f053f732f6d1e72fa24f2060c4e70a62468266b321d199f27` at `93d0d1f`. It uses 17 bases disjoint from calibration-r2 and calibration-r1: 9 independent-r2 bases and 8 deterministic 166-frame corpus bases (base list in fixture provenance). Conditions: clean 4, perspective/keystone 5, rotation +/-8.5 to 11.5 degrees 5, downscale 0.40x to 0.20x 4, JPEG q32 to q12 4, Gaussian blur 3.5 to 6.0 px 4, severe varied occlusion 6, panel crop+pad 2, opposite-theme pad/aspect 2. Two bases (`20260909_215858`, `20261013_211305`) are documented frozen-label errata bases from independent-r2; they were kept and this is reported rather than hidden.
+
+Blind pre-fix exact score at clean `5552dbd`: **9/36 exact** ([prefix.json](evidence/real-clean-holdout-r2/prefix.json), receipt [prefix-job.json](evidence/real-clean-holdout-r2/prefix-job.json)).
+
+## Calibration-r2 design and fit
+
+Calibration-r2 is a separate 151-frame fixture on 21 fresh base groups (9 independent-r1 bases and 12 166-frame corpus bases, disjoint from holdout-r2 and from calibration-r1 bases): identity 21, rotation +/-5 to 9 degrees 21, downscale 0.25-0.40x 21, JPEG q18-q30 21, Gaussian blur 3.0-5.0 px 21, perspective/keystone 21, pad/aspect/theme 16, varied severe occlusion 9 (non-grid-aligned rectangles and ellipses, opaque/semi-transparent and dark/light/colored). It is committed with the feature diagnostics at `e5df97f`.
+
+`src/tetris_vision/clean.py` now returns measurable diagnostics used only by the confidence signal: lattice and frame support, opposing-edge ratio, local line-offset perspective residual median/p90 and rectilinearity, per-cell colour/fill margin and separation distributions, occupied texture/flat fractions, dominant occupied-colour patch fractions, long off-grid edge runs (occlusion-boundary detector), panel ink/contrast/saturation and rotation/crop features.
+
+`scripts/calibrate_clean_confidence.py` fits a standardised L2 logistic model (lambda 2.0) on 129 calibration rows that have a clean structural state (59 exact, 70 non-exact) with 5-fold grouped CV by base (21 groups). Before the probability, explicit envelope gates derived only from calibration-r2 measurement distributions refuse non-separable conditions:
+
+| Gate reason | Calibration condition / threshold | Calibration rows gated |
+|---|---|---:|
+| `envelope-gate:rotation` | measured tilt > 0.1 deg or skew clamp >= 0.5 | 29 (all 21 rotation, 6 perspective, 2 blur) |
+| `envelope-gate:perspective` | perspective line residual median > 0.02 | 22 (9 perspective, 3 JPEG, 3 blur, 2 downscale, 2 identity, 2 pad, 1 occlusion) |
+| `envelope-gate:occlusion-boundary` | long off-grid edge run > 0.9 cells | 32 (13 downscale, 7 occlusion, 5 JPEG, 3 blur, 2 identity, 2 pad) |
+| `envelope-gate:scale-floor` | pitch < 24.0 px (0.95 x min exact calibration pitch) | 2 |
+| `envelope-gate:blur-support` | grid support < 0.15 and board sharpness < 2.5 | 4 |
+| `envelope-gate:active-missing` | active present < 0.5 | 1 |
+| `envelope-gate:ghost-missing` | ghost present < 0.5 | 10 |
+| `envelope-gate:queue-missing` | queue length < 4 | 1 |
+
+First-reason gate counts sum to 101 gated rows; some rows match more than one gate. The 28 ungated calibration rows are all exact; all 70 failures are refused by a gate or by the probability threshold. Threshold selection in grouped CV maximises conservatism: the smallest threshold with accepted error <= 0.0 and accepted coverage >= 5% gives the fitted threshold **0.04**.
+
+| Calibration CV measure | Value |
+|---|---:|
+| Groups / clean-state rows | 21 / 129 |
+| ROC AUC | 0.7373 |
+| Brier score | 0.2605 |
+| 5-bin ECE | 0.2928 |
+| Accepted / total | 8 / 129 (coverage 6.2%) |
+| Accepted exact / false confident | 8 / 0 |
+| Accepted error rate | 0.0% |
+| Failure refusal rate | 100% (70/70) |
+| Exact frames refused | 51 |
+
+The low AUC/Brier/ECE and low coverage are the honest result: after gates, the remaining calibration failures were not separable by the measured signal, and the rule now refuses heavily instead of extrapolating a probability. Evidence: [calibration.json](evidence/clean-confidence-r2/calibration.json), features [calibration-features.json](evidence/clean-confidence-r2/calibration-features.json), bounded clean feature receipt [calibration-features-job.json](evidence/clean-confidence-r2/calibration-features-job.json).
+
+## Blind holdout-r2 post-fix (scored once)
+
+Exact parser score stayed **9/36 exact** ([post.json](evidence/real-clean-holdout-r2/post.json), receipt [post-job.json](evidence/real-clean-holdout-r2/post-job.json) at clean `4e7a3ae`). No parser classification change was made after freezing holdout-r2; the pass changed only diagnostics and the confidence rule. No holdout-r2 frame was used to choose features, gates or thresholds.
+
+| Degradation class | Pre-fix exact | Post-fix exact | Post verdicts |
+|---|---:|---:|---|
+| Clean/identity | 3/4 | 3/4 | 2 uncertain, 2 refused |
+| Perspective/keystone | 1/5 | 1/5 | 5 refused |
+| Rotation +/-8.5 to 11.5 deg | 0/5 | 0/5 | 5 refused |
+| Downscale 0.40x to 0.20x | 2/4 | 2/4 | 4 refused |
+| JPEG q32 to q12 | 1/4 | 1/4 | 3 refused, 1 uncertain |
+| Gaussian blur 3.5 to 6.0 px | 0/4 | 0/4 | 4 refused |
+| Severe occlusion | 0/6 | 0/6 | 6 refused |
+| Panel crop+pad | 1/2 | 1/2 | 2 refused |
+| Pad/aspect/theme | 1/2 | 1/2 | 2 refused |
+| **Total** | **9/36** | **9/36** | **33 refused, 3 uncertain, 0 in_envelope** |
+
+Confidence result on the 36 blind holdout-r2 frames:
+
+- `in_envelope`: **0 frames**; false-confident ids: **none**.
+- `uncertain`: 3 frames (2 exact, 1 non-exact); `refused`: 33 frames (7 exact, 26 non-exact).
+- Refused reasons: 5 `no-clean-lattice` and 28 rows with one or more explicit envelope gates. Every occlusion frame was refused with `envelope-gate:occlusion-boundary`; perspective and rotation frames were refused by `envelope-gate:perspective` / `envelope-gate:rotation` (one perspective frame had no clean lattice).
+- Accepted-frame error rate: **no accepted frames (0/0)**. There is no confident wrong board, but there is also no positive acceptance coverage on this blind set.
+
+Holdout-r1 at the same code: exact score stayed **17/32**, confidence now has 2 `in_envelope` (both exact), 4 `uncertain` (all exact), 26 `refused` (11 exact, 15 non-exact); **0 false confident** instead of 5 ([holdout-r1-post-r2.json](evidence/real-clean-holdout-r2/holdout-r1-post-r2.json)). The 3.5-degree board false positive, perspective failures, 0.30x ghost and occlusions are now caught by explicit gates.
+
+## Existing fixtures at the same code
+
+At clean `4e7a3ae` (reports and receipts under [evidence/real-clean-holdout-r2](evidence/real-clean-holdout-r2/)): 166-frame corpus **166/166 exact**, robustness-r1 **30/30 exact**, independent-r3 **10/10 exact**, independent-r2 **28/30 exact** (same two frozen-label errata residuals). No exact-score regression. Holdout-r1 remains 17/32.
+
+## Does this justify an accuracy guarantee in actual use?
+
+**No.** The confidence signal is now conservative and produced zero false-confident frames on blind holdout-r2 and holdout-r1, but it accepted **0 of 36** holdout-r2 frames and only 8 of 129 calibration rows (6.2%), with weak grouped-CV calibration (AUC 0.737, Brier 0.261, ECE 0.293). A signal that refuses every blind holdout frame cannot support an accuracy guarantee in actual use; it only prevents false confident acceptance. The parser itself remains 9/36 exact on holdout-r2 (perspective 1/5, rotation 0/5, downscale 2/4, JPEG 1/4, blur 0/4, occlusion 0/6, theme/panel 2/4), so the missing pieces are (1) parser fixes for perspective, rotated, blurred, downscaled, compressed and occluded boards, and (2) a genuinely separable failure signal on the in-envelope clean/panel/JPEG cases, validated prospectively with meaningful accepted coverage and zero or bounded accepted error on a fresh blind set. Until then `in_envelope` must not be treated as a guarantee.

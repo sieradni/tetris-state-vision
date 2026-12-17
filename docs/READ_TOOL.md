@@ -211,7 +211,7 @@ and exited `2` with no traceback, and the batch's own table reads `25` renders a
 | `solver` | `not_requested`, or `refused` with every reason, or `ready` with `hold_available` |
 | `runtime` | `device`, `threads`, `latency_ms`, `peak_rss_bytes` (null where the platform has no counter), `image_size` |
 | `state` | the image-supported state, bottom-first, with unknown occupancy left unknown |
-| `confidence` | clean-read self-assessment: `model`, `threshold`, `in_envelope`, `calibrated`, `verdict` (`in_envelope`, `uncertain` or `refused`), `failure_probability`, `confidence`, `reasons` and the measured `features`; a read without a clean lattice is `refused` |
+| `confidence` | clean-read self-assessment model `clean-confidence-r2`: `model`, `threshold`, `in_envelope`, `calibrated`, `verdict` (`in_envelope`, `uncertain` or `refused`), `failure_probability`, `confidence`, `reasons`, optional `gate`, and the measured `features`; explicit `envelope-gate:*` reasons refuse measured rotation, perspective residual, occlusion boundary, scale floor, blur support, or missing active/ghost/queue structure before the probability; a read without a clean lattice is `refused`, and `in_envelope` is not an accuracy guarantee |
 
 An unknown is never turned into an empty cell, a hidden cell is never filled, and a guessed active piece
 never deletes a locked block.
