@@ -235,9 +235,18 @@ class ImageParser:
             from .clean import read_clean
             clean_state, clean_info = read_clean(image)
             if clean_state is not None:
-                confidence = evaluate_confidence(clean_info.get("features"))
-                return replace(clean_state, model_id=self.record["weights_sha256"]), confidence
-            fallback_reason = "no-clean-lattice"
+                # A board-only structural read is used for tightly cropped or lightly padded
+                # real frames; a synthetic frame with a very wide empty right margin keeps the
+                # learned read so its cell type semantics are not replaced by a bare occupancy grid.
+                features = clean_info.get("features") or {}
+                wide_margin = (bool(clean_info.get("board_only"))
+                               and float(features.get("right_room_cells", 0.0)) > 8.0)
+                if not wide_margin:
+                    confidence = evaluate_confidence(features)
+                    return replace(clean_state, model_id=self.record["weights_sha256"]), confidence
+                fallback_reason = "learned-read-uncalibrated"
+            else:
+                fallback_reason = "no-clean-lattice"
         prepared = prepare_image(image, max_side=self.max_side)
         if not bool(prepared.valid.any()):
             state = VisionState(None, FallingPiece("unknown"), FallingPiece("unknown"),

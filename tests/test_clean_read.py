@@ -631,6 +631,13 @@ class CleanReadTests(unittest.TestCase):
         document = read_image(parser, image, threads=1)
         self.assertEqual(document["confidence"]["verdict"], "refused")
         self.assertFalse(document["confidence"]["in_envelope"])
+        wide = clean_scene().crop((185, 0, 455, 640))
+        padded = Image.new("RGB", (wide.size[0] + 700, wide.size[1]), (0, 0, 0))
+        padded.paste(wide, (100, 0))
+        state, confidence = parser.parse_image_with_confidence(padded)
+        self.assertNotEqual(state.producer, "clean-structure")
+        self.assertEqual(confidence["verdict"], "refused")
+        self.assertEqual(confidence["reasons"], ["learned-read-uncalibrated"])
 
 
 if __name__ == "__main__":
