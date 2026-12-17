@@ -188,6 +188,22 @@ residuals are therefore recorded transparently instead of tuning the parser or r
    `166/166` exact, the hold-selection behaviour was left unchanged and this conflict is an open
    root cause requiring a decision on the original fixture labels, not a per-frame hack.
 
-With pixel-correct labels for the first two errata, all 30 frames match every field. The
-remaining scored residuals are therefore one hold conflict forced by the original 166-frame
-fixture labels, plus the two unedited frozen-label errata above.
+With pixel-correct labels for the first two errata, all 30 frames match every field. The remaining scored residuals are therefore one hold conflict forced by the original 166-frame fixture labels, plus the two unedited frozen-label errata above.
+
+## Resolution (2026-12-17)
+
+Open item 3 is closed by a generic image rule and a corrected fixture, without per-frame code:
+`_panel_read` in `src/tetris_vision/clean.py` now filters left hold candidates to
+at least `0.35` of the largest left piece's area and chooses the topmost remaining piece (breaking
+a vertical tie by area), so the HOLD panel piece wins over a larger lower B2B starburst badge. The
+original 166-frame fixture `data/real-clean-benchmark/corpus-expected.json` was corrected from
+enlarged HOLD-panel crops for its three mislabelled frames (`frame-00004` O -> L, `frame-00052`
+O -> T, `frame-00148` O -> I) with `provenance.corrections` entries, under the owner's 2026-12-16
+rule that an agent may read the expected output from the image. Commit `3690dad` carries the rule,
+the fixture correction and a new regression test in `tests/test_clean_read.py`. Re-measured at clean
+`232dc07`, independent r2 reads `28/30` exact: `20260910_203154` now passes on hold; the two
+remaining residuals are the frozen-label errata 1 and 2 above (r2 report
+[evidence/real-clean-independent-r3/r2-check.json](evidence/real-clean-independent-r3/r2-check.json),
+receipt [r2-check-job.json](evidence/real-clean-independent-r3/r2-check-job.json)). The 166-frame
+fixture reads `166/166` exact at the same head
+([fixture166-check.json](evidence/real-clean-independent-r3/fixture166-check.json)).

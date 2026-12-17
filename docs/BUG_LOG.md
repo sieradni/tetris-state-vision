@@ -9082,3 +9082,24 @@ fails if the rule cannot find it - the case the real frames alone would not dist
 - Root cause: the pre-registered EXP-223 card wrapped the numeric bar `0.60` onto the second line of the `- Kill:` bullet, while `tests/test_workflow_contract.py` reads only the first matching line for a digit; the criterion itself was unchanged.
 - Repair: the same kill clause now keeps `0.60` on the `- Kill:` line (no criterion or result changed); `runs/suite-checkpoint-r194-job.json` and `.log` are kept as failed evidence, and the matching repair gate is `runs/suite-checkpoint-r195-job.json` at the new clean HEAD.
 - Detection class: **card formatting bug** (wrapped required field). First occurrence; the full-suite contract check now runs at the repair commit.
+
+## V-434 - clean hold read chose a larger lower UI badge over the HOLD panel piece
+
+- Symptom: the r2 blind evaluation and fresh real screenshots (`20260910_203154`, plus three original 166-frame frames) read `O` from a yellow B2B starburst badge lower on the left instead of the HOLD panel piece (`I`, `L`, `T`).
+- Root cause: `_panel_read` in `src/tetris_vision/clean.py` picked the largest left tetromino-shaped component, so a larger badge below the hold panel won; three original 166-frame fixture labels repeated the same `O` misread.
+- Repair: left candidates are filtered to at least `0.35` of the largest left piece area and the topmost remaining piece is chosen (vertical tie broken by area); the three 166-frame fixture labels were corrected from enlarged HOLD-panel crops with `provenance.corrections` entries; regression test `test_the_topmost_left_piece_is_the_hold_not_a_larger_badge_below` added.
+- Detection class: **clean parser panel-selection defect**. First occurrence; the frozen real-screenshot fixtures plus the new regression test are the standing instrument. Named green run: `runs/_probe/r3-r2-job.json` (r2 `28/30`, hold `29/30`) and `runs/_probe/r3-fixture166-job.json` (`166/166`) at `232dc07`, `git_dirty: false`.
+
+## V-435 - clean read missed tightly cropped board-only screenshots
+
+- Symptom: fresh mobile board-only yellow GOAL crops either failed lattice detection (playfield width above `0.85 * image width`) or fell back to the learned read because the queue panel was absent and the structural read returned no queue pieces.
+- Root cause: the lattice span bound rejected tightly cropped boards, and the runtime gate in `src/tetris_vision/runtime.py` only used the structural clean read when a queue or hold panel was found.
+- Repair: the lattice span bound accepts up to `0.95 * image width`; `read_clean` marks a frame `board_only` when the right margin is under `1.2 * pitch` and returns an absent queue, and the runtime uses the structural clean read for board-only frames; regression test `test_a_board_only_crop_uses_the_structural_read_and_reports_absent_queue` added.
+- Detection class: **clean parser crop/layout defect**. First occurrence; the frozen real-screenshot fixtures plus the new regression test are the standing instrument. Named green run: `runs/_probe/r3-after-job.json` (`9/10` on the r3 fresh fixture, including six board-only frames) at `232dc07`, `git_dirty: false`.
+
+## V-436 - pale bright-panel ghost cells misclassified as solid coloured minos
+
+- Symptom: the blind r3 baseline on `20260909_002245` read ghost cells `(5,3)` and `(5,4)` as locked blocks, giving two board false positives and no ghost piece.
+- Root cause: `_classify` tested `_is_colored` before the bright-ghost gate, and the pale ghost cells whose outline raised the tinted fraction to `0.315` passed the solid-colour fraction while passing every bright-ghost condition.
+- Repair: `_is_colored` returns False for a cell that passes `_is_bright_ghost`, and the bright-ghost tinted-fraction bound widened from `0.35` to `0.45` with the other gates unchanged; classifier regression assertion added in `tests/test_clean_read.py`.
+- Detection class: **clean parser cell-classification defect**. First occurrence; the frozen r3 blind fixture and the classifier assertion are the standing instrument. Named green run: `runs/_probe/r3-after-job.json` (`9/10` exact, ghost `1.0`) at `232dc07`, `git_dirty: false`.
