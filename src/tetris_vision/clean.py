@@ -26,6 +26,9 @@ COLOR_VALUE = 70.0
 COLOR_FILL = 0.65
 GARBAGE_CENTRE = 12.0
 GARBAGE_FILL = 0.88
+GARBAGE_STRONG = 0.45
+GARBAGE_STRONG_FILL = 0.45
+GHOST_CENTRE = 25.0
 GHOST_STRONG = 0.25
 EDGE_BRIGHT = 0.08
 
@@ -56,12 +59,22 @@ def _peaks(profile, count, separation=3):
     return sorted(chosen)
 
 
+def _near(profile, position, radius):
+    low = int(max(0, np.floor(position - radius)))
+    high = int(min(len(profile) - 1, np.ceil(position + radius)))
+    if high < low:
+        return 0.0
+    return float(profile[low:high + 1].max())
+
+
 def detect_lattice(image):
     """Detect the playfield rectangle as a bottom-left Lattice of square cells.
 
     Returns `(lattice, confidence)` or `(None, 0.0)`.  The board is the best rectangle formed by
     strong vertical and horizontal lines whose width gives a square 10 x 20 playfield (so its
-    height is twice its width); the rectangle can be cropped a little at the top.
+    height is twice its width); the rectangle can be cropped a little at the top.  Candidates
+    are scored on frame support plus how many interior cell-grid lines are present, so a frame
+    whose thick border sits a few pixels outside the cell grid does not win over the grid.
     """
     array = _rgb(image)
     height, width, _ = array.shape
@@ -80,35 +93,33 @@ def detect_lattice(image):
             if span_y > 1.10 * height:
                 continue
             pitch = span / 10.0
+            radius = 0.10 * pitch
             for yb in ypeaks:
                 yt = yb - span_y
                 if yt < -0.05 * height or yb > height + 0.01 * height:
                     continue
-                left = float(vx[xl]) / vmax
-                right = float(vx[min(xr, width - 1)]) / vmax
-                top_index = int(np.clip(round(yt), 0, height - 1))
-                bottom_index = int(np.clip(round(yb), 0, height - 1))
-                top = float(hy[top_index]) / hmax
-                bottom = float(hy[max(0, bottom_index - 1):bottom_index + 1].max()) / hmax
+                left = _near(vx, xl, radius) / vmax
+                right = _near(vx, xr, radius) / vmax
+                top = _near(hy, yt, radius) / hmax
+                bottom = _near(hy, yb, radius) / hmax
                 boundary = (left + right + top + bottom) / 4.0
-                columns = [float(vx[int(np.clip(round(xl + k * pitch), 0, width - 1))]) / vmax
-                           for k in range(1, 10)]
-                rows = [float(hy[int(np.clip(round(yt + k * pitch), 0, height - 1))]) / hmax
-                        for k in range(1, 20)]
-                interior = (sum(columns) / len(columns) + sum(rows) / len(rows)) / 2.0
-                score = boundary + 0.8 * interior
+                columns = [_near(vx, xl + k * pitch, radius) / vmax for k in range(1, 10)]
+                rows = [_near(hy, yt + k * pitch, radius) / hmax for k in range(1, 20)]
+                present = ((sum(value > 0.05 for value in columns) / len(columns))
+                           + (sum(value > 0.05 for value in rows) / len(rows))) / 2.0
+                score = boundary + 1.2 * present
                 if best is None or score > best[0]:
                     best = (score, boundary, xl, float(yt), xr, float(yb), pitch)
     if best is None:
         return None, 0.0
     score, boundary, xl, yt, xr, yb, pitch = best
-    # Snap the rectangle to the strongest nearby line positions and require real frame support.
+    # Snap the rectangle to nearby line positions and require real frame support.  The snap
+    # radius stays small so a thick border edge cannot pull the origin off the cell grid.
     if boundary < 0.30:
         return None, 0.0
-    left = _snap(vx, xl, pitch * 0.12)
-    right = _snap(vx, xr, pitch * 0.12)
-    top = _snap(hy, yt, pitch * 0.18) if yt >= 0 else yt
-    bottom = _snap(hy, yb, pitch * 0.12)
+    left = _snap(vx, xl, pitch * 0.05)
+    right = _snap(vx, xr, pitch * 0.05)
+    bottom = _snap(hy, yb, pitch * 0.05)
     step = (right - left) / 10.0
     lattice = Lattice((left, bottom), (step, 0.0), (0.0, -step))
     return lattice, float(boundary)
@@ -189,17 +200,42 @@ def _features(array, lattice, column, row):
     }
 
 
+def _is_colored(features):
+    if features["colored"] > COLOR_FILL and features["fill"] > 0.80:
+        return True
+    # A cell clipped by the screenshot edge can show only part of a coloured cell.
+    return features["colored"] > 0.40 and features["fill"] > 0.85
+
+
+def _is_garbage(features):
+    if features["colored"] > 0.15 or features["center"] <= GARBAGE_CENTRE:
+        return False
+    if features["fill"] > GARBAGE_FILL:
+        return True
+    return (features["strong"] > GARBAGE_STRONG
+            and features["fill"] > GARBAGE_STRONG_FILL
+            and features["edge_bright"] < 0.25)
+
+
+def _is_ghost(features):
+    if features["center"] > GHOST_CENTRE:
+        return False
+    if features["strong"] > GHOST_STRONG:
+        return True
+    if features["fill"] > 0.30 and features["center_std"] < 10.0:
+        return True
+    # Coloured outline ghost style: a thin saturated ring with a dark middle.
+    return features["colored"] > 0.08 and features["fill"] > 0.10 and features["center_std"] < 10.0
+
+
 def _classify(features):
     if features is None:
         return "out"
-    if features["colored"] > COLOR_FILL:
+    if _is_colored(features):
         return "colored"
-    if (features["center"] > GARBAGE_CENTRE and features["fill"] > GARBAGE_FILL
-            and features["center_std"] < 12.0):
+    if _is_garbage(features):
         return "garbage"
-    if features["center"] <= GARBAGE_CENTRE and (
-            features["strong"] > GHOST_STRONG
-            or (features["fill"] > 0.30 and features["center_std"] < 10.0)):
+    if _is_ghost(features):
         return "ghost"
     return "empty"
 
@@ -287,9 +323,17 @@ def _find_active(kinds, features, preferred_piece=None):
     Thin fault crosses over the top rows score about half a solid cell, so a solid active piece
     wins over a cross shape even when the cross covers part of the piece.  When a ghost shape is
     visible in the image its piece type limits the search, which resolves pieces clipped at the
-    screenshot edge.
+    screenshot edge.  A candidate must be one monochrome group and must not be part of a large
+    coloured background region; an isolated interior piece is accepted when it is the only
+    coloured shape on the board (clients that draw the active piece inside the stack).
     """
-    solid = {cell for cell, kind in kinds.items() if kind in ("colored", "garbage")}
+    solid = {cell for cell, kind in kinds.items()
+             if kind in ("colored", "garbage") and 0 <= cell[1] < ROWS}
+    colored_cells = {cell for cell, kind in kinds.items() if kind == "colored"}
+    colors = {cell: features[cell]["color"] for cell in colored_cells if cell in features}
+    groups = _color_components(colored_cells, colors)
+    group_of = {cell: index for index, group in enumerate(groups) for cell in group}
+    other_colored = len(colored_cells)
     best = None
     top_zone = ROWS - 2
     for piece in SHAPES:
@@ -307,20 +351,28 @@ def _find_active(kinds, features, preferred_piece=None):
                         continue
                     if any(kinds.get(cell) != "colored" for cell in visible):
                         continue
-                    detached = True
-                    for c, r in candidate:
-                        below = (c, r - 1)
-                        if below in solid and below not in candidate:
-                            detached = False
-                            break
-                    if not detached:
+                    group_ids = {group_of.get(cell) for cell in visible}
+                    if None in group_ids or len(group_ids) > len(visible):
                         continue
+                    if any(len(groups[gid]) > 8 for gid in group_ids):
+                        continue  # part of a large coloured background/UI region
+                    whole = set().union(*(groups[gid] for gid in group_ids))
+                    solo = whole == set(visible) and other_colored <= len(visible) + 1
+                    if not solo:
+                        detached = True
+                        for c, r in candidate:
+                            below = (c, r - 1)
+                            if below in solid and below not in candidate:
+                                detached = False
+                                break
+                        if not detached:
+                            continue
                     score = sum(features[cell]["colored"] for cell in visible)
                     if score < 1.5:
                         continue
                     top = max(r for _, r in candidate)
                     in_zone = top >= top_zone
-                    if not in_zone:
+                    if not in_zone and not solo:
                         projected = _project_ghost(piece, candidate, solid - candidate)
                         if _ghost_evidence(projected, features) < 2:
                             continue
@@ -354,13 +406,11 @@ def _ghost_evidence(ghost_cells, features):
         feature = features.get(cell)
         if feature is None:
             continue
-        if feature["colored"] > COLOR_FILL:
+        if feature["colored"] > COLOR_FILL or _is_garbage(feature):
             continue
-        if feature["center"] > GARBAGE_CENTRE:
+        if feature["center"] > GHOST_CENTRE:
             continue
-        if (feature["strong"] > GHOST_STRONG
-                or (feature["fill"] > 0.30 and feature["center_std"] < 10.0)
-                or feature["edge_bright"] > EDGE_BRIGHT):
+        if (_is_ghost(feature) or feature["edge_bright"] > EDGE_BRIGHT):
             count += 1
     return count
 
@@ -435,6 +485,8 @@ def _panel_piece(array, box, pitch):
     if grid is None:
         return None
     columns, rows = grid
+    if box_w / columns > 1.30 * pitch or box_h / rows > 1.30 * pitch:
+        return None  # too large to be one mino per cell (for example a UI badge)
     patch = array[y0:y1, x0:x1]
     lum = patch.mean(2)
     mx = patch.max(2)
@@ -488,10 +540,17 @@ def _panel_read(array, lattice):
     right_pieces = [(box, piece) for box, piece in pieces if box[0] >= right - 0.55 * pitch]
     hold = "empty"
     if left_pieces:
-        left_pieces.sort(key=lambda item: item[0][1])
-        hold = left_pieces[0][1]
+        # The hold view is the largest recognised piece on the left; small UI icons are ignored.
+        def _area(item):
+            box = item[0]
+            return (box[2] - box[0]) * (box[3] - box[1])
+        hold = max(left_pieces, key=_area)[1]
+    if right_pieces:
+        max_area = max((box[2] - box[0]) * (box[3] - box[1]) for box, _ in right_pieces)
+        right_pieces = [item for item in right_pieces
+                        if (item[0][2] - item[0][0]) * (item[0][3] - item[0][1]) >= 0.35 * max_area]
     right_pieces.sort(key=lambda item: (item[0][1] + item[0][3]) / 2.0)
-    queue = [piece for _, piece in right_pieces[:6]]
+    queue = [piece for _, piece in right_pieces]
     return queue, hold
 
 
@@ -515,13 +574,15 @@ def read_clean(image):
             kinds[(column, row)] = _classify(feature)
     pixel_ghost_piece, pixel_ghost_cells = _find_ghost_pixels(kinds)
     active_piece, active_full, active_visible = _find_active(kinds, features, pixel_ghost_piece)
-    solid = {cell for cell, kind in kinds.items() if kind in ("colored", "garbage")}
+    solid = {cell for cell, kind in kinds.items()
+             if kind in ("colored", "garbage") and 0 <= cell[1] < ROWS}
     locked = solid - active_full
     ghost_piece, ghost_cells = None, set()
     if active_piece is not None:
         projected = _project_ghost(active_piece, active_full, locked)
-        # The ghost is reported only when the client actually draws it at the landing cells.
-        if projected != active_full and _ghost_evidence(projected, features) >= 2:
+        # The ghost is reported only when the client actually draws it at the landing cells.  When
+        # the piece is at rest its gravity projection overlaps the active cells and is reported.
+        if projected == active_full or _ghost_evidence(projected, features) >= 2:
             ghost_piece, ghost_cells = active_piece, projected
     if ghost_piece is None:
         ghost_piece, ghost_cells = pixel_ghost_piece, pixel_ghost_cells

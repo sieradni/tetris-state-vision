@@ -1,9 +1,10 @@
 """The structural clean read: lattice, cells, garbage, active, ghost, queue and hold."""
 import unittest
 
+import numpy as np
 from PIL import Image, ImageDraw
 
-from tetris_vision.clean import read_clean, piece_from_cells
+from tetris_vision.clean import _classify, _find_active, read_clean, piece_from_cells
 from tetris_vision.runtime import ImageParser
 from tetris_vision import example
 
@@ -67,10 +68,88 @@ def clean_scene():
     return image
 
 
+def empty_board_scene():
+    image = Image.new("RGB", (640, 640), (0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    draw.rectangle((LEFT, TOP, RIGHT, BOTTOM), outline=(240, 240, 240), width=2)
+    for column in range(1, 10):
+        x = LEFT + column * CELL
+        draw.line((x, TOP, x, BOTTOM), fill=(40, 40, 40))
+    for row in range(1, 20):
+        y = BOTTOM - row * CELL
+        draw.line((LEFT, y, RIGHT, y), fill=(40, 40, 40))
+    return image, draw
+
+
+def _features(**values):
+    base = {"colored": 0.0, "fill": 0.0, "strong": 0.0, "center": 0.0, "center_std": 0.0,
+            "edge_bright": 0.0, "color": np.zeros(3, dtype=np.float32), "visible": True}
+    base.update(values)
+    return base
+
+
 class CleanReadTests(unittest.TestCase):
     def test_pieces_match_their_footprints(self):
         self.assertEqual(piece_from_cells({(0, 0), (1, 0), (2, 0), (1, 1)}), "T")
         self.assertIsNone(piece_from_cells({(0, 0), (1, 0), (2, 0), (3, 1)}))
+
+    def test_the_cell_classifier_handles_overlays_texture_and_outlines(self):
+        self.assertEqual(_classify(_features(center=98, fill=1.0, strong=1.0, center_std=16)),
+                         "garbage")
+        self.assertEqual(_classify(_features(center=55, fill=0.66, strong=0.60,
+                                            center_std=80, edge_bright=0.13)), "garbage")
+        self.assertEqual(_classify(_features(colored=0.62, fill=0.67, strong=0.55, center=110,
+                                            center_std=30, edge_bright=0.28)), "empty")
+        self.assertEqual(_classify(_features(fill=0.53, strong=0.50, center=71, center_std=92,
+                                            edge_bright=0.57)), "empty")
+        self.assertEqual(_classify(_features(center=13, fill=0.63, center_std=0.7,
+                                            edge_bright=0.08)), "ghost")
+        self.assertEqual(_classify(_features(colored=0.17, fill=0.24, strong=0.11,
+                                            center=8.67)), "ghost")
+        self.assertEqual(_classify(_features(colored=0.48, fill=1.0, strong=0.48, center=63.6,
+                                            center_std=39.3)), "colored")
+
+    def test_a_large_coloured_background_is_not_an_active_piece(self):
+        kinds = {(c, r): "colored" for c in range(4) for r in (20, 21, 22)}
+        features = {cell: _features(colored=1.0, color=np.array([200.0, 60.0, 60.0]))
+                    for cell in kinds}
+        self.assertIsNone(_find_active(kinds, features)[0])
+
+    def test_the_queue_keeps_all_previews_and_ignores_icons_and_badges(self):
+        image = clean_scene()
+        draw = ImageDraw.Draw(image)
+        for top in (330, 390, 450, 510, 570):
+            _piece(draw, 520, top, "O", ((0, 0), (1, 0), (0, 1), (1, 1)))
+        # Tiny left icon (recognised as T but far smaller than the real hold piece).
+        for c, r in ((0, 0), (1, 0), (2, 0), (1, 1)):
+            draw.rectangle((60 + c * 8, 50 + r * 8, 60 + c * 8 + 7, 50 + r * 8 + 7),
+                           fill=COLORS["T"])
+        # Large square UI badge: too big for a 2x2 panel piece at the board pitch.
+        draw.rectangle((20, 320, 99, 399), fill=COLORS["O"])
+        state, info = read_clean(image)
+        self.assertIsNotNone(state)
+        self.assertEqual((state.hold.status, state.hold.piece), ("observed", "Z"))
+        self.assertEqual([(item.status, item.piece) for item in state.queue.items],
+                         [("observed", "T"), ("observed", "I")]
+                         + [("observed", "O")] * 5)
+
+    def test_an_interior_active_piece_at_rest_reports_its_overlapping_ghost(self):
+        image, draw = empty_board_scene()
+        for column in range(4):
+            x0, y0, x1, y1 = _cell_box(column, 0)
+            draw.rectangle((x0, y0, x1 - 1, y1 - 1), fill=(32, 32, 32))
+        cells = ((0, 2), (0, 3), (1, 1), (1, 2))
+        for cell in cells:
+            _block(draw, *cell, "S")
+        state, info = read_clean(image)
+        self.assertIsNotNone(state)
+        self.assertEqual((state.active.status, state.active.piece), ("observed", "S"))
+        self.assertEqual(set(state.active.cells), set(cells))
+        self.assertEqual((state.ghost.status, state.ghost.piece), ("observed", "S"))
+        self.assertEqual(set(state.ghost.cells), set(cells))
+        occupied = [[cell.occupied for cell in row] for row in state.board.rows]
+        self.assertTrue(occupied[0][1], "garbage below the resting piece stays locked")
+        self.assertFalse(occupied[2][0], "the active cells are not part of the locked board")
 
     def test_a_clean_frame_reads_every_field(self):
         state, info = read_clean(clean_scene())
