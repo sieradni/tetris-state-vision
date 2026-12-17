@@ -1,0 +1,1614 @@
+{
+ "format": "real-clean-independent-report-1",
+ "git": {
+  "head": "1ef986a86b2d8b0489037f525a2cbe5664bc7596",
+  "dirty": false
+ },
+ "fixture": "data\\real-clean-benchmark\\independent-expected.json",
+ "fixture_sha256": "03f41dddeedbfa2a39af26b6bb9edcf5881567ecc99b91e054451a1ceaa60b88",
+ "frozen_parser": {
+  "head": "d957b3999ada181398af19e16d0f323c08f175d1",
+  "clean_py_sha256": "3b3770d8afda02d71c809e41b081e872a74b25f0d6724d7763d34531c87935fe",
+  "checkpoint": "src/tetris_vision/example-checkpoint",
+  "note": "Parser frozen before the first run on these frames; labels were read from pixels and frozen before any parser prediction was seen."
+ },
+ "current_parser": {
+  "clean_py_sha256": "9eb6019006f8931d391cbe472e1e0b3c45b4ba16cca57083a21102d23775b200",
+  "checkpoint": "src\\tetris_vision\\example-checkpoint"
+ },
+ "image_root": "C:\\Users\\micha\\Code\\tetris-state-vision\\data\\real-clean-benchmark\\independent",
+ "seconds": 6.825,
+ "summary": {
+  "frames": 9,
+  "exact_frames": 9,
+  "exact_rate": 1.0,
+  "board": {
+   "tp": 297,
+   "fp": 0,
+   "fn": 0,
+   "tn": 1503,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "accuracy": 1.0,
+   "exact_boards": 9,
+   "exact_rate": 1.0,
+   "visible_accuracy": 1.0,
+   "visible_exact_boards": 9,
+   "refused_cells": 0
+  },
+  "queue": {
+   "slot_accuracy": 1.0,
+   "exact_boards": 9,
+   "exact_rate": 1.0
+  },
+  "hold": {
+   "exact_boards": 9,
+   "exact_rate": 1.0
+  },
+  "active": {
+   "scored_boards": 9,
+   "identity_rate": 1.0,
+   "cells_rate": 1.0,
+   "exact_rate": 1.0
+  },
+  "ghost": {
+   "scored_boards": 9,
+   "identity_rate": 1.0,
+   "cells_rate": 1.0,
+   "exact_rate": 1.0
+  },
+  "frame": {
+   "mean_error_cells": 0.11260417020735877,
+   "registered": 9
+  }
+ },
+ "failure_taxonomy": {},
+ "frames": [
+  {
+   "sample_id": "20260828_233144_935b03",
+   "client_family": "flywheel-minimal-dark",
+   "frame_error_cells": 0.05551158965830705,
+   "board": {
+    "tp": 28,
+    "fp": 0,
+    "fn": 0,
+    "tn": 172,
+    "refused_cells": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "exact": true,
+    "visible_cells": 200,
+    "visible_correct": 200,
+    "visible_accuracy": 1.0,
+    "visible_exact": true,
+    "false_positive_cells": [],
+    "false_negative_cells": [],
+    "refused_cells_list": [],
+    "occluded_cells": [],
+    "occluded_errors": [],
+    "predicted_rows_bottom_first": [
+     "####.#####",
+     "###..#####",
+     ".....##.##",
+     ".....##.##",
+     ".....##...",
+     ".....#....",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     ".........."
+    ]
+   },
+   "queue": {
+    "expected": [
+     "S",
+     "I",
+     "O",
+     "L",
+     "Z"
+    ],
+    "predicted": [
+     "S",
+     "I",
+     "O",
+     "L",
+     "Z"
+    ],
+    "slots": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "slot_accuracy": 1.0,
+    "exact": true,
+    "status": "visible"
+   },
+   "hold": {
+    "expected": "empty",
+    "predicted": null,
+    "status": "empty",
+    "exact": true
+   },
+   "active": {
+    "scored": true,
+    "expected": "J",
+    "predicted": "J",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      18
+     ],
+     [
+      3,
+      19
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      5,
+      18
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      18
+     ],
+     [
+      3,
+      19
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      5,
+      18
+     ]
+    ]
+   },
+   "ghost": {
+    "scored": true,
+    "expected": "J",
+    "predicted": "J",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      6
+     ],
+     [
+      3,
+      7
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      5,
+      6
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      6
+     ],
+     [
+      3,
+      7
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      5,
+      6
+     ]
+    ]
+   },
+   "failures": [],
+   "exact": true
+  },
+  {
+   "sample_id": "20260910_174836_b5460e",
+   "client_family": "flywheel-yellow-goal",
+   "frame_error_cells": 0.11085907586925406,
+   "board": {
+    "tp": 25,
+    "fp": 0,
+    "fn": 0,
+    "tn": 175,
+    "refused_cells": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "exact": true,
+    "visible_cells": 200,
+    "visible_correct": 200,
+    "visible_accuracy": 1.0,
+    "visible_exact": true,
+    "false_positive_cells": [],
+    "false_negative_cells": [],
+    "refused_cells_list": [],
+    "occluded_cells": [],
+    "occluded_errors": [],
+    "predicted_rows_bottom_first": [
+     "##.#######",
+     "#...######",
+     ".....#.###",
+     "........##",
+     ".......###",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     ".........."
+    ]
+   },
+   "queue": {
+    "expected": [
+     "O",
+     "L",
+     "T",
+     "T"
+    ],
+    "predicted": [
+     "O",
+     "L",
+     "T",
+     "T"
+    ],
+    "slots": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "slot_accuracy": 1.0,
+    "exact": true,
+    "status": "visible"
+   },
+   "hold": {
+    "expected": "empty",
+    "predicted": null,
+    "status": "empty",
+    "exact": true
+   },
+   "active": {
+    "scored": true,
+    "expected": "J",
+    "predicted": "J",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      18
+     ],
+     [
+      3,
+      19
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      5,
+      18
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      18
+     ],
+     [
+      3,
+      19
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      5,
+      18
+     ]
+    ]
+   },
+   "ghost": {
+    "scored": true,
+    "expected": "J",
+    "predicted": "J",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      3
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      3
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      3
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      3
+     ]
+    ]
+   },
+   "failures": [],
+   "exact": true
+  },
+  {
+   "sample_id": "20260910_175047_b11850",
+   "client_family": "flywheel-yellow-goal",
+   "frame_error_cells": 0.1434236362516971,
+   "board": {
+    "tp": 35,
+    "fp": 0,
+    "fn": 0,
+    "tn": 165,
+    "refused_cells": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "exact": true,
+    "visible_cells": 200,
+    "visible_correct": 200,
+    "visible_accuracy": 1.0,
+    "visible_exact": true,
+    "false_positive_cells": [],
+    "false_negative_cells": [],
+    "refused_cells_list": [],
+    "occluded_cells": [],
+    "occluded_errors": [],
+    "predicted_rows_bottom_first": [
+     "##.#######",
+     "#...######",
+     "#...######",
+     "#.....####",
+     "#.....####",
+     "#........#",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     ".........."
+    ]
+   },
+   "queue": {
+    "expected": [
+     "S",
+     "J",
+     "T",
+     "I",
+     "I"
+    ],
+    "predicted": [
+     "S",
+     "J",
+     "T",
+     "I",
+     "I"
+    ],
+    "slots": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "slot_accuracy": 1.0,
+    "exact": true,
+    "status": "visible"
+   },
+   "hold": {
+    "expected": "empty",
+    "predicted": null,
+    "status": "empty",
+    "exact": true
+   },
+   "active": {
+    "scored": true,
+    "expected": "Z",
+    "predicted": "Z",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      19
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      18
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      19
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      18
+     ]
+    ]
+   },
+   "ghost": {
+    "scored": true,
+    "expected": "Z",
+    "predicted": "Z",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      5,
+      3
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      5,
+      3
+     ]
+    ]
+   },
+   "failures": [],
+   "exact": true
+  },
+  {
+   "sample_id": "20260910_175308_c7b83d",
+   "client_family": "flywheel-yellow-goal",
+   "frame_error_cells": 0.04815874507652626,
+   "board": {
+    "tp": 53,
+    "fp": 0,
+    "fn": 0,
+    "tn": 147,
+    "refused_cells": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "exact": true,
+    "visible_cells": 200,
+    "visible_correct": 200,
+    "visible_accuracy": 1.0,
+    "visible_exact": true,
+    "false_positive_cells": [],
+    "false_negative_cells": [],
+    "refused_cells_list": [],
+    "occluded_cells": [],
+    "occluded_errors": [],
+    "predicted_rows_bottom_first": [
+     "###.######",
+     "###.######",
+     "###.######",
+     "#####.####",
+     "#####..###",
+     "###....###",
+     "###.......",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     ".........."
+    ]
+   },
+   "queue": {
+    "expected": [
+     "Z",
+     "Z",
+     "S",
+     "I"
+    ],
+    "predicted": [
+     "Z",
+     "Z",
+     "S",
+     "I"
+    ],
+    "slots": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "slot_accuracy": 1.0,
+    "exact": true,
+    "status": "visible"
+   },
+   "hold": {
+    "expected": "empty",
+    "predicted": null,
+    "status": "empty",
+    "exact": true
+   },
+   "active": {
+    "scored": true,
+    "expected": "T",
+    "predicted": "T",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      18
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      18
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      18
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      18
+     ]
+    ]
+   },
+   "ghost": {
+    "scored": true,
+    "expected": "T",
+    "predicted": "T",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      5
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      5,
+      5
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      5
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      5,
+      5
+     ]
+    ]
+   },
+   "failures": [],
+   "exact": true
+  },
+  {
+   "sample_id": "20260910_175436_61eda9",
+   "client_family": "flywheel-yellow-goal",
+   "frame_error_cells": 0.0532846174018527,
+   "board": {
+    "tp": 17,
+    "fp": 0,
+    "fn": 0,
+    "tn": 183,
+    "refused_cells": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "exact": true,
+    "visible_cells": 200,
+    "visible_correct": 200,
+    "visible_accuracy": 1.0,
+    "visible_exact": true,
+    "false_positive_cells": [],
+    "false_negative_cells": [],
+    "refused_cells_list": [],
+    "occluded_cells": [],
+    "occluded_errors": [],
+    "predicted_rows_bottom_first": [
+     "#####.#...",
+     "#####.#...",
+     "##.##.....",
+     "#.........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     ".........."
+    ]
+   },
+   "queue": {
+    "expected": [
+     "O",
+     "J",
+     "L",
+     "T"
+    ],
+    "predicted": [
+     "O",
+     "J",
+     "L",
+     "T"
+    ],
+    "slots": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "slot_accuracy": 1.0,
+    "exact": true,
+    "status": "visible"
+   },
+   "hold": {
+    "expected": "empty",
+    "predicted": null,
+    "status": "empty",
+    "exact": true
+   },
+   "active": {
+    "scored": true,
+    "expected": "S",
+    "predicted": "S",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      18
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      19
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      18
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      19
+     ]
+    ]
+   },
+   "ghost": {
+    "scored": true,
+    "expected": "S",
+    "predicted": "S",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      5,
+      4
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      5,
+      4
+     ]
+    ]
+   },
+   "failures": [],
+   "exact": true
+  },
+  {
+   "sample_id": "20260910_180000_0b7e18",
+   "client_family": "flywheel-yellow-goal",
+   "frame_error_cells": 0.1292262432606654,
+   "board": {
+    "tp": 38,
+    "fp": 0,
+    "fn": 0,
+    "tn": 162,
+    "refused_cells": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "exact": true,
+    "visible_cells": 200,
+    "visible_correct": 200,
+    "visible_accuracy": 1.0,
+    "visible_exact": true,
+    "false_positive_cells": [],
+    "false_negative_cells": [],
+    "refused_cells_list": [],
+    "occluded_cells": [],
+    "occluded_errors": [],
+    "predicted_rows_bottom_first": [
+     "###.######",
+     "###..#####",
+     "###.######",
+     "##.....###",
+     "#.......##",
+     "#........#",
+     "........##",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     ".........."
+    ]
+   },
+   "queue": {
+    "expected": [
+     "I",
+     "L",
+     "T",
+     "T"
+    ],
+    "predicted": [
+     "I",
+     "L",
+     "T",
+     "T"
+    ],
+    "slots": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "slot_accuracy": 1.0,
+    "exact": true,
+    "status": "visible"
+   },
+   "hold": {
+    "expected": "empty",
+    "predicted": null,
+    "status": "empty",
+    "exact": true
+   },
+   "active": {
+    "scored": true,
+    "expected": "Z",
+    "predicted": "Z",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      19
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      18
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      19
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      18
+     ]
+    ]
+   },
+   "ghost": {
+    "scored": true,
+    "expected": "Z",
+    "predicted": "Z",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      5,
+      3
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      5,
+      3
+     ]
+    ]
+   },
+   "failures": [],
+   "exact": true
+  },
+  {
+   "sample_id": "20260910_180144_93ee52",
+   "client_family": "flywheel-yellow-goal",
+   "frame_error_cells": 0.13099069418856482,
+   "board": {
+    "tp": 18,
+    "fp": 0,
+    "fn": 0,
+    "tn": 182,
+    "refused_cells": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "exact": true,
+    "visible_cells": 200,
+    "visible_correct": 200,
+    "visible_accuracy": 1.0,
+    "visible_exact": true,
+    "false_positive_cells": [],
+    "false_negative_cells": [],
+    "refused_cells_list": [],
+    "occluded_cells": [],
+    "occluded_errors": [],
+    "predicted_rows_bottom_first": [
+     "####.#####",
+     ".......###",
+     ".......###",
+     ".......###",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     ".........."
+    ]
+   },
+   "queue": {
+    "expected": [
+     "I",
+     "L",
+     "Z",
+     "T",
+     "T"
+    ],
+    "predicted": [
+     "I",
+     "L",
+     "Z",
+     "T",
+     "T"
+    ],
+    "slots": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "slot_accuracy": 1.0,
+    "exact": true,
+    "status": "visible"
+   },
+   "hold": {
+    "expected": "empty",
+    "predicted": null,
+    "status": "empty",
+    "exact": true
+   },
+   "active": {
+    "scored": true,
+    "expected": "J",
+    "predicted": "J",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      18
+     ],
+     [
+      3,
+      19
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      5,
+      18
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      18
+     ],
+     [
+      3,
+      19
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      5,
+      18
+     ]
+    ]
+   },
+   "ghost": {
+    "scored": true,
+    "expected": "J",
+    "predicted": "J",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      1
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      5,
+      1
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      1
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      5,
+      1
+     ]
+    ]
+   },
+   "failures": [],
+   "exact": true
+  },
+  {
+   "sample_id": "20260910_180257_daef9b",
+   "client_family": "flywheel-yellow-goal",
+   "frame_error_cells": 0.11557940863814732,
+   "board": {
+    "tp": 64,
+    "fp": 0,
+    "fn": 0,
+    "tn": 136,
+    "refused_cells": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "exact": true,
+    "visible_cells": 195,
+    "visible_correct": 195,
+    "visible_accuracy": 1.0,
+    "visible_exact": true,
+    "false_positive_cells": [],
+    "false_negative_cells": [],
+    "refused_cells_list": [],
+    "occluded_cells": [
+     [
+      3,
+      0
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      5,
+      0
+     ],
+     [
+      6,
+      0
+     ],
+     [
+      7,
+      0
+     ]
+    ],
+    "occluded_errors": [],
+    "predicted_rows_bottom_first": [
+     ".#########",
+     ".#########",
+     ".#########",
+     ".#########",
+     "##.#######",
+     "#...######",
+     "...#######",
+     "......####",
+     "......#...",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     ".........."
+    ]
+   },
+   "queue": {
+    "expected": [
+     "T",
+     "Z",
+     "I",
+     "J",
+     "T"
+    ],
+    "predicted": [
+     "T",
+     "Z",
+     "I",
+     "J",
+     "T"
+    ],
+    "slots": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "slot_accuracy": 1.0,
+    "exact": true,
+    "status": "visible"
+   },
+   "hold": {
+    "expected": "empty",
+    "predicted": null,
+    "status": "empty",
+    "exact": true
+   },
+   "active": {
+    "scored": true,
+    "expected": "S",
+    "predicted": "S",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      18
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      19
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      18
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      19
+     ]
+    ]
+   },
+   "ghost": {
+    "scored": true,
+    "expected": "S",
+    "predicted": "S",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      7
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      5,
+      8
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      7
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      5,
+      8
+     ]
+    ]
+   },
+   "failures": [],
+   "exact": true
+  },
+  {
+   "sample_id": "20260910_180710_8fe9e3",
+   "client_family": "flywheel-yellow-goal",
+   "frame_error_cells": 0.2264035215212142,
+   "board": {
+    "tp": 19,
+    "fp": 0,
+    "fn": 0,
+    "tn": 181,
+    "refused_cells": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "exact": true,
+    "visible_cells": 200,
+    "visible_correct": 200,
+    "visible_accuracy": 1.0,
+    "visible_exact": true,
+    "false_positive_cells": [],
+    "false_negative_cells": [],
+    "refused_cells_list": [],
+    "occluded_cells": [],
+    "occluded_errors": [],
+    "predicted_rows_bottom_first": [
+     "#####.####",
+     "##......##",
+     "#.......##",
+     "#.......##",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     ".........."
+    ]
+   },
+   "queue": {
+    "expected": [
+     "S",
+     "L",
+     "S",
+     "Z",
+     "T",
+     "I",
+     "Z"
+    ],
+    "predicted": [
+     "S",
+     "L",
+     "S",
+     "Z",
+     "T",
+     "I",
+     "Z"
+    ],
+    "slots": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "slot_accuracy": 1.0,
+    "exact": true,
+    "status": "visible"
+   },
+   "hold": {
+    "expected": "empty",
+    "predicted": null,
+    "status": "empty",
+    "exact": true
+   },
+   "active": {
+    "scored": true,
+    "expected": "L",
+    "predicted": "L",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      18
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      5,
+      18
+     ],
+     [
+      5,
+      19
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      18
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      5,
+      18
+     ],
+     [
+      5,
+      19
+     ]
+    ]
+   },
+   "ghost": {
+    "scored": true,
+    "expected": "L",
+    "predicted": "L",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      5,
+      2
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      5,
+      2
+     ]
+    ]
+   },
+   "failures": [],
+   "exact": true
+  }
+ ]
+}

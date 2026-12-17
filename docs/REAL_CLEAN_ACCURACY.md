@@ -1,5 +1,9 @@
 # Accuracy on clean, unrotated real screenshots (2026-12-16)
 
+See also [REAL_CLEAN_INDEPENDENT.md](REAL_CLEAN_INDEPENDENT.md) (2026-12-17): the blind
+nine-frame independent flywheel held-out set moved from `0/9` exact (board F1 `0.3015`) before
+the generic fixes to `9/9` exact (board F1 `1.0000`) in a separate second reading.
+
 The owner's top priority is accuracy on real screenshots. This report scores the shipped read
 on clean, unrotated real captures against expected output that the agent read directly from each
 image. It records the baseline, the concrete failures, the generic fixes, and the re-measured
