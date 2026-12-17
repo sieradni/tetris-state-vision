@@ -22,8 +22,8 @@ and a separate second reading of the same frozen fixture.
   whose row-0 cells are occluded by a UI banner.
 - **Frozen baseline parser:** `clean.py` SHA-256
   `3b3770d8afda02d71c809e41b081e872a74b25f0d6724d7763d34531c87935fe` at clean `1a824df`.
-- **Second reading:** the same fixture, scorer and labels at clean `1ef986a`, with `clean.py`
-  SHA-256 `9eb6019006f8931d391cbe472e1e0b3c45b4ba16cca57083a21102d23775b200`.
+- **Second reading:** the same fixture, scorer and labels at clean `9048d60`, with `clean.py`
+  SHA-256 `802064d948e16df20b5255a8c73a42656d0bb46413064ba55be9099b59878241`.
 
 ## Baseline reading (frozen parser)
 

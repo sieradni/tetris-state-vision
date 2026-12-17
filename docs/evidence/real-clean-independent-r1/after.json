@@ -1,7 +1,7 @@
 {
  "format": "real-clean-independent-report-1",
  "git": {
-  "head": "1ef986a86b2d8b0489037f525a2cbe5664bc7596",
+  "head": "9048d60ff2fef2e164c402c17431db72401702a6",
   "dirty": false
  },
  "fixture": "data\\real-clean-benchmark\\independent-expected.json",
@@ -13,11 +13,11 @@
   "note": "Parser frozen before the first run on these frames; labels were read from pixels and frozen before any parser prediction was seen."
  },
  "current_parser": {
-  "clean_py_sha256": "9eb6019006f8931d391cbe472e1e0b3c45b4ba16cca57083a21102d23775b200",
+  "clean_py_sha256": "802064d948e16df20b5255a8c73a42656d0bb46413064ba55be9099b59878241",
   "checkpoint": "src\\tetris_vision\\example-checkpoint"
  },
  "image_root": "C:\\Users\\micha\\Code\\tetris-state-vision\\data\\real-clean-benchmark\\independent",
- "seconds": 6.825,
+ "seconds": 7.301,
  "summary": {
   "frames": 9,
   "exact_frames": 9,
