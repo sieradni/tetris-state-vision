@@ -1,6 +1,6 @@
 # Clean-read confidence and blind holdout r1
 
-Date: 2026-12-17. Code for the post-fix readings: clean commit `bf514bc` (`git_dirty: false` in every receipt below).
+Date: 2026-12-17. Code for the post-fix readings: clean parser commit `bf514bc`; evidence jobs ran at clean commit `855206c` (documentation and calibration-default difference only, same parser code; `git_dirty: false` in every receipt below).
 
 ## What was frozen before the parser changed
 

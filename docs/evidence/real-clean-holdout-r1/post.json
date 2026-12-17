@@ -1,7 +1,7 @@
 {
  "format": "real-clean-independent-report-1",
  "git": {
-  "head": "3f0a9581127dee2dd58d5dc4f1b1ffbccdf67a94",
+  "head": "855206c011bd298366196d4d8154782425f8be8b",
   "dirty": false
  },
  "fixture": "data\\real-clean-benchmark\\holdout-r1-expected.json",
@@ -17,7 +17,7 @@
   "checkpoint": "src\\tetris_vision\\example-checkpoint"
  },
  "image_root": "C:\\Users\\micha\\Code\\tetris-state-vision\\data\\real-clean-benchmark\\holdout-r1",
- "seconds": 46.465,
+ "seconds": 46.394,
  "summary": {
   "frames": 32,
   "exact_frames": 17,

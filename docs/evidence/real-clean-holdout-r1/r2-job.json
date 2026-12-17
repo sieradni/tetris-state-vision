@@ -1,15 +1,15 @@
 {
-  "supervisor_pid": 11108,
+  "supervisor_pid": 3092,
   "command": [
     "C:\\Users\\micha\\Code\\tetris-state-vision\\.venv\\Scripts\\python.exe",
     "scripts/eval_independent_clean.py",
     "--fixture",
     "data/real-clean-benchmark/independent-r2-expected.json",
     "--report",
-    "runs/_probe/r2-final.json",
+    "runs/_probe/r2-final2.json",
     "--quiet"
   ],
-  "git_head": "3f0a9581127dee2dd58d5dc4f1b1ffbccdf67a94",
+  "git_head": "855206c011bd298366196d4d8154782425f8be8b",
   "git_dirty": false,
   "git_worktree": "C:\\Users\\micha\\Code\\tetris-state-vision",
   "memory_bytes": 4294967296,
@@ -30,40 +30,29 @@
     "gpu_mib": null
   },
   "launch_budget": {
-    "verdict": "launch-budget-admitted",
-    "declaration": {
-      "memory_mib": 4096.0,
-      "memory_bytes": 4294967296,
-      "wall_seconds": 900.0
-    },
-    "memory": {
-      "verdict": "launch-budget-admitted",
-      "declared_bytes": 4294967296,
-      "required_bytes": 646502400,
-      "headroom_bytes": 3648464896,
-      "reason": "memory: 4,096.0 MiB (4,294,967,296 B) clears the 616.6 MiB this record requires, with 3,648,464,896 B spare over the 493.2 MiB peak (517,201,920 B at runs/_probe/r2-final-job.json); the pass that was admitted peaked at 517,201,920 B (493.2 MiB, runs/_probe/r2-final-job.json)."
-    },
-    "wall": {
-      "verdict": "launch-budget-admitted",
-      "required_seconds": 46.224999999999994,
-      "headroom_seconds": 853.775,
-      "reason": "wall: 900.000 s clears the 46.225 s this record requires - 1.25x the 36.980 s the passing pass took (runs/_probe/r2-final-job.json) - with 853.775 s spare."
-    },
-    "reasons": [
-      "memory: 4,096.0 MiB (4,294,967,296 B) clears the 616.6 MiB this record requires, with 3,648,464,896 B spare over the 493.2 MiB peak (517,201,920 B at runs/_probe/r2-final-job.json); the pass that was admitted peaked at 517,201,920 B (493.2 MiB, runs/_probe/r2-final-job.json).",
-      "wall: 900.000 s clears the 46.225 s this record requires - 1.25x the 36.980 s the passing pass took (runs/_probe/r2-final-job.json) - with 853.775 s spare."
-    ]
+    "verdict": "launch-budget-unpriced",
+    "command": [
+      "C:\\Users\\micha\\Code\\tetris-state-vision\\.venv\\Scripts\\python.exe",
+      "scripts/eval_independent_clean.py",
+      "--fixture",
+      "data/real-clean-benchmark/independent-r2-expected.json",
+      "--report",
+      "runs/_probe/r2-final2.json",
+      "--quiet"
+    ],
+    "searched": "runs",
+    "reason": "no measured record for this command: no runner receipt under runs/ carries the same argv, so the declaration could not be priced; the launch is admitted unpriced and this verdict is in the receipt"
   },
   "child_executable": "C:\\Users\\micha\\Code\\tetris-state-vision\\.venv\\Scripts\\python.exe",
-  "job_name": "Local\\TetrisStateVision-cc638ffb7874493ba543b767b30873a6",
+  "job_name": "Local\\TetrisStateVision-0a7a788aea2343298ef409c8c18d978e",
   "guard": "readback-verified Windows aggregate Job commit + kill-on-close",
   "supervisor_script_sha256": "412ed16232b6a8b6dfd359fb835fba267b325f5bf57dd537ef150ac5cd40ddb5",
   "system_pressure_guard": "GetPerformanceInfo/0.2s",
   "system_at_admission": {
-    "commit_bytes": 15727206400,
+    "commit_bytes": 15678603264,
     "commit_limit_bytes": 36065972224,
     "physical_bytes": 33515835392,
-    "available_physical_bytes": 19289677824,
+    "available_physical_bytes": 19325497344,
     "counter_source": "GetPerformanceInfo"
   },
   "system_pressure": {
@@ -74,14 +63,14 @@
   },
   "status": "passed",
   "exit_code": 0,
-  "elapsed_seconds": 31.444,
-  "child_pid": 7456,
+  "elapsed_seconds": 35.007,
+  "child_pid": 7752,
   "last_system_memory": {
-    "commit_bytes": 15874818048,
+    "commit_bytes": 16912056320,
     "commit_limit_bytes": 36065972224,
     "physical_bytes": 33515835392,
-    "available_physical_bytes": 19140669440,
+    "available_physical_bytes": 18280210432,
     "counter_source": "GetPerformanceInfo"
   },
-  "peak_job_commit_bytes": 519557120
+  "peak_job_commit_bytes": 516067328
 }

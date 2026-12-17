@@ -1,15 +1,15 @@
 {
-  "supervisor_pid": 440,
+  "supervisor_pid": 13780,
   "command": [
     "C:\\Users\\micha\\Code\\tetris-state-vision\\.venv\\Scripts\\python.exe",
     "scripts/eval_independent_clean.py",
     "--fixture",
     "data/real-clean-benchmark/holdout-r1-expected.json",
     "--report",
-    "runs/_probe/holdout-r1-post.json",
+    "runs/_probe/holdout-r1-post2.json",
     "--quiet"
   ],
-  "git_head": "3f0a9581127dee2dd58d5dc4f1b1ffbccdf67a94",
+  "git_head": "855206c011bd298366196d4d8154782425f8be8b",
   "git_dirty": false,
   "git_worktree": "C:\\Users\\micha\\Code\\tetris-state-vision",
   "memory_bytes": 4294967296,
@@ -37,22 +37,22 @@
       "--fixture",
       "data/real-clean-benchmark/holdout-r1-expected.json",
       "--report",
-      "runs/_probe/holdout-r1-post.json",
+      "runs/_probe/holdout-r1-post2.json",
       "--quiet"
     ],
     "searched": "runs",
     "reason": "no measured record for this command: no runner receipt under runs/ carries the same argv, so the declaration could not be priced; the launch is admitted unpriced and this verdict is in the receipt"
   },
   "child_executable": "C:\\Users\\micha\\Code\\tetris-state-vision\\.venv\\Scripts\\python.exe",
-  "job_name": "Local\\TetrisStateVision-6aaa667f97e746609446cec0d07af3b0",
+  "job_name": "Local\\TetrisStateVision-bb33af1bdc40444d9f9f86c0dee6ea54",
   "guard": "readback-verified Windows aggregate Job commit + kill-on-close",
   "supervisor_script_sha256": "412ed16232b6a8b6dfd359fb835fba267b325f5bf57dd537ef150ac5cd40ddb5",
   "system_pressure_guard": "GetPerformanceInfo/0.2s",
   "system_at_admission": {
-    "commit_bytes": 15773487104,
+    "commit_bytes": 15787593728,
     "commit_limit_bytes": 36065972224,
     "physical_bytes": 33515835392,
-    "available_physical_bytes": 19290189824,
+    "available_physical_bytes": 19225112576,
     "counter_source": "GetPerformanceInfo"
   },
   "system_pressure": {
@@ -63,14 +63,14 @@
   },
   "status": "passed",
   "exit_code": 0,
-  "elapsed_seconds": 48.983,
-  "child_pid": 7564,
+  "elapsed_seconds": 48.88,
+  "child_pid": 22164,
   "last_system_memory": {
-    "commit_bytes": 16027762688,
+    "commit_bytes": 15981453312,
     "commit_limit_bytes": 36065972224,
     "physical_bytes": 33515835392,
-    "available_physical_bytes": 18972827648,
+    "available_physical_bytes": 19024302080,
     "counter_source": "GetPerformanceInfo"
   },
-  "peak_job_commit_bytes": 644653056
+  "peak_job_commit_bytes": 700661760
 }
