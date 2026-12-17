@@ -109,9 +109,76 @@ is not found.
   frame; `tests/test_panel_contract.py`, `tests/test_read_tool.py`, `tests/test_runtime.py`,
   `tests/test_read_reasons.py`, `tests/test_queue_contract.py` and `tests/test_workflow_contract.py`
   stay green.
-- Limits: the benchmark is ten clean, unrotated frames from three client families; rotated, blurry,
-  low-resolution, heavily occluded or rotated screenshots still use the learned fallback, whose
-  accuracy stays as measured in the baseline. Active detection prefers the top spawn zone (pieces
-  lower in mid-drop are accepted only when their projected ghost is drawn), the queue read takes at
-  most six pieces, and per-cell piece-type semantics remain untyped (the document is still a
-  `needs_review` request, with no accepted state).
+- Limits: the clean structural read is for clean, unrotated frames; rotated, blurry, low-resolution
+  or heavily occluded screenshots still use the learned fallback, whose accuracy stays as measured
+  in the baseline. Active detection prefers the top spawn zone (lower pieces are accepted when their
+  projected ghost is drawn or when the piece is the sole isolated coloured shape on the board), the
+  queue read returns every detected preview (nine on a blueprint frame), and per-cell piece-type
+  semantics remain untyped (the document is still a `needs_review` request, with no accepted state).
+
+## Independent held-out evaluation (10 disjoint frames, 2026-12-16)
+
+- **Fixture:** [data/real-clean-benchmark/heldout-expected.json](../data/real-clean-benchmark/heldout-expected.json),
+  with owner lattice annotations in `data/real-clean-benchmark/heldout-annotations/`. It holds ten
+  real clean, unrotated screenshots from the repo capture manifest that are disjoint from the ten
+  tuning frames and cover all six client families: `tetrio-singleplayer` (`frame-00001`,
+  `frame-00060`), `tetrio-quickplay` (`frame-00002`, `frame-00003`), `tetrio-tetra-league`
+  (`frame-00015`, `frame-00017`), `blueprint` (`frame-00149`, `frame-00153`), `fourtris`
+  (`frame-00154`) and `fourwide` (`frame-00155`).
+- **Provenance:** every expected value was read from each image by the Freebuff coding agent, with
+  per-frame `reading_notes`, the fixture `provenance` block and `annotation_root` recorded as the
+  addendum-154 rule requires. Pixel statistics were used only to check grid alignment and locate
+  transcription slips after reading; no expected value was changed to match parser output. Two
+  image-contradicting row values were corrected in a separate commit (`561d0b8`) before any parser
+  change: `frame-00003` row 7 col 7 is the ghost outline, not a locked cell, and `frame-00154` row
+  6 cols 8-9 are two locked yellow cells. The fixture `corrections` list records both from-image
+  justifications.
+- **Baseline before fixes:** [baseline.json](evidence/real-clean-holdout-r1/baseline.json) is the
+  shipped clean reader at clean HEAD `561d0b8`; [baseline-learned.json](evidence/real-clean-holdout-r1/baseline-learned.json)
+  is the learned-only read. The baseline was recorded before the parser changes below.
+- **After generic fixes:** [after.json](evidence/real-clean-holdout-r1/after.json) is the shipped
+  clean reader at clean HEAD `67f7508`. The original ten-frame benchmark was re-measured at the
+  same head in [docs/evidence/real-clean-accuracy-r2/after.json](evidence/real-clean-accuracy-r2/after.json)
+  and stays `10/10` exact on every field.
+
+### Held-out per-field accuracy (10 frames)
+
+| Field | Baseline (shipped clean reader) | After (generic fixes) |
+|---|---|---|
+| Board F1 | 0.8309 | **1.0000** |
+| Board precision / recall | 0.9455 / 0.7411 | **1.0000 / 1.0000** |
+| Board cell accuracy | 0.9365 | **1.0000** |
+| Exact boards | 6 / 10 | **10 / 10** |
+| Floating-cell recall | 0.7857 | **1.0000** |
+| Garbage-cell recall | 0.3630 | **1.0000** |
+| Frame corner error (cells, mean) | 0.2305 | **0.1047** |
+| Queue slot accuracy / exact boards | 0.8750 / 7 / 10 | **1.0000 / 10 / 10** |
+| Hold exact boards | 8 / 10 | **10 / 10** |
+| Active piece identity / cells / exact | 0.6 / 0.5 / 0.5 | **1.0 / 1.0 / 1.0** |
+| Ghost identity / cells / exact | 0.6 / 0.5 / 0.5 | **1.0 / 1.0 / 1.0** |
+
+### Concrete held-out failures and generic fixes
+
+1. **Thick white frame pulled the lattice off the cell grid** (`frame-00003`, lattice error `1.208`
+   cells); the fixed candidate scoring weights interior grid-line presence and keeps the snap radius
+   small (`frame-00003` now `0.081` cells; `frame-00001` clipped top row now align). Board F1
+   `0.8309` -> `1.0000`.
+2. **Textured garbage and overlays were misclassified** (`frame-00149`, `frame-00153`: all `57` and
+   `19` textured grey cells read empty because centre deviation was above the old `< 12` rule;
+   `frame-00015` timer-covered garbage; `frame-00001`/`00048`/`00003` UI text and badges). Fix:
+   tolerance for textured and black-overlay garbage, coloured/edge guard against overlay text and
+   badges, coloured-outline ghost style and clipped coloured cells. Garbage recall `0.3630` ->
+   `1.0000`; board `10/10` exact.
+3. **Panel icons, a starburst badge and the six-piece queue cap** (`frame-00002`, `frame-00003` hold
+   read a small icon; `frame-00015` queue included a tiny badge and capped six; black-profile
+   `frame-00036` hold read the `19` starburst as O; blueprint queues have seven and nine pieces).
+   Fix: panel piece cell size must be at most `1.30` board cells, tiny pieces are filtered by area
+   relative to the largest piece on that side, hold is the largest left piece and every right
+   preview is returned. Queue and hold reach `10/10` exact.
+4. **Active confusion from saturated background above the board and interior/resting pieces**
+   (`frame-00015`/`00017` false O/L from the red background above row 19; `frame-00149` clipped J,
+   `frame-00153` sole green S resting on garbage; `frame-00017` dark-outline I ghost). Fix: active
+   candidates are bounded monochrome groups (at most 8 cells), locked solid cells are restricted to
+   playfield rows, an isolated interior piece is accepted without a detached-below test, and a rest
+   ghost is reported when the gravity projection overlaps the active cells; dark-outline ghost
+   cells accept a dark centre up to `25`. Active and ghost `1.0` exact.

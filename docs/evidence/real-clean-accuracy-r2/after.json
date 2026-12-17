@@ -1,0 +1,1605 @@
+{
+ "format": "real-clean-accuracy-1",
+ "git": {
+  "head": "67f75087a387c634a93b80787de212b7b4cbbd47",
+  "dirty": false
+ },
+ "fixture": "data\\real-clean-benchmark\\expected.json",
+ "fixture_sha256": "20c818717cc2c38f7e4f99ce6b53e93da35dcbf5b48e1ee56d779e64aaea417f",
+ "checkpoint": "src\\tetris_vision\\example-checkpoint",
+ "image_root": "C:\\Users\\micha\\Code\\tetrguide\\data\\raw_screenshots",
+ "seconds": 5.654,
+ "summary": {
+  "frames": 10,
+  "board": {
+   "tp": 404,
+   "fp": 0,
+   "fn": 0,
+   "tn": 1596,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "accuracy": 1.0,
+   "exact_boards": 10,
+   "exact_rate": 1.0,
+   "refused_cells": 0,
+   "floating_recall": 1.0,
+   "garbage_recall": 1.0
+  },
+  "queue": {
+   "slot_accuracy": 1.0,
+   "exact_boards": 10,
+   "exact_rate": 1.0
+  },
+  "hold": {
+   "exact_boards": 10,
+   "exact_rate": 1.0
+  },
+  "active": {
+   "scored_boards": 10,
+   "identity_rate": 1.0,
+   "cells_rate": 1.0,
+   "exact_rate": 1.0
+  },
+  "ghost": {
+   "scored_boards": 10,
+   "identity_rate": 1.0,
+   "cells_rate": 1.0,
+   "exact_rate": 1.0
+  },
+  "frame": {
+   "mean_error_cells": 0.14929374304246124,
+   "registered": 10
+  }
+ },
+ "frames": [
+  {
+   "sample_id": "frame-00000-42bdc4c09439",
+   "client_family": "tetrio-singleplayer",
+   "frame_error_cells": 0.12015918932975532,
+   "board": {
+    "tp": 56,
+    "fp": 0,
+    "fn": 0,
+    "tn": 144,
+    "refused_cells": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "exact": true,
+    "floating_cells": 1,
+    "floating_hits": 1,
+    "garbage_cells": 0,
+    "garbage_hits": 0,
+    "predicted_rows_bottom_first": [
+     "##.#######",
+     "##.#######",
+     "##.#######",
+     "##.#######",
+     "#...######",
+     "##...#####",
+     "#.....##..",
+     "#......#..",
+     ".......#..",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     ".........."
+    ]
+   },
+   "queue": {
+    "expected": [
+     "S",
+     "Z",
+     "T",
+     "O",
+     "L"
+    ],
+    "predicted": [
+     "S",
+     "Z",
+     "T",
+     "O",
+     "L"
+    ],
+    "slots": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "slot_accuracy": 1.0,
+    "exact": true,
+    "status": "visible"
+   },
+   "hold": {
+    "expected": "T",
+    "predicted": "T",
+    "status": "observed",
+    "exact": true
+   },
+   "active": {
+    "scored": true,
+    "expected": "O",
+    "predicted": "O",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      8,
+      21
+     ],
+     [
+      8,
+      22
+     ],
+     [
+      9,
+      21
+     ],
+     [
+      9,
+      22
+     ]
+    ],
+    "predicted_cells": [
+     [
+      8,
+      21
+     ],
+     [
+      8,
+      22
+     ],
+     [
+      9,
+      21
+     ],
+     [
+      9,
+      22
+     ]
+    ]
+   },
+   "ghost": {
+    "scored": true,
+    "expected": "O",
+    "predicted": "O",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      8,
+      6
+     ],
+     [
+      8,
+      7
+     ],
+     [
+      9,
+      6
+     ],
+     [
+      9,
+      7
+     ]
+    ],
+    "predicted_cells": [
+     [
+      8,
+      6
+     ],
+     [
+      8,
+      7
+     ],
+     [
+      9,
+      6
+     ],
+     [
+      9,
+      7
+     ]
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00025-c906e534d594",
+   "client_family": "tetrio-singleplayer",
+   "frame_error_cells": 0.11480684358305616,
+   "board": {
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "tn": 160,
+    "refused_cells": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "exact": true,
+    "floating_cells": 0,
+    "floating_hits": 0,
+    "garbage_cells": 0,
+    "garbage_hits": 0,
+    "predicted_rows_bottom_first": [
+     "######.###",
+     "######.###",
+     ".#####.###",
+     "...###.###",
+     "...###...#",
+     "....#....#",
+     ".........#",
+     ".........#",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     ".........."
+    ]
+   },
+   "queue": {
+    "expected": [
+     "T",
+     "L",
+     "L",
+     "S",
+     "Z"
+    ],
+    "predicted": [
+     "T",
+     "L",
+     "L",
+     "S",
+     "Z"
+    ],
+    "slots": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "slot_accuracy": 1.0,
+    "exact": true,
+    "status": "visible"
+   },
+   "hold": {
+    "expected": "Z",
+    "predicted": "Z",
+    "status": "observed",
+    "exact": true
+   },
+   "active": {
+    "scored": true,
+    "expected": "O",
+    "predicted": "O",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      8,
+      20
+     ],
+     [
+      9,
+      20
+     ]
+    ],
+    "predicted_cells": [
+     [
+      8,
+      20
+     ],
+     [
+      8,
+      21
+     ],
+     [
+      9,
+      20
+     ],
+     [
+      9,
+      21
+     ]
+    ]
+   },
+   "ghost": {
+    "scored": true,
+    "expected": "O",
+    "predicted": "O",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      8,
+      8
+     ],
+     [
+      8,
+      9
+     ],
+     [
+      9,
+      8
+     ],
+     [
+      9,
+      9
+     ]
+    ],
+    "predicted_cells": [
+     [
+      8,
+      8
+     ],
+     [
+      8,
+      9
+     ],
+     [
+      9,
+      8
+     ],
+     [
+      9,
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00027-ab8ffe285ce4",
+   "client_family": "tetrio-singleplayer",
+   "frame_error_cells": 0.4149375412103707,
+   "board": {
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "tn": 160,
+    "refused_cells": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "exact": true,
+    "floating_cells": 0,
+    "floating_hits": 0,
+    "garbage_cells": 0,
+    "garbage_hits": 0,
+    "predicted_rows_bottom_first": [
+     "######.###",
+     "######.###",
+     ".#####.###",
+     "...###.###",
+     "...###...#",
+     "....#....#",
+     ".........#",
+     ".........#",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     ".........."
+    ]
+   },
+   "queue": {
+    "expected": [
+     "T",
+     "L",
+     "L",
+     "S",
+     "Z"
+    ],
+    "predicted": [
+     "T",
+     "L",
+     "L",
+     "S",
+     "Z"
+    ],
+    "slots": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "slot_accuracy": 1.0,
+    "exact": true,
+    "status": "visible"
+   },
+   "hold": {
+    "expected": "Z",
+    "predicted": "Z",
+    "status": "observed",
+    "exact": true
+   },
+   "active": {
+    "scored": true,
+    "expected": null,
+    "predicted": null,
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [],
+    "predicted_cells": []
+   },
+   "ghost": {
+    "scored": true,
+    "expected": "O",
+    "predicted": "O",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      8,
+      8
+     ],
+     [
+      8,
+      9
+     ],
+     [
+      9,
+      8
+     ],
+     [
+      9,
+      9
+     ]
+    ],
+    "predicted_cells": [
+     [
+      8,
+      8
+     ],
+     [
+      8,
+      9
+     ],
+     [
+      9,
+      8
+     ],
+     [
+      9,
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00029-bf962c97b8e4",
+   "client_family": "tetrio-singleplayer",
+   "frame_error_cells": 0.1090974975201445,
+   "board": {
+    "tp": 76,
+    "fp": 0,
+    "fn": 0,
+    "tn": 124,
+    "refused_cells": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "exact": true,
+    "floating_cells": 12,
+    "floating_hits": 12,
+    "garbage_cells": 0,
+    "garbage_hits": 0,
+    "predicted_rows_bottom_first": [
+     "####.#####",
+     "####.#####",
+     "####.#####",
+     "####.#####",
+     "##.######.",
+     "##...#.#..",
+     "...###....",
+     "....#.....",
+     "...####...",
+     "....##....",
+     "....##....",
+     "...###....",
+     "...#......",
+     "...###....",
+     "....#.....",
+     "...###....",
+     ".....#....",
+     "....##....",
+     "...##.....",
+     ".........."
+    ]
+   },
+   "queue": {
+    "expected": [
+     "S",
+     "Z",
+     "I",
+     "J",
+     "T"
+    ],
+    "predicted": [
+     "S",
+     "Z",
+     "I",
+     "J",
+     "T"
+    ],
+    "slots": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "slot_accuracy": 1.0,
+    "exact": true,
+    "status": "visible"
+   },
+   "hold": {
+    "expected": "J",
+    "predicted": "J",
+    "status": "observed",
+    "exact": true
+   },
+   "active": {
+    "scored": true,
+    "expected": "S",
+    "predicted": "S",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      20
+     ],
+     [
+      4,
+      20
+     ],
+     [
+      4,
+      21
+     ],
+     [
+      5,
+      21
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      20
+     ],
+     [
+      4,
+      20
+     ],
+     [
+      4,
+      21
+     ],
+     [
+      5,
+      21
+     ]
+    ]
+   },
+   "ghost": {
+    "scored": true,
+    "expected": "S",
+    "predicted": "S",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      19
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      4,
+      20
+     ],
+     [
+      5,
+      20
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      19
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      4,
+      20
+     ],
+     [
+      5,
+      20
+     ]
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00036-29379a17d53d",
+   "client_family": "tetrio-singleplayer",
+   "frame_error_cells": 0.12325931955071949,
+   "board": {
+    "tp": 22,
+    "fp": 0,
+    "fn": 0,
+    "tn": 178,
+    "refused_cells": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "exact": true,
+    "floating_cells": 1,
+    "floating_hits": 1,
+    "garbage_cells": 0,
+    "garbage_hits": 0,
+    "predicted_rows_bottom_first": [
+     "###...####",
+     "####..####",
+     "##.....###",
+     "........##",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     ".........."
+    ]
+   },
+   "queue": {
+    "expected": [
+     "L",
+     "J",
+     "Z",
+     "S",
+     "T"
+    ],
+    "predicted": [
+     "L",
+     "J",
+     "Z",
+     "S",
+     "T"
+    ],
+    "slots": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "slot_accuracy": 1.0,
+    "exact": true,
+    "status": "visible"
+   },
+   "hold": {
+    "expected": "I",
+    "predicted": "I",
+    "status": "observed",
+    "exact": true
+   },
+   "active": {
+    "scored": true,
+    "expected": "O",
+    "predicted": "O",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      4,
+      21
+     ],
+     [
+      4,
+      22
+     ],
+     [
+      5,
+      21
+     ],
+     [
+      5,
+      22
+     ]
+    ],
+    "predicted_cells": [
+     [
+      4,
+      21
+     ],
+     [
+      4,
+      22
+     ],
+     [
+      5,
+      21
+     ],
+     [
+      5,
+      22
+     ]
+    ]
+   },
+   "ghost": {
+    "scored": true,
+    "expected": "O",
+    "predicted": "O",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      5,
+      0
+     ],
+     [
+      5,
+      1
+     ]
+    ],
+    "predicted_cells": [
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      5,
+      0
+     ],
+     [
+      5,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00048-f1509d868cfb",
+   "client_family": "tetrio-singleplayer",
+   "frame_error_cells": 0.13802936412740113,
+   "board": {
+    "tp": 22,
+    "fp": 0,
+    "fn": 0,
+    "tn": 178,
+    "refused_cells": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "exact": true,
+    "floating_cells": 1,
+    "floating_hits": 1,
+    "garbage_cells": 0,
+    "garbage_hits": 0,
+    "predicted_rows_bottom_first": [
+     "####...###",
+     "####..####",
+     "###.....##",
+     "##........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     ".........."
+    ]
+   },
+   "queue": {
+    "expected": [
+     "S",
+     "J",
+     "Z",
+     "T",
+     "L"
+    ],
+    "predicted": [
+     "S",
+     "J",
+     "Z",
+     "T",
+     "L"
+    ],
+    "slots": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "slot_accuracy": 1.0,
+    "exact": true,
+    "status": "visible"
+   },
+   "hold": {
+    "expected": "I",
+    "predicted": "I",
+    "status": "observed",
+    "exact": true
+   },
+   "active": {
+    "scored": true,
+    "expected": "O",
+    "predicted": "O",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      4,
+      21
+     ],
+     [
+      4,
+      22
+     ],
+     [
+      5,
+      21
+     ],
+     [
+      5,
+      22
+     ]
+    ],
+    "predicted_cells": [
+     [
+      4,
+      21
+     ],
+     [
+      4,
+      22
+     ],
+     [
+      5,
+      21
+     ],
+     [
+      5,
+      22
+     ]
+    ]
+   },
+   "ghost": {
+    "scored": true,
+    "expected": "O",
+    "predicted": "O",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      5,
+      0
+     ],
+     [
+      5,
+      1
+     ]
+    ],
+    "predicted_cells": [
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      5,
+      0
+     ],
+     [
+      5,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00056-301e382f9874",
+   "client_family": "tetrio-singleplayer",
+   "frame_error_cells": 0.10712118381579291,
+   "board": {
+    "tp": 28,
+    "fp": 0,
+    "fn": 0,
+    "tn": 172,
+    "refused_cells": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "exact": true,
+    "floating_cells": 7,
+    "floating_hits": 7,
+    "garbage_cells": 0,
+    "garbage_hits": 0,
+    "predicted_rows_bottom_first": [
+     "###...####",
+     "#######.##",
+     "###......#",
+     "#.......##",
+     "........#.",
+     "......####",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     ".........."
+    ]
+   },
+   "queue": {
+    "expected": [
+     "L",
+     "J",
+     "Z",
+     "T",
+     "O"
+    ],
+    "predicted": [
+     "L",
+     "J",
+     "Z",
+     "T",
+     "O"
+    ],
+    "slots": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "slot_accuracy": 1.0,
+    "exact": true,
+    "status": "visible"
+   },
+   "hold": {
+    "expected": "S",
+    "predicted": "S",
+    "status": "observed",
+    "exact": true
+   },
+   "active": {
+    "scored": true,
+    "expected": "T",
+    "predicted": "T",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      7,
+      19
+     ],
+     [
+      8,
+      18
+     ],
+     [
+      8,
+      19
+     ],
+     [
+      9,
+      19
+     ]
+    ],
+    "predicted_cells": [
+     [
+      7,
+      19
+     ],
+     [
+      8,
+      18
+     ],
+     [
+      8,
+      19
+     ],
+     [
+      9,
+      19
+     ]
+    ]
+   },
+   "ghost": {
+    "scored": true,
+    "expected": "T",
+    "predicted": "T",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      7,
+      7
+     ],
+     [
+      8,
+      6
+     ],
+     [
+      8,
+      7
+     ],
+     [
+      9,
+      7
+     ]
+    ],
+    "predicted_cells": [
+     [
+      7,
+      7
+     ],
+     [
+      8,
+      6
+     ],
+     [
+      8,
+      7
+     ],
+     [
+      9,
+      7
+     ]
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00065-e4aa61d44deb",
+   "client_family": "tetrio-singleplayer",
+   "frame_error_cells": 0.1328661556717564,
+   "board": {
+    "tp": 44,
+    "fp": 0,
+    "fn": 0,
+    "tn": 156,
+    "refused_cells": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "exact": true,
+    "floating_cells": 12,
+    "floating_hits": 12,
+    "garbage_cells": 0,
+    "garbage_hits": 0,
+    "predicted_rows_bottom_first": [
+     "###...####",
+     "#######.##",
+     "######...#",
+     "#....#..##",
+     "...###..#.",
+     "...#....#.",
+     "...#######",
+     "....##....",
+     "...##.....",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     ".........."
+    ]
+   },
+   "queue": {
+    "expected": [
+     "O",
+     "O",
+     "Z",
+     "J",
+     "L"
+    ],
+    "predicted": [
+     "O",
+     "O",
+     "Z",
+     "J",
+     "L"
+    ],
+    "slots": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "slot_accuracy": 1.0,
+    "exact": true,
+    "status": "visible"
+   },
+   "hold": {
+    "expected": "S",
+    "predicted": "S",
+    "status": "observed",
+    "exact": true
+   },
+   "active": {
+    "scored": true,
+    "expected": "T",
+    "predicted": "T",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      19
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      4,
+      20
+     ],
+     [
+      5,
+      19
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      19
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      4,
+      20
+     ],
+     [
+      5,
+      19
+     ]
+    ]
+   },
+   "ghost": {
+    "scored": true,
+    "expected": "T",
+    "predicted": "T",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      9
+     ],
+     [
+      4,
+      9
+     ],
+     [
+      4,
+      10
+     ],
+     [
+      5,
+      9
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      9
+     ],
+     [
+      4,
+      9
+     ],
+     [
+      4,
+      10
+     ],
+     [
+      5,
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "sample_id": "frame-00150-89671fcd150a",
+   "client_family": "fourwide",
+   "frame_error_cells": 0.10314954084853412,
+   "board": {
+    "tp": 38,
+    "fp": 0,
+    "fn": 0,
+    "tn": 162,
+    "refused_cells": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "exact": true,
+    "floating_cells": 3,
+    "floating_hits": 3,
+    "garbage_cells": 4,
+    "garbage_hits": 4,
+    "predicted_rows_bottom_first": [
+     "###.##.###",
+     "###....###",
+     "#####..###",
+     "#####..###",
+     "###.##.###",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     ".........."
+    ]
+   },
+   "queue": {
+    "expected": [
+     "S",
+     "S",
+     "S"
+    ],
+    "predicted": [
+     "S",
+     "S",
+     "S"
+    ],
+    "slots": [
+     true,
+     true,
+     true
+    ],
+    "slot_accuracy": 1.0,
+    "exact": true,
+    "status": "visible"
+   },
+   "hold": {
+    "expected": "empty",
+    "predicted": null,
+    "status": "empty",
+    "exact": true
+   },
+   "active": {
+    "scored": true,
+    "expected": "S",
+    "predicted": "S",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      18
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      19
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      18
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      19
+     ]
+    ]
+   },
+   "ghost": {
+    "scored": true,
+    "expected": null,
+    "predicted": null,
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [],
+    "predicted_cells": []
+   }
+  },
+  {
+   "sample_id": "frame-00142-62a1ed4cfd70",
+   "client_family": "fourtris",
+   "frame_error_cells": 0.12951079476708155,
+   "board": {
+    "tp": 38,
+    "fp": 0,
+    "fn": 0,
+    "tn": 162,
+    "refused_cells": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "exact": true,
+    "floating_cells": 3,
+    "floating_hits": 3,
+    "garbage_cells": 0,
+    "garbage_hits": 0,
+    "predicted_rows_bottom_first": [
+     "###...####",
+     "####..####",
+     "####...###",
+     "#####...##",
+     "#####.####",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     ".........."
+    ]
+   },
+   "queue": {
+    "expected": [
+     "S",
+     "I",
+     "O",
+     "T",
+     "S"
+    ],
+    "predicted": [
+     "S",
+     "I",
+     "O",
+     "T",
+     "S"
+    ],
+    "slots": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "slot_accuracy": 1.0,
+    "exact": true,
+    "status": "visible"
+   },
+   "hold": {
+    "expected": "J",
+    "predicted": "J",
+    "status": "observed",
+    "exact": true
+   },
+   "active": {
+    "scored": true,
+    "expected": "T",
+    "predicted": "T",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      20
+     ],
+     [
+      4,
+      20
+     ],
+     [
+      4,
+      21
+     ],
+     [
+      5,
+      20
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      20
+     ],
+     [
+      4,
+      20
+     ],
+     [
+      4,
+      21
+     ],
+     [
+      5,
+      20
+     ]
+    ]
+   },
+   "ghost": {
+    "scored": true,
+    "expected": "T",
+    "predicted": "T",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      5
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      5,
+      5
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      5
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      5,
+      5
+     ]
+    ]
+   }
+  }
+ ]
+}
