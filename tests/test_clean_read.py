@@ -4,7 +4,8 @@ import unittest
 import numpy as np
 from PIL import Image, ImageDraw
 
-from tetris_vision.clean import _classify, _find_active, read_clean, piece_from_cells
+from tetris_vision.clean import (_classify, _edge_support, _find_active, _inner_floor, _rgb,
+                                 _row_pitch, read_clean, piece_from_cells)
 from tetris_vision.runtime import ImageParser
 from tetris_vision import example
 
@@ -114,6 +115,34 @@ class CleanReadTests(unittest.TestCase):
         features = {cell: _features(colored=1.0, color=np.array([200.0, 60.0, 60.0]))
                     for cell in kinds}
         self.assertIsNone(_find_active(kinds, features)[0])
+
+    def test_a_thick_bottom_frame_anchors_on_its_inner_floor_edge(self):
+        image = Image.new("RGB", (500, 300), (0, 0, 0))
+        draw = ImageDraw.Draw(image)
+        draw.line((100, 200, 400, 200), fill=(230, 120, 60), width=3)
+        draw.line((100, 216, 400, 216), fill=(230, 120, 60), width=3)
+        _, horizontal = _edge_support(_rgb(image))
+        floor = _inner_floor(horizontal, 100, 400, 216, 30.0, 300)
+        self.assertLessEqual(abs(floor - 200), 1.5, "the inner frame edge is the cell floor")
+        single = Image.new("RGB", (500, 300), (0, 0, 0))
+        ImageDraw.Draw(single).line((100, 200, 400, 200), fill=(230, 120, 60), width=3)
+        _, single_horizontal = _edge_support(_rgb(single))
+        self.assertEqual(_inner_floor(single_horizontal, 100, 400, 200, 30.0, 300), 200)
+        self.assertEqual(_inner_floor(single_horizontal, 100, 400, 299, 30.0, 300), 299)
+
+    def test_tall_cells_measure_the_row_pitch_from_the_vertical_frame(self):
+        image = Image.new("RGB", (500, 650), (0, 0, 0))
+        draw = ImageDraw.Draw(image)
+        draw.line((100, 80, 100, 600), fill=(230, 120, 60), width=3)
+        draw.line((350, 80, 350, 600), fill=(230, 120, 60), width=3)
+        draw.line((100, 80, 350, 80), fill=(230, 120, 60), width=3)
+        draw.line((100, 600, 350, 600), fill=(230, 120, 60), width=3)
+        pitch = _row_pitch(_rgb(image), 100, 350, 600, 25.0)
+        self.assertLessEqual(abs(pitch - 26.0), 0.7)
+        self.assertGreater(pitch, 25.0, "the row pitch is measured, not copied from the column pitch")
+        cropped = image.crop((0, 80, 500, 650))
+        self.assertEqual(_row_pitch(_rgb(cropped), 100, 350, 520, 25.0), 25.0,
+                         "a frame cut by the image top falls back to the square pitch")
 
     def test_the_queue_keeps_all_previews_and_ignores_icons_and_badges(self):
         image = clean_scene()

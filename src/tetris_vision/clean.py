@@ -90,6 +90,102 @@ def _edge_support(array, radius=2):
     return vertical, horizontal
 
 
+def _inner_floor(horizontal, xl, xr, yb, step, height):
+    """Move a chosen floor line from the outside of a thick bottom frame to its inner edge.
+
+    A thick bottom frame gives two horizontal lines: the inner line bounds the cells and the
+    outer line bounds the frame.  The strongest line can be either one, so look up to three
+    quarters of a cell above `yb` for two supported horizontal edge groups separated by a clear
+    gap and take the inner group.  A single line, or a floor at the image edge, stays unchanged.
+    """
+    span = xr - xl
+    low = max(0, yb - int(round(0.75 * step)))
+    high = min(height - 1, yb + int(round(0.25 * step)))
+    rows = np.arange(low, high + 1)
+    support = (horizontal[rows, xr] - horizontal[rows, xl]) / span
+    groups = []
+    index = 0
+    while index < len(rows):
+        if support[index] > 0.5:
+            start = index
+            end = index
+            while end + 1 < len(rows) and (support[end + 1] > 0.5
+                                           or (end + 2 < len(rows) and support[end + 2] > 0.5)):
+                end += 1
+            if end - start + 1 >= 3:
+                groups.append((int(rows[start]), int(rows[end])))
+            index = end + 1
+        else:
+            index += 1
+    lower = None
+    for order, group in enumerate(groups):
+        if group[0] <= yb <= group[1]:
+            lower = order
+            break
+    if lower is not None and lower > 0:
+        previous = groups[lower - 1]
+        gap = groups[lower][0] - previous[1]
+        if gap >= max(3, int(round(0.12 * step))):
+            return (previous[0] + previous[1]) // 2
+    return yb
+
+
+def _row_pitch(array, xl, xr, yb, step):
+    """Measure the row pitch from the length of the vertical frame lines.
+
+    The frame lines run the board's full 20 rows, so a vertical edge run ending at the floor
+    gives the row pitch even when cells are taller or shorter than they are wide.  A run cut by
+    the image top cannot measure 20 rows and is skipped.  When no side gives a plausible length
+    (between 0.92 and 1.07 of the column pitch), the square fallback `step` is returned.
+    """
+    height, width, _ = array.shape
+    gray = array.mean(2)
+    gx_raw = np.abs(np.diff(gray, axis=1))
+
+    def border_extent(xc):
+        lo, hi = max(0, xc - 5), min(width - 1, xc + 6)
+        strip = gx_raw[:, lo:hi].max(1) > EDGE_THRESHOLD
+        anchor = None
+        for distance in range(0, int(round(0.50 * step)) + 1):
+            for yy in (yb - distance, yb + distance):
+                if 0 <= yy < height and strip[yy]:
+                    anchor = yy
+                    break
+            if anchor is not None:
+                break
+        if anchor is None:
+            return None
+        top, gap, yy = anchor, 0, anchor
+        while yy > 0:
+            yy -= 1
+            if strip[yy]:
+                top, gap = yy, 0
+            else:
+                gap += 1
+                if gap > 2:
+                    break
+        end, gap, yy = anchor, 0, anchor
+        while yy < height - 1:
+            yy += 1
+            if strip[yy]:
+                end, gap = yy, 0
+            else:
+                gap += 1
+                if gap > 2:
+                    break
+        return top, end
+
+    estimates = []
+    for xc in (xl, xr):
+        extent = border_extent(xc)
+        if extent is None or extent[0] <= 1:
+            continue  # a frame cut by the image top cannot measure all 20 rows
+        value = (extent[1] - extent[0]) / 20.0
+        if 0.92 * step <= value <= 1.07 * step:
+            estimates.append(value)
+    return min(estimates) if estimates else step
+
+
 def detect_lattice(image):
     """Detect the playfield rectangle as a bottom-left Lattice.
 
@@ -202,8 +298,11 @@ def detect_lattice(image):
     score, border, xl, xr, yb, yt = best
     if border < 0.55:
         return None, 0.0
-    step = (xr - xl) / 10.0
-    lattice = Lattice((float(xl), float(yb)), (step, 0.0), (0.0, -step))
+    span = xr - xl
+    step = span / 10.0
+    yb = _inner_floor(horizontal, xl, xr, yb, step, height)
+    row_step = _row_pitch(array, xl, xr, yb, step)
+    lattice = Lattice((float(xl), float(yb)), (step, 0.0), (0.0, -row_step))
     return lattice, float(border)
 
 
