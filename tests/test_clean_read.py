@@ -317,10 +317,9 @@ class CleanReadTests(unittest.TestCase):
                          set())
 
     def test_small_cells_on_a_bright_panel_assemble_into_queue_and_hold(self):
-        image = Image.new("RGB", (640, 640), (0, 0, 0))
+        image = Image.new("RGB", (640, 640), (250, 246, 228))
         draw = ImageDraw.Draw(image)
         # Bright cream panel (unsaturated, so it does not enter the component mask).
-        draw.rectangle((RIGHT + 10, 30, 630, 610), fill=(250, 246, 228))
         # Small outlined-style cells laid out as a vertical queue on the right.
         for x, y in ((540, 80), (549, 80), (540, 89), (549, 89)):
             draw.rectangle((x, y, x + 6, y + 6), fill=(90, 210, 70))  # O

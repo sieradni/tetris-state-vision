@@ -800,6 +800,16 @@ def _panel_read(array, lattice):
     mask = mask & outside
     whole = []
     cells = []
+    y_bg0 = max(0, int(np.floor(top)))
+    y_bg1 = min(height, int(np.ceil(oy)))
+
+    def _side_bright(x0, x1):
+        if x1 <= x0 or y_bg1 <= y_bg0:
+            return False
+        return float(np.median(array[y_bg0:y_bg1, x0:x1].mean(2))) > 150.0
+
+    right_bright = _side_bright(max(0, int(np.ceil(right))), width)
+    left_bright = _side_bright(0, min(width, int(np.floor(left))))
     for box in _run_components(mask):
         box_x0, box_y0, box_x1, box_y1 = box
         box_w, box_h = box_x1 - box_x0, box_y1 - box_y0
@@ -810,6 +820,10 @@ def _panel_read(array, lattice):
         candidate = _panel_piece(array, box, pitch)
         if candidate is not None:
             whole.append((box, candidate))
+            continue
+        if box_x0 >= right - 0.55 * pitch and not right_bright:
+            continue  # small-cell assembly is only for bright outlined panels
+        if box_x1 <= left + 0.55 * pitch and not left_bright:
             continue
         # Outlined panels draw each mino as a separate small component.  Collect those
         # cells and assemble them into tetrominoes by colour and grid adjacency.
@@ -943,10 +957,9 @@ def _panel_read(array, lattice):
 def _find_embedded_ghost(active_piece, active_full, solid, kinds, features):
     """Find a dark filler ghost that looks like garbage but sits at the active piece's landing.
 
-    A flat-skin ghost can be a dark neutral tetromino, darker than the neutral locked
-    stack.  Garbage has the same fill as the stack (or has no lighter neutral reference),
-    so the candidate must match the active shape at its landing and be clearly darker
-    than the other neutral cells on the board.
+    A flat-skin ghost can be a dark neutral tetromino.  The candidate must match the active
+    shape at its landing, float above the stack with at most one contact, and carry the
+    translucent skin tint rather than the opaque equal-channel gray of garbage.
     """
     if active_piece is None or not active_full:
         return set()
