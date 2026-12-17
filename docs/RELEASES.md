@@ -275,6 +275,28 @@ digest and the proven artifact name the same bytes. This is one build on one hos
 synthetic example artifact: it establishes that the release installs and runs, not an
 accuracy claim and not a public release.
 
+### The 0.5.4 artifact, proven
+
+Receipt `runs/artifact-check-r25-job.json` (`passed`, exit `0`, `230.763` s, peak job commit
+`830,943,232` B under the declared `2,048` MiB, `git_dirty: false` at `b114235`) and report
+[artifact-check-r13.json](artifact-check-r13.json). The instrument was updated to expect the
+packaged `panel-reader/` files and to record the worklist row the demo read reports
+(`untyped_occupied_cells`); the earlier failed attempts are retained as receipts `r22` and
+`r24`.
+
+| fact | value |
+|---|---|
+| wheel | `tetris_state_vision-0.5.4-py3-none-any.whl`, `3,364,865` B, `sha256 2bb9bb29edcf441e5f0073dd906cd3887da99122489e283c6dc6d2d241f6ea87` |
+| package data | `example-checkpoint/{manifest.json,weights.pt}` and `example-checkpoint/panel-reader/{manifest.json,weights.pt}` |
+| versions | metadata, code, document and generator all `0.5.4`, under Python `3.14.7` |
+| quickstart `read` | exit `0`, schema `1.4`, `needs_review`, review `required` with 1 row, `model_id` the packaged digest |
+| console | 1 work row, one cell type recorded, the exported pair validates, `review_status: valid` |
+| library | the same document as the CLI in state, review, abstentions, reason, decision and versions |
+| exits | `2`, `3`, `4`, `5`, `6`, `9`, no traceback |
+| release-local `read` | exit `0`, `needs_review`, `required` with 1 row, 200 settled cells, 28 typed cells |
+| base install | `read` exits `8` `read-unavailable`; `generate` completes |
+| missing package data | `read` exits `6` `checkpoint-missing` |
+
 ## 8. The local feed, verified
 
 `scripts/verify_feed.py` is the instrument that proves the two documented commands. It
