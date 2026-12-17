@@ -82,7 +82,7 @@ def reliability(probs, labels, bins=5):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--features", type=Path,
-                        default=ROOT / "runs/_probe/calibration-r1-raw2.json")
+                        default=ROOT / "docs/evidence/clean-confidence-r1/calibration-features.json")
     parser.add_argument("--evidence", type=Path,
                         default=ROOT / "docs/evidence/clean-confidence-r1/calibration.json")
     parser.add_argument("--module", type=Path,

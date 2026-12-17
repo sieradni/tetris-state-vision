@@ -211,6 +211,7 @@ and exited `2` with no traceback, and the batch's own table reads `25` renders a
 | `solver` | `not_requested`, or `refused` with every reason, or `ready` with `hold_available` |
 | `runtime` | `device`, `threads`, `latency_ms`, `peak_rss_bytes` (null where the platform has no counter), `image_size` |
 | `state` | the image-supported state, bottom-first, with unknown occupancy left unknown |
+| `confidence` | clean-read self-assessment: `model`, `threshold`, `in_envelope`, `calibrated`, `verdict` (`in_envelope`, `uncertain` or `refused`), `failure_probability`, `confidence`, `reasons` and the measured `features`; a read without a clean lattice is `refused` |
 
 An unknown is never turned into an empty cell, a hidden cell is never filled, and a guessed active piece
 never deletes a locked block.

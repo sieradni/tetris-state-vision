@@ -1,0 +1,9065 @@
+{
+ "format": "real-clean-independent-report-1",
+ "git": {
+  "head": "3f0a9581127dee2dd58d5dc4f1b1ffbccdf67a94",
+  "dirty": false
+ },
+ "fixture": "data\\real-clean-benchmark\\holdout-r1-expected.json",
+ "fixture_sha256": "a412100c0714848df05f47912a1a0a5f1a82060a7160a635e45f91cfe6643db1",
+ "frozen_parser": {
+  "head": "d2361e0fcdd6d8288d992a7acbf4571dbbddce52",
+  "clean_py_sha256": "ea4ea0796ea8f167e80fed587f77bf8e90b4f4c0a7d4612713fa035227f7e4a4",
+  "checkpoint": "src/tetris_vision/example-checkpoint",
+  "note": "Parser frozen before the first run on these 32 derived frames; labels were copied from previously frozen real-frame readings and deterministic transform provenance before any parser prediction was seen."
+ },
+ "current_parser": {
+  "clean_py_sha256": "fe2b7ef03789af6f053f732f6d1e72fa24f2060c4e70a62468266b321d199f27",
+  "checkpoint": "src\\tetris_vision\\example-checkpoint"
+ },
+ "image_root": "C:\\Users\\micha\\Code\\tetris-state-vision\\data\\real-clean-benchmark\\holdout-r1",
+ "seconds": 46.465,
+ "summary": {
+  "frames": 32,
+  "exact_frames": 17,
+  "exact_rate": 0.53125,
+  "board": {
+   "tp": 903,
+   "fp": 188,
+   "fn": 98,
+   "tn": 5211,
+   "precision": 0.8276810265811182,
+   "recall": 0.9020979020979021,
+   "f1": 0.8632887189292543,
+   "accuracy": 0.9553125,
+   "exact_boards": 19,
+   "exact_rate": 0.59375,
+   "visible_accuracy": 0.9779919678714859,
+   "visible_exact_boards": 23,
+   "refused_cells": 0
+  },
+  "queue": {
+   "slot_accuracy": 0.8916666666666667,
+   "exact_boards": 28,
+   "exact_rate": 0.875
+  },
+  "hold": {
+   "exact_boards": 30,
+   "exact_rate": 0.9375
+  },
+  "active": {
+   "scored_boards": 32,
+   "identity_rate": 0.84375,
+   "cells_rate": 0.8125,
+   "exact_rate": 0.8125
+  },
+  "ghost": {
+   "scored_boards": 32,
+   "identity_rate": 0.90625,
+   "cells_rate": 0.84375,
+   "exact_rate": 0.84375
+  },
+  "frame": {
+   "mean_error_cells": 0.38074744769325775,
+   "registered": 24
+  },
+  "confidence": {
+   "frames": 32,
+   "verdicts": {
+    "in_envelope": {
+     "frames": 20,
+     "exact": 15,
+     "sample_ids": [
+      "hold_per_172011",
+      "hold_per_050612",
+      "hold_rot_173951",
+      "hold_rot_202229",
+      "hold_rot_031520",
+      "hold_rot_050646",
+      "hold_s040_172011",
+      "hold_s030_203401",
+      "hold_jpeg45_173951",
+      "hold_jpeg18_202229",
+      "hold_blur16_172011",
+      "hold_blur22_203547",
+      "hold_blur30_202229",
+      "hold_occ_d_201529",
+      "hold_occ_f_050646",
+      "hold_pad_light_to_dark_230432",
+      "hold_pad_square_173951",
+      "hold_pad_wide_202229",
+      "hold_crop_nonext_pad_031520",
+      "hold_crop_nohold_pad_203547"
+     ]
+    },
+    "uncertain": {
+     "frames": 10,
+     "exact": 2,
+     "sample_ids": [
+      "hold_per_201529",
+      "hold_per_165427",
+      "hold_s035_165540",
+      "hold_jpeg35_204535",
+      "hold_jpeg25_232614",
+      "hold_occ_a_165427",
+      "hold_occ_b_165540",
+      "hold_occ_c_232802",
+      "hold_occ_e_203721",
+      "hold_pad_dark_to_light_232614"
+     ]
+    },
+    "refused": {
+     "frames": 2,
+     "exact": 0,
+     "sample_ids": [
+      "hold_s025_050722",
+      "hold_blur40_050612"
+     ]
+    }
+   },
+   "in_envelope": 20,
+   "in_envelope_exact": 15,
+   "false_confident": [
+    "hold_per_172011",
+    "hold_rot_173951",
+    "hold_s030_203401",
+    "hold_occ_d_201529",
+    "hold_occ_f_050646"
+   ],
+   "uncertain": 10,
+   "refused": 2,
+   "mean_confidence_in_envelope": 0.9378840500000001
+  }
+ },
+ "failure_taxonomy": {
+  "board_false_positive": {
+   "frames": 12,
+   "sample_ids": [
+    "hold_per_172011",
+    "hold_per_201529",
+    "hold_per_165427",
+    "hold_rot_173951",
+    "hold_s030_203401",
+    "hold_s025_050722",
+    "hold_blur40_050612",
+    "hold_occ_a_165427",
+    "hold_occ_b_165540",
+    "hold_occ_c_232802",
+    "hold_occ_d_201529",
+    "hold_occ_e_203721"
+   ]
+  },
+  "active_cells": {
+   "frames": 6,
+   "sample_ids": [
+    "hold_per_172011",
+    "hold_per_201529",
+    "hold_s025_050722",
+    "hold_jpeg35_204535",
+    "hold_blur40_050612",
+    "hold_occ_e_203721"
+   ]
+  },
+  "ghost_cells": {
+   "frames": 5,
+   "sample_ids": [
+    "hold_per_172011",
+    "hold_per_201529",
+    "hold_s030_203401",
+    "hold_s025_050722",
+    "hold_blur40_050612"
+   ]
+  },
+  "frame_inexact": {
+   "frames": 15,
+   "sample_ids": [
+    "hold_per_172011",
+    "hold_per_201529",
+    "hold_per_165427",
+    "hold_rot_173951",
+    "hold_s035_165540",
+    "hold_s030_203401",
+    "hold_s025_050722",
+    "hold_jpeg35_204535",
+    "hold_blur40_050612",
+    "hold_occ_a_165427",
+    "hold_occ_b_165540",
+    "hold_occ_c_232802",
+    "hold_occ_d_201529",
+    "hold_occ_e_203721",
+    "hold_occ_f_050646"
+   ]
+  },
+  "active_identity": {
+   "frames": 5,
+   "sample_ids": [
+    "hold_per_201529",
+    "hold_s025_050722",
+    "hold_jpeg35_204535",
+    "hold_blur40_050612",
+    "hold_occ_e_203721"
+   ]
+  },
+  "queue_length": {
+   "frames": 4,
+   "sample_ids": [
+    "hold_per_165427",
+    "hold_s035_165540",
+    "hold_s025_050722",
+    "hold_blur40_050612"
+   ]
+  },
+  "queue_piece": {
+   "frames": 4,
+   "sample_ids": [
+    "hold_per_165427",
+    "hold_s035_165540",
+    "hold_s025_050722",
+    "hold_blur40_050612"
+   ]
+  },
+  "board_false_negative": {
+   "frames": 4,
+   "sample_ids": [
+    "hold_s030_203401",
+    "hold_s025_050722",
+    "hold_blur40_050612",
+    "hold_occ_f_050646"
+   ]
+  },
+  "ghost_identity": {
+   "frames": 3,
+   "sample_ids": [
+    "hold_s030_203401",
+    "hold_s025_050722",
+    "hold_blur40_050612"
+   ]
+  },
+  "hold_piece": {
+   "frames": 2,
+   "sample_ids": [
+    "hold_s025_050722",
+    "hold_blur40_050612"
+   ]
+  },
+  "board_occluded_cell_error": {
+   "frames": 6,
+   "sample_ids": [
+    "hold_occ_a_165427",
+    "hold_occ_b_165540",
+    "hold_occ_c_232802",
+    "hold_occ_d_201529",
+    "hold_occ_e_203721",
+    "hold_occ_f_050646"
+   ]
+  }
+ },
+ "frames": [
+  {
+   "sample_id": "hold_per_172011",
+   "client_family": "yellow-goal-board-only",
+   "confidence": {
+    "model": "clean-confidence-r1",
+    "threshold": 0.21,
+    "in_envelope": true,
+    "calibrated": true,
+    "verdict": "in_envelope",
+    "failure_probability": 0.096997,
+    "confidence": 0.903003,
+    "reasons": [],
+    "features": {
+     "pitch_px": 55.0,
+     "rotation_abs_deg": 0.7,
+     "rotation_clamped": 0.0,
+     "lattice_confidence": 0.570303,
+     "grid_support": 0.413117,
+     "frame_support_min": 0.325455,
+     "blockiness": 0.91016,
+     "board_sharpness": 4.46234,
+     "mean_cell_margin": 0.038024,
+     "ghost_center_spread": 1.5e-05,
+     "crop_margin_cells": 0.781818,
+     "right_room_cells": 1.254545,
+     "queue_len": 0.0,
+     "hold_present": 0.0,
+     "board_only": 1.0,
+     "active_present": 1.0,
+     "ghost_present": 1.0,
+     "ghost_without_active": 0.0,
+     "queue_missing": 0.0,
+     "partial_fraction": 0.0,
+     "offgrid_edge_fraction": 0.131299
+    }
+   },
+   "frame_error_cells": null,
+   "board": {
+    "tp": 25,
+    "fp": 10,
+    "fn": 0,
+    "tn": 165,
+    "refused_cells": 0,
+    "precision": 0.7142857142857143,
+    "recall": 1.0,
+    "f1": 0.8333333333333333,
+    "accuracy": 0.95,
+    "exact": false,
+    "visible_cells": 200,
+    "visible_correct": 190,
+    "visible_accuracy": 0.95,
+    "visible_exact": false,
+    "false_positive_cells": [
+     [
+      2,
+      0
+     ],
+     [
+      9,
+      0
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      8,
+      2
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      5,
+      4
+     ],
+     [
+      6,
+      4
+     ],
+     [
+      7,
+      4
+     ]
+    ],
+    "false_negative_cells": [],
+    "refused_cells_list": [],
+    "occluded_cells": [],
+    "occluded_errors": [],
+    "predicted_rows_bottom_first": [
+     "##########",
+     "##.######.",
+     "#..######.",
+     "#..#####..",
+     "....####..",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     ".........."
+    ]
+   },
+   "queue": {
+    "expected": [],
+    "predicted": [],
+    "slots": [],
+    "slot_accuracy": 0.0,
+    "exact": true,
+    "status": "absent"
+   },
+   "hold": {
+    "expected": "empty",
+    "predicted": null,
+    "status": "empty",
+    "exact": true
+   },
+   "active": {
+    "scored": true,
+    "expected": "T",
+    "predicted": "T",
+    "identity": true,
+    "cells": false,
+    "exact": false,
+    "expected_cells": [
+     [
+      3,
+      18
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      18
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      19
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      4,
+      20
+     ],
+     [
+      5,
+      19
+     ]
+    ]
+   },
+   "ghost": {
+    "scored": true,
+    "expected": "T",
+    "predicted": "T",
+    "identity": true,
+    "cells": false,
+    "exact": false,
+    "expected_cells": [
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      5,
+      4
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      5
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      5,
+      5
+     ]
+    ]
+   },
+   "failures": [
+    "board_false_positive",
+    "active_cells",
+    "ghost_cells",
+    "frame_inexact"
+   ],
+   "exact": false
+  },
+  {
+   "sample_id": "hold_per_201529",
+   "client_family": "tetrio-beveled-dark",
+   "confidence": {
+    "model": "clean-confidence-r1",
+    "threshold": 0.21,
+    "in_envelope": false,
+    "calibrated": true,
+    "verdict": "uncertain",
+    "failure_probability": 0.875162,
+    "confidence": 0.124838,
+    "reasons": [
+     "failure-probability-at-or-above-threshold"
+    ],
+    "features": {
+     "pitch_px": 46.446744,
+     "rotation_abs_deg": 1.6,
+     "rotation_clamped": 0.0,
+     "lattice_confidence": 0.981915,
+     "grid_support": 0.25785,
+     "frame_support_min": 0.962963,
+     "blockiness": 0.835915,
+     "board_sharpness": 6.085499,
+     "mean_cell_margin": 0.039635,
+     "ghost_center_spread": 15.467356,
+     "crop_margin_cells": 2.54902,
+     "right_room_cells": 6.553191,
+     "queue_len": 5.0,
+     "hold_present": 0.0,
+     "board_only": 0.0,
+     "active_present": 0.0,
+     "ghost_present": 1.0,
+     "ghost_without_active": 1.0,
+     "queue_missing": 0.0,
+     "partial_fraction": 0.015,
+     "offgrid_edge_fraction": 0.226571
+    }
+   },
+   "frame_error_cells": null,
+   "board": {
+    "tp": 0,
+    "fp": 2,
+    "fn": 0,
+    "tn": 198,
+    "refused_cells": 0,
+    "precision": 0.0,
+    "recall": 1.0,
+    "f1": 0.0,
+    "accuracy": 0.99,
+    "exact": false,
+    "visible_cells": 200,
+    "visible_correct": 198,
+    "visible_accuracy": 0.99,
+    "visible_exact": false,
+    "false_positive_cells": [
+     [
+      7,
+      14
+     ],
+     [
+      7,
+      15
+     ]
+    ],
+    "false_negative_cells": [],
+    "refused_cells_list": [],
+    "occluded_cells": [],
+    "occluded_errors": [],
+    "predicted_rows_bottom_first": [
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     ".......#..",
+     ".......#..",
+     "..........",
+     "..........",
+     "..........",
+     ".........."
+    ]
+   },
+   "queue": {
+    "expected": [
+     "T",
+     "L",
+     "I",
+     "Z",
+     "S"
+    ],
+    "predicted": [
+     "T",
+     "L",
+     "I",
+     "Z",
+     "S"
+    ],
+    "slots": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "slot_accuracy": 1.0,
+    "exact": true,
+    "status": "visible"
+   },
+   "hold": {
+    "expected": "empty",
+    "predicted": null,
+    "status": "empty",
+    "exact": true
+   },
+   "active": {
+    "scored": true,
+    "expected": "J",
+    "predicted": null,
+    "identity": false,
+    "cells": false,
+    "exact": false,
+    "expected_cells": [
+     [
+      8,
+      13
+     ],
+     [
+      8,
+      14
+     ],
+     [
+      8,
+      15
+     ],
+     [
+      9,
+      15
+     ]
+    ],
+    "predicted_cells": []
+   },
+   "ghost": {
+    "scored": true,
+    "expected": "J",
+    "predicted": "J",
+    "identity": true,
+    "cells": false,
+    "exact": false,
+    "expected_cells": [
+     [
+      8,
+      0
+     ],
+     [
+      8,
+      1
+     ],
+     [
+      8,
+      2
+     ],
+     [
+      9,
+      2
+     ]
+    ],
+    "predicted_cells": [
+     [
+      7,
+      0
+     ],
+     [
+      7,
+      1
+     ],
+     [
+      7,
+      2
+     ],
+     [
+      8,
+      2
+     ]
+    ]
+   },
+   "failures": [
+    "board_false_positive",
+    "active_identity",
+    "active_cells",
+    "ghost_cells",
+    "frame_inexact"
+   ],
+   "exact": false
+  },
+  {
+   "sample_id": "hold_per_165427",
+   "client_family": "yellow-goal",
+   "confidence": {
+    "model": "clean-confidence-r1",
+    "threshold": 0.21,
+    "in_envelope": false,
+    "calibrated": true,
+    "verdict": "uncertain",
+    "failure_probability": 0.417034,
+    "confidence": 0.582966,
+    "reasons": [
+     "failure-probability-at-or-above-threshold"
+    ],
+    "features": {
+     "pitch_px": 33.374916,
+     "rotation_abs_deg": 2.5,
+     "rotation_clamped": 0.0,
+     "lattice_confidence": 0.870871,
+     "grid_support": 0.58003,
+     "frame_support_min": 0.648649,
+     "blockiness": 1.107374,
+     "board_sharpness": 4.938995,
+     "mean_cell_margin": 0.039236,
+     "ghost_center_spread": 0.0,
+     "crop_margin_cells": 0.807175,
+     "right_room_cells": 22.102102,
+     "queue_len": 1.0,
+     "hold_present": 0.0,
+     "board_only": 0.0,
+     "active_present": 1.0,
+     "ghost_present": 1.0,
+     "ghost_without_active": 0.0,
+     "queue_missing": 0.0,
+     "partial_fraction": 0.0,
+     "offgrid_edge_fraction": 0.121113
+    }
+   },
+   "frame_error_cells": null,
+   "board": {
+    "tp": 13,
+    "fp": 4,
+    "fn": 0,
+    "tn": 183,
+    "refused_cells": 0,
+    "precision": 0.7647058823529411,
+    "recall": 1.0,
+    "f1": 0.8666666666666666,
+    "accuracy": 0.98,
+    "exact": false,
+    "visible_cells": 200,
+    "visible_correct": 196,
+    "visible_accuracy": 0.98,
+    "visible_exact": false,
+    "false_positive_cells": [
+     [
+      6,
+      19
+     ],
+     [
+      7,
+      19
+     ],
+     [
+      8,
+      19
+     ],
+     [
+      9,
+      19
+     ]
+    ],
+    "false_negative_cells": [],
+    "refused_cells_list": [],
+    "occluded_cells": [],
+    "occluded_errors": [],
+    "predicted_rows_bottom_first": [
+     "#####.#...",
+     "####......",
+     "##........",
+     "#.........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "......####"
+    ]
+   },
+   "queue": {
+    "expected": [
+     "Z",
+     "T"
+    ],
+    "predicted": [
+     "Z"
+    ],
+    "slots": [
+     true,
+     false
+    ],
+    "slot_accuracy": 0.5,
+    "exact": false,
+    "status": "visible"
+   },
+   "hold": {
+    "expected": "empty",
+    "predicted": null,
+    "status": "empty",
+    "exact": true
+   },
+   "active": {
+    "scored": true,
+    "expected": "L",
+    "predicted": "L",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      18
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      5,
+      18
+     ],
+     [
+      5,
+      19
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      18
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      5,
+      18
+     ],
+     [
+      5,
+      19
+     ]
+    ]
+   },
+   "ghost": {
+    "scored": true,
+    "expected": "L",
+    "predicted": "L",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      3
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      3
+     ]
+    ]
+   },
+   "failures": [
+    "board_false_positive",
+    "queue_length",
+    "queue_piece",
+    "frame_inexact"
+   ],
+   "exact": false
+  },
+  {
+   "sample_id": "hold_per_050612",
+   "client_family": "replay-rock",
+   "confidence": {
+    "model": "clean-confidence-r1",
+    "threshold": 0.21,
+    "in_envelope": true,
+    "calibrated": true,
+    "verdict": "in_envelope",
+    "failure_probability": 0.075504,
+    "confidence": 0.924496,
+    "reasons": [],
+    "features": {
+     "pitch_px": 35.999861,
+     "rotation_abs_deg": 2.3,
+     "rotation_clamped": 0.0,
+     "lattice_confidence": 0.994429,
+     "grid_support": 0.872217,
+     "frame_support_min": 0.98338,
+     "blockiness": 0.933508,
+     "board_sharpness": 7.769394,
+     "mean_cell_margin": 0.036225,
+     "ghost_center_spread": 0.104487,
+     "crop_margin_cells": 1.606648,
+     "right_room_cells": 7.743733,
+     "queue_len": 5.0,
+     "hold_present": 1.0,
+     "board_only": 0.0,
+     "active_present": 1.0,
+     "ghost_present": 1.0,
+     "ghost_without_active": 0.0,
+     "queue_missing": 0.0,
+     "partial_fraction": 0.0,
+     "offgrid_edge_fraction": 0.136744
+    }
+   },
+   "frame_error_cells": null,
+   "board": {
+    "tp": 98,
+    "fp": 0,
+    "fn": 0,
+    "tn": 102,
+    "refused_cells": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "exact": true,
+    "visible_cells": 200,
+    "visible_correct": 200,
+    "visible_accuracy": 1.0,
+    "visible_exact": true,
+    "false_positive_cells": [],
+    "false_negative_cells": [],
+    "refused_cells_list": [],
+    "occluded_cells": [],
+    "occluded_errors": [],
+    "predicted_rows_bottom_first": [
+     "#####.####",
+     "#####.####",
+     "#####.####",
+     "#####.####",
+     "#####.####",
+     "######.###",
+     "##.##..###",
+     "##..##.###",
+     "#..###.###",
+     "##.##..###",
+     "##..##.###",
+     "##.....###",
+     "#.....##..",
+     "#.........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     ".........."
+    ]
+   },
+   "queue": {
+    "expected": [
+     "O",
+     "T",
+     "Z",
+     "I",
+     "Z"
+    ],
+    "predicted": [
+     "O",
+     "T",
+     "Z",
+     "I",
+     "Z"
+    ],
+    "slots": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "slot_accuracy": 1.0,
+    "exact": true,
+    "status": "visible"
+   },
+   "hold": {
+    "expected": "J",
+    "predicted": "J",
+    "status": "observed",
+    "exact": true
+   },
+   "active": {
+    "scored": true,
+    "expected": "L",
+    "predicted": "L",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      16
+     ],
+     [
+      4,
+      16
+     ],
+     [
+      5,
+      16
+     ],
+     [
+      5,
+      17
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      16
+     ],
+     [
+      4,
+      16
+     ],
+     [
+      5,
+      16
+     ],
+     [
+      5,
+      17
+     ]
+    ]
+   },
+   "ghost": {
+    "scored": true,
+    "expected": "L",
+    "predicted": "L",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      11
+     ],
+     [
+      4,
+      11
+     ],
+     [
+      5,
+      11
+     ],
+     [
+      5,
+      12
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      11
+     ],
+     [
+      4,
+      11
+     ],
+     [
+      5,
+      11
+     ],
+     [
+      5,
+      12
+     ]
+    ]
+   },
+   "failures": [],
+   "exact": true
+  },
+  {
+   "sample_id": "hold_rot_173951",
+   "client_family": "yellow-goal-board-only",
+   "confidence": {
+    "model": "clean-confidence-r1",
+    "threshold": 0.21,
+    "in_envelope": true,
+    "calibrated": true,
+    "verdict": "in_envelope",
+    "failure_probability": 0.010384,
+    "confidence": 0.989616,
+    "reasons": [],
+    "features": {
+     "pitch_px": 58.247403,
+     "rotation_abs_deg": 3.5,
+     "rotation_clamped": 0.0,
+     "lattice_confidence": 0.927787,
+     "grid_support": 0.431553,
+     "frame_support_min": 0.571429,
+     "blockiness": 0.492331,
+     "board_sharpness": 4.315902,
+     "mean_cell_margin": 0.038485,
+     "ghost_center_spread": 0.0,
+     "crop_margin_cells": 0.034014,
+     "right_room_cells": 0.67591,
+     "queue_len": 0.0,
+     "hold_present": 0.0,
+     "board_only": 1.0,
+     "active_present": 1.0,
+     "ghost_present": 1.0,
+     "ghost_without_active": 0.0,
+     "queue_missing": 0.0,
+     "partial_fraction": 0.0,
+     "offgrid_edge_fraction": 0.17517
+    }
+   },
+   "frame_error_cells": null,
+   "board": {
+    "tp": 53,
+    "fp": 1,
+    "fn": 0,
+    "tn": 146,
+    "refused_cells": 0,
+    "precision": 0.9814814814814815,
+    "recall": 1.0,
+    "f1": 0.9906542056074767,
+    "accuracy": 0.995,
+    "exact": false,
+    "visible_cells": 200,
+    "visible_correct": 199,
+    "visible_accuracy": 0.995,
+    "visible_exact": false,
+    "false_positive_cells": [
+     [
+      0,
+      19
+     ]
+    ],
+    "false_negative_cells": [],
+    "refused_cells_list": [],
+    "occluded_cells": [],
+    "occluded_errors": [],
+    "predicted_rows_bottom_first": [
+     "#########.",
+     "#########.",
+     "#########.",
+     "#########.",
+     "####......",
+     "#####.....",
+     "####......",
+     "####......",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "#........."
+    ]
+   },
+   "queue": {
+    "expected": [],
+    "predicted": [],
+    "slots": [],
+    "slot_accuracy": 0.0,
+    "exact": true,
+    "status": "absent"
+   },
+   "hold": {
+    "expected": "empty",
+    "predicted": null,
+    "status": "empty",
+    "exact": true
+   },
+   "active": {
+    "scored": true,
+    "expected": "T",
+    "predicted": "T",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      4,
+      17
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      18
+     ]
+    ],
+    "predicted_cells": [
+     [
+      4,
+      17
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      18
+     ]
+    ]
+   },
+   "ghost": {
+    "scored": true,
+    "expected": "T",
+    "predicted": "T",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      4,
+      6
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      5,
+      7
+     ]
+    ],
+    "predicted_cells": [
+     [
+      4,
+      6
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      5,
+      7
+     ]
+    ]
+   },
+   "failures": [
+    "board_false_positive",
+    "frame_inexact"
+   ],
+   "exact": false
+  },
+  {
+   "sample_id": "hold_rot_202229",
+   "client_family": "tetrio-beveled-dark",
+   "confidence": {
+    "model": "clean-confidence-r1",
+    "threshold": 0.21,
+    "in_envelope": true,
+    "calibrated": true,
+    "verdict": "in_envelope",
+    "failure_probability": 0.008598,
+    "confidence": 0.991402,
+    "reasons": [],
+    "features": {
+     "pitch_px": 50.074944,
+     "rotation_abs_deg": 5.5,
+     "rotation_clamped": 0.0,
+     "lattice_confidence": 1.0,
+     "grid_support": 0.968107,
+     "frame_support_min": 0.999003,
+     "blockiness": 1.099133,
+     "board_sharpness": 5.263016,
+     "mean_cell_margin": 0.048332,
+     "ghost_center_spread": 0.0,
+     "crop_margin_cells": 0.677966,
+     "right_room_cells": 5.6,
+     "queue_len": 5.0,
+     "hold_present": 1.0,
+     "board_only": 0.0,
+     "active_present": 1.0,
+     "ghost_present": 1.0,
+     "ghost_without_active": 0.0,
+     "queue_missing": 0.0,
+     "partial_fraction": 0.0,
+     "offgrid_edge_fraction": 0.060027
+    }
+   },
+   "frame_error_cells": null,
+   "board": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "tn": 196,
+    "refused_cells": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "exact": true,
+    "visible_cells": 200,
+    "visible_correct": 200,
+    "visible_accuracy": 1.0,
+    "visible_exact": true,
+    "false_positive_cells": [],
+    "false_negative_cells": [],
+    "refused_cells_list": [],
+    "occluded_cells": [],
+    "occluded_errors": [],
+    "predicted_rows_bottom_first": [
+     "#....##...",
+     ".....#....",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     ".........."
+    ]
+   },
+   "queue": {
+    "expected": [
+     "T",
+     "L",
+     "Z",
+     "O",
+     "S"
+    ],
+    "predicted": [
+     "T",
+     "L",
+     "Z",
+     "O",
+     "S"
+    ],
+    "slots": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "slot_accuracy": 1.0,
+    "exact": true,
+    "status": "visible"
+   },
+   "hold": {
+    "expected": "O",
+    "predicted": "O",
+    "status": "observed",
+    "exact": true
+   },
+   "active": {
+    "scored": true,
+    "expected": "J",
+    "predicted": "J",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      11
+     ],
+     [
+      4,
+      11
+     ],
+     [
+      5,
+      10
+     ],
+     [
+      5,
+      11
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      11
+     ],
+     [
+      4,
+      11
+     ],
+     [
+      5,
+      10
+     ],
+     [
+      5,
+      11
+     ]
+    ]
+   },
+   "ghost": {
+    "scored": true,
+    "expected": "J",
+    "predicted": "J",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      3
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      3
+     ]
+    ]
+   },
+   "failures": [],
+   "exact": true
+  },
+  {
+   "sample_id": "hold_rot_031520",
+   "client_family": "tetrio-orange-panel",
+   "confidence": {
+    "model": "clean-confidence-r1",
+    "threshold": 0.21,
+    "in_envelope": true,
+    "calibrated": true,
+    "verdict": "in_envelope",
+    "failure_probability": 0.02953,
+    "confidence": 0.97047,
+    "reasons": [],
+    "features": {
+     "pitch_px": 38.074795,
+     "rotation_abs_deg": 4.2,
+     "rotation_clamped": 0.0,
+     "lattice_confidence": 0.955497,
+     "grid_support": 0.360874,
+     "frame_support_min": 0.600791,
+     "blockiness": 0.966584,
+     "board_sharpness": 4.998629,
+     "mean_cell_margin": 0.041242,
+     "ghost_center_spread": 12.755504,
+     "crop_margin_cells": 1.818182,
+     "right_room_cells": 6.387435,
+     "queue_len": 5.0,
+     "hold_present": 1.0,
+     "board_only": 0.0,
+     "active_present": 1.0,
+     "ghost_present": 1.0,
+     "ghost_without_active": 0.0,
+     "queue_missing": 0.0,
+     "partial_fraction": 0.0,
+     "offgrid_edge_fraction": 0.067099
+    }
+   },
+   "frame_error_cells": null,
+   "board": {
+    "tp": 66,
+    "fp": 0,
+    "fn": 0,
+    "tn": 134,
+    "refused_cells": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "exact": true,
+    "visible_cells": 200,
+    "visible_correct": 200,
+    "visible_accuracy": 1.0,
+    "visible_exact": true,
+    "false_positive_cells": [],
+    "false_negative_cells": [],
+    "refused_cells_list": [],
+    "occluded_cells": [],
+    "occluded_errors": [],
+    "predicted_rows_bottom_first": [
+     "####.#####",
+     "####.#####",
+     "####.#####",
+     "####.#####",
+     "###...####",
+     "###..#####",
+     "##...#####",
+     "##......##",
+     "##.......#",
+     ".........#",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     ".........."
+    ]
+   },
+   "queue": {
+    "expected": [
+     "S",
+     "O",
+     "Z",
+     "I",
+     "J"
+    ],
+    "predicted": [
+     "S",
+     "O",
+     "Z",
+     "I",
+     "J"
+    ],
+    "slots": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "slot_accuracy": 1.0,
+    "exact": true,
+    "status": "visible"
+   },
+   "hold": {
+    "expected": "S",
+    "predicted": "S",
+    "status": "observed",
+    "exact": true
+   },
+   "active": {
+    "scored": true,
+    "expected": "T",
+    "predicted": "T",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      21
+     ],
+     [
+      4,
+      21
+     ],
+     [
+      4,
+      22
+     ],
+     [
+      5,
+      21
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      21
+     ],
+     [
+      4,
+      21
+     ],
+     [
+      4,
+      22
+     ],
+     [
+      5,
+      21
+     ]
+    ]
+   },
+   "ghost": {
+    "scored": true,
+    "expected": "T",
+    "predicted": "T",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      7
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      5,
+      7
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      7
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      5,
+      7
+     ]
+    ]
+   },
+   "failures": [],
+   "exact": true
+  },
+  {
+   "sample_id": "hold_rot_050646",
+   "client_family": "replay-rock",
+   "confidence": {
+    "model": "clean-confidence-r1",
+    "threshold": 0.21,
+    "in_envelope": true,
+    "calibrated": true,
+    "verdict": "in_envelope",
+    "failure_probability": 0.022679,
+    "confidence": 0.977321,
+    "reasons": [],
+    "features": {
+     "pitch_px": 38.374927,
+     "rotation_abs_deg": 7.0,
+     "rotation_clamped": 0.0,
+     "lattice_confidence": 0.89295,
+     "grid_support": 0.350532,
+     "frame_support_min": 0.684073,
+     "blockiness": 0.952883,
+     "board_sharpness": 5.524529,
+     "mean_cell_margin": 0.042139,
+     "ghost_center_spread": 0.082791,
+     "crop_margin_cells": 1.144343,
+     "right_room_cells": 6.13577,
+     "queue_len": 5.0,
+     "hold_present": 1.0,
+     "board_only": 0.0,
+     "active_present": 1.0,
+     "ghost_present": 1.0,
+     "ghost_without_active": 0.0,
+     "queue_missing": 0.0,
+     "partial_fraction": 0.0,
+     "offgrid_edge_fraction": 0.195883
+    }
+   },
+   "frame_error_cells": null,
+   "board": {
+    "tp": 41,
+    "fp": 0,
+    "fn": 0,
+    "tn": 159,
+    "refused_cells": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "exact": true,
+    "visible_cells": 200,
+    "visible_correct": 200,
+    "visible_accuracy": 1.0,
+    "visible_exact": true,
+    "false_positive_cells": [],
+    "false_negative_cells": [],
+    "refused_cells_list": [],
+    "occluded_cells": [],
+    "occluded_errors": [],
+    "predicted_rows_bottom_first": [
+     "######.###",
+     "##.##..###",
+     "##..#..###",
+     "#......###",
+     "##.....###",
+     "##......##",
+     "##......##",
+     "#.........",
+     "#.........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     ".........."
+    ]
+   },
+   "queue": {
+    "expected": [
+     "S",
+     "J",
+     "L",
+     "O",
+     "T"
+    ],
+    "predicted": [
+     "S",
+     "J",
+     "L",
+     "O",
+     "T"
+    ],
+    "slots": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "slot_accuracy": 1.0,
+    "exact": true,
+    "status": "visible"
+   },
+   "hold": {
+    "expected": "L",
+    "predicted": "L",
+    "status": "observed",
+    "exact": true
+   },
+   "active": {
+    "scored": true,
+    "expected": "J",
+    "predicted": "J",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      7
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      5,
+      7
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      7
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      5,
+      7
+     ]
+    ]
+   },
+   "ghost": {
+    "scored": true,
+    "expected": "J",
+    "predicted": "J",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      3
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      3
+     ]
+    ]
+   },
+   "failures": [],
+   "exact": true
+  },
+  {
+   "sample_id": "hold_s040_172011",
+   "client_family": "yellow-goal-board-only",
+   "confidence": {
+    "model": "clean-confidence-r1",
+    "threshold": 0.21,
+    "in_envelope": true,
+    "calibrated": true,
+    "verdict": "in_envelope",
+    "failure_probability": 0.03324,
+    "confidence": 0.96676,
+    "reasons": [],
+    "features": {
+     "pitch_px": 23.37488,
+     "rotation_abs_deg": 0.0,
+     "rotation_clamped": 0.0,
+     "lattice_confidence": 1.0,
+     "grid_support": 0.878114,
+     "frame_support_min": 0.995736,
+     "blockiness": 1.331079,
+     "board_sharpness": 7.992321,
+     "mean_cell_margin": 0.039066,
+     "ghost_center_spread": 1.5e-05,
+     "crop_margin_cells": 0.0,
+     "right_room_cells": 1.030043,
+     "queue_len": 0.0,
+     "hold_present": 0.0,
+     "board_only": 1.0,
+     "active_present": 1.0,
+     "ghost_present": 1.0,
+     "ghost_without_active": 0.0,
+     "queue_missing": 0.0,
+     "partial_fraction": 0.0,
+     "offgrid_edge_fraction": 0.000413
+    }
+   },
+   "frame_error_cells": 0.09220342051927141,
+   "board": {
+    "tp": 25,
+    "fp": 0,
+    "fn": 0,
+    "tn": 175,
+    "refused_cells": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "exact": true,
+    "visible_cells": 200,
+    "visible_correct": 200,
+    "visible_accuracy": 1.0,
+    "visible_exact": true,
+    "false_positive_cells": [],
+    "false_negative_cells": [],
+    "refused_cells_list": [],
+    "occluded_cells": [],
+    "occluded_errors": [],
+    "predicted_rows_bottom_first": [
+     "##.######.",
+     "#..######.",
+     "#..#####..",
+     "....####..",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     ".........."
+    ]
+   },
+   "queue": {
+    "expected": [],
+    "predicted": [],
+    "slots": [],
+    "slot_accuracy": 0.0,
+    "exact": true,
+    "status": "absent"
+   },
+   "hold": {
+    "expected": "empty",
+    "predicted": null,
+    "status": "empty",
+    "exact": true
+   },
+   "active": {
+    "scored": true,
+    "expected": "T",
+    "predicted": "T",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      18
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      18
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      18
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      18
+     ]
+    ]
+   },
+   "ghost": {
+    "scored": true,
+    "expected": "T",
+    "predicted": "T",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      5,
+      4
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      5,
+      4
+     ]
+    ]
+   },
+   "failures": [],
+   "exact": true
+  },
+  {
+   "sample_id": "hold_s035_165540",
+   "client_family": "yellow-goal",
+   "confidence": {
+    "model": "clean-confidence-r1",
+    "threshold": 0.21,
+    "in_envelope": false,
+    "calibrated": true,
+    "verdict": "uncertain",
+    "failure_probability": 0.483353,
+    "confidence": 0.516647,
+    "reasons": [
+     "failure-probability-at-or-above-threshold"
+    ],
+    "features": {
+     "pitch_px": 20.5,
+     "rotation_abs_deg": 0.0,
+     "rotation_clamped": 0.0,
+     "lattice_confidence": 0.999187,
+     "grid_support": 0.688937,
+     "frame_support_min": 0.990244,
+     "blockiness": 1.04944,
+     "board_sharpness": 7.449925,
+     "mean_cell_margin": 0.039892,
+     "ghost_center_spread": 0.069986,
+     "crop_margin_cells": 0.146341,
+     "right_room_cells": 12.341463,
+     "queue_len": 0.0,
+     "hold_present": 0.0,
+     "board_only": 0.0,
+     "active_present": 1.0,
+     "ghost_present": 1.0,
+     "ghost_without_active": 0.0,
+     "queue_missing": 1.0,
+     "partial_fraction": 0.005,
+     "offgrid_edge_fraction": 0.087447
+    }
+   },
+   "frame_error_cells": 0.15428508588356019,
+   "board": {
+    "tp": 15,
+    "fp": 0,
+    "fn": 0,
+    "tn": 185,
+    "refused_cells": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "exact": true,
+    "visible_cells": 200,
+    "visible_correct": 200,
+    "visible_accuracy": 1.0,
+    "visible_exact": true,
+    "false_positive_cells": [],
+    "false_negative_cells": [],
+    "refused_cells_list": [],
+    "occluded_cells": [],
+    "occluded_errors": [],
+    "predicted_rows_bottom_first": [
+     "####...###",
+     "###.....##",
+     "##.......#",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     ".........."
+    ]
+   },
+   "queue": {
+    "expected": [
+     "Z",
+     "T"
+    ],
+    "predicted": [],
+    "slots": [
+     false,
+     false
+    ],
+    "slot_accuracy": 0.0,
+    "exact": false,
+    "status": "visible"
+   },
+   "hold": {
+    "expected": "empty",
+    "predicted": null,
+    "status": "empty",
+    "exact": true
+   },
+   "active": {
+    "scored": true,
+    "expected": "S",
+    "predicted": "S",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      18
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      19
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      18
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      19
+     ]
+    ]
+   },
+   "ghost": {
+    "scored": true,
+    "expected": "S",
+    "predicted": "S",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      5,
+      2
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      5,
+      2
+     ]
+    ]
+   },
+   "failures": [
+    "queue_length",
+    "queue_piece",
+    "frame_inexact"
+   ],
+   "exact": false
+  },
+  {
+   "sample_id": "hold_s030_203401",
+   "client_family": "tetrio-beveled-dark",
+   "confidence": {
+    "model": "clean-confidence-r1",
+    "threshold": 0.21,
+    "in_envelope": true,
+    "calibrated": true,
+    "verdict": "in_envelope",
+    "failure_probability": 0.191862,
+    "confidence": 0.808138,
+    "reasons": [],
+    "features": {
+     "pitch_px": 15.049917,
+     "rotation_abs_deg": 0.0,
+     "rotation_clamped": 0.0,
+     "lattice_confidence": 0.998896,
+     "grid_support": 0.955024,
+     "frame_support_min": 0.993333,
+     "blockiness": 1.052298,
+     "board_sharpness": 12.771969,
+     "mean_cell_margin": 0.045962,
+     "ghost_center_spread": 23.722891,
+     "crop_margin_cells": 2.866667,
+     "right_room_cells": 8.741722,
+     "queue_len": 5.0,
+     "hold_present": 1.0,
+     "board_only": 0.0,
+     "active_present": 1.0,
+     "ghost_present": 0.0,
+     "ghost_without_active": 0.0,
+     "queue_missing": 0.0,
+     "partial_fraction": 0.01,
+     "offgrid_edge_fraction": 0.205536
+    }
+   },
+   "frame_error_cells": 0.18317190293757507,
+   "board": {
+    "tp": 38,
+    "fp": 1,
+    "fn": 2,
+    "tn": 159,
+    "refused_cells": 0,
+    "precision": 0.9743589743589743,
+    "recall": 0.95,
+    "f1": 0.9620253164556962,
+    "accuracy": 0.985,
+    "exact": false,
+    "visible_cells": 200,
+    "visible_correct": 197,
+    "visible_accuracy": 0.985,
+    "visible_exact": false,
+    "false_positive_cells": [
+     [
+      8,
+      5
+     ]
+    ],
+    "false_negative_cells": [
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      4
+     ]
+    ],
+    "refused_cells_list": [],
+    "occluded_cells": [],
+    "occluded_errors": [],
+    "predicted_rows_bottom_first": [
+     "####.#####",
+     "####.#####",
+     "####.#####",
+     "####......",
+     "###.#.....",
+     "#.......#.",
+     "#.........",
+     "#.........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     ".........."
+    ]
+   },
+   "queue": {
+    "expected": [
+     "S",
+     "L",
+     "Z",
+     "T",
+     "O"
+    ],
+    "predicted": [
+     "S",
+     "L",
+     "Z",
+     "T",
+     "O"
+    ],
+    "slots": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "slot_accuracy": 1.0,
+    "exact": true,
+    "status": "visible"
+   },
+   "hold": {
+    "expected": "I",
+    "predicted": "I",
+    "status": "observed",
+    "exact": true
+   },
+   "active": {
+    "scored": true,
+    "expected": "J",
+    "predicted": "J",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      7,
+      20
+     ],
+     [
+      8,
+      20
+     ],
+     [
+      8,
+      21
+     ],
+     [
+      8,
+      22
+     ]
+    ],
+    "predicted_cells": [
+     [
+      7,
+      20
+     ],
+     [
+      8,
+      20
+     ],
+     [
+      8,
+      21
+     ],
+     [
+      8,
+      22
+     ]
+    ]
+   },
+   "ghost": {
+    "scored": true,
+    "expected": "J",
+    "predicted": null,
+    "identity": false,
+    "cells": false,
+    "exact": false,
+    "expected_cells": [
+     [
+      7,
+      3
+     ],
+     [
+      8,
+      3
+     ],
+     [
+      8,
+      4
+     ],
+     [
+      8,
+      5
+     ]
+    ],
+    "predicted_cells": []
+   },
+   "failures": [
+    "board_false_positive",
+    "board_false_negative",
+    "ghost_identity",
+    "ghost_cells",
+    "frame_inexact"
+   ],
+   "exact": false
+  },
+  {
+   "sample_id": "hold_s025_050722",
+   "client_family": "replay-rock",
+   "confidence": {
+    "model": "clean-confidence-r1",
+    "threshold": 0.21,
+    "in_envelope": false,
+    "calibrated": false,
+    "verdict": "refused",
+    "confidence": 0.0,
+    "failure_probability": 1.0,
+    "reasons": [
+     "no-clean-lattice"
+    ]
+   },
+   "frame_error_cells": 3.0290672354067723,
+   "board": {
+    "tp": 70,
+    "fp": 14,
+    "fn": 28,
+    "tn": 88,
+    "refused_cells": 0,
+    "precision": 0.8333333333333334,
+    "recall": 0.7142857142857143,
+    "f1": 0.7692307692307692,
+    "accuracy": 0.79,
+    "exact": false,
+    "visible_cells": 200,
+    "visible_correct": 158,
+    "visible_accuracy": 0.79,
+    "visible_exact": false,
+    "false_positive_cells": [
+     [
+      5,
+      1
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      5,
+      4
+     ],
+     [
+      6,
+      5
+     ],
+     [
+      2,
+      6
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      6,
+      6
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      3,
+      7
+     ],
+     [
+      6,
+      7
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      2,
+      8
+     ],
+     [
+      6,
+      8
+     ]
+    ],
+    "false_negative_cells": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      6,
+      0
+     ],
+     [
+      9,
+      0
+     ],
+     [
+      0,
+      9
+     ],
+     [
+      1,
+      9
+     ],
+     [
+      3,
+      9
+     ],
+     [
+      4,
+      9
+     ],
+     [
+      7,
+      9
+     ],
+     [
+      8,
+      9
+     ],
+     [
+      9,
+      9
+     ],
+     [
+      0,
+      10
+     ],
+     [
+      1,
+      10
+     ],
+     [
+      4,
+      10
+     ],
+     [
+      5,
+      10
+     ],
+     [
+      7,
+      10
+     ],
+     [
+      8,
+      10
+     ],
+     [
+      9,
+      10
+     ],
+     [
+      0,
+      11
+     ],
+     [
+      1,
+      11
+     ],
+     [
+      7,
+      11
+     ],
+     [
+      8,
+      11
+     ],
+     [
+      9,
+      11
+     ],
+     [
+      0,
+      12
+     ],
+     [
+      6,
+      12
+     ],
+     [
+      7,
+      12
+     ],
+     [
+      0,
+      13
+     ]
+    ],
+    "refused_cells_list": [],
+    "occluded_cells": [],
+    "occluded_errors": [],
+    "predicted_rows_bottom_first": [
+     "...##..##.",
+     "##########",
+     "##########",
+     "##########",
+     "##########",
+     "##########",
+     "##########",
+     "##########",
+     "##########",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     ".........."
+    ]
+   },
+   "queue": {
+    "expected": [
+     "O",
+     "T",
+     "Z",
+     "I",
+     "Z"
+    ],
+    "predicted": [
+     "T",
+     null,
+     null,
+     "O"
+    ],
+    "slots": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "slot_accuracy": 0.0,
+    "exact": false,
+    "status": "visible"
+   },
+   "hold": {
+    "expected": "J",
+    "predicted": "O",
+    "status": "observed",
+    "exact": false
+   },
+   "active": {
+    "scored": true,
+    "expected": "L",
+    "predicted": "I",
+    "identity": false,
+    "cells": false,
+    "exact": false,
+    "expected_cells": [
+     [
+      3,
+      17
+     ],
+     [
+      4,
+      17
+     ],
+     [
+      5,
+      17
+     ],
+     [
+      5,
+      18
+     ]
+    ],
+    "predicted_cells": [
+     [
+      5,
+      14
+     ],
+     [
+      5,
+      15
+     ],
+     [
+      5,
+      16
+     ],
+     [
+      5,
+      17
+     ]
+    ]
+   },
+   "ghost": {
+    "scored": true,
+    "expected": "L",
+    "predicted": "I",
+    "identity": false,
+    "cells": false,
+    "exact": false,
+    "expected_cells": [
+     [
+      3,
+      11
+     ],
+     [
+      4,
+      11
+     ],
+     [
+      5,
+      11
+     ],
+     [
+      5,
+      12
+     ]
+    ],
+    "predicted_cells": [
+     [
+      9,
+      10
+     ],
+     [
+      9,
+      11
+     ],
+     [
+      9,
+      12
+     ],
+     [
+      9,
+      13
+     ]
+    ]
+   },
+   "failures": [
+    "board_false_positive",
+    "board_false_negative",
+    "queue_length",
+    "queue_piece",
+    "hold_piece",
+    "active_identity",
+    "active_cells",
+    "ghost_identity",
+    "ghost_cells",
+    "frame_inexact"
+   ],
+   "exact": false
+  },
+  {
+   "sample_id": "hold_jpeg45_173951",
+   "client_family": "yellow-goal-board-only",
+   "confidence": {
+    "model": "clean-confidence-r1",
+    "threshold": 0.21,
+    "in_envelope": true,
+    "calibrated": true,
+    "verdict": "in_envelope",
+    "failure_probability": 0.022354,
+    "confidence": 0.977646,
+    "reasons": [],
+    "features": {
+     "pitch_px": 58.373795,
+     "rotation_abs_deg": 0.0,
+     "rotation_clamped": 0.0,
+     "lattice_confidence": 0.999425,
+     "grid_support": 0.496251,
+     "frame_support_min": 0.988085,
+     "blockiness": 0.430774,
+     "board_sharpness": 5.00825,
+     "mean_cell_margin": 0.038137,
+     "ghost_center_spread": 0.048294,
+     "crop_margin_cells": 0.085106,
+     "right_room_cells": 0.672414,
+     "queue_len": 0.0,
+     "hold_present": 0.0,
+     "board_only": 1.0,
+     "active_present": 1.0,
+     "ghost_present": 1.0,
+     "ghost_without_active": 0.0,
+     "queue_missing": 0.0,
+     "partial_fraction": 0.0,
+     "offgrid_edge_fraction": 0.09721
+    }
+   },
+   "frame_error_cells": 0.14605479592453433,
+   "board": {
+    "tp": 53,
+    "fp": 0,
+    "fn": 0,
+    "tn": 147,
+    "refused_cells": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "exact": true,
+    "visible_cells": 200,
+    "visible_correct": 200,
+    "visible_accuracy": 1.0,
+    "visible_exact": true,
+    "false_positive_cells": [],
+    "false_negative_cells": [],
+    "refused_cells_list": [],
+    "occluded_cells": [],
+    "occluded_errors": [],
+    "predicted_rows_bottom_first": [
+     "#########.",
+     "#########.",
+     "#########.",
+     "#########.",
+     "####......",
+     "#####.....",
+     "####......",
+     "####......",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     ".........."
+    ]
+   },
+   "queue": {
+    "expected": [],
+    "predicted": [],
+    "slots": [],
+    "slot_accuracy": 0.0,
+    "exact": true,
+    "status": "absent"
+   },
+   "hold": {
+    "expected": "empty",
+    "predicted": null,
+    "status": "empty",
+    "exact": true
+   },
+   "active": {
+    "scored": true,
+    "expected": "T",
+    "predicted": "T",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      4,
+      17
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      18
+     ]
+    ],
+    "predicted_cells": [
+     [
+      4,
+      17
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      18
+     ]
+    ]
+   },
+   "ghost": {
+    "scored": true,
+    "expected": "T",
+    "predicted": "T",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      4,
+      6
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      5,
+      7
+     ]
+    ],
+    "predicted_cells": [
+     [
+      4,
+      6
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      5,
+      7
+     ]
+    ]
+   },
+   "failures": [],
+   "exact": true
+  },
+  {
+   "sample_id": "hold_jpeg35_204535",
+   "client_family": "tetrio-beveled-dark",
+   "confidence": {
+    "model": "clean-confidence-r1",
+    "threshold": 0.21,
+    "in_envelope": false,
+    "calibrated": true,
+    "verdict": "uncertain",
+    "failure_probability": 0.704021,
+    "confidence": 0.295979,
+    "reasons": [
+     "failure-probability-at-or-above-threshold"
+    ],
+    "features": {
+     "pitch_px": 50.149776,
+     "rotation_abs_deg": 0.0,
+     "rotation_clamped": 0.0,
+     "lattice_confidence": 1.0,
+     "grid_support": 0.957306,
+     "frame_support_min": 0.997018,
+     "blockiness": 1.161749,
+     "board_sharpness": 5.848338,
+     "mean_cell_margin": 0.048977,
+     "ghost_center_spread": 0.235294,
+     "crop_margin_cells": 3.479125,
+     "right_room_cells": 9.56,
+     "queue_len": 5.0,
+     "hold_present": 1.0,
+     "board_only": 0.0,
+     "active_present": 0.0,
+     "ghost_present": 1.0,
+     "ghost_without_active": 1.0,
+     "queue_missing": 0.0,
+     "partial_fraction": 0.0,
+     "offgrid_edge_fraction": 0.034714
+    }
+   },
+   "frame_error_cells": 0.06326624522935018,
+   "board": {
+    "tp": 20,
+    "fp": 0,
+    "fn": 0,
+    "tn": 180,
+    "refused_cells": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "exact": true,
+    "visible_cells": 200,
+    "visible_correct": 200,
+    "visible_accuracy": 1.0,
+    "visible_exact": true,
+    "false_positive_cells": [],
+    "false_negative_cells": [],
+    "refused_cells_list": [],
+    "occluded_cells": [],
+    "occluded_errors": [],
+    "predicted_rows_bottom_first": [
+     "#.########",
+     "########.#",
+     "..##......",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     ".........."
+    ]
+   },
+   "queue": {
+    "expected": [
+     "I",
+     "T",
+     "S",
+     "L",
+     "O"
+    ],
+    "predicted": [
+     "I",
+     "T",
+     "S",
+     "L",
+     "O"
+    ],
+    "slots": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "slot_accuracy": 1.0,
+    "exact": true,
+    "status": "visible"
+   },
+   "hold": {
+    "expected": "Z",
+    "predicted": "Z",
+    "status": "observed",
+    "exact": true
+   },
+   "active": {
+    "scored": true,
+    "expected": "J",
+    "predicted": null,
+    "identity": false,
+    "cells": false,
+    "exact": false,
+    "expected_cells": [
+     [
+      3,
+      21
+     ],
+     [
+      4,
+      21
+     ],
+     [
+      5,
+      20
+     ],
+     [
+      5,
+      21
+     ]
+    ],
+    "predicted_cells": []
+   },
+   "ghost": {
+    "scored": true,
+    "expected": "J",
+    "predicted": "J",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      3
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      3
+     ]
+    ]
+   },
+   "failures": [
+    "active_identity",
+    "active_cells",
+    "frame_inexact"
+   ],
+   "exact": false
+  },
+  {
+   "sample_id": "hold_jpeg25_232614",
+   "client_family": "yellow-goal",
+   "confidence": {
+    "model": "clean-confidence-r1",
+    "threshold": 0.21,
+    "in_envelope": false,
+    "calibrated": true,
+    "verdict": "uncertain",
+    "failure_probability": 0.603687,
+    "confidence": 0.396313,
+    "reasons": [
+     "failure-probability-at-or-above-threshold"
+    ],
+    "features": {
+     "pitch_px": 58.249464,
+     "rotation_abs_deg": 0.0,
+     "rotation_clamped": 0.0,
+     "lattice_confidence": 0.992241,
+     "grid_support": 0.370689,
+     "frame_support_min": 0.981197,
+     "blockiness": 1.499125,
+     "board_sharpness": 4.728756,
+     "mean_cell_margin": 0.038851,
+     "ghost_center_spread": 0.0,
+     "crop_margin_cells": 0.08547,
+     "right_room_cells": 14.327586,
+     "queue_len": 6.0,
+     "hold_present": 0.0,
+     "board_only": 0.0,
+     "active_present": 1.0,
+     "ghost_present": 1.0,
+     "ghost_without_active": 0.0,
+     "queue_missing": 0.0,
+     "partial_fraction": 0.0,
+     "offgrid_edge_fraction": 0.004733
+    }
+   },
+   "frame_error_cells": 0.0890013714882998,
+   "board": {
+    "tp": 26,
+    "fp": 0,
+    "fn": 0,
+    "tn": 174,
+    "refused_cells": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "exact": true,
+    "visible_cells": 200,
+    "visible_correct": 200,
+    "visible_accuracy": 1.0,
+    "visible_exact": true,
+    "false_positive_cells": [],
+    "false_negative_cells": [],
+    "refused_cells_list": [],
+    "occluded_cells": [],
+    "occluded_errors": [],
+    "predicted_rows_bottom_first": [
+     "#######.##",
+     "#####...##",
+     "#####...##",
+     "........##",
+     ".........#",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     ".........."
+    ]
+   },
+   "queue": {
+    "expected": [
+     "S",
+     "Z",
+     "T",
+     "J",
+     "O",
+     "T"
+    ],
+    "predicted": [
+     "S",
+     "Z",
+     "T",
+     "J",
+     "O",
+     "T"
+    ],
+    "slots": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "slot_accuracy": 1.0,
+    "exact": true,
+    "status": "visible"
+   },
+   "hold": {
+    "expected": "empty",
+    "predicted": null,
+    "status": "empty",
+    "exact": true
+   },
+   "active": {
+    "scored": true,
+    "expected": "L",
+    "predicted": "L",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      4,
+      17
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      17
+     ]
+    ],
+    "predicted_cells": [
+     [
+      4,
+      17
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      17
+     ]
+    ]
+   },
+   "ghost": {
+    "scored": true,
+    "expected": "L",
+    "predicted": "L",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      5,
+      3
+     ]
+    ],
+    "predicted_cells": [
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      5,
+      3
+     ]
+    ]
+   },
+   "failures": [],
+   "exact": true
+  },
+  {
+   "sample_id": "hold_jpeg18_202229",
+   "client_family": "tetrio-beveled-dark",
+   "confidence": {
+    "model": "clean-confidence-r1",
+    "threshold": 0.21,
+    "in_envelope": true,
+    "calibrated": true,
+    "verdict": "in_envelope",
+    "failure_probability": 0.014626,
+    "confidence": 0.985374,
+    "reasons": [],
+    "features": {
+     "pitch_px": 50.249378,
+     "rotation_abs_deg": 0.0,
+     "rotation_clamped": 0.0,
+     "lattice_confidence": 1.0,
+     "grid_support": 0.811339,
+     "frame_support_min": 0.992079,
+     "blockiness": 1.357385,
+     "board_sharpness": 5.710841,
+     "mean_cell_margin": 0.056274,
+     "ghost_center_spread": 1.62524,
+     "crop_margin_cells": 0.673267,
+     "right_room_cells": 5.6,
+     "queue_len": 5.0,
+     "hold_present": 1.0,
+     "board_only": 0.0,
+     "active_present": 1.0,
+     "ghost_present": 1.0,
+     "ghost_without_active": 0.0,
+     "queue_missing": 0.0,
+     "partial_fraction": 0.0,
+     "offgrid_edge_fraction": 0.043566
+    }
+   },
+   "frame_error_cells": 0.06028127536286026,
+   "board": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "tn": 196,
+    "refused_cells": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "exact": true,
+    "visible_cells": 200,
+    "visible_correct": 200,
+    "visible_accuracy": 1.0,
+    "visible_exact": true,
+    "false_positive_cells": [],
+    "false_negative_cells": [],
+    "refused_cells_list": [],
+    "occluded_cells": [],
+    "occluded_errors": [],
+    "predicted_rows_bottom_first": [
+     "#....##...",
+     ".....#....",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     ".........."
+    ]
+   },
+   "queue": {
+    "expected": [
+     "T",
+     "L",
+     "Z",
+     "O",
+     "S"
+    ],
+    "predicted": [
+     "T",
+     "L",
+     "Z",
+     "O",
+     "S"
+    ],
+    "slots": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "slot_accuracy": 1.0,
+    "exact": true,
+    "status": "visible"
+   },
+   "hold": {
+    "expected": "O",
+    "predicted": "O",
+    "status": "observed",
+    "exact": true
+   },
+   "active": {
+    "scored": true,
+    "expected": "J",
+    "predicted": "J",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      11
+     ],
+     [
+      4,
+      11
+     ],
+     [
+      5,
+      10
+     ],
+     [
+      5,
+      11
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      11
+     ],
+     [
+      4,
+      11
+     ],
+     [
+      5,
+      10
+     ],
+     [
+      5,
+      11
+     ]
+    ]
+   },
+   "ghost": {
+    "scored": true,
+    "expected": "J",
+    "predicted": "J",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      3
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      3
+     ]
+    ]
+   },
+   "failures": [],
+   "exact": true
+  },
+  {
+   "sample_id": "hold_blur16_172011",
+   "client_family": "yellow-goal-board-only",
+   "confidence": {
+    "model": "clean-confidence-r1",
+    "threshold": 0.21,
+    "in_envelope": true,
+    "calibrated": true,
+    "verdict": "in_envelope",
+    "failure_probability": 0.09415,
+    "confidence": 0.90585,
+    "reasons": [],
+    "features": {
+     "pitch_px": 58.074952,
+     "rotation_abs_deg": 0.0,
+     "rotation_clamped": 0.0,
+     "lattice_confidence": 0.978161,
+     "grid_support": 0.178798,
+     "frame_support_min": 0.939655,
+     "blockiness": 1.004282,
+     "board_sharpness": 2.053094,
+     "mean_cell_margin": 0.039086,
+     "ghost_center_spread": 1.5e-05,
+     "crop_margin_cells": 0.034394,
+     "right_room_cells": 1.017241,
+     "queue_len": 0.0,
+     "hold_present": 0.0,
+     "board_only": 1.0,
+     "active_present": 1.0,
+     "ghost_present": 1.0,
+     "ghost_without_active": 0.0,
+     "queue_missing": 0.0,
+     "partial_fraction": 0.0,
+     "offgrid_edge_fraction": 0.000419
+    }
+   },
+   "frame_error_cells": 0.08562605394411216,
+   "board": {
+    "tp": 25,
+    "fp": 0,
+    "fn": 0,
+    "tn": 175,
+    "refused_cells": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "exact": true,
+    "visible_cells": 200,
+    "visible_correct": 200,
+    "visible_accuracy": 1.0,
+    "visible_exact": true,
+    "false_positive_cells": [],
+    "false_negative_cells": [],
+    "refused_cells_list": [],
+    "occluded_cells": [],
+    "occluded_errors": [],
+    "predicted_rows_bottom_first": [
+     "##.######.",
+     "#..######.",
+     "#..#####..",
+     "....####..",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     ".........."
+    ]
+   },
+   "queue": {
+    "expected": [],
+    "predicted": [],
+    "slots": [],
+    "slot_accuracy": 0.0,
+    "exact": true,
+    "status": "absent"
+   },
+   "hold": {
+    "expected": "empty",
+    "predicted": null,
+    "status": "empty",
+    "exact": true
+   },
+   "active": {
+    "scored": true,
+    "expected": "T",
+    "predicted": "T",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      18
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      18
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      18
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      18
+     ]
+    ]
+   },
+   "ghost": {
+    "scored": true,
+    "expected": "T",
+    "predicted": "T",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      5,
+      4
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      5,
+      4
+     ]
+    ]
+   },
+   "failures": [],
+   "exact": true
+  },
+  {
+   "sample_id": "hold_blur22_203547",
+   "client_family": "tetrio-beveled-dark",
+   "confidence": {
+    "model": "clean-confidence-r1",
+    "threshold": 0.21,
+    "in_envelope": true,
+    "calibrated": true,
+    "verdict": "in_envelope",
+    "failure_probability": 0.161658,
+    "confidence": 0.838342,
+    "reasons": [],
+    "features": {
+     "pitch_px": 49.949975,
+     "rotation_abs_deg": 0.0,
+     "rotation_clamped": 0.0,
+     "lattice_confidence": 0.999667,
+     "grid_support": 0.042343,
+     "frame_support_min": 0.998998,
+     "blockiness": 0.977618,
+     "board_sharpness": 2.006469,
+     "mean_cell_margin": 0.044083,
+     "ghost_center_spread": 5.220548,
+     "crop_margin_cells": 2.084168,
+     "right_room_cells": 8.26,
+     "queue_len": 5.0,
+     "hold_present": 1.0,
+     "board_only": 0.0,
+     "active_present": 1.0,
+     "ghost_present": 1.0,
+     "ghost_without_active": 0.0,
+     "queue_missing": 0.0,
+     "partial_fraction": 0.0,
+     "offgrid_edge_fraction": 0.000141
+    }
+   },
+   "frame_error_cells": 0.0856892937073784,
+   "board": {
+    "tp": 8,
+    "fp": 0,
+    "fn": 0,
+    "tn": 192,
+    "refused_cells": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "exact": true,
+    "visible_cells": 200,
+    "visible_correct": 200,
+    "visible_accuracy": 1.0,
+    "visible_exact": true,
+    "false_positive_cells": [],
+    "false_negative_cells": [],
+    "refused_cells_list": [],
+    "occluded_cells": [],
+    "occluded_errors": [],
+    "predicted_rows_bottom_first": [
+     "####.##..#",
+     "..#.......",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     ".........."
+    ]
+   },
+   "queue": {
+    "expected": [
+     "L",
+     "O",
+     "Z",
+     "J",
+     "T"
+    ],
+    "predicted": [
+     "L",
+     "O",
+     "Z",
+     "J",
+     "T"
+    ],
+    "slots": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "slot_accuracy": 1.0,
+    "exact": true,
+    "status": "visible"
+   },
+   "hold": {
+    "expected": "S",
+    "predicted": "S",
+    "status": "observed",
+    "exact": true
+   },
+   "active": {
+    "scored": true,
+    "expected": "I",
+    "predicted": "I",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      20
+     ],
+     [
+      4,
+      20
+     ],
+     [
+      5,
+      20
+     ],
+     [
+      6,
+      20
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      20
+     ],
+     [
+      4,
+      20
+     ],
+     [
+      5,
+      20
+     ],
+     [
+      6,
+      20
+     ]
+    ]
+   },
+   "ghost": {
+    "scored": true,
+    "expected": "I",
+    "predicted": "I",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      6,
+      1
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      6,
+      1
+     ]
+    ]
+   },
+   "failures": [],
+   "exact": true
+  },
+  {
+   "sample_id": "hold_blur30_202229",
+   "client_family": "tetrio-beveled-dark",
+   "confidence": {
+    "model": "clean-confidence-r1",
+    "threshold": 0.21,
+    "in_envelope": true,
+    "calibrated": true,
+    "verdict": "in_envelope",
+    "failure_probability": 0.064789,
+    "confidence": 0.935211,
+    "reasons": [],
+    "features": {
+     "pitch_px": 49.949975,
+     "rotation_abs_deg": 0.0,
+     "rotation_clamped": 0.0,
+     "lattice_confidence": 0.999667,
+     "grid_support": 0.057494,
+     "frame_support_min": 0.997996,
+     "blockiness": 0.979681,
+     "board_sharpness": 1.853858,
+     "mean_cell_margin": 0.048652,
+     "ghost_center_spread": 6.306217,
+     "crop_margin_cells": 0.701403,
+     "right_room_cells": 5.7,
+     "queue_len": 5.0,
+     "hold_present": 1.0,
+     "board_only": 0.0,
+     "active_present": 1.0,
+     "ghost_present": 1.0,
+     "ghost_without_active": 0.0,
+     "queue_missing": 0.0,
+     "partial_fraction": 0.0,
+     "offgrid_edge_fraction": 0.000481
+    }
+   },
+   "frame_error_cells": 0.13346312156873202,
+   "board": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "tn": 196,
+    "refused_cells": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "exact": true,
+    "visible_cells": 200,
+    "visible_correct": 200,
+    "visible_accuracy": 1.0,
+    "visible_exact": true,
+    "false_positive_cells": [],
+    "false_negative_cells": [],
+    "refused_cells_list": [],
+    "occluded_cells": [],
+    "occluded_errors": [],
+    "predicted_rows_bottom_first": [
+     "#....##...",
+     ".....#....",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     ".........."
+    ]
+   },
+   "queue": {
+    "expected": [
+     "T",
+     "L",
+     "Z",
+     "O",
+     "S"
+    ],
+    "predicted": [
+     "T",
+     "L",
+     "Z",
+     "O",
+     "S"
+    ],
+    "slots": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "slot_accuracy": 1.0,
+    "exact": true,
+    "status": "visible"
+   },
+   "hold": {
+    "expected": "O",
+    "predicted": "O",
+    "status": "observed",
+    "exact": true
+   },
+   "active": {
+    "scored": true,
+    "expected": "J",
+    "predicted": "J",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      11
+     ],
+     [
+      4,
+      11
+     ],
+     [
+      5,
+      10
+     ],
+     [
+      5,
+      11
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      11
+     ],
+     [
+      4,
+      11
+     ],
+     [
+      5,
+      10
+     ],
+     [
+      5,
+      11
+     ]
+    ]
+   },
+   "ghost": {
+    "scored": true,
+    "expected": "J",
+    "predicted": "J",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      3
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      3
+     ]
+    ]
+   },
+   "failures": [],
+   "exact": true
+  },
+  {
+   "sample_id": "hold_blur40_050612",
+   "client_family": "replay-rock",
+   "confidence": {
+    "model": "clean-confidence-r1",
+    "threshold": 0.21,
+    "in_envelope": false,
+    "calibrated": false,
+    "verdict": "refused",
+    "confidence": 0.0,
+    "failure_probability": 1.0,
+    "reasons": [
+     "no-clean-lattice"
+    ]
+   },
+   "frame_error_cells": 4.252533387165038,
+   "board": {
+    "tp": 44,
+    "fp": 9,
+    "fn": 54,
+    "tn": 93,
+    "refused_cells": 0,
+    "precision": 0.8301886792452831,
+    "recall": 0.4489795918367347,
+    "f1": 0.5827814569536424,
+    "accuracy": 0.685,
+    "exact": false,
+    "visible_cells": 200,
+    "visible_correct": 137,
+    "visible_accuracy": 0.685,
+    "visible_exact": false,
+    "false_positive_cells": [
+     [
+      6,
+      5
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      6,
+      6
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      3,
+      7
+     ],
+     [
+      6,
+      7
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      2,
+      8
+     ],
+     [
+      6,
+      8
+     ]
+    ],
+    "false_negative_cells": [
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      6,
+      0
+     ],
+     [
+      7,
+      0
+     ],
+     [
+      8,
+      0
+     ],
+     [
+      9,
+      0
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      6,
+      1
+     ],
+     [
+      7,
+      1
+     ],
+     [
+      8,
+      1
+     ],
+     [
+      9,
+      1
+     ],
+     [
+      7,
+      2
+     ],
+     [
+      9,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      6,
+      3
+     ],
+     [
+      7,
+      3
+     ],
+     [
+      8,
+      3
+     ],
+     [
+      9,
+      3
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      6,
+      4
+     ],
+     [
+      7,
+      4
+     ],
+     [
+      8,
+      4
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      3,
+      6
+     ],
+     [
+      0,
+      9
+     ],
+     [
+      1,
+      9
+     ],
+     [
+      3,
+      9
+     ],
+     [
+      4,
+      9
+     ],
+     [
+      7,
+      9
+     ],
+     [
+      8,
+      9
+     ],
+     [
+      9,
+      9
+     ],
+     [
+      0,
+      10
+     ],
+     [
+      1,
+      10
+     ],
+     [
+      4,
+      10
+     ],
+     [
+      5,
+      10
+     ],
+     [
+      7,
+      10
+     ],
+     [
+      8,
+      10
+     ],
+     [
+      9,
+      10
+     ],
+     [
+      0,
+      11
+     ],
+     [
+      1,
+      11
+     ],
+     [
+      7,
+      11
+     ],
+     [
+      8,
+      11
+     ],
+     [
+      9,
+      11
+     ],
+     [
+      0,
+      12
+     ],
+     [
+      6,
+      12
+     ],
+     [
+      7,
+      12
+     ],
+     [
+      0,
+      13
+     ]
+    ],
+    "refused_cells_list": [],
+    "occluded_cells": [],
+    "occluded_errors": [],
+    "predicted_rows_bottom_first": [
+     "#.........",
+     "#.#.#.....",
+     "#####.#.#.",
+     "#.........",
+     "##..#....#",
+     "##.#######",
+     "##..######",
+     "##########",
+     "##########",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     ".........."
+    ]
+   },
+   "queue": {
+    "expected": [
+     "O",
+     "T",
+     "Z",
+     "I",
+     "Z"
+    ],
+    "predicted": [
+     null,
+     "O",
+     "O"
+    ],
+    "slots": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "slot_accuracy": 0.0,
+    "exact": false,
+    "status": "visible"
+   },
+   "hold": {
+    "expected": "J",
+    "predicted": "O",
+    "status": "observed",
+    "exact": false
+   },
+   "active": {
+    "scored": true,
+    "expected": "L",
+    "predicted": "I",
+    "identity": false,
+    "cells": false,
+    "exact": false,
+    "expected_cells": [
+     [
+      3,
+      16
+     ],
+     [
+      4,
+      16
+     ],
+     [
+      5,
+      16
+     ],
+     [
+      5,
+      17
+     ]
+    ],
+    "predicted_cells": [
+     [
+      9,
+      14
+     ],
+     [
+      9,
+      15
+     ],
+     [
+      9,
+      16
+     ],
+     [
+      9,
+      17
+     ]
+    ]
+   },
+   "ghost": {
+    "scored": true,
+    "expected": "L",
+    "predicted": "I",
+    "identity": false,
+    "cells": false,
+    "exact": false,
+    "expected_cells": [
+     [
+      3,
+      11
+     ],
+     [
+      4,
+      11
+     ],
+     [
+      5,
+      11
+     ],
+     [
+      5,
+      12
+     ]
+    ],
+    "predicted_cells": [
+     [
+      9,
+      14
+     ],
+     [
+      9,
+      15
+     ],
+     [
+      9,
+      16
+     ],
+     [
+      9,
+      17
+     ]
+    ]
+   },
+   "failures": [
+    "board_false_positive",
+    "board_false_negative",
+    "queue_length",
+    "queue_piece",
+    "hold_piece",
+    "active_identity",
+    "active_cells",
+    "ghost_identity",
+    "ghost_cells",
+    "frame_inexact"
+   ],
+   "exact": false
+  },
+  {
+   "sample_id": "hold_occ_a_165427",
+   "client_family": "yellow-goal",
+   "confidence": {
+    "model": "clean-confidence-r1",
+    "threshold": 0.21,
+    "in_envelope": false,
+    "calibrated": true,
+    "verdict": "uncertain",
+    "failure_probability": 0.374741,
+    "confidence": 0.625259,
+    "reasons": [
+     "failure-probability-at-or-above-threshold"
+    ],
+    "features": {
+     "pitch_px": 34.224772,
+     "rotation_abs_deg": 0.0,
+     "rotation_clamped": 0.0,
+     "lattice_confidence": 0.973118,
+     "grid_support": 0.575411,
+     "frame_support_min": 0.938416,
+     "blockiness": 0.631476,
+     "board_sharpness": 4.291318,
+     "mean_cell_margin": 0.038418,
+     "ghost_center_spread": 3.1e-05,
+     "crop_margin_cells": 0.611354,
+     "right_room_cells": 22.404692,
+     "queue_len": 2.0,
+     "hold_present": 0.0,
+     "board_only": 0.0,
+     "active_present": 1.0,
+     "ghost_present": 1.0,
+     "ghost_without_active": 0.0,
+     "queue_missing": 0.0,
+     "partial_fraction": 0.0,
+     "offgrid_edge_fraction": 0.01499
+    }
+   },
+   "frame_error_cells": 0.16274375774932667,
+   "board": {
+    "tp": 13,
+    "fp": 35,
+    "fn": 0,
+    "tn": 152,
+    "refused_cells": 0,
+    "precision": 0.2708333333333333,
+    "recall": 1.0,
+    "f1": 0.4262295081967213,
+    "accuracy": 0.825,
+    "exact": false,
+    "visible_cells": 165,
+    "visible_correct": 165,
+    "visible_accuracy": 1.0,
+    "visible_exact": true,
+    "false_positive_cells": [
+     [
+      0,
+      4
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      0,
+      6
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      2,
+      6
+     ],
+     [
+      3,
+      6
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      0,
+      7
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      3,
+      7
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      0,
+      8
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      2,
+      8
+     ],
+     [
+      3,
+      8
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      0,
+      9
+     ],
+     [
+      1,
+      9
+     ],
+     [
+      2,
+      9
+     ],
+     [
+      3,
+      9
+     ],
+     [
+      4,
+      9
+     ],
+     [
+      0,
+      10
+     ],
+     [
+      1,
+      10
+     ],
+     [
+      2,
+      10
+     ],
+     [
+      3,
+      10
+     ],
+     [
+      4,
+      10
+     ]
+    ],
+    "false_negative_cells": [],
+    "refused_cells_list": [],
+    "occluded_cells": [
+     [
+      0,
+      4
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      0,
+      6
+     ],
+     [
+      0,
+      7
+     ],
+     [
+      0,
+      8
+     ],
+     [
+      0,
+      9
+     ],
+     [
+      0,
+      10
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      1,
+      9
+     ],
+     [
+      1,
+      10
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      2,
+      6
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      2,
+      8
+     ],
+     [
+      2,
+      9
+     ],
+     [
+      2,
+      10
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      3,
+      6
+     ],
+     [
+      3,
+      7
+     ],
+     [
+      3,
+      8
+     ],
+     [
+      3,
+      9
+     ],
+     [
+      3,
+      10
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      4,
+      9
+     ],
+     [
+      4,
+      10
+     ]
+    ],
+    "occluded_errors": [
+     [
+      0,
+      4
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      0,
+      6
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      2,
+      6
+     ],
+     [
+      3,
+      6
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      0,
+      7
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      3,
+      7
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      0,
+      8
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      2,
+      8
+     ],
+     [
+      3,
+      8
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      0,
+      9
+     ],
+     [
+      1,
+      9
+     ],
+     [
+      2,
+      9
+     ],
+     [
+      3,
+      9
+     ],
+     [
+      4,
+      9
+     ],
+     [
+      0,
+      10
+     ],
+     [
+      1,
+      10
+     ],
+     [
+      2,
+      10
+     ],
+     [
+      3,
+      10
+     ],
+     [
+      4,
+      10
+     ]
+    ],
+    "predicted_rows_bottom_first": [
+     "#####.#...",
+     "####......",
+     "##........",
+     "#.........",
+     "#####.....",
+     "#####.....",
+     "#####.....",
+     "#####.....",
+     "#####.....",
+     "#####.....",
+     "#####.....",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     ".........."
+    ]
+   },
+   "queue": {
+    "expected": [
+     "Z",
+     "T"
+    ],
+    "predicted": [
+     "Z",
+     "T"
+    ],
+    "slots": [
+     true,
+     true
+    ],
+    "slot_accuracy": 1.0,
+    "exact": true,
+    "status": "visible"
+   },
+   "hold": {
+    "expected": "empty",
+    "predicted": null,
+    "status": "empty",
+    "exact": true
+   },
+   "active": {
+    "scored": true,
+    "expected": "L",
+    "predicted": "L",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      18
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      5,
+      18
+     ],
+     [
+      5,
+      19
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      18
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      5,
+      18
+     ],
+     [
+      5,
+      19
+     ]
+    ]
+   },
+   "ghost": {
+    "scored": true,
+    "expected": "L",
+    "predicted": "L",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      3
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      3
+     ]
+    ]
+   },
+   "failures": [
+    "board_false_positive",
+    "board_occluded_cell_error",
+    "frame_inexact"
+   ],
+   "exact": false
+  },
+  {
+   "sample_id": "hold_occ_b_165540",
+   "client_family": "yellow-goal",
+   "confidence": {
+    "model": "clean-confidence-r1",
+    "threshold": 0.21,
+    "in_envelope": false,
+    "calibrated": true,
+    "verdict": "uncertain",
+    "failure_probability": 0.660913,
+    "confidence": 0.339087,
+    "reasons": [
+     "failure-probability-at-or-above-threshold"
+    ],
+    "features": {
+     "pitch_px": 58.074736,
+     "rotation_abs_deg": 0.0,
+     "rotation_clamped": 0.0,
+     "lattice_confidence": 0.976108,
+     "grid_support": 0.58336,
+     "frame_support_min": 0.949914,
+     "blockiness": 1.799709,
+     "board_sharpness": 2.208159,
+     "mean_cell_margin": 0.04,
+     "ghost_center_spread": 1.5e-05,
+     "crop_margin_cells": 0.188841,
+     "right_room_cells": 12.694301,
+     "queue_len": 2.0,
+     "hold_present": 0.0,
+     "board_only": 0.0,
+     "active_present": 1.0,
+     "ghost_present": 1.0,
+     "ghost_without_active": 0.0,
+     "queue_missing": 0.0,
+     "partial_fraction": 0.0,
+     "offgrid_edge_fraction": 0.001521
+    }
+   },
+   "frame_error_cells": 0.038778024423578646,
+   "board": {
+    "tp": 15,
+    "fp": 28,
+    "fn": 0,
+    "tn": 157,
+    "refused_cells": 0,
+    "precision": 0.3488372093023256,
+    "recall": 1.0,
+    "f1": 0.5172413793103449,
+    "accuracy": 0.86,
+    "exact": false,
+    "visible_cells": 160,
+    "visible_correct": 160,
+    "visible_accuracy": 1.0,
+    "visible_exact": true,
+    "false_positive_cells": [
+     [
+      5,
+      11
+     ],
+     [
+      6,
+      11
+     ],
+     [
+      7,
+      11
+     ],
+     [
+      8,
+      11
+     ],
+     [
+      5,
+      12
+     ],
+     [
+      6,
+      12
+     ],
+     [
+      7,
+      12
+     ],
+     [
+      8,
+      12
+     ],
+     [
+      5,
+      13
+     ],
+     [
+      6,
+      13
+     ],
+     [
+      7,
+      13
+     ],
+     [
+      8,
+      13
+     ],
+     [
+      5,
+      14
+     ],
+     [
+      6,
+      14
+     ],
+     [
+      7,
+      14
+     ],
+     [
+      8,
+      14
+     ],
+     [
+      5,
+      15
+     ],
+     [
+      6,
+      15
+     ],
+     [
+      7,
+      15
+     ],
+     [
+      8,
+      15
+     ],
+     [
+      5,
+      16
+     ],
+     [
+      6,
+      16
+     ],
+     [
+      7,
+      16
+     ],
+     [
+      8,
+      16
+     ],
+     [
+      5,
+      17
+     ],
+     [
+      6,
+      17
+     ],
+     [
+      7,
+      17
+     ],
+     [
+      8,
+      17
+     ]
+    ],
+    "false_negative_cells": [],
+    "refused_cells_list": [],
+    "occluded_cells": [
+     [
+      5,
+      10
+     ],
+     [
+      5,
+      11
+     ],
+     [
+      5,
+      12
+     ],
+     [
+      5,
+      13
+     ],
+     [
+      5,
+      14
+     ],
+     [
+      5,
+      15
+     ],
+     [
+      5,
+      16
+     ],
+     [
+      5,
+      17
+     ],
+     [
+      6,
+      10
+     ],
+     [
+      6,
+      11
+     ],
+     [
+      6,
+      12
+     ],
+     [
+      6,
+      13
+     ],
+     [
+      6,
+      14
+     ],
+     [
+      6,
+      15
+     ],
+     [
+      6,
+      16
+     ],
+     [
+      6,
+      17
+     ],
+     [
+      7,
+      10
+     ],
+     [
+      7,
+      11
+     ],
+     [
+      7,
+      12
+     ],
+     [
+      7,
+      13
+     ],
+     [
+      7,
+      14
+     ],
+     [
+      7,
+      15
+     ],
+     [
+      7,
+      16
+     ],
+     [
+      7,
+      17
+     ],
+     [
+      8,
+      10
+     ],
+     [
+      8,
+      11
+     ],
+     [
+      8,
+      12
+     ],
+     [
+      8,
+      13
+     ],
+     [
+      8,
+      14
+     ],
+     [
+      8,
+      15
+     ],
+     [
+      8,
+      16
+     ],
+     [
+      8,
+      17
+     ],
+     [
+      9,
+      10
+     ],
+     [
+      9,
+      11
+     ],
+     [
+      9,
+      12
+     ],
+     [
+      9,
+      13
+     ],
+     [
+      9,
+      14
+     ],
+     [
+      9,
+      15
+     ],
+     [
+      9,
+      16
+     ],
+     [
+      9,
+      17
+     ]
+    ],
+    "occluded_errors": [
+     [
+      5,
+      11
+     ],
+     [
+      6,
+      11
+     ],
+     [
+      7,
+      11
+     ],
+     [
+      8,
+      11
+     ],
+     [
+      5,
+      12
+     ],
+     [
+      6,
+      12
+     ],
+     [
+      7,
+      12
+     ],
+     [
+      8,
+      12
+     ],
+     [
+      5,
+      13
+     ],
+     [
+      6,
+      13
+     ],
+     [
+      7,
+      13
+     ],
+     [
+      8,
+      13
+     ],
+     [
+      5,
+      14
+     ],
+     [
+      6,
+      14
+     ],
+     [
+      7,
+      14
+     ],
+     [
+      8,
+      14
+     ],
+     [
+      5,
+      15
+     ],
+     [
+      6,
+      15
+     ],
+     [
+      7,
+      15
+     ],
+     [
+      8,
+      15
+     ],
+     [
+      5,
+      16
+     ],
+     [
+      6,
+      16
+     ],
+     [
+      7,
+      16
+     ],
+     [
+      8,
+      16
+     ],
+     [
+      5,
+      17
+     ],
+     [
+      6,
+      17
+     ],
+     [
+      7,
+      17
+     ],
+     [
+      8,
+      17
+     ]
+    ],
+    "predicted_rows_bottom_first": [
+     "####...###",
+     "###.....##",
+     "##.......#",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     ".....####.",
+     ".....####.",
+     ".....####.",
+     ".....####.",
+     ".....####.",
+     ".....####.",
+     ".....####.",
+     "..........",
+     ".........."
+    ]
+   },
+   "queue": {
+    "expected": [
+     "Z",
+     "T"
+    ],
+    "predicted": [
+     "Z",
+     "T"
+    ],
+    "slots": [
+     true,
+     true
+    ],
+    "slot_accuracy": 1.0,
+    "exact": true,
+    "status": "visible"
+   },
+   "hold": {
+    "expected": "empty",
+    "predicted": null,
+    "status": "empty",
+    "exact": true
+   },
+   "active": {
+    "scored": true,
+    "expected": "S",
+    "predicted": "S",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      18
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      19
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      18
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      19
+     ]
+    ]
+   },
+   "ghost": {
+    "scored": true,
+    "expected": "S",
+    "predicted": "S",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      5,
+      2
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      5,
+      2
+     ]
+    ]
+   },
+   "failures": [
+    "board_false_positive",
+    "board_occluded_cell_error",
+    "frame_inexact"
+   ],
+   "exact": false
+  },
+  {
+   "sample_id": "hold_occ_c_232802",
+   "client_family": "yellow-goal",
+   "confidence": {
+    "model": "clean-confidence-r1",
+    "threshold": 0.21,
+    "in_envelope": false,
+    "calibrated": true,
+    "verdict": "uncertain",
+    "failure_probability": 0.242594,
+    "confidence": 0.757406,
+    "reasons": [
+     "failure-probability-at-or-above-threshold"
+    ],
+    "features": {
+     "pitch_px": 58.099656,
+     "rotation_abs_deg": 0.0,
+     "rotation_clamped": 0.0,
+     "lattice_confidence": 0.975245,
+     "grid_support": 0.419799,
+     "frame_support_min": 0.932642,
+     "blockiness": 0.786145,
+     "board_sharpness": 2.259003,
+     "mean_cell_margin": 0.039044,
+     "ghost_center_spread": 1.5e-05,
+     "crop_margin_cells": 0.25729,
+     "right_room_cells": 12.366149,
+     "queue_len": 7.0,
+     "hold_present": 0.0,
+     "board_only": 0.0,
+     "active_present": 1.0,
+     "ghost_present": 1.0,
+     "ghost_without_active": 0.0,
+     "queue_missing": 0.0,
+     "partial_fraction": 0.0,
+     "offgrid_edge_fraction": 0.046944
+    }
+   },
+   "frame_error_cells": 0.06255809548509951,
+   "board": {
+    "tp": 9,
+    "fp": 38,
+    "fn": 0,
+    "tn": 153,
+    "refused_cells": 0,
+    "precision": 0.19148936170212766,
+    "recall": 1.0,
+    "f1": 0.32142857142857145,
+    "accuracy": 0.81,
+    "exact": false,
+    "visible_cells": 172,
+    "visible_correct": 162,
+    "visible_accuracy": 0.9418604651162791,
+    "visible_exact": false,
+    "false_positive_cells": [
+     [
+      2,
+      11
+     ],
+     [
+      3,
+      11
+     ],
+     [
+      4,
+      11
+     ],
+     [
+      5,
+      11
+     ],
+     [
+      6,
+      11
+     ],
+     [
+      7,
+      11
+     ],
+     [
+      1,
+      12
+     ],
+     [
+      2,
+      12
+     ],
+     [
+      3,
+      12
+     ],
+     [
+      4,
+      12
+     ],
+     [
+      5,
+      12
+     ],
+     [
+      6,
+      12
+     ],
+     [
+      7,
+      12
+     ],
+     [
+      8,
+      12
+     ],
+     [
+      1,
+      13
+     ],
+     [
+      2,
+      13
+     ],
+     [
+      3,
+      13
+     ],
+     [
+      4,
+      13
+     ],
+     [
+      5,
+      13
+     ],
+     [
+      6,
+      13
+     ],
+     [
+      7,
+      13
+     ],
+     [
+      8,
+      13
+     ],
+     [
+      1,
+      14
+     ],
+     [
+      2,
+      14
+     ],
+     [
+      3,
+      14
+     ],
+     [
+      4,
+      14
+     ],
+     [
+      5,
+      14
+     ],
+     [
+      6,
+      14
+     ],
+     [
+      7,
+      14
+     ],
+     [
+      8,
+      14
+     ],
+     [
+      1,
+      15
+     ],
+     [
+      2,
+      15
+     ],
+     [
+      3,
+      15
+     ],
+     [
+      4,
+      15
+     ],
+     [
+      5,
+      15
+     ],
+     [
+      6,
+      15
+     ],
+     [
+      7,
+      15
+     ],
+     [
+      8,
+      15
+     ]
+    ],
+    "false_negative_cells": [],
+    "refused_cells_list": [],
+    "occluded_cells": [
+     [
+      2,
+      12
+     ],
+     [
+      2,
+      13
+     ],
+     [
+      2,
+      14
+     ],
+     [
+      2,
+      15
+     ],
+     [
+      3,
+      12
+     ],
+     [
+      3,
+      13
+     ],
+     [
+      3,
+      14
+     ],
+     [
+      3,
+      15
+     ],
+     [
+      4,
+      12
+     ],
+     [
+      4,
+      13
+     ],
+     [
+      4,
+      14
+     ],
+     [
+      4,
+      15
+     ],
+     [
+      5,
+      12
+     ],
+     [
+      5,
+      13
+     ],
+     [
+      5,
+      14
+     ],
+     [
+      5,
+      15
+     ],
+     [
+      6,
+      12
+     ],
+     [
+      6,
+      13
+     ],
+     [
+      6,
+      14
+     ],
+     [
+      6,
+      15
+     ],
+     [
+      7,
+      12
+     ],
+     [
+      7,
+      13
+     ],
+     [
+      7,
+      14
+     ],
+     [
+      7,
+      15
+     ],
+     [
+      8,
+      12
+     ],
+     [
+      8,
+      13
+     ],
+     [
+      8,
+      14
+     ],
+     [
+      8,
+      15
+     ]
+    ],
+    "occluded_errors": [
+     [
+      2,
+      12
+     ],
+     [
+      3,
+      12
+     ],
+     [
+      4,
+      12
+     ],
+     [
+      5,
+      12
+     ],
+     [
+      6,
+      12
+     ],
+     [
+      7,
+      12
+     ],
+     [
+      8,
+      12
+     ],
+     [
+      2,
+      13
+     ],
+     [
+      3,
+      13
+     ],
+     [
+      4,
+      13
+     ],
+     [
+      5,
+      13
+     ],
+     [
+      6,
+      13
+     ],
+     [
+      7,
+      13
+     ],
+     [
+      8,
+      13
+     ],
+     [
+      2,
+      14
+     ],
+     [
+      3,
+      14
+     ],
+     [
+      4,
+      14
+     ],
+     [
+      5,
+      14
+     ],
+     [
+      6,
+      14
+     ],
+     [
+      7,
+      14
+     ],
+     [
+      8,
+      14
+     ],
+     [
+      2,
+      15
+     ],
+     [
+      3,
+      15
+     ],
+     [
+      4,
+      15
+     ],
+     [
+      5,
+      15
+     ],
+     [
+      6,
+      15
+     ],
+     [
+      7,
+      15
+     ],
+     [
+      8,
+      15
+     ]
+    ],
+    "predicted_rows_bottom_first": [
+     "########.#",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..######..",
+     ".########.",
+     ".########.",
+     ".########.",
+     ".########.",
+     "..........",
+     "..........",
+     "..........",
+     ".........."
+    ]
+   },
+   "queue": {
+    "expected": [
+     "S",
+     "S",
+     "Z",
+     "Z",
+     "Z",
+     "J",
+     "J"
+    ],
+    "predicted": [
+     "S",
+     "S",
+     "Z",
+     "Z",
+     "Z",
+     "J",
+     "J"
+    ],
+    "slots": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "slot_accuracy": 1.0,
+    "exact": true,
+    "status": "visible"
+   },
+   "hold": {
+    "expected": "empty",
+    "predicted": null,
+    "status": "empty",
+    "exact": true
+   },
+   "active": {
+    "scored": true,
+    "expected": "S",
+    "predicted": "S",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      18
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      19
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      18
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      19
+     ]
+    ]
+   },
+   "ghost": {
+    "scored": true,
+    "expected": "S",
+    "predicted": "S",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      5,
+      2
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      5,
+      2
+     ]
+    ]
+   },
+   "failures": [
+    "board_false_positive",
+    "board_occluded_cell_error",
+    "frame_inexact"
+   ],
+   "exact": false
+  },
+  {
+   "sample_id": "hold_occ_d_201529",
+   "client_family": "tetrio-beveled-dark",
+   "confidence": {
+    "model": "clean-confidence-r1",
+    "threshold": 0.21,
+    "in_envelope": true,
+    "calibrated": true,
+    "verdict": "in_envelope",
+    "failure_probability": 0.042514,
+    "confidence": 0.957486,
+    "reasons": [],
+    "features": {
+     "pitch_px": 49.9999,
+     "rotation_abs_deg": 0.0,
+     "rotation_clamped": 0.0,
+     "lattice_confidence": 1.0,
+     "grid_support": 0.817738,
+     "frame_support_min": 0.997006,
+     "blockiness": 1.115492,
+     "board_sharpness": 4.577635,
+     "mean_cell_margin": 0.04655,
+     "ghost_center_spread": 0.0,
+     "crop_margin_cells": 1.157685,
+     "right_room_cells": 6.192385,
+     "queue_len": 5.0,
+     "hold_present": 0.0,
+     "board_only": 0.0,
+     "active_present": 1.0,
+     "ghost_present": 1.0,
+     "ghost_without_active": 0.0,
+     "queue_missing": 0.0,
+     "partial_fraction": 0.0,
+     "offgrid_edge_fraction": 0.081384
+    }
+   },
+   "frame_error_cells": 0.031598314284720694,
+   "board": {
+    "tp": 0,
+    "fp": 22,
+    "fn": 0,
+    "tn": 178,
+    "refused_cells": 0,
+    "precision": 0.0,
+    "recall": 1.0,
+    "f1": 0.0,
+    "accuracy": 0.89,
+    "exact": false,
+    "visible_cells": 170,
+    "visible_correct": 170,
+    "visible_accuracy": 1.0,
+    "visible_exact": true,
+    "false_positive_cells": [
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      6,
+      3
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      5,
+      4
+     ],
+     [
+      6,
+      4
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      5,
+      5
+     ],
+     [
+      6,
+      5
+     ],
+     [
+      3,
+      6
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      6,
+      6
+     ],
+     [
+      3,
+      7
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      5,
+      7
+     ],
+     [
+      6,
+      7
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      5,
+      8
+     ]
+    ],
+    "false_negative_cells": [],
+    "refused_cells_list": [],
+    "occluded_cells": [
+     [
+      2,
+      4
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      2,
+      6
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      3,
+      6
+     ],
+     [
+      3,
+      7
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      5,
+      4
+     ],
+     [
+      5,
+      5
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      5,
+      7
+     ],
+     [
+      5,
+      8
+     ],
+     [
+      6,
+      3
+     ],
+     [
+      6,
+      4
+     ],
+     [
+      6,
+      5
+     ],
+     [
+      6,
+      6
+     ],
+     [
+      6,
+      7
+     ],
+     [
+      7,
+      4
+     ],
+     [
+      7,
+      5
+     ],
+     [
+      7,
+      6
+     ]
+    ],
+    "occluded_errors": [
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      6,
+      3
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      5,
+      4
+     ],
+     [
+      6,
+      4
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      5,
+      5
+     ],
+     [
+      6,
+      5
+     ],
+     [
+      3,
+      6
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      6,
+      6
+     ],
+     [
+      3,
+      7
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      5,
+      7
+     ],
+     [
+      6,
+      7
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      5,
+      8
+     ]
+    ],
+    "predicted_rows_bottom_first": [
+     "..........",
+     "..........",
+     "..........",
+     "...####...",
+     "...####...",
+     "...####...",
+     "...####...",
+     "...####...",
+     "....##....",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     ".........."
+    ]
+   },
+   "queue": {
+    "expected": [
+     "T",
+     "L",
+     "I",
+     "Z",
+     "S"
+    ],
+    "predicted": [
+     "T",
+     "L",
+     "I",
+     "Z",
+     "S"
+    ],
+    "slots": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "slot_accuracy": 1.0,
+    "exact": true,
+    "status": "visible"
+   },
+   "hold": {
+    "expected": "empty",
+    "predicted": null,
+    "status": "empty",
+    "exact": true
+   },
+   "active": {
+    "scored": true,
+    "expected": "J",
+    "predicted": "J",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      8,
+      13
+     ],
+     [
+      8,
+      14
+     ],
+     [
+      8,
+      15
+     ],
+     [
+      9,
+      15
+     ]
+    ],
+    "predicted_cells": [
+     [
+      8,
+      13
+     ],
+     [
+      8,
+      14
+     ],
+     [
+      8,
+      15
+     ],
+     [
+      9,
+      15
+     ]
+    ]
+   },
+   "ghost": {
+    "scored": true,
+    "expected": "J",
+    "predicted": "J",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      8,
+      0
+     ],
+     [
+      8,
+      1
+     ],
+     [
+      8,
+      2
+     ],
+     [
+      9,
+      2
+     ]
+    ],
+    "predicted_cells": [
+     [
+      8,
+      0
+     ],
+     [
+      8,
+      1
+     ],
+     [
+      8,
+      2
+     ],
+     [
+      9,
+      2
+     ]
+    ]
+   },
+   "failures": [
+    "board_false_positive",
+    "board_occluded_cell_error",
+    "frame_inexact"
+   ],
+   "exact": false
+  },
+  {
+   "sample_id": "hold_occ_e_203721",
+   "client_family": "tetrio-beveled-dark",
+   "confidence": {
+    "model": "clean-confidence-r1",
+    "threshold": 0.21,
+    "in_envelope": false,
+    "calibrated": true,
+    "verdict": "uncertain",
+    "failure_probability": 0.856417,
+    "confidence": 0.143583,
+    "reasons": [
+     "failure-probability-at-or-above-threshold"
+    ],
+    "features": {
+     "pitch_px": 49.949775,
+     "rotation_abs_deg": 0.0,
+     "rotation_clamped": 0.0,
+     "lattice_confidence": 0.999665,
+     "grid_support": 0.559132,
+     "frame_support_min": 0.978044,
+     "blockiness": 1.026374,
+     "board_sharpness": 3.831518,
+     "mean_cell_margin": 0.051915,
+     "ghost_center_spread": 0.0,
+     "crop_margin_cells": 3.333333,
+     "right_room_cells": 9.096386,
+     "queue_len": 5.0,
+     "hold_present": 1.0,
+     "board_only": 0.0,
+     "active_present": 0.0,
+     "ghost_present": 1.0,
+     "ghost_without_active": 1.0,
+     "queue_missing": 0.0,
+     "partial_fraction": 0.03,
+     "offgrid_edge_fraction": 0.025812
+    }
+   },
+   "frame_error_cells": 0.08946353281601632,
+   "board": {
+    "tp": 0,
+    "fp": 24,
+    "fn": 0,
+    "tn": 176,
+    "refused_cells": 0,
+    "precision": 0.0,
+    "recall": 1.0,
+    "f1": 0.0,
+    "accuracy": 0.88,
+    "exact": false,
+    "visible_cells": 176,
+    "visible_correct": 176,
+    "visible_accuracy": 1.0,
+    "visible_exact": true,
+    "false_positive_cells": [
+     [
+      6,
+      14
+     ],
+     [
+      7,
+      14
+     ],
+     [
+      8,
+      14
+     ],
+     [
+      9,
+      14
+     ],
+     [
+      6,
+      15
+     ],
+     [
+      7,
+      15
+     ],
+     [
+      8,
+      15
+     ],
+     [
+      9,
+      15
+     ],
+     [
+      6,
+      16
+     ],
+     [
+      7,
+      16
+     ],
+     [
+      8,
+      16
+     ],
+     [
+      9,
+      16
+     ],
+     [
+      6,
+      17
+     ],
+     [
+      7,
+      17
+     ],
+     [
+      8,
+      17
+     ],
+     [
+      9,
+      17
+     ],
+     [
+      6,
+      18
+     ],
+     [
+      7,
+      18
+     ],
+     [
+      8,
+      18
+     ],
+     [
+      9,
+      18
+     ],
+     [
+      6,
+      19
+     ],
+     [
+      7,
+      19
+     ],
+     [
+      8,
+      19
+     ],
+     [
+      9,
+      19
+     ]
+    ],
+    "false_negative_cells": [],
+    "refused_cells_list": [],
+    "occluded_cells": [
+     [
+      6,
+      14
+     ],
+     [
+      6,
+      15
+     ],
+     [
+      6,
+      16
+     ],
+     [
+      6,
+      17
+     ],
+     [
+      6,
+      18
+     ],
+     [
+      6,
+      19
+     ],
+     [
+      7,
+      14
+     ],
+     [
+      7,
+      15
+     ],
+     [
+      7,
+      16
+     ],
+     [
+      7,
+      17
+     ],
+     [
+      7,
+      18
+     ],
+     [
+      7,
+      19
+     ],
+     [
+      8,
+      14
+     ],
+     [
+      8,
+      15
+     ],
+     [
+      8,
+      16
+     ],
+     [
+      8,
+      17
+     ],
+     [
+      8,
+      18
+     ],
+     [
+      8,
+      19
+     ],
+     [
+      9,
+      14
+     ],
+     [
+      9,
+      15
+     ],
+     [
+      9,
+      16
+     ],
+     [
+      9,
+      17
+     ],
+     [
+      9,
+      18
+     ],
+     [
+      9,
+      19
+     ]
+    ],
+    "occluded_errors": [
+     [
+      6,
+      14
+     ],
+     [
+      7,
+      14
+     ],
+     [
+      8,
+      14
+     ],
+     [
+      9,
+      14
+     ],
+     [
+      6,
+      15
+     ],
+     [
+      7,
+      15
+     ],
+     [
+      8,
+      15
+     ],
+     [
+      9,
+      15
+     ],
+     [
+      6,
+      16
+     ],
+     [
+      7,
+      16
+     ],
+     [
+      8,
+      16
+     ],
+     [
+      9,
+      16
+     ],
+     [
+      6,
+      17
+     ],
+     [
+      7,
+      17
+     ],
+     [
+      8,
+      17
+     ],
+     [
+      9,
+      17
+     ],
+     [
+      6,
+      18
+     ],
+     [
+      7,
+      18
+     ],
+     [
+      8,
+      18
+     ],
+     [
+      9,
+      18
+     ],
+     [
+      6,
+      19
+     ],
+     [
+      7,
+      19
+     ],
+     [
+      8,
+      19
+     ],
+     [
+      9,
+      19
+     ]
+    ],
+    "predicted_rows_bottom_first": [
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "......####",
+     "......####",
+     "......####",
+     "......####",
+     "......####",
+     "......####"
+    ]
+   },
+   "queue": {
+    "expected": [
+     "L",
+     "S",
+     "I",
+     "J",
+     "O"
+    ],
+    "predicted": [
+     "L",
+     "S",
+     "I",
+     "J",
+     "O"
+    ],
+    "slots": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "slot_accuracy": 1.0,
+    "exact": true,
+    "status": "visible"
+   },
+   "hold": {
+    "expected": "Z",
+    "predicted": "Z",
+    "status": "observed",
+    "exact": true
+   },
+   "active": {
+    "scored": true,
+    "expected": "T",
+    "predicted": null,
+    "identity": false,
+    "cells": false,
+    "exact": false,
+    "expected_cells": [
+     [
+      3,
+      21
+     ],
+     [
+      4,
+      20
+     ],
+     [
+      4,
+      21
+     ],
+     [
+      5,
+      21
+     ]
+    ],
+    "predicted_cells": []
+   },
+   "ghost": {
+    "scored": true,
+    "expected": "T",
+    "predicted": "T",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      5,
+      1
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      5,
+      1
+     ]
+    ]
+   },
+   "failures": [
+    "board_false_positive",
+    "board_occluded_cell_error",
+    "active_identity",
+    "active_cells",
+    "frame_inexact"
+   ],
+   "exact": false
+  },
+  {
+   "sample_id": "hold_occ_f_050646",
+   "client_family": "replay-rock",
+   "confidence": {
+    "model": "clean-confidence-r1",
+    "threshold": 0.21,
+    "in_envelope": true,
+    "calibrated": true,
+    "verdict": "in_envelope",
+    "failure_probability": 0.197007,
+    "confidence": 0.802993,
+    "reasons": [],
+    "features": {
+     "pitch_px": 38.374927,
+     "rotation_abs_deg": 0.0,
+     "rotation_clamped": 0.0,
+     "lattice_confidence": 0.912097,
+     "grid_support": 0.292179,
+     "frame_support_min": 0.738903,
+     "blockiness": 0.923347,
+     "board_sharpness": 4.179955,
+     "mean_cell_margin": 0.041636,
+     "ghost_center_spread": 0.152282,
+     "crop_margin_cells": 1.144343,
+     "right_room_cells": 6.13577,
+     "queue_len": 5.0,
+     "hold_present": 1.0,
+     "board_only": 0.0,
+     "active_present": 1.0,
+     "ghost_present": 1.0,
+     "ghost_without_active": 0.0,
+     "queue_missing": 0.0,
+     "partial_fraction": 0.02,
+     "offgrid_edge_fraction": 0.202604
+    }
+   },
+   "frame_error_cells": 0.05048269282645799,
+   "board": {
+    "tp": 27,
+    "fp": 0,
+    "fn": 14,
+    "tn": 159,
+    "refused_cells": 0,
+    "precision": 1.0,
+    "recall": 0.6585365853658537,
+    "f1": 0.7941176470588235,
+    "accuracy": 0.93,
+    "exact": false,
+    "visible_cells": 182,
+    "visible_correct": 180,
+    "visible_accuracy": 0.989010989010989,
+    "visible_exact": false,
+    "false_positive_cells": [],
+    "false_negative_cells": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      1,
+      5
+     ]
+    ],
+    "refused_cells_list": [],
+    "occluded_cells": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      2,
+      5
+     ]
+    ],
+    "occluded_errors": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      1,
+      5
+     ]
+    ],
+    "predicted_rows_bottom_first": [
+     "....##.###",
+     "....#..###",
+     "....#..###",
+     ".......###",
+     ".......###",
+     "........##",
+     "##......##",
+     "#.........",
+     "#.........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     ".........."
+    ]
+   },
+   "queue": {
+    "expected": [
+     "S",
+     "J",
+     "L",
+     "O",
+     "T"
+    ],
+    "predicted": [
+     "S",
+     "J",
+     "L",
+     "O",
+     "T"
+    ],
+    "slots": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "slot_accuracy": 1.0,
+    "exact": true,
+    "status": "visible"
+   },
+   "hold": {
+    "expected": "L",
+    "predicted": "L",
+    "status": "observed",
+    "exact": true
+   },
+   "active": {
+    "scored": true,
+    "expected": "J",
+    "predicted": "J",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      7
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      5,
+      7
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      7
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      5,
+      7
+     ]
+    ]
+   },
+   "ghost": {
+    "scored": true,
+    "expected": "J",
+    "predicted": "J",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      3
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      3
+     ]
+    ]
+   },
+   "failures": [
+    "board_false_negative",
+    "board_occluded_cell_error",
+    "frame_inexact"
+   ],
+   "exact": false
+  },
+  {
+   "sample_id": "hold_pad_dark_to_light_232614",
+   "client_family": "yellow-goal",
+   "confidence": {
+    "model": "clean-confidence-r1",
+    "threshold": 0.21,
+    "in_envelope": false,
+    "calibrated": true,
+    "verdict": "uncertain",
+    "failure_probability": 0.431946,
+    "confidence": 0.568054,
+    "reasons": [
+     "failure-probability-at-or-above-threshold"
+    ],
+    "features": {
+     "pitch_px": 58.099656,
+     "rotation_abs_deg": 0.0,
+     "rotation_clamped": 0.0,
+     "lattice_confidence": 0.968336,
+     "grid_support": 0.440302,
+     "frame_support_min": 0.932642,
+     "blockiness": 1.001605,
+     "board_sharpness": 2.819124,
+     "mean_cell_margin": 0.039776,
+     "ghost_center_spread": 1.5e-05,
+     "crop_margin_cells": 1.337907,
+     "right_room_cells": 17.115717,
+     "queue_len": 6.0,
+     "hold_present": 0.0,
+     "board_only": 0.0,
+     "active_present": 1.0,
+     "ghost_present": 1.0,
+     "ghost_without_active": 0.0,
+     "queue_missing": 0.0,
+     "partial_fraction": 0.0,
+     "offgrid_edge_fraction": 0.001112
+    }
+   },
+   "frame_error_cells": 0.07240645697120364,
+   "board": {
+    "tp": 26,
+    "fp": 0,
+    "fn": 0,
+    "tn": 174,
+    "refused_cells": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "exact": true,
+    "visible_cells": 200,
+    "visible_correct": 200,
+    "visible_accuracy": 1.0,
+    "visible_exact": true,
+    "false_positive_cells": [],
+    "false_negative_cells": [],
+    "refused_cells_list": [],
+    "occluded_cells": [],
+    "occluded_errors": [],
+    "predicted_rows_bottom_first": [
+     "#######.##",
+     "#####...##",
+     "#####...##",
+     "........##",
+     ".........#",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     ".........."
+    ]
+   },
+   "queue": {
+    "expected": [
+     "S",
+     "Z",
+     "T",
+     "J",
+     "O",
+     "T"
+    ],
+    "predicted": [
+     "S",
+     "Z",
+     "T",
+     "J",
+     "O",
+     "T"
+    ],
+    "slots": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "slot_accuracy": 1.0,
+    "exact": true,
+    "status": "visible"
+   },
+   "hold": {
+    "expected": "empty",
+    "predicted": null,
+    "status": "empty",
+    "exact": true
+   },
+   "active": {
+    "scored": true,
+    "expected": "L",
+    "predicted": "L",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      4,
+      17
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      17
+     ]
+    ],
+    "predicted_cells": [
+     [
+      4,
+      17
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      17
+     ]
+    ]
+   },
+   "ghost": {
+    "scored": true,
+    "expected": "L",
+    "predicted": "L",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      5,
+      3
+     ]
+    ],
+    "predicted_cells": [
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      5,
+      3
+     ]
+    ]
+   },
+   "failures": [],
+   "exact": true
+  },
+  {
+   "sample_id": "hold_pad_light_to_dark_230432",
+   "client_family": "flat-dark-client",
+   "confidence": {
+    "model": "clean-confidence-r1",
+    "threshold": 0.21,
+    "in_envelope": true,
+    "calibrated": true,
+    "verdict": "in_envelope",
+    "failure_probability": 0.081078,
+    "confidence": 0.918922,
+    "reasons": [],
+    "features": {
+     "pitch_px": 54.674949,
+     "rotation_abs_deg": 0.0,
+     "rotation_clamped": 0.0,
+     "lattice_confidence": 1.0,
+     "grid_support": 0.913752,
+     "frame_support_min": 0.998174,
+     "blockiness": 1.201009,
+     "board_sharpness": 3.124559,
+     "mean_cell_margin": 0.044438,
+     "ghost_center_spread": 1e-06,
+     "crop_margin_cells": 0.913242,
+     "right_room_cells": 8.681319,
+     "queue_len": 8.0,
+     "hold_present": 0.0,
+     "board_only": 0.0,
+     "active_present": 1.0,
+     "ghost_present": 1.0,
+     "ghost_without_active": 0.0,
+     "queue_missing": 0.0,
+     "partial_fraction": 0.0,
+     "offgrid_edge_fraction": 0.004838
+    }
+   },
+   "frame_error_cells": 0.046356904494106115,
+   "board": {
+    "tp": 50,
+    "fp": 0,
+    "fn": 0,
+    "tn": 150,
+    "refused_cells": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "exact": true,
+    "visible_cells": 200,
+    "visible_correct": 200,
+    "visible_accuracy": 1.0,
+    "visible_exact": true,
+    "false_positive_cells": [],
+    "false_negative_cells": [],
+    "refused_cells_list": [],
+    "occluded_cells": [],
+    "occluded_errors": [],
+    "predicted_rows_bottom_first": [
+     "###.######",
+     "###.######",
+     "###.######",
+     "###.###.##",
+     "##...##.##",
+     "###......#",
+     "###.......",
+     "##........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     ".........."
+    ]
+   },
+   "queue": {
+    "expected": [
+     "O",
+     "S",
+     "Z",
+     "J",
+     "T",
+     "J",
+     "J",
+     "I"
+    ],
+    "predicted": [
+     "O",
+     "S",
+     "Z",
+     "J",
+     "T",
+     "J",
+     "J",
+     "I"
+    ],
+    "slots": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "slot_accuracy": 1.0,
+    "exact": true,
+    "status": "visible"
+   },
+   "hold": {
+    "expected": "empty",
+    "predicted": null,
+    "status": "empty",
+    "exact": true
+   },
+   "active": {
+    "scored": true,
+    "expected": "T",
+    "predicted": "T",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      19
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      4,
+      20
+     ],
+     [
+      5,
+      19
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      19
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      4,
+      20
+     ],
+     [
+      5,
+      19
+     ]
+    ]
+   },
+   "ghost": {
+    "scored": true,
+    "expected": "T",
+    "predicted": "T",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      5
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      5,
+      5
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      5
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      5,
+      5
+     ]
+    ]
+   },
+   "failures": [],
+   "exact": true
+  },
+  {
+   "sample_id": "hold_pad_square_173951",
+   "client_family": "yellow-goal-board-only",
+   "confidence": {
+    "model": "clean-confidence-r1",
+    "threshold": 0.21,
+    "in_envelope": true,
+    "calibrated": true,
+    "verdict": "in_envelope",
+    "failure_probability": 0.008944,
+    "confidence": 0.991056,
+    "reasons": [],
+    "features": {
+     "pitch_px": 58.1,
+     "rotation_abs_deg": 0.0,
+     "rotation_clamped": 0.0,
+     "lattice_confidence": 0.977912,
+     "grid_support": 0.756577,
+     "frame_support_min": 0.018933,
+     "blockiness": 0.516923,
+     "board_sharpness": 3.573806,
+     "mean_cell_margin": 0.039267,
+     "ghost_center_spread": 1.5e-05,
+     "crop_margin_cells": 1.858864,
+     "right_room_cells": 2.960413,
+     "queue_len": 0.0,
+     "hold_present": 0.0,
+     "board_only": 1.0,
+     "active_present": 1.0,
+     "ghost_present": 1.0,
+     "ghost_without_active": 0.0,
+     "queue_missing": 0.0,
+     "partial_fraction": 0.0,
+     "offgrid_edge_fraction": 2.3e-05
+    }
+   },
+   "frame_error_cells": 0.0,
+   "board": {
+    "tp": 53,
+    "fp": 0,
+    "fn": 0,
+    "tn": 147,
+    "refused_cells": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "exact": true,
+    "visible_cells": 200,
+    "visible_correct": 200,
+    "visible_accuracy": 1.0,
+    "visible_exact": true,
+    "false_positive_cells": [],
+    "false_negative_cells": [],
+    "refused_cells_list": [],
+    "occluded_cells": [],
+    "occluded_errors": [],
+    "predicted_rows_bottom_first": [
+     "#########.",
+     "#########.",
+     "#########.",
+     "#########.",
+     "####......",
+     "#####.....",
+     "####......",
+     "####......",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     ".........."
+    ]
+   },
+   "queue": {
+    "expected": [],
+    "predicted": [],
+    "slots": [],
+    "slot_accuracy": 0.0,
+    "exact": true,
+    "status": "absent"
+   },
+   "hold": {
+    "expected": "empty",
+    "predicted": null,
+    "status": "empty",
+    "exact": true
+   },
+   "active": {
+    "scored": true,
+    "expected": "T",
+    "predicted": "T",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      4,
+      17
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      18
+     ]
+    ],
+    "predicted_cells": [
+     [
+      4,
+      17
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      18
+     ]
+    ]
+   },
+   "ghost": {
+    "scored": true,
+    "expected": "T",
+    "predicted": "T",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      4,
+      6
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      5,
+      7
+     ]
+    ],
+    "predicted_cells": [
+     [
+      4,
+      6
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      5,
+      7
+     ]
+    ]
+   },
+   "failures": [],
+   "exact": true
+  },
+  {
+   "sample_id": "hold_pad_wide_202229",
+   "client_family": "tetrio-beveled-dark",
+   "confidence": {
+    "model": "clean-confidence-r1",
+    "threshold": 0.21,
+    "in_envelope": true,
+    "calibrated": true,
+    "verdict": "in_envelope",
+    "failure_probability": 0.038915,
+    "confidence": 0.961085,
+    "reasons": [],
+    "features": {
+     "pitch_px": 50.049975,
+     "rotation_abs_deg": 0.0,
+     "rotation_clamped": 0.0,
+     "lattice_confidence": 1.0,
+     "grid_support": 0.967345,
+     "frame_support_min": 0.999002,
+     "blockiness": 0.914965,
+     "board_sharpness": 5.029991,
+     "mean_cell_margin": 0.047592,
+     "ghost_center_spread": 0.0,
+     "crop_margin_cells": 3.073852,
+     "right_room_cells": 10.8,
+     "queue_len": 5.0,
+     "hold_present": 1.0,
+     "board_only": 0.0,
+     "active_present": 1.0,
+     "ghost_present": 1.0,
+     "ghost_without_active": 0.0,
+     "queue_missing": 0.0,
+     "partial_fraction": 0.0,
+     "offgrid_edge_fraction": 0.056166
+    }
+   },
+   "frame_error_cells": 0.08842607581222355,
+   "board": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "tn": 196,
+    "refused_cells": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "exact": true,
+    "visible_cells": 200,
+    "visible_correct": 200,
+    "visible_accuracy": 1.0,
+    "visible_exact": true,
+    "false_positive_cells": [],
+    "false_negative_cells": [],
+    "refused_cells_list": [],
+    "occluded_cells": [],
+    "occluded_errors": [],
+    "predicted_rows_bottom_first": [
+     "#....##...",
+     ".....#....",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     ".........."
+    ]
+   },
+   "queue": {
+    "expected": [
+     "T",
+     "L",
+     "Z",
+     "O",
+     "S"
+    ],
+    "predicted": [
+     "T",
+     "L",
+     "Z",
+     "O",
+     "S"
+    ],
+    "slots": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "slot_accuracy": 1.0,
+    "exact": true,
+    "status": "visible"
+   },
+   "hold": {
+    "expected": "O",
+    "predicted": "O",
+    "status": "observed",
+    "exact": true
+   },
+   "active": {
+    "scored": true,
+    "expected": "J",
+    "predicted": "J",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      11
+     ],
+     [
+      4,
+      11
+     ],
+     [
+      5,
+      10
+     ],
+     [
+      5,
+      11
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      11
+     ],
+     [
+      4,
+      11
+     ],
+     [
+      5,
+      10
+     ],
+     [
+      5,
+      11
+     ]
+    ]
+   },
+   "ghost": {
+    "scored": true,
+    "expected": "J",
+    "predicted": "J",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      3
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      3
+     ]
+    ]
+   },
+   "failures": [],
+   "exact": true
+  },
+  {
+   "sample_id": "hold_crop_nonext_pad_031520",
+   "client_family": "tetrio-orange-panel",
+   "confidence": {
+    "model": "clean-confidence-r1",
+    "threshold": 0.21,
+    "in_envelope": true,
+    "calibrated": true,
+    "verdict": "in_envelope",
+    "failure_probability": 0.023129,
+    "confidence": 0.976871,
+    "reasons": [],
+    "features": {
+     "pitch_px": 37.7,
+     "rotation_abs_deg": 0.0,
+     "rotation_clamped": 0.0,
+     "lattice_confidence": 0.901415,
+     "grid_support": 0.379973,
+     "frame_support_min": 0.844828,
+     "blockiness": 1.032205,
+     "board_sharpness": 4.601792,
+     "mean_cell_margin": 0.045543,
+     "ghost_center_spread": 0.691097,
+     "crop_margin_cells": 0.530504,
+     "right_room_cells": 0.530504,
+     "queue_len": 0.0,
+     "hold_present": 1.0,
+     "board_only": 1.0,
+     "active_present": 1.0,
+     "ghost_present": 1.0,
+     "ghost_without_active": 0.0,
+     "queue_missing": 0.0,
+     "partial_fraction": 0.0,
+     "offgrid_edge_fraction": 0.062148
+    }
+   },
+   "frame_error_cells": 0.0830353879026067,
+   "board": {
+    "tp": 66,
+    "fp": 0,
+    "fn": 0,
+    "tn": 134,
+    "refused_cells": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "exact": true,
+    "visible_cells": 200,
+    "visible_correct": 200,
+    "visible_accuracy": 1.0,
+    "visible_exact": true,
+    "false_positive_cells": [],
+    "false_negative_cells": [],
+    "refused_cells_list": [],
+    "occluded_cells": [],
+    "occluded_errors": [],
+    "predicted_rows_bottom_first": [
+     "####.#####",
+     "####.#####",
+     "####.#####",
+     "####.#####",
+     "###...####",
+     "###..#####",
+     "##...#####",
+     "##......##",
+     "##.......#",
+     ".........#",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     ".........."
+    ]
+   },
+   "queue": {
+    "expected": [],
+    "predicted": [],
+    "slots": [],
+    "slot_accuracy": 0.0,
+    "exact": true,
+    "status": "absent"
+   },
+   "hold": {
+    "expected": "S",
+    "predicted": "S",
+    "status": "observed",
+    "exact": true
+   },
+   "active": {
+    "scored": true,
+    "expected": "T",
+    "predicted": "T",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      21
+     ],
+     [
+      4,
+      21
+     ],
+     [
+      4,
+      22
+     ],
+     [
+      5,
+      21
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      21
+     ],
+     [
+      4,
+      21
+     ],
+     [
+      4,
+      22
+     ],
+     [
+      5,
+      21
+     ]
+    ]
+   },
+   "ghost": {
+    "scored": true,
+    "expected": "T",
+    "predicted": "T",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      7
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      5,
+      7
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      7
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      5,
+      7
+     ]
+    ]
+   },
+   "failures": [],
+   "exact": true
+  },
+  {
+   "sample_id": "hold_crop_nohold_pad_203547",
+   "client_family": "tetrio-beveled-dark",
+   "confidence": {
+    "model": "clean-confidence-r1",
+    "threshold": 0.21,
+    "in_envelope": true,
+    "calibrated": true,
+    "verdict": "in_envelope",
+    "failure_probability": 0.024361,
+    "confidence": 0.975639,
+    "reasons": [],
+    "features": {
+     "pitch_px": 49.974944,
+     "rotation_abs_deg": 0.0,
+     "rotation_clamped": 0.0,
+     "lattice_confidence": 1.0,
+     "grid_support": 0.96747,
+     "frame_support_min": 0.998002,
+     "blockiness": 0.657219,
+     "board_sharpness": 4.787735,
+     "mean_cell_margin": 0.046032,
+     "ghost_center_spread": 0.0,
+     "crop_margin_cells": 3.016983,
+     "right_room_cells": 9.418838,
+     "queue_len": 5.0,
+     "hold_present": 0.0,
+     "board_only": 0.0,
+     "active_present": 1.0,
+     "ghost_present": 1.0,
+     "ghost_without_active": 0.0,
+     "queue_missing": 0.0,
+     "partial_fraction": 0.0,
+     "offgrid_edge_fraction": 0.020613
+    }
+   },
+   "frame_error_cells": 0.03744631273536103,
+   "board": {
+    "tp": 8,
+    "fp": 0,
+    "fn": 0,
+    "tn": 192,
+    "refused_cells": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "exact": true,
+    "visible_cells": 200,
+    "visible_correct": 200,
+    "visible_accuracy": 1.0,
+    "visible_exact": true,
+    "false_positive_cells": [],
+    "false_negative_cells": [],
+    "refused_cells_list": [],
+    "occluded_cells": [],
+    "occluded_errors": [],
+    "predicted_rows_bottom_first": [
+     "####.##..#",
+     "..#.......",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     "..........",
+     ".........."
+    ]
+   },
+   "queue": {
+    "expected": [
+     "L",
+     "O",
+     "Z",
+     "J",
+     "T"
+    ],
+    "predicted": [
+     "L",
+     "O",
+     "Z",
+     "J",
+     "T"
+    ],
+    "slots": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "slot_accuracy": 1.0,
+    "exact": true,
+    "status": "visible"
+   },
+   "hold": {
+    "expected": "empty",
+    "predicted": null,
+    "status": "empty",
+    "exact": true
+   },
+   "active": {
+    "scored": true,
+    "expected": "I",
+    "predicted": "I",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      20
+     ],
+     [
+      4,
+      20
+     ],
+     [
+      5,
+      20
+     ],
+     [
+      6,
+      20
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      20
+     ],
+     [
+      4,
+      20
+     ],
+     [
+      5,
+      20
+     ],
+     [
+      6,
+      20
+     ]
+    ]
+   },
+   "ghost": {
+    "scored": true,
+    "expected": "I",
+    "predicted": "I",
+    "identity": true,
+    "cells": true,
+    "exact": true,
+    "expected_cells": [
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      6,
+      1
+     ]
+    ],
+    "predicted_cells": [
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      6,
+      1
+     ]
+    ]
+   },
+   "failures": [],
+   "exact": true
+  }
+ ]
+}
