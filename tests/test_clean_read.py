@@ -83,8 +83,9 @@ def empty_board_scene():
 
 
 def _features(**values):
-    base = {"colored": 0.0, "fill": 0.0, "strong": 0.0, "center": 0.0, "center_std": 0.0,
-            "edge_bright": 0.0, "color": np.zeros(3, dtype=np.float32), "visible": True}
+    base = {"colored": 0.0, "neutral": 0.0, "fill": 0.0, "strong": 0.0, "center": 0.0,
+            "center_std": 0.0, "edge_bright": 0.0, "top_fill": 1.0,
+            "color": np.zeros(3, dtype=np.float32), "visible": True}
     base.update(values)
     return base
 
@@ -99,6 +100,9 @@ class CleanReadTests(unittest.TestCase):
                          "garbage")
         self.assertEqual(_classify(_features(center=55, fill=0.66, strong=0.60,
                                             center_std=80, edge_bright=0.13)), "garbage")
+        self.assertEqual(_classify(_features(center=59.6, fill=0.43, strong=0.39,
+                                            center_std=79.7, edge_bright=0.17, top_fill=0.38)),
+                         "garbage")
         self.assertEqual(_classify(_features(colored=0.62, fill=0.67, strong=0.55, center=110,
                                             center_std=30, edge_bright=0.28)), "empty")
         self.assertEqual(_classify(_features(fill=0.53, strong=0.50, center=71, center_std=92,
@@ -115,6 +119,36 @@ class CleanReadTests(unittest.TestCase):
                                             center_std=66, edge_bright=0.24)), "empty")
         self.assertEqual(_classify(_features(fill=0.85, strong=0.46, center=191,
                                             center_std=82, edge_bright=0.20)), "empty")
+        # A large translucent timer glyph leaves a dark grey stroke that is almost, but not
+        # fully, a cell (fill 0.88-0.91, no strong pixels).  A full dark garbage cell fills it.
+        self.assertEqual(_classify(_features(fill=0.90, center=51, center_std=1)), "empty")
+        # A UI banner crossing the top of a cell leaves the top quarter dark.
+        self.assertEqual(_classify(_features(center=70, fill=0.61, strong=0.51, center_std=48,
+                                            edge_bright=0.06, top_fill=0.0)), "empty")
+        # Faint coloured text crossing an empty cell is not the dim coloured ghost outline.
+        self.assertEqual(_classify(_features(colored=0.12, fill=0.14, strong=0.08, center=0.0)),
+                         "empty")
+        self.assertEqual(_classify(_features(colored=0.17, fill=0.19, strong=0.10, center=1.7,
+                                            center_std=8.7, color=np.array([90.0, 75.0, 15.0]))),
+                         "empty")
+        self.assertEqual(_classify(_features(colored=0.15, fill=0.17, strong=0.09, center=8.7,
+                                            color=np.array([5.0, 8.0, 13.0]))), "ghost")
+        # An attack glow core is saturated red but does not fill the whole cell; a solid mino
+        # fills at least 96 percent with its colour.
+        self.assertEqual(_classify(_features(colored=0.96, fill=0.95, strong=0.81, center=93.8,
+                                            center_std=9.3, edge_bright=0.70)), "empty")
+        self.assertEqual(_classify(_features(colored=0.97, fill=0.97, strong=0.97, center=107.9,
+                                            center_std=6.6, edge_bright=0.32)), "colored")
+        # A coloured digit painted over grey garbage leaves the cell mostly neutral grey.
+        self.assertEqual(_classify(_features(colored=0.55, neutral=0.38, fill=1.0, strong=0.72,
+                                            center=89.6, center_std=27.5, edge_bright=0.08)),
+                         "garbage")
+        self.assertEqual(_classify(_features(colored=0.28, neutral=0.70, fill=1.0, strong=0.90,
+                                            center=66.7, center_std=8.5, edge_bright=0.08)),
+                         "garbage")
+        # A real coloured mino under a white score glyph keeps a saturated background.
+        self.assertEqual(_classify(_features(colored=0.33, neutral=0.28, fill=0.99, strong=0.50,
+                                            center=171, center_std=86, edge_bright=0.14)), "colored")
 
     def test_a_large_coloured_background_is_not_an_active_piece(self):
         kinds = {(c, r): "colored" for c in range(4) for r in (20, 21, 22)}
@@ -200,6 +234,25 @@ class CleanReadTests(unittest.TestCase):
         self.assertIsNotNone(state)
         self.assertEqual((state.active.status, state.active.piece), ("observed", "S"))
         self.assertEqual(set(state.active.cells), set(cells))
+
+    def test_a_popup_covered_active_cell_is_completed_from_its_visible_colour(self):
+        kinds = {(c, r): "empty" for c in range(10) for r in range(25)}
+        features = {(c, r): _features() for c in range(10) for r in range(25)}
+        cells = ((4, 17), (4, 18), (5, 18), (6, 18))
+        for c, r in ((0, 0), (0, 1), (1, 0), (1, 1), (8, 0), (8, 1)):
+            kinds[(c, r)] = "colored"
+            features[(c, r)] = _features(colored=1.0, color=np.array([180.0, 80.0, 60.0]))
+        for cell in cells:
+            kinds[cell] = "colored"
+            features[cell] = _features(colored=1.0, color=np.array([230.0, 116.0, 46.0]))
+        kinds[(6, 18)] = "empty"
+        features[(6, 18)] = _features(colored=0.50, fill=0.66, strong=0.64, center=106.6,
+                                      center_std=84.0, edge_bright=0.73,
+                                      color=np.array([234.0, 127.0, 62.0]))
+        piece, full, visible = _find_active(kinds, features)
+        self.assertEqual(piece, "L")
+        self.assertEqual(set(full), set(cells))
+        self.assertEqual(set(visible), set(cells))
 
     def test_a_bright_piece_resting_on_a_coloured_stack_is_active(self):
         image, draw = empty_board_scene()

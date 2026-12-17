@@ -24,12 +24,14 @@ PIECE_NAMES = tuple("IOTSZJL")
 COLOR_SAT = 0.30
 COLOR_VALUE = 45.0
 COLOR_FILL = 0.65
-SOLID_FILL = 0.90
+SOLID_FILL = 0.96
 SOLID_COLOR = 0.30
+NEUTRAL_GARBAGE = 0.32
 GARBAGE_CENTRE = 12.0
-GARBAGE_FILL = 0.88
-GARBAGE_STRONG = 0.45
-GARBAGE_STRONG_FILL = 0.45
+GARBAGE_FILL = 0.94
+GARBAGE_STRONG = 0.35
+GARBAGE_STRONG_FILL = 0.40
+GARBAGE_TOP_FILL = 0.05
 GHOST_CENTRE = 25.0
 GHOST_STRONG = 0.25
 EDGE_BRIGHT = 0.08
@@ -336,8 +338,13 @@ def _features(array, lattice, column, row):
     mn = patch.min(1)
     sat = (mx - mn) / np.maximum(mx, 1.0)
     colored = float(np.mean((sat > COLOR_SAT) & (mx > COLOR_VALUE)))
+    neutral = float(np.mean((sat < 0.20) & (lum > 18.0) & (lum < 170.0)))
     fill = float(np.mean(lum > 18.0))
     strong = float(np.mean(lum > 60.0))
+    # A real block fills the cell from its top edge down.  A UI banner lying across a cell can
+    # leave the top strip empty even when its lower part has block-like brightness.
+    top_rows = max(1, (cy1 - cy0) // 4)
+    top_fill = float(np.mean(array[cy0:cy0 + top_rows, cx0:cx1].mean(2) > 18.0))
     middle = array[max(0, cy0 + int(0.30 * (cy1 - cy0))):max(cy0 + 1, cy1 - int(0.30 * (cy1 - cy0))),
                    max(0, cx0 + int(0.30 * (cx1 - cx0))):max(cx0 + 1, cx1 - int(0.30 * (cx1 - cx0)))]
     if middle.size == 0:
@@ -369,26 +376,44 @@ def _features(array, lattice, column, row):
             ring = array[ry0:ry1 + 1, rx0:rx1 + 1][band]
             edge_bright = float(np.mean(ring.max(1) > 170.0))
     return {
-        "colored": colored, "fill": fill, "strong": strong, "center": center,
-        "center_std": center_std, "edge_bright": edge_bright, "color": color, "visible": True,
+        "colored": colored, "neutral": neutral, "fill": fill, "strong": strong,
+        "center": center, "center_std": center_std, "edge_bright": edge_bright,
+        "top_fill": top_fill, "color": color, "visible": True,
     }
 
 
 def _is_colored(features):
     # A solid mino fills the cell with saturated colour.  Score popups leave dark gaps, so
-    # their glyphs (even saturated ones) have a lower fill fraction and stay empty.
-    return features["fill"] > SOLID_FILL and features["colored"] > SOLID_COLOR
+    # their glyphs (even saturated ones) have a lower fill fraction and stay empty.  A
+    # saturated score glyph drawn over a neutral grey garbage cell leaves most of the cell
+    # neutral, so it does not turn that cell into a coloured mino.
+    if features["fill"] <= SOLID_FILL or features["colored"] <= SOLID_COLOR:
+        return False
+    if features.get("neutral", 0.0) > NEUTRAL_GARBAGE and features["colored"] < 0.75:
+        return False
+    return True
 
 
 def _is_garbage(features):
-    if features["colored"] > 0.15 or features["center"] <= GARBAGE_CENTRE:
+    if features["center"] <= GARBAGE_CENTRE:
+        return False
+    colored_glyph = (features.get("neutral", 0.0) > NEUTRAL_GARBAGE
+                     and features["colored"] < 0.75)
+    if features["colored"] > 0.15 and not colored_glyph:
         return False
     if features["fill"] > GARBAGE_FILL:
         return True
     return (features["strong"] > GARBAGE_STRONG
             and features["fill"] > GARBAGE_STRONG_FILL
+            and features.get("top_fill", 1.0) > GARBAGE_TOP_FILL
             and features["edge_bright"] < 0.25
             and features["center"] < 150.0)
+
+
+def _is_partial_colored(features):
+    """A coloured cell partly covered by a popup or overlay, not a solid mino."""
+    return (features["colored"] > 0.35 and features["fill"] > 0.40
+            and features["center"] > 40.0)
 
 
 def _is_ghost(features):
@@ -398,8 +423,13 @@ def _is_ghost(features):
         return True
     if features["fill"] > 0.30 and features["center_std"] < 10.0:
         return True
-    # Coloured outline ghost style: a thin saturated ring with a dark middle.
-    return features["colored"] > 0.08 and features["fill"] > 0.10 and features["center_std"] < 10.0
+    # Coloured outline ghost style: a dim saturated fill or ring with a dark middle.  Faint
+    # coloured UI text crossing a cell has an almost black middle or bright glyph pixels; it is
+    # not a ghost cell.
+    color_max = float(np.max(features["color"])) if len(features["color"]) else 0.0
+    return (features["colored"] > 0.08 and features["fill"] > 0.10
+            and features["center_std"] < 10.0 and features["center"] > 3.0
+            and color_max < 60.0)
 
 
 def _classify(features):
@@ -474,7 +504,7 @@ def piece_from_cells(cells):
     return None
 
 
-def _find_ghost_pixels(kinds):
+def _find_ghost_pixels(kinds, features=None):
     ghost_cells = [cell for cell, kind in kinds.items() if kind == "ghost"]
     best = None
     for group in _components(ghost_cells):
@@ -484,8 +514,15 @@ def _find_ghost_pixels(kinds):
         if piece is None:
             continue
         top = max(r for _, r in group)
-        if best is None or top > best[0]:
-            best = (top, piece, group)
+        evidence = 0.0
+        if features is not None:
+            evidence = sum(features.get(cell, {}).get("fill", 0.0)
+                           + features.get(cell, {}).get("strong", 0.0)
+                           + features.get(cell, {}).get("colored", 0.0)
+                           for cell in group)
+        key = (round(evidence, 3), top)
+        if best is None or key > best[0]:
+            best = (key, piece, group)
     if best is None:
         return None, set()
     return best[1], best[2]
@@ -524,9 +561,24 @@ def _find_active(kinds, features, preferred_piece=None):
                     visible = [cell for cell in candidate if kinds.get(cell, "out") != "out"]
                     if len(visible) < 2:
                         continue
-                    if any(kinds.get(cell) != "colored" for cell in visible):
+                    strong_visible = [cell for cell in visible if kinds.get(cell) == "colored"]
+                    partial = [cell for cell in visible if kinds.get(cell) != "colored"]
+                    if len(strong_visible) < 2 or len(partial) > 1:
                         continue
-                    group_ids = {group_of.get(cell) for cell in visible}
+                    if partial:
+                        # One cell of an active piece can be partly covered by a score popup or
+                        # other UI mark while its colour is still visible.  Complete the piece
+                        # only for a brightly coloured partial cell that matches the piece's
+                        # palette.
+                        feature = features.get(partial[0])
+                        if feature is None or not _is_partial_colored(feature):
+                            continue
+                        partial_color = feature["color"]
+                        if not any(float(np.dot(partial_color - features[cell]["color"],
+                                               partial_color - features[cell]["color"])) ** 0.5 < 48.0
+                                   for cell in strong_visible):
+                            continue
+                    group_ids = {group_of.get(cell) for cell in strong_visible}
                     if None in group_ids:
                         continue
                     if any(len(groups[gid]) > 8 for gid in group_ids):
@@ -534,13 +586,13 @@ def _find_active(kinds, features, preferred_piece=None):
                     whole = set().union(*(groups[gid] for gid in group_ids))
                     # All but at most one cell must share a colour: a piece is monochrome,
                     # except where a thin fault cross overlays a single cell.
-                    palette = [features[cell]["color"] for cell in visible]
+                    palette = [features[cell]["color"] for cell in strong_visible]
                     same = max(sum(1 for other in palette
                                    if float(np.dot(color - other, color - other)) ** 0.5 < 48.0)
                                for color in palette)
-                    if same < len(visible) - 1:
+                    if same < len(strong_visible) - 1:
                         continue
-                    solo = whole == set(visible) and other_colored <= len(visible) + 1
+                    solo = whole == set(strong_visible) and other_colored <= len(visible) + 1
                     highlighted = False
                     if not solo:
                         # A bright active piece can rest on or beside a dimmer coloured stack.
@@ -548,9 +600,9 @@ def _find_active(kinds, features, preferred_piece=None):
                         # candidate and it is much brighter than the rest of the stack.
                         others = [features[cell]["center"] for cell in solid_colored
                                   if cell not in visible]
-                        if len(others) >= 2 and whole == set(visible):
+                        if len(others) >= 2 and whole == set(strong_visible):
                             mean_center = float(np.mean([features[cell]["center"]
-                                                         for cell in visible]))
+                                                         for cell in strong_visible]))
                             median_other = float(np.median(others))
                             highlighted = (mean_center > 80.0
                                            and mean_center > 1.35 * median_other)
@@ -562,7 +614,7 @@ def _find_active(kinds, features, preferred_piece=None):
                                 break
                         if not detached and not highlighted:
                             continue
-                    score = sum(features[cell]["colored"] for cell in visible)
+                    score = sum(features[cell]["colored"] for cell in strong_visible)
                     if score < 1.5:
                         continue
                     top = max(r for _, r in candidate)
@@ -770,8 +822,12 @@ def read_clean(image):
             features[(column, row)] = feature
             colors[(column, row)] = feature["color"]
             kinds[(column, row)] = _classify(feature)
-    pixel_ghost_piece, pixel_ghost_cells = _find_ghost_pixels(kinds)
+    pixel_ghost_piece, pixel_ghost_cells = _find_ghost_pixels(kinds, features)
     active_piece, active_full, active_visible = _find_active(kinds, features, pixel_ghost_piece)
+    if active_piece is None and pixel_ghost_piece is not None:
+        # The pixel ghost can be a different shape when part of the active piece is covered;
+        # retry without restricting the active shape to the pixel ghost's piece type.
+        active_piece, active_full, active_visible = _find_active(kinds, features)
     solid = {cell for cell, kind in kinds.items()
              if kind in ("colored", "garbage") and 0 <= cell[1] < ROWS}
     locked = solid - active_full
