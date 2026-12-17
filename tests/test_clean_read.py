@@ -333,6 +333,21 @@ class CleanReadTests(unittest.TestCase):
         self.assertEqual(queue, ["O", "I"])
         self.assertEqual(hold, "T")
 
+    def test_the_topmost_left_piece_is_the_hold_not_a_larger_badge_below(self):
+        image = clean_scene()
+        draw = ImageDraw.Draw(image)
+        # A combo/attack starburst badge below the hold panel draws a larger O-shaped
+        # component on the left; the topmost left piece is still the hold Z.
+        _piece(draw, 90, 330, "O", ((0, 0), (1, 0), (0, 1), (1, 1)))
+        draw.rectangle((60, 300, 220, 390), fill=COLORS["O"])
+        # A small UI glyph above the hold panel is dropped by area.
+        for c, r in ((0, 0), (1, 0), (2, 0), (1, 1)):
+            draw.rectangle((80 + c * 7, 120 + r * 7, 80 + c * 7 + 6, 120 + r * 7 + 6),
+                           fill=COLORS["T"])
+        state, info = read_clean(image)
+        self.assertIsNotNone(state)
+        self.assertEqual((state.hold.status, state.hold.piece), ("observed", "Z"))
+
     def test_a_clean_frame_reads_every_field(self):
         state, info = read_clean(clean_scene())
         self.assertIsNotNone(state)
@@ -440,6 +455,33 @@ class CleanReadTests(unittest.TestCase):
         queue, hold = _panel_read(_rgb(image), lattice)
         self.assertEqual(queue, ["O", "I"])
         self.assertEqual(hold, "T")
+
+    def test_a_board_only_crop_uses_the_structural_read_and_reports_absent_queue(self):
+        # A tightly cropped mobile frame shows only the playfield: the board fills the
+        # image width, so there is no room for a queue panel beside it.
+        left, bottom, cell = 25, 690, 34
+        image = Image.new("RGB", (390, 730), (250, 220, 100))
+        draw = ImageDraw.Draw(image)
+        right, top = left + 10 * cell, bottom - 20 * cell
+        draw.rectangle((left, top, right, bottom), outline=(240, 240, 240), width=2)
+        for column in range(1, 10):
+            x = left + column * cell
+            draw.line((x, top, x, bottom), fill=(40, 40, 40))
+        for row in range(1, 20):
+            y = bottom - row * cell
+            draw.line((left, y, right, y), fill=(40, 40, 40))
+        for column in range(4):
+            x0, y0 = left + column * cell, bottom - cell
+            draw.rectangle((x0, y0, x0 + cell - 1, y0 + cell - 1), fill=(120, 110, 135))
+        state, info = read_clean(image)
+        self.assertIsNotNone(state)
+        self.assertTrue(info["board_only"])
+        self.assertEqual(state.queue.visibility, "absent")
+        self.assertEqual(state.queue.items, ())
+        self.assertTrue(state.board.rows[0][0].occupied)
+        parser = ImageParser.from_checkpoint(example.example_checkpoint())
+        shipped = parser.parse_image(image)
+        self.assertEqual(shipped.producer, "clean-structure")
 
     def test_the_learned_read_stays_the_fallback_without_a_queue(self):
         image = Image.new("RGB", (160, 192), (10, 20, 30))

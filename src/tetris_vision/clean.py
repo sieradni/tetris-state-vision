@@ -278,8 +278,8 @@ def detect_lattice(image):
         for bi in range(ai + 1, len(xpeaks)):
             xl, xr = xpeaks[ai], xpeaks[bi]
             span = xr - xl
-            if span < 120 or span > 0.85 * width:
-                continue
+            if span < 120 or span > 0.95 * width:
+                continue  # a tightly cropped board-only frame can fill almost the full width
             pitch = span / 10.0
             if 20 * pitch < 0.60 * height or 20 * pitch > 1.15 * height:
                 continue
@@ -960,14 +960,18 @@ def _panel_read(array, lattice):
         right_pieces = assembled_right
     else:
         right_pieces = whole_right
-    left_pieces = whole_left if whole_left else assembled_left
+    left_pieces = area_filter(whole_left + assembled_left)
     hold = "empty"
     if left_pieces:
-        # The hold view is the largest recognised piece on the left; small UI icons are ignored.
-        def _area(item):
+        # The hold panel sits at the top-left of the frame; UI text and a combo/attack badge
+        # can draw small or larger tetromino-shaped components on the left.  Drop the small
+        # icons by area, then choose the topmost piece in the hold band and break a vertical
+        # tie by area.
+        def _hold_key(item):
             box = item[0]
-            return (box[2] - box[0]) * (box[3] - box[1])
-        hold = max(left_pieces, key=_area)[1]
+            area = (box[2] - box[0]) * (box[3] - box[1])
+            return ((box[1] + box[3]) / 2.0, -area)
+        hold = min(left_pieces, key=_hold_key)[1]
     right_pieces.sort(key=lambda item: (item[0][1] + item[0][3]) / 2.0)
     queue = [piece for _, piece in right_pieces]
     return queue, hold
@@ -1079,8 +1083,15 @@ def read_clean(image):
             line.append(Cell(occupied, semantic=None))
         board_rows.append(tuple(line))
     queue_pieces, hold_piece = _panel_read(array, lattice)
-    queue = Queue(tuple(Icon("observed", piece) for piece in queue_pieces), "visible",
-                  bool(queue_pieces), bool(queue_pieces))
+    pitch = abs(lattice.u[0])
+    right_margin = array.shape[1] - (lattice.origin[0] + COLUMNS * lattice.u[0])
+    # A tightly cropped board-only frame has no room beside the playfield for a queue panel.
+    board_only = right_margin < 1.2 * pitch
+    if board_only:
+        queue = Queue((), "absent", False, False)
+    else:
+        queue = Queue(tuple(Icon("observed", piece) for piece in queue_pieces), "visible",
+                      bool(queue_pieces), bool(queue_pieces))
     hold = Icon("observed", hold_piece) if hold_piece != "empty" else Icon("empty")
     state = VisionState(Board(tuple(board_rows), lattice), active, ghost, queue, hold,
                         "needs_review", producer="clean-structure", model_id=None)
@@ -1093,5 +1104,6 @@ def read_clean(image):
         "active_cells": sorted(active_visible),
         "queue": queue_pieces,
         "hold": hold_piece,
+        "board_only": bool(board_only),
     }
     return state, info

@@ -64,6 +64,27 @@
     "from": "[[4,20],[5,19],[5,20]] no clipped flag",
     "to": "[[4,20],[5,19],[5,20]] with clipped: true",
     "reason": "Cell (4,21) is above the top screenshot edge; only visible active cells are recorded."
+   },
+   {
+    "sample_id": "frame-00004-5420d4bee842",
+    "field": "hold",
+    "from": "O",
+    "to": "L",
+    "reason": "Enlarged left-panel crop of Screenshot 2026-06-26 145352.png shows the HOLD box holding an orange L piece; the larger O-shaped component lower on the left is the yellow B2B x12 starburst badge, not the hold piece."
+   },
+   {
+    "sample_id": "frame-00052-0e242b795574",
+    "field": "hold",
+    "from": "O",
+    "to": "T",
+    "reason": "Enlarged left-panel crop of Screenshot 2026-07-13 013001.png shows the HOLD box holding a purple T piece; the larger O-shaped component lower on the left is the yellow B2B x15 starburst badge, not the hold piece."
+   },
+   {
+    "sample_id": "frame-00148-d6789fdf4906",
+    "field": "hold",
+    "from": "O",
+    "to": "I",
+    "reason": "Enlarged left-panel crop of Screenshot 2026-08-25 042233.png shows the HOLD box holding a cyan I piece; the larger O-shaped component lower on the left is the yellow B2B x13 starburst badge, not the hold piece."
    }
   ],
   "unreadable_frames": [],
@@ -472,7 +493,7 @@
     "I",
     "T"
    ],
-   "hold": "O",
+   "hold": "L",
    "active": {
     "piece": "L",
     "cells": [
@@ -7076,7 +7097,7 @@
     "I",
     "T"
    ],
-   "hold": "O",
+   "hold": "T",
    "active": {
     "piece": "I",
     "cells": [
@@ -16285,7 +16306,7 @@
     "J",
     "I"
    ],
-   "hold": "O",
+   "hold": "I",
    "active": {
     "piece": "T",
     "cells": [

@@ -240,7 +240,7 @@ class ImageParser:
             # learned read runs unchanged (blurry, rotated, synthetic or unclear images).
             from .clean import read_clean
             clean_state, clean_info = read_clean(image)
-            if clean_state is not None and clean_info.get("queue"):
+            if clean_state is not None and (clean_info.get("queue") or clean_info.get("board_only")):
                 return replace(clean_state, model_id=self.record["weights_sha256"])
         prepared = prepare_image(image, max_side=self.max_side)
         if not bool(prepared.valid.any()):
