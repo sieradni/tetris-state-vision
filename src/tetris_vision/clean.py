@@ -27,7 +27,7 @@ COLOR_FILL = 0.65
 SOLID_FILL = 0.96
 SOLID_COLOR = 0.30
 NEUTRAL_GARBAGE = 0.32
-GARBAGE_CENTRE = 12.0
+GARBAGE_CENTRE = 30.0
 GARBAGE_FILL = 0.94
 GARBAGE_STRONG = 0.35
 GARBAGE_STRONG_FILL = 0.40
@@ -216,7 +216,7 @@ def detect_lattice(image):
 
     def evaluate(xl, xr, span, yt_arr, yb_arr, mode):
         valid = ((yt_arr >= -0.12 * height) & (yt_arr <= 0.35 * height)
-                 & (yb_arr >= 0.72 * height) & (yb_arr <= 1.02 * height))
+                 & (yb_arr >= 0.50 * height) & (yb_arr <= 1.02 * height))
         if not valid.any():
             return None
         raw_yt = yt_arr
@@ -269,7 +269,7 @@ def detect_lattice(image):
         return (float(score[index]), float(border[index]), xl, xr,
                 int(yb_arr[index]), int(yt_arr[index]))
 
-    yb_bottom = np.arange(int(round(0.72 * height)), height)
+    yb_bottom = np.arange(int(round(0.50 * height)), height)
     yt_top = np.arange(0, min(height - 1, int(round(0.35 * height))) + 1)
     edge = np.array([height - 1])
     best = None
@@ -339,6 +339,7 @@ def _features(array, lattice, column, row):
     sat = (mx - mn) / np.maximum(mx, 1.0)
     colored = float(np.mean((sat > COLOR_SAT) & (mx > COLOR_VALUE)))
     neutral = float(np.mean((sat < 0.20) & (lum > 18.0) & (lum < 170.0)))
+    grayish = float(np.mean(((mx - mn) <= 12.0) & (lum > 18.0)))
     fill = float(np.mean(lum > 18.0))
     strong = float(np.mean(lum > 60.0))
     # A real block fills the cell from its top edge down.  A UI banner lying across a cell can
@@ -376,7 +377,7 @@ def _features(array, lattice, column, row):
             ring = array[ry0:ry1 + 1, rx0:rx1 + 1][band]
             edge_bright = float(np.mean(ring.max(1) > 170.0))
     return {
-        "colored": colored, "neutral": neutral, "fill": fill, "strong": strong,
+        "colored": colored, "neutral": neutral, "grayish": grayish, "fill": fill, "strong": strong,
         "center": center, "center_std": center_std, "edge_bright": edge_bright,
         "top_fill": top_fill, "color": color, "visible": True,
     }
@@ -404,9 +405,14 @@ def _is_garbage(features):
     # A bright, unsaturated panel background is not garbage: garbage has neutral grey
     # fill (or a dim glyph-covered fill), never a bright background with no neutral pixels.
     if features.get("neutral", 0.0) < 0.20 and features["center"] > 150.0:
-        return False
+        # A bright neutral-gray garbage fill has no warm/cream tint; a bright panel background does.
+        if (features.get("grayish", 0.0) < 0.80 or features["colored"] > 0.05
+                or features["center_std"] > 8.0 or features["center"] > 220.0):
+            return False
     if features["fill"] > GARBAGE_FILL:
-        return True
+        if features["strong"] > 0.50:
+            return True
+        return (features.get("grayish", 0.0) > 0.80 and features["center_std"] < 12.0)
     return (features["strong"] > GARBAGE_STRONG
             and features["fill"] > GARBAGE_STRONG_FILL
             and features.get("top_fill", 1.0) > GARBAGE_TOP_FILL
@@ -434,6 +440,11 @@ def _is_bright_ghost(features):
 def _is_ghost(features):
     if _is_bright_ghost(features):
         return True
+    # A uniform dark full-cell fill with no outline or tint is an empty dark background/rock
+    # texture, not a drawn ghost outline.
+    if (features["fill"] > 0.98 and features["strong"] < 0.05
+            and features.get("colored", 0.0) < 0.05 and features["center_std"] < 1.0):
+        return False
     if features["center"] > GHOST_CENTRE:
         return False
     if features["strong"] > GHOST_STRONG:
@@ -605,7 +616,7 @@ def _find_active(kinds, features, preferred_piece=None):
                     # except where a thin fault cross overlays a single cell.
                     palette = [features[cell]["color"] for cell in strong_visible]
                     same = max(sum(1 for other in palette
-                                   if float(np.dot(color - other, color - other)) ** 0.5 < 48.0)
+                                   if float(np.dot(color - other, color - other)) ** 0.5 < 75.0)
                                for color in palette)
                     if same < len(strong_visible) - 1:
                         continue
@@ -827,7 +838,7 @@ def _panel_read(array, lattice):
             continue
         # Outlined panels draw each mino as a separate small component.  Collect those
         # cells and assemble them into tetrominoes by colour and grid adjacency.
-        if (0.18 * pitch <= box_w <= 0.32 * pitch and 0.18 * pitch <= box_h <= 0.32 * pitch
+        if (0.14 * pitch <= box_w <= 0.50 * pitch and 0.14 * pitch <= box_h <= 0.50 * pitch
                 and 0.75 <= box_w / max(1.0, float(box_h)) <= 1.33):
             sub = mask[box_y0:box_y1, box_x0:box_x1]
             cols = array[box_y0:box_y1, box_x0:box_x1][sub]
@@ -929,6 +940,14 @@ def _panel_read(array, lattice):
         return [item for item in items
                 if (item[0][2] - item[0][0]) * (item[0][3] - item[0][1]) >= 0.35 * max_area]
 
+    def in_board_band(box):
+        if box[1] <= 0 or box[3] >= height:
+            return False  # clipped by the image edge, not a complete preview piece
+        center_y = (box[1] + box[3]) / 2.0
+        return top - 2.0 * pitch <= center_y <= oy + 0.75 * pitch
+
+    whole = [(box, piece) for box, piece in whole if in_board_band(box)]
+    assembled = [(box, piece) for box, piece in assembled if in_board_band(box)]
     whole_left = [(box, piece) for box, piece in whole if box[2] <= left + 0.55 * pitch]
     whole_right = [(box, piece) for box, piece in whole if box[0] >= right - 0.55 * pitch]
     assembled_left = [(box, piece) for box, piece in assembled if box[2] <= left + 0.55 * pitch]

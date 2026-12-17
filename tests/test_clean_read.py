@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw
 
 from tetris_vision.clean import (_classify, _edge_support, _find_active, _find_embedded_ghost,
                                  _ghost_evidence, _inner_floor, _panel_read, _rgb, _row_pitch,
-                                 read_clean, piece_from_cells)
+                                 detect_lattice, read_clean, piece_from_cells)
 from tetris_vision.state import Lattice
 from tetris_vision.runtime import ImageParser
 from tetris_vision import example
@@ -85,8 +85,8 @@ def empty_board_scene():
 
 
 def _features(**values):
-    base = {"colored": 0.0, "neutral": 0.0, "fill": 0.0, "strong": 0.0, "center": 0.0,
-            "center_std": 0.0, "edge_bright": 0.0, "top_fill": 1.0,
+    base = {"colored": 0.0, "neutral": 0.0, "grayish": 0.0, "fill": 0.0, "strong": 0.0,
+            "center": 0.0, "center_std": 0.0, "edge_bright": 0.0, "top_fill": 1.0,
             "color": np.zeros(3, dtype=np.float32), "visible": True}
     base.update(values)
     return base
@@ -355,6 +355,91 @@ class CleanReadTests(unittest.TestCase):
         self.assertEqual((state.hold.status, state.hold.piece), ("observed", "Z"))
         self.assertEqual([(item.status, item.piece) for item in state.queue.items],
                          [("observed", "T"), ("observed", "I")])
+
+    def test_dark_background_and_bright_gray_garbage_are_separated(self):
+        # A flat dark background/rock fill is empty, not garbage or a ghost outline.
+        self.assertEqual(_classify(_features(center=18.7, fill=1.0, strong=0.0, neutral=1.0,
+                                            grayish=1.0, center_std=0.0)), "empty")
+        # A tinted textured rock cell with bright pixels below half fill is empty, not garbage.
+        self.assertEqual(_classify(_features(center=33.4, fill=0.977, strong=0.338,
+                                            neutral=0.562, colored=0.368, grayish=0.30,
+                                            center_std=21.3, edge_bright=0.0, top_fill=0.927)),
+                         "empty")
+        # A dark ghost outline remains a ghost; dark flat garbage remains garbage.
+        self.assertEqual(_classify(_features(center=15.1, fill=0.545, strong=0.391,
+                                            neutral=0.0, colored=0.133, center_std=0.88,
+                                            top_fill=0.74,
+                                            color=np.array([26.9, 18.3, 0.0], dtype=np.float32))),
+                         "ghost")
+        self.assertEqual(_classify(_features(center=32.0, fill=1.0, strong=0.0, neutral=1.0,
+                                            grayish=1.0, center_std=0.0)), "garbage")
+        # A bright neutral-gray flat-client garbage fill has no neutral pixels under 170.
+        self.assertEqual(_classify(_features(center=192.0, fill=1.0, strong=1.0, neutral=0.0,
+                                            colored=0.0, grayish=1.0, center_std=0.0)),
+                         "garbage")
+        # A warm bright cream background is still empty, not garbage.
+        self.assertEqual(_classify(_features(center=230.0, fill=1.0, strong=1.0, neutral=0.0,
+                                            colored=0.0, grayish=0.0, center_std=0.0,
+                                            color=np.array([255.0, 246.0, 222.0], dtype=np.float32))),
+                         "empty")
+
+    def test_a_translucent_banner_tint_does_not_split_an_active_piece(self):
+        kinds = {(c, r): "empty" for c in range(10) for r in range(25)}
+        features = {(c, r): _features() for c in range(10) for r in range(25)}
+        cells = ((7, 20), (8, 20), (8, 19), (9, 19))
+        for cell in cells:
+            kinds[cell] = "colored"
+            color = np.array([234.0, 49.0, 59.0]) if cell[1] == 20 else np.array([236.0, 89.0, 97.0])
+            features[cell] = _features(colored=1.0, fill=1.0, strong=1.0, color=color)
+        for cell in ((0, 0), (1, 0)):
+            kinds[cell] = "colored"
+            features[cell] = _features(colored=1.0, color=np.array([180.0, 80.0, 60.0]))
+        piece, full, visible = _find_active(kinds, features)
+        self.assertEqual(piece, "Z")
+        self.assertEqual(set(full), set(cells))
+        self.assertEqual(set(visible), set(cells))
+
+    def test_a_playfield_ending_above_the_lower_third_is_still_found(self):
+        image = Image.new("RGB", (640, 1000), (0, 0, 0))
+        draw = ImageDraw.Draw(image)
+        left, right, bottom, cell = 160, 480, 680, 32
+        top = bottom - 20 * cell
+        draw.rectangle((left, top, right, bottom), outline=(240, 240, 240), width=2)
+        for column in range(1, 10):
+            x = left + column * cell
+            draw.line((x, top, x, bottom), fill=(40, 40, 40))
+        for row in range(1, 20):
+            y = bottom - row * cell
+            draw.line((left, y, right, y), fill=(40, 40, 40))
+        draw.line((left, 960, right, 960), fill=(230, 230, 230), width=3)
+        lattice, confidence = detect_lattice(image)
+        self.assertIsNotNone(lattice)
+        self.assertGreater(float(confidence), 0.5)
+        self.assertLessEqual(abs(lattice.origin[0] - left), 2.0)
+        self.assertLessEqual(abs(lattice.origin[1] - bottom), 2.0)
+        self.assertLessEqual(abs(lattice.u[0] - cell), 0.6)
+        self.assertLessEqual(abs(lattice.v[1] + cell), 0.6)
+
+    def test_larger_small_cells_and_edge_clipped_ui_pieces_are_filtered_from_panel(self):
+        image = Image.new("RGB", (640, 700), (250, 246, 228))
+        draw = ImageDraw.Draw(image)
+        # Outlined preview cells are larger relative to the board pitch on compact screens.
+        for x, y in ((540, 80), (553, 80), (540, 93), (553, 93)):
+            draw.rectangle((x, y, x + 9, y + 9), fill=(230, 190, 40))  # O
+        for x, y in ((540, 150), (553, 150), (566, 150), (579, 150)):
+            draw.rectangle((x, y, x + 9, y + 9), fill=(60, 200, 220))  # I
+        # Hold T on the left in the same larger small-cell style.
+        for x, y in ((60, 95), (73, 95), (86, 95), (73, 108)):
+            draw.rectangle((x, y, x + 9, y + 9), fill=(160, 60, 220))
+        # Edge-clipped top-right banner piece and a piece below the playfield band.
+        for x, y in ((540, 0), (553, 0), (566, 0), (579, 0)):
+            draw.rectangle((x, y, x + 9, y + 9), fill=(60, 200, 220))
+        for x, y in ((550, 630), (563, 630), (550, 643), (563, 643)):
+            draw.rectangle((x, y, x + 9, y + 9), fill=(230, 190, 40))
+        lattice = Lattice((LEFT, BOTTOM), (CELL, 0), (0, -CELL))
+        queue, hold = _panel_read(_rgb(image), lattice)
+        self.assertEqual(queue, ["O", "I"])
+        self.assertEqual(hold, "T")
 
     def test_the_learned_read_stays_the_fallback_without_a_queue(self):
         image = Image.new("RGB", (160, 192), (10, 20, 30))
