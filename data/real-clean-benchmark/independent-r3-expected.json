@@ -14,7 +14,16 @@
   "independence": "The 10 source images are not in the repository corpus manifest, raw_screenshots or prior held-out fixtures. Board rectangles were produced by the independent gradient lattice detector and each grid, queue crop, hold crop and ghost/active shape was checked on enlarged overlays and with independent pixel-colour scripts.",
   "method": "Locked cells were read from solid colour/gray fills; gray garbage on the flat dark frame is marked G and listed in garbage_cells; gray locked minos in yellow GOAL frames are marked # per the existing yellow-GOAL convention, except 20260910_172011 where garbage is marked G to separate it from coloured locked blocks. Active and ghost cells were read from their solid/pale/outline colours and shapes. Queue and hold were read from panel crops; board-only and cropped frames record hold empty and queue [] when no panel is visible; 20260919_000637 excludes the clipped fifth NEXT entry. Rows are bottom-first.",
   "limits": "Small n=10. All frames are clean, unrotated desktop screenshots from one user archive: six mobile board-only crops with no panels, three yellow GOAL layouts and two dark TETR.IO layouts. No blur, rotation, perspective, camera photo or video coverage. Labels are one agent reading pixels with independent pixel-feature checks.",
-  "blindness": "The clean parser was not run on these 10 images before this fixture was committed. The first parser run is the blind baseline reading; labels are not changed after predictions are seen."
+  "blindness": "The clean parser was not run on these 10 images before this fixture was committed. The first parser run is the blind baseline reading; labels are not changed after predictions are seen.",
+  "corrections": [
+   {
+    "sample_id": "20260910_204416",
+    "field": "board_rows_bottom_first[1]",
+    "from": "..##.....# (cell (4,1) empty)",
+    "to": "..###....# (cell (4,1) occupied red)",
+    "reason": "Enlarged cell-grid overlay and pixel-colour check of Screenshot 2026-09-10 204416.png show red locked cells at row 1 columns 3 and 4 (mean RGB ~ (185,58,65) at both); the frozen label omitted the column-4 cell. Corrected under the owner's 2026-12-16 rule that an agent may read expected output from the image; the earlier r3 baseline and after reports remain retained as history and the frozen_parser labels are otherwise unchanged."
+   }
+  ]
  },
  "frames": [
   {
@@ -558,7 +567,7 @@
    ],
    "board_rows_bottom_first": [
     "..########",
-    "..##.....#",
+    "..###....#",
     "..........",
     "..........",
     "..........",
