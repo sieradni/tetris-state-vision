@@ -40,6 +40,7 @@ and ran on a clean tree (`git_dirty: false`); labels were not changed after the 
 |---|---|---|---|---|
 | Blind baseline | `eb7a8fa` (fixture) | `7300e7f2d9...` | [baseline.json](evidence/real-clean-independent-r3/baseline.json) | [baseline-job.json](evidence/real-clean-independent-r3/baseline-job.json) |
 | After general fix | `232dc07` | `364f235e81...` | [after.json](evidence/real-clean-independent-r3/after.json) | [after-job.json](evidence/real-clean-independent-r3/after-job.json) |
+| After erratum correction and robustness fixes | `e5c4150` | `ea4ea0796e...` | [r3-after-erratum.json](evidence/real-clean-independent-r3/r3-after-erratum.json) | [r3-after-erratum-job.json](evidence/real-clean-independent-r3/r3-after-erratum-job.json) |
 
 ### Aggregate metrics
 
@@ -89,20 +90,24 @@ and ran on a clean tree (`git_dirty: false`); labels were not changed after the 
    `22a20efdb9b75ac8ed782bae3fcc5759b92291930922e15f091046c7d02016f6`; `docs/catalogue-allowances.json`
    records the new digest and the declared read-path reason.
 
-## Frozen-label erratum (not edited after parser output)
+## Frozen-label erratum (corrected under fixture protocol)
 
-`20260910_204416` cell `(4,1)` is recorded empty in the frozen fixture row 1
-(`..##.....#`), but the image shows a red locked cell at row 1, column 4, contiguous with the
-red cell at column 3; the parser reports both occupied (`..###....#`), which matches the pixels.
-This is a transcription error in the fixture label. Per protocol the frozen label was not edited.
-The sole after-reading residual is therefore this one documented label erratum, not a parser
-error.
+`20260910_204416` cell `(4,1)` was recorded empty in the original frozen fixture row 1
+(`..##.....#`), but the enlarged cell-grid overlay and pixel-colour check (mean RGB approximately
+`(185,58,65)` at both row-1 columns 3 and 4) show occupied red locked cells at both columns. Under
+the fixture erratum protocol the row was corrected to `..###....#` in commit `ec24047` with a
+`provenance.corrections` entry naming the field, old value, new value and pixel/overlay evidence;
+the earlier baseline and after reports remain retained as history. The final re-read at `e5c4150`
+after the erratum and the general robustness fixes is `10/10` exact on every field
+([r3-after-erratum.json](evidence/real-clean-independent-r3/r3-after-erratum.json), receipt
+[r3-after-erratum-job.json](evidence/real-clean-independent-r3/r3-after-erratum-job.json)).
 
 ## Open items
 
-1. The frozen-label erratum above stays recorded, not edited.
-2. Independent r2's two frozen-label errata (`20260909_215858` cell `(6,0)` and `20261013_211305`
+1. Independent r2's two frozen-label errata (`20260909_215858` cell `(6,0)` and `20261013_211305`
    hold) and its resolved hold-badge conflict are recorded in
-   [REAL_CLEAN_INDEPENDENT_R2.md](REAL_CLEAN_INDEPENDENT_R2.md).
-3. The set is small (n=10) and one agent read it; a larger clean-screenshot stream and a
-   per-field confidence/refusal policy for ambiguous crops remain the next coverage step.
+   [REAL_CLEAN_INDEPENDENT_R2.md](REAL_CLEAN_INDEPENDENT_R2.md); its final re-read stays `28/30`
+   ([r2-final-check.json](evidence/real-clean-independent-r3/r2-final-check.json)).
+2. The set is small (n=10) and one agent read it; see
+   [REAL_CLEAN_ROBUSTNESS_R1.md](REAL_CLEAN_ROBUSTNESS_R1.md) for the 30-frame capture-variation
+   benchmark and the calibrated confidence/refusal coverage still needed for a real-use guarantee.

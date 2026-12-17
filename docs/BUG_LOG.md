@@ -9103,3 +9103,38 @@ fails if the rule cannot find it - the case the real frames alone would not dist
 - Root cause: `_classify` tested `_is_colored` before the bright-ghost gate, and the pale ghost cells whose outline raised the tinted fraction to `0.315` passed the solid-colour fraction while passing every bright-ghost condition.
 - Repair: `_is_colored` returns False for a cell that passes `_is_bright_ghost`, and the bright-ghost tinted-fraction bound widened from `0.35` to `0.45` with the other gates unchanged; classifier regression assertion added in `tests/test_clean_read.py`.
 - Detection class: **clean parser cell-classification defect**. First occurrence; the frozen r3 blind fixture and the classifier assertion are the standing instrument. Named green run: `runs/_probe/r3-after-job.json` (`9/10` exact, ghost `1.0`) at `232dc07`, `git_dirty: false`.
+
+## V-437 - highlighted panel-slot cells merged with the slot background under downscale and JPEG
+
+- Symptom: the blind robustness-r1 baseline dropped the first highlighted NEXT entry on `20260910_175003_s075`, `20260919_000637_s050`, `20260919_000637_jpeg70`, and on three rotated variants (as part of their larger failures).
+- Root cause: the panel component mask admitted dark anti-aliased outline pixels (saturated with color value just above 60, or low-luminance neutral blends) that joined small colored cells to each other and to a saturated highlighted slot background into one oversized component that was then filtered out.
+- Repair: panel component masks in `_panel_read` and `_panel_piece` require color value above `PANEL_COLOR_VALUE = 110` for saturated pixels, keeping genuine colored cells and the neutral gray cell floor unchanged; regression test `test_highlighted_slot_cells_do_not_merge_with_the_slot_background` added.
+- Detection class: **clean parser panel-segmentation defect**. First occurrence; the frozen robustness-r1 fixture and the new regression test are the standing instrument. Named green run: `docs/evidence/real-clean-robustness-r1/after-job.json` (`30/30` exact, queue `30/30`) at `e5c4150`, `git_dirty: false`.
+
+## V-438 - downscaled/compressed pale ghosts crossed the solid-colour gate
+
+- Symptom: the blind robustness-r1 baseline read the pale ghost cells `(4,9)` and `(5,10)` on `20260919_002030_s050` as colored locked cells (two board false positives, ghost absent).
+- Root cause: downscaling/compression widened the ghost cell centre spread to `12.4-14.6`, above the bright-ghost gate's `center_std < 10` bound, so the cell passed the solid-color class first.
+- Repair: the bright-ghost centre-spread bound is widened from `10.0` to `18.0` with the other tight gates unchanged; classifier regression assertion added for the downscaled ghost.
+- Detection class: **clean parser cell-classification defect**. First occurrence; the frozen robustness-r1 fixture and the classifier assertion are the standing instrument. Named green run: `docs/evidence/real-clean-robustness-r1/after-job.json` (`30/30` exact, board `30/30`, ghost `1.0`) at `e5c4150`, `git_dirty: false`.
+
+## V-439 - bright-panel background and overlaid garbage cells misclassified
+
+- Symptom: the blind robustness-r1 baseline read the bright yellow/cream background cell `(5,0)` on `20260919_002030_s050` as garbage (one board false positive); after the first guard widening, an existing 166-frame bright neutral-gray garbage cell under an overlay became empty, and a dim overlay-covered cell on the nine-frame independent fixture became empty.
+- Root cause: the bright-panel garbage guard used `neutral < 0.20` and rejected every bright non-red cell without separating neutral-gray garbage (`grayish >= 0.80`, no tint) from warm backgrounds; the full-fill dark branch also required strong pixels or a flat gray fill, missing dim mixed colored/neutral overlay fills.
+- Repair: `_is_garbage` now rejects bright cells with `neutral < 0.50` only when `grayish < 0.80` or `colored > 0.05`, and the full-fill branch classifies a dim cell with `colored >= 0.45`, `neutral >= 0.20`, `center < 100` and `center_std < 18` as occupied; classifier regression assertions added for the bright background, bright neutral garbage and dim overlaid cell.
+- Detection class: **clean parser cell-classification defect**. First occurrence; the frozen robustness-r1 and 166-frame fixtures plus the classifier assertions are the standing instrument. Named green run: `docs/evidence/real-clean-robustness-r1/after-job.json` (`30/30` exact) and `docs/evidence/real-clean-independent-r3/fixture166-final-check-job.json` (`166/166` exact) at `e5c4150`, `git_dirty: false`.
+
+## V-440 - slight rotation broke the axis-aligned lattice and cell reads
+
+- Symptom: all four rotated robustness-r1 frames (`rot1p5`, `rot2p0`) failed structurally at the baseline with board, queue, hold, active and ghost errors.
+- Root cause: `detect_lattice`, `_features` and `_panel_read` assumed a horizontal `u=(step,0)` and vertical `v=(0,-row)` lattice and never deskewed a slightly rotated image.
+- Repair: `_skew_angle` estimates the deskew angle on a downscaled grayscale copy by maximizing axis-aligned edge-projection sharpness, `_rotate_array` deskews the full frame only when the angle reaches `0.35` degrees, and `_map_lattice_back` maps the detected lattice to original image coordinates; `detect_lattice` and `read_clean` share this path while unrotated frames take the unchanged path. Regression test `test_a_slightly_rotated_clean_frame_is_deskewed_and_mapped_back` added.
+- Detection class: **clean parser geometry assumption defect**. First occurrence; the frozen robustness-r1 rotated frames and the regression test are the standing instrument. Named green run: `docs/evidence/real-clean-robustness-r1/after-job.json` (`30/30` exact, active and ghost `1.0`) at `e5c4150`, `git_dirty: false`.
+
+## V-441 - JPEG ringing extended the vertical frame run and overstated row pitch
+
+- Symptom: the blind robustness-r1 baseline on `20260909_002245_jpeg70` detected row pitch `34.95` against true `34.5` and origin x shifted by 4 px, misaligning the top rows and active/board cells.
+- Root cause: `_row_pitch` measured the vertical frame edge run, and JPEG ringing tails extended that run past the true floor/top; the measured pitch put the predicted board top above the image while the real top frame was visible.
+- Repair: when `yb - 20 * pitch` is above the image and a supported horizontal top frame line exists near the predicted top, `_row_pitch` derives the pitch from that visible top line; regression test `test_a_weak_frame_tail_uses_the_visible_top_frame_for_row_pitch` added.
+- Detection class: **clean parser compression-sensitivity defect**. First occurrence; the frozen robustness-r1 fixture and the regression test are the standing instrument. Named green run: `docs/evidence/real-clean-robustness-r1/after-job.json` (`30/30` exact, board `30/30`) at `e5c4150`, `git_dirty: false`.
