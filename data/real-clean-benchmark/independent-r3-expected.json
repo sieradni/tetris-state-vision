@@ -1,0 +1,1018 @@
+{
+ "format": "real-clean-independent-3",
+ "image_root": "data/real-clean-benchmark/independent-r3",
+ "frozen_parser": {
+  "head": "3690dadb21e7c5f5631079b9205b7d482320d097",
+  "clean_py_sha256": "7300e7f2d9b74aa55ff977d3ed9fc06dad444bde176b6ed91b2663a1ace46914",
+  "checkpoint": "src/tetris_vision/example-checkpoint",
+  "note": "Parser frozen before the first run on these 10 frames; labels read from pixels and frozen before any parser prediction was seen."
+ },
+ "provenance": {
+  "reader": "Freebuff coding agent (image-capable), reading enlarged cell-grid overlays, board crops, queue/hold panel crops, and independent pixel-colour checks.",
+  "source": "10 PNG screenshots from C:/Users/micha/Pictures/Screenshots (outside this repository) dated 2026-09-04 to 2026-09-26, copied with cleaned names into data/real-clean-benchmark/independent-r3; each frame source_image and source_image_sha256 is recorded above.",
+  "selection": "Chosen from fresh archive screenshots not used by the 166-frame corpus or the 9-frame/30-frame held-out sets: six mobile board-only yellow GOAL crops, two yellow GOAL desktop crops without a visible HOLD panel, one TETR.IO beveled dark frame and one flat dark-client training frame. Frames where the active piece is partly cut by the image edge were avoided.",
+  "independence": "The 10 source images are not in the repository corpus manifest, raw_screenshots or prior held-out fixtures. Board rectangles were produced by the independent gradient lattice detector and each grid, queue crop, hold crop and ghost/active shape was checked on enlarged overlays and with independent pixel-colour scripts.",
+  "method": "Locked cells were read from solid colour/gray fills; gray garbage on the flat dark frame is marked G and listed in garbage_cells; gray locked minos in yellow GOAL frames are marked # per the existing yellow-GOAL convention, except 20260910_172011 where garbage is marked G to separate it from coloured locked blocks. Active and ghost cells were read from their solid/pale/outline colours and shapes. Queue and hold were read from panel crops; board-only and cropped frames record hold empty and queue [] when no panel is visible; 20260919_000637 excludes the clipped fifth NEXT entry. Rows are bottom-first.",
+  "limits": "Small n=10. All frames are clean, unrotated desktop screenshots from one user archive: six mobile board-only crops with no panels, three yellow GOAL layouts and two dark TETR.IO layouts. No blur, rotation, perspective, camera photo or video coverage. Labels are one agent reading pixels with independent pixel-feature checks.",
+  "blindness": "The clean parser was not run on these 10 images before this fixture was committed. The first parser run is the blind baseline reading; labels are not changed after predictions are seen."
+ },
+ "frames": [
+  {
+   "sample_id": "20260904_234042",
+   "image": "20260904_234042.p.png",
+   "client_family": "yellow-goal-board-only",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-04 234042.png",
+   "source_image_sha256": "2a946cdf34f011a637f4c6f2fdad29e8422d449b74c4d47888d7a4131b596b42",
+   "image_sha256": "2a946cdf34f011a637f4c6f2fdad29e8422d449b74c4d47888d7a4131b596b42",
+   "image_shape": [
+    712,
+    366
+   ],
+   "board_rect": [
+    1.0,
+    9.0,
+    341.0,
+    682.0
+   ],
+   "board_rows_bottom_first": [
+    "#####.####",
+    "##......##",
+    "#.......##",
+    "#.......##",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [],
+   "hold": "empty",
+   "active": {
+    "piece": "L",
+    "cells": [
+     [
+      3,
+      18
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      5,
+      18
+     ],
+     [
+      5,
+      19
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "L",
+    "cells": [
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      5,
+      2
+     ]
+    ]
+   },
+   "reading_notes": "Mobile board-only yellow GOAL crop; gray cells are locked minos; no hold or queue panel is visible (queue absent, hold empty by fixture convention); orange L active and pale orange L ghost. Labels read from enlarged cell-grid overlays, panel crops and independent pixel-colour checks; no clean-parser prediction was consulted."
+  },
+  {
+   "sample_id": "20260909_002245",
+   "image": "20260909_002245.p.png",
+   "client_family": "yellow-goal-board-only",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-09 002245.png",
+   "source_image_sha256": "19edbc307130602f5ba7f45fe0731052d3c65f3ba389b60919abb329aded2ecd",
+   "image_sha256": "19edbc307130602f5ba7f45fe0731052d3c65f3ba389b60919abb329aded2ecd",
+   "image_shape": [
+    724,
+    396
+   ],
+   "board_rect": [
+    15.0,
+    7.0,
+    342.0,
+    690.0
+   ],
+   "board_rows_bottom_first": [
+    "#####.#.##",
+    "####....##",
+    "#####...##",
+    "#.......##",
+    "........##",
+    "........##",
+    "........##",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [],
+   "hold": "empty",
+   "active": {
+    "piece": "L",
+    "cells": [
+     [
+      3,
+      18
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      5,
+      18
+     ],
+     [
+      5,
+      19
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "L",
+    "cells": [
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      5,
+      4
+     ]
+    ]
+   },
+   "reading_notes": "Mobile board-only yellow GOAL crop; gray cells are locked minos; no hold or queue panel is visible (queue absent, hold empty by fixture convention); orange L active and pale orange L ghost. Labels read from enlarged cell-grid overlays, panel crops and independent pixel-colour checks; no clean-parser prediction was consulted."
+  },
+  {
+   "sample_id": "20260910_171823",
+   "image": "20260910_171823.p.png",
+   "client_family": "yellow-goal-board-only",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 171823.png",
+   "source_image_sha256": "ce3f018111aabf0bfd3c2c49b09bf0b82b3f2713998b9d107f47d8bc1464ef41",
+   "image_sha256": "ce3f018111aabf0bfd3c2c49b09bf0b82b3f2713998b9d107f47d8bc1464ef41",
+   "image_shape": [
+    1240,
+    684
+   ],
+   "board_rect": [
+    37.0,
+    34.0,
+    579.0,
+    1166.0
+   ],
+   "board_rows_bottom_first": [
+    "####.#####",
+    "####..####",
+    "####...###",
+    "##.....###",
+    "##........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [],
+   "hold": "empty",
+   "active": {
+    "piece": "Z",
+    "cells": [
+     [
+      3,
+      19
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      5,
+      18
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "Z",
+    "cells": [
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      5,
+      2
+     ]
+    ]
+   },
+   "reading_notes": "Mobile board-only yellow GOAL crop; gray cells are locked minos; no hold or queue panel is visible (queue absent, hold empty by fixture convention); red Z active and pale red Z ghost. Labels read from enlarged cell-grid overlays, panel crops and independent pixel-colour checks; no clean-parser prediction was consulted."
+  },
+  {
+   "sample_id": "20260910_172011",
+   "image": "20260910_172011.p.png",
+   "client_family": "yellow-goal-board-only",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 172011.png",
+   "source_image_sha256": "5ee403884ed4920a1a316438246e41d5d68e5b6ecf54e009e0f5c68d453064b5",
+   "image_sha256": "5ee403884ed4920a1a316438246e41d5d68e5b6ecf54e009e0f5c68d453064b5",
+   "image_shape": [
+    1214,
+    678
+   ],
+   "board_rect": [
+    35.0,
+    6.0,
+    581.0,
+    1162.0
+   ],
+   "board_rows_bottom_first": [
+    "##.######.",
+    "#..######.",
+    "#..##GGG..",
+    "....##GG..",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [],
+   "hold": "empty",
+   "active": {
+    "piece": "T",
+    "cells": [
+     [
+      3,
+      18
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      18
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "T",
+    "cells": [
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      5,
+      4
+     ]
+    ]
+   },
+   "reading_notes": "Mobile board-only yellow GOAL crop; gray cells are locked minos (marked G here to distinguish from colored locked blocks in the same frame); orange L and green S locked blocks; no hold or queue panel visible (queue absent, hold empty by fixture convention); purple T active and pale purple T ghost. Labels read from enlarged cell-grid overlays, panel crops and independent pixel-colour checks; no clean-parser prediction was consulted."
+  },
+  {
+   "sample_id": "20260910_173951",
+   "image": "20260910_173951.p.png",
+   "client_family": "yellow-goal-board-only",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 173951.png",
+   "source_image_sha256": "13e561286ad61936cdee212edc3536e3a71c583ea2e0459152ccae6adaaf0954",
+   "image_sha256": "13e561286ad61936cdee212edc3536e3a71c583ea2e0459152ccae6adaaf0954",
+   "image_shape": [
+    1216,
+    640
+   ],
+   "board_rect": [
+    17.0,
+    18.0,
+    581.0,
+    1162.0
+   ],
+   "board_rows_bottom_first": [
+    "#########.",
+    "#########.",
+    "#########.",
+    "#########.",
+    "####......",
+    "#####.....",
+    "####......",
+    "####......",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [],
+   "hold": "empty",
+   "active": {
+    "piece": "T",
+    "cells": [
+     [
+      4,
+      17
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      18
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "T",
+    "cells": [
+     [
+      4,
+      6
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      5,
+      7
+     ]
+    ]
+   },
+   "reading_notes": "Mobile board-only yellow GOAL crop; gray cells are locked minos; no hold or queue panel is visible (queue absent, hold empty by fixture convention); purple T active and pale purple T ghost. Labels read from enlarged cell-grid overlays, panel crops and independent pixel-colour checks; no clean-parser prediction was consulted."
+  },
+  {
+   "sample_id": "20260919_002030",
+   "image": "20260919_002030.p.png",
+   "client_family": "yellow-goal-board-only",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-19 002030.png",
+   "source_image_sha256": "c08b5892cc811405f20ee039656f2d81bf53b9598129d355e29cfd6088639dbd",
+   "image_sha256": "c08b5892cc811405f20ee039656f2d81bf53b9598129d355e29cfd6088639dbd",
+   "image_shape": [
+    710,
+    372
+   ],
+   "board_rect": [
+    21.0,
+    9.0,
+    344.0,
+    691.0
+   ],
+   "board_rows_bottom_first": [
+    "#####.####",
+    "#####..###",
+    "#####.####",
+    "#####...##",
+    "#####...##",
+    "####....##",
+    "####.....#",
+    "####....##",
+    "####......",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [],
+   "hold": "empty",
+   "active": {
+    "piece": "S",
+    "cells": [
+     [
+      3,
+      18
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      19
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "S",
+    "cells": [
+     [
+      3,
+      9
+     ],
+     [
+      4,
+      9
+     ],
+     [
+      4,
+      10
+     ],
+     [
+      5,
+      10
+     ]
+    ]
+   },
+   "reading_notes": "Mobile board-only yellow GOAL crop; gray cells are locked minos; no hold or queue panel is visible (queue absent, hold empty by fixture convention); green S active and pale green S ghost. Labels read from enlarged cell-grid overlays, panel crops and independent pixel-colour checks; no clean-parser prediction was consulted."
+  },
+  {
+   "sample_id": "20260910_204416",
+   "image": "20260910_204416.p.png",
+   "client_family": "tetrio-beveled-dark",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 204416.png",
+   "source_image_sha256": "374b5469bdc480363cccf6ffcc2b41a88b0686a17d79dddea8d98068d112cfa6",
+   "image_sha256": "374b5469bdc480363cccf6ffcc2b41a88b0686a17d79dddea8d98068d112cfa6",
+   "image_shape": [
+    1188,
+    1198
+   ],
+   "board_rect": [
+    279.0,
+    92.0,
+    499.0,
+    1001.0
+   ],
+   "board_rows_bottom_first": [
+    "..########",
+    "..##.....#",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "L",
+    "J",
+    "Z",
+    "S",
+    "O"
+   ],
+   "hold": "T",
+   "active": {
+    "piece": "I",
+    "cells": [
+     [
+      3,
+      20
+     ],
+     [
+      4,
+      20
+     ],
+     [
+      5,
+      20
+     ],
+     [
+      6,
+      20
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "I",
+    "cells": [
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      6,
+      2
+     ]
+    ]
+   },
+   "reading_notes": "TETR.IO beveled dark frame; HOLD panel purple T; NEXT list top to bottom orange L, blue J, red Z, green S, yellow O; cyan I active above the board (row 20, fully visible) and grey outline I ghost at row 2 columns 3-6. Labels read from enlarged cell-grid overlays, panel crops and independent pixel-colour checks; no clean-parser prediction was consulted."
+  },
+  {
+   "sample_id": "20260910_175003",
+   "image": "20260910_175003.p.png",
+   "client_family": "yellow-goal-desktop",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 175003.png",
+   "source_image_sha256": "95aa90f062aa9447cf54264ed30dcdfac19e3764e24da2e6f2e291f52afa2b2a",
+   "image_sha256": "95aa90f062aa9447cf54264ed30dcdfac19e3764e24da2e6f2e291f52afa2b2a",
+   "image_shape": [
+    1204,
+    1314
+   ],
+   "board_rect": [
+    18.0,
+    12.0,
+    579.0,
+    1166.0
+   ],
+   "board_rows_bottom_first": [
+    "##.#######",
+    "#...######",
+    "#...######",
+    "#.....####",
+    "#.....####",
+    "#........#",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "S",
+    "J",
+    "T",
+    "I",
+    "I"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "Z",
+    "cells": [
+     [
+      3,
+      19
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      5,
+      18
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "Z",
+    "cells": [
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      3
+     ]
+    ]
+   },
+   "reading_notes": "Yellow GOAL desktop frame cropped so the HOLD panel is not visible (hold empty by fixture convention); gray cells are locked minos; NEXT list rows 2-6 are green S, blue J, purple T, cyan I, cyan I; red Z active and pale red Z ghost. Labels read from enlarged cell-grid overlays, panel crops and independent pixel-colour checks; no clean-parser prediction was consulted."
+  },
+  {
+   "sample_id": "20260919_000637",
+   "image": "20260919_000637.p.png",
+   "client_family": "yellow-goal-desktop",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-19 000637.png",
+   "source_image_sha256": "18b583a338366dd2d9de9769605aea6e278531b0aad6d6d7506d39736fbcae89",
+   "image_sha256": "18b583a338366dd2d9de9769605aea6e278531b0aad6d6d7506d39736fbcae89",
+   "image_shape": [
+    742,
+    1144
+   ],
+   "board_rect": [
+    18.0,
+    12.0,
+    344.0,
+    691.0
+   ],
+   "board_rows_bottom_first": [
+    "#######.##",
+    "#######.##",
+    "#######.##",
+    "#######.##",
+    "#####...##",
+    "####....##",
+    "#####...##",
+    ".#.#......",
+    "###.......",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "I",
+    "Z",
+    "O"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "I",
+    "cells": [
+     [
+      3,
+      19
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      19
+     ],
+     [
+      6,
+      19
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "I",
+    "cells": [
+     [
+      3,
+      8
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      5,
+      8
+     ],
+     [
+      6,
+      8
+     ]
+    ]
+   },
+   "reading_notes": "Yellow GOAL desktop frame cropped so the HOLD panel is not visible (hold empty by fixture convention); gray cells are locked minos; purple T locked at rows 7-8; NEXT list rows 2-4 are cyan I, red Z, yellow O; item 5 (green S) is clipped by the NEXT panel edge and excluded by the fully-visible-entry convention; cyan I active at board row 19 and pale cyan I ghost at row 8. Labels read from enlarged cell-grid overlays, panel crops and independent pixel-colour checks; no clean-parser prediction was consulted."
+  },
+  {
+   "sample_id": "20260926_222731",
+   "image": "20260926_222731.p.png",
+   "client_family": "flat-dark-client",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-26 222731.png",
+   "source_image_sha256": "e4b9e4354e9b392e45675eace5ae89acd01173281b9e5529ce47fd7eae52ced2",
+   "image_sha256": "e4b9e4354e9b392e45675eace5ae89acd01173281b9e5529ce47fd7eae52ced2",
+   "image_shape": [
+    1238,
+    882
+   ],
+   "board_rect": [
+    159.0,
+    109.0,
+    554.0,
+    1107.0
+   ],
+   "board_rows_bottom_first": [
+    "GGGGGG.GGG",
+    "GGGG....GG",
+    "GGGG...GGG",
+    "GGG.......",
+    "G.........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     9,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     0,
+     4
+    ]
+   ],
+   "queue": [
+    "J",
+    "L",
+    "Z",
+    "S",
+    "O"
+   ],
+   "hold": "T",
+   "active": {
+    "piece": "I",
+    "cells": [
+     [
+      1,
+      20
+     ],
+     [
+      2,
+      20
+     ],
+     [
+      3,
+      20
+     ],
+     [
+      4,
+      20
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "I",
+    "cells": [
+     [
+      1,
+      4
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      4
+     ]
+    ]
+   },
+   "reading_notes": "Flat dark client training frame on black background; light gray stack is garbage marked G; HOLD panel purple T; NEXT list top to bottom blue J, orange L, red Z, green S, yellow O; cyan I active above the board at row 20 columns 1-4 and white outline I ghost at row 4 columns 1-4. Labels read from enlarged cell-grid overlays, panel crops and independent pixel-colour checks; no clean-parser prediction was consulted."
+  }
+ ]
+}
