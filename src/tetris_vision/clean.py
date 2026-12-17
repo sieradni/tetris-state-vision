@@ -59,79 +59,152 @@ def _peaks(profile, count, separation=3):
     return sorted(chosen)
 
 
-def _near(profile, position, radius):
-    low = int(max(0, np.floor(position - radius)))
-    high = int(min(len(profile) - 1, np.ceil(position + radius)))
-    if high < low:
-        return 0.0
-    return float(profile[low:high + 1].max())
+EDGE_THRESHOLD = 10.0
+
+
+def _edge_support(array, radius=2):
+    """Prefix tables of local horizontal and vertical edge support.
+
+    `vertical` counts rows with a vertical edge in a small window around each x; `horizontal`
+    counts columns with a horizontal edge in a small window around each y.  A line's support
+    over a span is then the fraction of that span holding an edge, which ignores panel borders
+    and text outside the span and survives a playfield whose top or bottom frame is cropped.
+    """
+    height, width, _ = array.shape
+    gray = array.mean(2)
+    dx = np.zeros((height, width), dtype=np.float32)
+    dy = np.zeros((height, width), dtype=np.float32)
+    dx[:, :-1] = np.abs(np.diff(gray, axis=1))
+    dy[:-1, :] = np.abs(np.diff(gray, axis=0))
+    base_dx = dx.copy()
+    base_dy = dy.copy()
+    for shift in range(1, radius + 1):
+        dx[:, shift:] = np.maximum(dx[:, shift:], base_dx[:, :-shift])
+        dx[:, :-shift] = np.maximum(dx[:, :-shift], base_dx[:, shift:])
+        dy[shift:, :] = np.maximum(dy[shift:, :], base_dy[:-shift, :])
+        dy[:-shift, :] = np.maximum(dy[:-shift, :], base_dy[shift:, :])
+    vertical = np.zeros((height + 1, width), dtype=np.int32)
+    vertical[1:] = np.cumsum(dx > EDGE_THRESHOLD, axis=0)
+    horizontal = np.zeros((height, width + 1), dtype=np.int32)
+    horizontal[:, 1:] = np.cumsum(dy > EDGE_THRESHOLD, axis=1)
+    return vertical, horizontal
 
 
 def detect_lattice(image):
-    """Detect the playfield rectangle as a bottom-left Lattice of square cells.
+    """Detect the playfield rectangle as a bottom-left Lattice.
 
-    Returns `(lattice, confidence)` or `(None, 0.0)`.  The board is the best rectangle formed by
-    strong vertical and horizontal lines whose width gives a square 10 x 20 playfield (so its
-    height is twice its width); the rectangle can be cropped a little at the top.  Candidates
-    are scored on frame support plus how many interior cell-grid lines are present, so a frame
-    whose thick border sits a few pixels outside the cell grid does not win over the grid.
+    Returns `(lattice, confidence)` or `(None, 0.0)`.  The playfield is the 10 x 20 square-cell
+    grid whose left, right and bottom frame lines (or top line when the bottom is cropped) hold
+    edge support over most of their span, with interior cell-grid lines supporting it.  Support
+    is measured only inside the candidate span, so a panel border or text cannot win a rectangle
+    of its own.  Frames without a top border (empty boards) are handled because the top line is
+    optional, and a candidate whose vertical borders continue well below its bottom line is
+    rejected: that line is an interior stack edge, not the floor.
     """
     array = _rgb(image)
     height, width, _ = array.shape
+    vertical, horizontal = _edge_support(array)
     vx, hy = _line_profiles(array)
-    vmax, hmax = max(float(vx.max()), 1e-6), max(float(hy.max()), 1e-6)
-    xpeaks = _peaks(vx, 32)
-    ypeaks = _peaks(hy, 44)
+    xpeaks = _peaks(vx, 36)
+
+    def col_support(x, y0, y1):
+        best = None
+        for xx in range(max(0, x - 2), min(width, x + 3)):
+            value = (vertical[y1, xx] - vertical[y0, xx]) / np.maximum(1, y1 - y0)
+            best = value if best is None else np.maximum(best, value)
+        return best.astype(np.float32)
+
+    def evaluate(xl, xr, span, yt_arr, yb_arr, mode):
+        valid = ((yt_arr >= -0.12 * height) & (yt_arr <= 0.35 * height)
+                 & (yb_arr >= 0.72 * height) & (yb_arr <= 1.02 * height))
+        if not valid.any():
+            return None
+        raw_yt = yt_arr
+        yt_arr = np.clip(yt_arr, 0, height - 1)
+        yb_arr = np.clip(yb_arr, 0, height - 1)
+        left = col_support(xl, yt_arr, yb_arr)
+        right = col_support(xr, yt_arr, yb_arr)
+        bottom = (horizontal[yb_arr, xr] - horizontal[yb_arr, xl]) / span
+        top = (horizontal[yt_arr, xr] - horizontal[yt_arr, xl]) / span
+        # A real top frame joins the two vertical frames, so the frames must also be present just
+        # under it.  This stops text or panel lines above the board from posing as the top edge.
+        band = max(4, int(round(0.10 * span)))
+        y_end = np.minimum(height - 1, yt_arr + band)
+        gate = np.minimum(col_support(xl, yt_arr, y_end), col_support(xr, yt_arr, y_end))
+        gate = np.clip((gate - 0.70) / 0.25, 0.0, 1.0)
+        top = top * gate
+        border = (left + right + bottom) / 3.0
+        columns = np.zeros(len(yt_arr), dtype=np.float32)
+        for k in range(1, 10):
+            columns += (col_support(int(round(xl + k * span / 10.0)), yt_arr, yb_arr) > 0.25)
+        rows = np.zeros(len(yt_arr), dtype=np.float32)
+        for k in range(1, 20):
+            yy = np.clip(np.round(yb_arr - k * span / 10.0).astype(int), 0, height - 1)
+            rows += ((horizontal[yy, xr] - horizontal[yy, xl]) / span > 0.25)
+        present = (columns / 9.0 + rows / 19.0) / 2.0
+        score = border + 0.25 * top + 0.8 * present + 0.06 * (yb_arr / height)
+        if mode == "bottom":
+            ok = valid & (left > 0.4) & (right > 0.4) & (bottom > 0.4)
+            lim = np.minimum(height - 1, yb_arr + max(1, int(round(span / 10.0 * 0.5))))
+            start = np.minimum(height - 1, yb_arr + 2)
+            below = lim > start
+            for xx in (xl, xr):
+                drop = None
+                for dx in range(-2, 3):
+                    x2 = min(width - 1, max(0, xx + dx))
+                    value = (vertical[lim, x2] - vertical[start, x2]) / np.maximum(1, lim - start)
+                    drop = value if drop is None else np.maximum(drop, value)
+                ok = ok & (~below | (drop < 0.80))
+            score = np.where(ok, score, -1)
+        elif mode == "top":
+            ok = valid & (left > 0.4) & (right > 0.4) & (top > 0.4) & (bottom < 0.5) & (raw_yt >= 0)
+            score = np.where(ok, score, -1)
+        else:
+            ok = valid & (left > 0.7) & (right > 0.7)
+            score = np.where(ok, (left + right) / 2.0 + 0.25 * top + 0.8 * present
+                             + 0.06 * (yb_arr / height), -1)
+        index = int(np.argmax(score))
+        if score[index] <= 0:
+            return None
+        return (float(score[index]), float(border[index]), xl, xr,
+                int(yb_arr[index]), int(yt_arr[index]))
+
+    yb_bottom = np.arange(int(round(0.72 * height)), height)
+    yt_top = np.arange(0, min(height - 1, int(round(0.35 * height))) + 1)
+    edge = np.array([height - 1])
     best = None
+    best_edge = None
     for ai in range(len(xpeaks)):
         for bi in range(ai + 1, len(xpeaks)):
             xl, xr = xpeaks[ai], xpeaks[bi]
             span = xr - xl
-            if span < 10 * 12 or span > 0.97 * width:
-                continue
-            span_y = 2 * span
-            if span_y > 1.10 * height:
+            if span < 120 or span > 0.85 * width:
                 continue
             pitch = span / 10.0
-            radius = 0.10 * pitch
-            for yb in ypeaks:
-                yt = yb - span_y
-                if yt < -0.05 * height or yb > height + 0.01 * height:
+            if 20 * pitch < 0.60 * height or 20 * pitch > 1.15 * height:
+                continue
+            for mode, yt_arr, yb_arr in (
+                    ("bottom", yb_bottom - 2 * span, yb_bottom),
+                    ("top", yt_top, yt_top + 2 * span),
+                    ("edge", edge - 2 * span, edge)):
+                candidate = evaluate(xl, xr, span, yt_arr, yb_arr, mode)
+                if candidate is None:
                     continue
-                left = _near(vx, xl, radius) / vmax
-                right = _near(vx, xr, radius) / vmax
-                top = _near(hy, yt, radius) / hmax
-                bottom = _near(hy, yb, radius) / hmax
-                boundary = (left + right + top + bottom) / 4.0
-                columns = [_near(vx, xl + k * pitch, radius) / vmax for k in range(1, 10)]
-                rows = [_near(hy, yt + k * pitch, radius) / hmax for k in range(1, 20)]
-                present = ((sum(value > 0.05 for value in columns) / len(columns))
-                           + (sum(value > 0.05 for value in rows) / len(rows))) / 2.0
-                score = boundary + 1.2 * present
-                if best is None or score > best[0]:
-                    best = (score, boundary, xl, float(yt), xr, float(yb), pitch)
+                if mode == "edge":
+                    if best_edge is None or candidate[0] > best_edge[0]:
+                        best_edge = candidate
+                elif best is None or candidate[0] > best[0]:
+                    best = candidate
+    if best is None or (best_edge is not None and best[1] < 0.80 and best_edge[0] > best[0]):
+        best = best_edge
     if best is None:
         return None, 0.0
-    score, boundary, xl, yt, xr, yb, pitch = best
-    # Snap the rectangle to nearby line positions and require real frame support.  The snap
-    # radius stays small so a thick border edge cannot pull the origin off the cell grid.
-    if boundary < 0.30:
+    score, border, xl, xr, yb, yt = best
+    if border < 0.55:
         return None, 0.0
-    left = _snap(vx, xl, pitch * 0.05)
-    right = _snap(vx, xr, pitch * 0.05)
-    bottom = _snap(hy, yb, pitch * 0.05)
-    step = (right - left) / 10.0
-    lattice = Lattice((left, bottom), (step, 0.0), (0.0, -step))
-    return lattice, float(boundary)
-
-
-def _snap(profile, position, radius):
-    low = int(max(0, np.floor(position - radius)))
-    high = int(min(len(profile) - 1, np.ceil(position + radius)))
-    if high < low:
-        return position
-    index = low + int(np.argmax(profile[low:high + 1]))
-    return float(index)
+    step = (xr - xl) / 10.0
+    lattice = Lattice((float(xl), float(yb)), (step, 0.0), (0.0, -step))
+    return lattice, float(border)
 
 
 def _cell_box(lattice, column, row):
