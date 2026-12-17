@@ -401,6 +401,10 @@ def _is_garbage(features):
                      and features["colored"] < 0.75)
     if features["colored"] > 0.15 and not colored_glyph:
         return False
+    # A bright, unsaturated panel background is not garbage: garbage has neutral grey
+    # fill (or a dim glyph-covered fill), never a bright background with no neutral pixels.
+    if features.get("neutral", 0.0) < 0.20 and features["center"] > 150.0:
+        return False
     if features["fill"] > GARBAGE_FILL:
         return True
     return (features["strong"] > GARBAGE_STRONG
@@ -416,7 +420,20 @@ def _is_partial_colored(features):
             and features["center"] > 40.0)
 
 
+def _is_bright_ghost(features):
+    """A translucent coloured ghost drawn on a bright panel background."""
+    return (150.0 < features["center"] < 235.0
+            and features["fill"] > 0.90
+            and features["strong"] > 0.80
+            and features.get("neutral", 0.0) < 0.15
+            and 0.05 < features["colored"] < 0.35
+            and features["edge_bright"] > 0.50
+            and features["center_std"] < 10.0)
+
+
 def _is_ghost(features):
+    if _is_bright_ghost(features):
+        return True
     if features["center"] > GHOST_CENTRE:
         return False
     if features["strong"] > GHOST_STRONG:
@@ -658,6 +675,9 @@ def _ghost_evidence(ghost_cells, features):
             continue
         if _is_colored(feature) or _is_garbage(feature):
             continue
+        if _is_bright_ghost(feature):
+            count += 1
+            continue
         if feature["center"] > GHOST_CENTRE:
             continue
         if (_is_ghost(feature) or feature["edge_bright"] > EDGE_BRIGHT):
@@ -778,16 +798,136 @@ def _panel_read(array, lattice):
     y0, y1 = int(max(0, np.floor(top - 0.02 * pitch))), int(min(height, np.ceil(oy)))
     outside[max(0, y0):max(0, y1), max(0, x0):max(0, x1)] = False
     mask = mask & outside
-    pieces = []
+    whole = []
+    cells = []
     for box in _run_components(mask):
         box_x0, box_y0, box_x1, box_y1 = box
+        box_w, box_h = box_x1 - box_x0, box_y1 - box_y0
+        if box_w > 4.4 * pitch or box_h > 4.4 * pitch:
+            continue
         if box_x0 > left and box_x1 < right:
             continue  # falls across the playfield, not beside it
         candidate = _panel_piece(array, box, pitch)
         if candidate is not None:
-            pieces.append((box, candidate))
-    left_pieces = [(box, piece) for box, piece in pieces if box[2] <= left + 0.55 * pitch]
-    right_pieces = [(box, piece) for box, piece in pieces if box[0] >= right - 0.55 * pitch]
+            whole.append((box, candidate))
+            continue
+        # Outlined panels draw each mino as a separate small component.  Collect those
+        # cells and assemble them into tetrominoes by colour and grid adjacency.
+        if (0.18 * pitch <= box_w <= 0.32 * pitch and 0.18 * pitch <= box_h <= 0.32 * pitch
+                and 0.75 <= box_w / max(1.0, float(box_h)) <= 1.33):
+            sub = mask[box_y0:box_y1, box_x0:box_x1]
+            cols = array[box_y0:box_y1, box_x0:box_x1][sub]
+            if len(cols) < 0.80 * box_w * box_h:
+                continue
+            cells.append({"box": box, "cx": (box_x0 + box_x1) / 2.0,
+                          "cy": (box_y0 + box_y1) / 2.0, "color": cols.mean(0),
+                          "w": box_w, "h": box_h})
+    parent = list(range(len(cells)))
+
+    def find_cell(index):
+        while parent[index] != index:
+            parent[index] = parent[parent[index]]
+            index = parent[index]
+        return index
+
+    def union_cell(a, b):
+        root_a, root_b = find_cell(a), find_cell(b)
+        if root_a != root_b:
+            parent[root_b] = root_a
+
+    for i, ci in enumerate(cells):
+        for j in range(i + 1, len(cells)):
+            cj = cells[j]
+            if float(np.dot(ci["color"] - cj["color"], ci["color"] - cj["color"])) ** 0.5 > 28.0:
+                continue
+            gap_x = max(ci["box"][0], cj["box"][0]) - min(ci["box"][2], cj["box"][2])
+            gap_y = max(ci["box"][1], cj["box"][1]) - min(ci["box"][3], cj["box"][3])
+            overlap_x = min(ci["box"][2], cj["box"][2]) - max(ci["box"][0], cj["box"][0])
+            overlap_y = min(ci["box"][3], cj["box"][3]) - max(ci["box"][1], cj["box"][1])
+            adjacent = ((gap_x <= 0.14 * pitch
+                         and overlap_y > 0.4 * min(ci["h"], cj["h"]))
+                        or (gap_y <= 0.14 * pitch
+                            and overlap_x > 0.4 * min(ci["w"], cj["w"])))
+            if adjacent:
+                union_cell(i, j)
+    groups = {}
+    for index, cell in enumerate(cells):
+        groups.setdefault(find_cell(index), []).append(cell)
+    assembled = []
+    for group in groups.values():
+        if len(group) != 4:
+            continue
+        xs = [cell["cx"] for cell in group]
+        ys = [cell["cy"] for cell in group]
+        diffs = []
+        for values in (xs, ys):
+            for a in values:
+                for b in values:
+                    if b - a > 0.5 * min(group[0]["w"], group[0]["h"]):
+                        diffs.append(b - a)
+        if not diffs:
+            continue
+        step = min(diffs)
+        if not 0.15 * pitch <= step <= 0.8 * pitch:
+            continue
+        min_cx, min_cy = min(xs), min(ys)
+        shape = set()
+        for cell in group:
+            gx = int(round((cell["cx"] - min_cx) / step))
+            gy = int(round((cell["cy"] - min_cy) / step))
+            shape.add((gx, gy))
+        if len(shape) != 4:
+            continue
+        max_gy = max(y for _, y in shape)
+        shape = {(x, max_gy - y) for x, y in shape}
+        piece = piece_from_cells(shape)
+        if piece is None:
+            continue
+        box_x0 = min(cell["box"][0] for cell in group)
+        box_y0 = min(cell["box"][1] for cell in group)
+        box_x1 = max(cell["box"][2] for cell in group)
+        box_y1 = max(cell["box"][3] for cell in group)
+        assembled.append(([box_x0, box_y0, box_x1, box_y1], piece))
+    # A highlighted slot can form a large background rectangle around a piece; do not let
+    # that rectangle pose as a piece (it contains the real small-cell piece).
+    whole_kept = []
+    for box, piece in whole:
+        area = (box[2] - box[0]) * (box[3] - box[1])
+        contains = False
+        for other, _ in assembled:
+            ix0 = max(box[0], other[0])
+            iy0 = max(box[1], other[1])
+            ix1 = min(box[2], other[2])
+            iy1 = min(box[3], other[3])
+            inter = max(0, ix1 - ix0) * max(0, iy1 - iy0)
+            other_area = (other[2] - other[0]) * (other[3] - other[1])
+            if other_area > 0 and inter / other_area > 0.8 and area > 1.2 * other_area:
+                contains = True
+                break
+        if not contains:
+            whole_kept.append((box, piece))
+    whole = whole_kept
+
+    def area_filter(items):
+        if not items:
+            return items
+        max_area = max((box[2] - box[0]) * (box[3] - box[1]) for box, _ in items)
+        return [item for item in items
+                if (item[0][2] - item[0][0]) * (item[0][3] - item[0][1]) >= 0.35 * max_area]
+
+    whole_left = [(box, piece) for box, piece in whole if box[2] <= left + 0.55 * pitch]
+    whole_right = [(box, piece) for box, piece in whole if box[0] >= right - 0.55 * pitch]
+    assembled_left = [(box, piece) for box, piece in assembled if box[2] <= left + 0.55 * pitch]
+    assembled_right = [(box, piece) for box, piece in assembled if box[0] >= right - 0.55 * pitch]
+    whole_right = area_filter(whole_right)
+    assembled_right = area_filter(assembled_right)
+    if len(whole_right) >= 2:
+        right_pieces = whole_right
+    elif assembled_right:
+        right_pieces = assembled_right
+    else:
+        right_pieces = whole_right
+    left_pieces = whole_left if whole_left else assembled_left
     hold = "empty"
     if left_pieces:
         # The hold view is the largest recognised piece on the left; small UI icons are ignored.
@@ -795,13 +935,51 @@ def _panel_read(array, lattice):
             box = item[0]
             return (box[2] - box[0]) * (box[3] - box[1])
         hold = max(left_pieces, key=_area)[1]
-    if right_pieces:
-        max_area = max((box[2] - box[0]) * (box[3] - box[1]) for box, _ in right_pieces)
-        right_pieces = [item for item in right_pieces
-                        if (item[0][2] - item[0][0]) * (item[0][3] - item[0][1]) >= 0.35 * max_area]
     right_pieces.sort(key=lambda item: (item[0][1] + item[0][3]) / 2.0)
     queue = [piece for _, piece in right_pieces]
     return queue, hold
+
+
+def _find_embedded_ghost(active_piece, active_full, solid, kinds, features):
+    """Find a dark filler ghost that looks like garbage but sits at the active piece's landing.
+
+    A flat-skin ghost can be a dark neutral tetromino, darker than the neutral locked
+    stack.  Garbage has the same fill as the stack (or has no lighter neutral reference),
+    so the candidate must match the active shape at its landing and be clearly darker
+    than the other neutral cells on the board.
+    """
+    if active_piece is None or not active_full:
+        return set()
+    garbage = {cell for cell, kind in kinds.items()
+               if kind == "garbage" and 0 <= cell[1] < ROWS}
+    if not garbage:
+        return set()
+    locked_all = solid - active_full
+    for drop in range(ROWS):
+        candidate = {(c, r - drop) for c, r in active_full}
+        if any(not 0 <= r < ROWS for _, r in candidate):
+            continue
+        if not candidate <= garbage:
+            continue
+        if _project_ghost(active_piece, active_full, locked_all - candidate) != candidate:
+            continue
+        # A ghost floats above the stack, so it has at most one stack contact, and its
+        # translucent/outlined fill has more cell texture than a flat opaque garbage block.
+        contacts = 0
+        for c, r in candidate:
+            for nc, nr in ((c - 1, r), (c + 1, r), (c, r - 1), (c, r + 1)):
+                if (nc, nr) not in candidate and (nc, nr) in solid:
+                    contacts += 1
+        if contacts > 1:
+            continue
+        if float(np.mean([features[cell]["center"] for cell in candidate])) >= 60.0:
+            continue
+        # Pure equal-channel gray is the opaque garbage layer; a translucent dark ghost
+        # blends with the skin tint and is not perfectly channel-neutral.
+        if any(float(np.ptp(features[cell]["color"])) < 1.0 for cell in candidate):
+            continue
+        return candidate
+    return set()
 
 
 def read_clean(image):
@@ -830,9 +1008,16 @@ def read_clean(image):
         active_piece, active_full, active_visible = _find_active(kinds, features)
     solid = {cell for cell, kind in kinds.items()
              if kind in ("colored", "garbage") and 0 <= cell[1] < ROWS}
+    embedded_ghost = _find_embedded_ghost(active_piece, active_full, solid, kinds, features)
+    if embedded_ghost:
+        for cell in embedded_ghost:
+            kinds[cell] = "ghost"
+        solid = solid - embedded_ghost
     locked = solid - active_full
     ghost_piece, ghost_cells = None, set()
-    if active_piece is not None:
+    if embedded_ghost:
+        ghost_piece, ghost_cells = active_piece, embedded_ghost
+    elif active_piece is not None:
         projected = _project_ghost(active_piece, active_full, locked)
         # The ghost is reported only when the client actually draws it at the landing cells.  When
         # the piece is at rest its gravity projection overlaps the active cells and is reported.

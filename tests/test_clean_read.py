@@ -4,8 +4,10 @@ import unittest
 import numpy as np
 from PIL import Image, ImageDraw
 
-from tetris_vision.clean import (_classify, _edge_support, _find_active, _inner_floor, _rgb,
-                                 _row_pitch, read_clean, piece_from_cells)
+from tetris_vision.clean import (_classify, _edge_support, _find_active, _find_embedded_ghost,
+                                 _ghost_evidence, _inner_floor, _panel_read, _rgb, _row_pitch,
+                                 read_clean, piece_from_cells)
+from tetris_vision.state import Lattice
 from tetris_vision.runtime import ImageParser
 from tetris_vision import example
 
@@ -149,6 +151,15 @@ class CleanReadTests(unittest.TestCase):
         # A real coloured mino under a white score glyph keeps a saturated background.
         self.assertEqual(_classify(_features(colored=0.33, neutral=0.28, fill=0.99, strong=0.50,
                                             center=171, center_std=86, edge_bright=0.14)), "colored")
+        # A bright unsaturated cream panel background is not garbage.
+        self.assertEqual(_classify(_features(center=230, fill=1.0, strong=1.0, neutral=0.0,
+                                            colored=0.0, top_fill=1.0)), "empty")
+        # A bright translucent ghost on a bright panel is a ghost and counts as ghost evidence
+        # before the dark-centre gate.
+        bright = _features(center=185, fill=0.98, strong=0.95, neutral=0.05, colored=0.18,
+                           edge_bright=0.60, center_std=3.0)
+        self.assertEqual(_classify(bright), "ghost")
+        self.assertEqual(_ghost_evidence({(0, 0): bright}, {(0, 0): bright}), 1)
 
     def test_a_large_coloured_background_is_not_an_active_piece(self):
         kinds = {(c, r): "colored" for c in range(4) for r in (20, 21, 22)}
@@ -272,6 +283,56 @@ class CleanReadTests(unittest.TestCase):
         occupied = [[cell.occupied for cell in row] for row in state.board.rows]
         self.assertTrue(occupied[0][0], "the dim stack stays locked")
         self.assertFalse(occupied[2][0], "the resting active cells are not locked")
+
+    def test_a_dark_ghost_is_separated_from_same_shaped_garbage_by_fill_and_contact(self):
+        active = "J"
+        active_cells = {(3, 19), (3, 18), (4, 18), (5, 18)}
+        candidate = {(3, 7), (3, 6), (4, 6), (5, 6)}
+        locked = {(5, 5)}
+        kinds = {cell: "garbage" for cell in candidate | locked}
+        solid = set(kinds)
+        ghost_features = {cell: _features(center=37, fill=1.0, neutral=1.0,
+                                          color=np.array([38.0, 37.0, 36.0], dtype=np.float32))
+                          for cell in kinds}
+        for cell in locked:
+            ghost_features[cell] = _features(center=85, fill=1.0, neutral=1.0, strong=1.0,
+                                              color=np.array([85.0, 85.0, 84.0], dtype=np.float32))
+        self.assertEqual(_find_embedded_ghost(active, active_cells, solid, kinds, ghost_features),
+                         candidate, "tinted textured ghost at the landing is a ghost")
+        # Pure equal-channel flat gray is opaque garbage even at the same landing shape.
+        flat_features = {cell: _features(center=32, fill=1.0, neutral=1.0,
+                                         color=np.array([32.0, 32.0, 32.0], dtype=np.float32))
+                         for cell in kinds}
+        for cell in locked:
+            flat_features[cell] = _features(center=85, fill=1.0, neutral=1.0, strong=1.0,
+                                             color=np.array([85.0, 85.0, 85.0], dtype=np.float32))
+        self.assertEqual(_find_embedded_ghost(active, active_cells, solid, kinds, flat_features),
+                         set(), "flat pure-gray garbage is not reinterpreted as a ghost")
+        # A ghost floats; a candidate with extra side/bottom stack contacts is embedded garbage.
+        touching = set(solid) | {(2, 6)}
+        kinds[(2, 6)] = "garbage"
+        ghost_features[(2, 6)] = _features(center=85, fill=1.0, neutral=1.0,
+                                            color=np.array([85.0, 85.0, 84.0], dtype=np.float32))
+        self.assertEqual(_find_embedded_ghost(active, active_cells, touching, kinds, ghost_features),
+                         set())
+
+    def test_small_cells_on_a_bright_panel_assemble_into_queue_and_hold(self):
+        image = Image.new("RGB", (640, 640), (0, 0, 0))
+        draw = ImageDraw.Draw(image)
+        # Bright cream panel (unsaturated, so it does not enter the component mask).
+        draw.rectangle((RIGHT + 10, 30, 630, 610), fill=(250, 246, 228))
+        # Small outlined-style cells laid out as a vertical queue on the right.
+        for x, y in ((540, 80), (549, 80), (540, 89), (549, 89)):
+            draw.rectangle((x, y, x + 6, y + 6), fill=(90, 210, 70))  # O
+        for x, y in ((540, 140), (549, 140), (558, 140), (567, 140)):
+            draw.rectangle((x, y, x + 6, y + 6), fill=(60, 200, 220))  # I
+        # Hold T on the left in the same small-cell style.
+        for x, y in ((60, 100), (69, 100), (78, 100), (69, 91)):
+            draw.rectangle((x, y, x + 6, y + 6), fill=(160, 60, 220))
+        lattice = Lattice((LEFT, BOTTOM), (CELL, 0), (0, -CELL))
+        queue, hold = _panel_read(_rgb(image), lattice)
+        self.assertEqual(queue, ["O", "I"])
+        self.assertEqual(hold, "T")
 
     def test_a_clean_frame_reads_every_field(self):
         state, info = read_clean(clean_scene())
