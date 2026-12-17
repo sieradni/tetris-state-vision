@@ -109,6 +109,12 @@ class CleanReadTests(unittest.TestCase):
                                             center=8.67)), "ghost")
         self.assertEqual(_classify(_features(colored=0.48, fill=1.0, strong=0.48, center=63.6,
                                             center_std=39.3)), "colored")
+        self.assertEqual(_classify(_features(colored=0.33, fill=0.99, strong=0.50, center=171,
+                                            center_std=86, edge_bright=0.14)), "colored")
+        self.assertEqual(_classify(_features(colored=0.72, fill=0.84, strong=0.50, center=70,
+                                            center_std=66, edge_bright=0.24)), "empty")
+        self.assertEqual(_classify(_features(fill=0.85, strong=0.46, center=191,
+                                            center_std=82, edge_bright=0.20)), "empty")
 
     def test_a_large_coloured_background_is_not_an_active_piece(self):
         kinds = {(c, r): "colored" for c in range(4) for r in (20, 21, 22)}
@@ -179,6 +185,40 @@ class CleanReadTests(unittest.TestCase):
         occupied = [[cell.occupied for cell in row] for row in state.board.rows]
         self.assertTrue(occupied[0][1], "garbage below the resting piece stays locked")
         self.assertFalse(occupied[2][0], "the active cells are not part of the locked board")
+
+    def test_a_fault_cross_cell_does_not_break_the_active_piece(self):
+        image, draw = empty_board_scene()
+        for column in range(4):
+            x0, y0, x1, y1 = _cell_box(column, 0)
+            draw.rectangle((x0, y0, x1 - 1, y1 - 1), fill=(36, 28, 68))
+        cells = ((3, 20), (4, 20), (4, 21), (5, 21))
+        for column, row in cells:
+            x0, y0, x1, y1 = _cell_box(column, row)
+            color = (249, 75, 63) if (column, row) == (4, 21) else (165, 234, 49)
+            draw.rectangle((x0, y0, x1 - 1, y1 - 1), fill=color)
+        state, info = read_clean(image)
+        self.assertIsNotNone(state)
+        self.assertEqual((state.active.status, state.active.piece), ("observed", "S"))
+        self.assertEqual(set(state.active.cells), set(cells))
+
+    def test_a_bright_piece_resting_on_a_coloured_stack_is_active(self):
+        image, draw = empty_board_scene()
+        for column in range(4):
+            x0, y0, x1, y1 = _cell_box(column, 0)
+            draw.rectangle((x0, y0, x1 - 1, y1 - 1), fill=(36, 28, 68))
+        cells = ((0, 2), (0, 3), (1, 1), (1, 2))
+        for column, row in cells:
+            x0, y0, x1, y1 = _cell_box(column, row)
+            draw.rectangle((x0, y0, x1 - 1, y1 - 1), fill=(212, 107, 45))
+        state, info = read_clean(image)
+        self.assertIsNotNone(state)
+        self.assertEqual((state.active.status, state.active.piece), ("observed", "S"))
+        self.assertEqual(set(state.active.cells), set(cells))
+        self.assertEqual((state.ghost.status, state.ghost.piece), ("observed", "S"))
+        self.assertEqual(set(state.ghost.cells), set(cells))
+        occupied = [[cell.occupied for cell in row] for row in state.board.rows]
+        self.assertTrue(occupied[0][0], "the dim stack stays locked")
+        self.assertFalse(occupied[2][0], "the resting active cells are not locked")
 
     def test_a_clean_frame_reads_every_field(self):
         state, info = read_clean(clean_scene())

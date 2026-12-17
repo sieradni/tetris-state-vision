@@ -22,8 +22,10 @@ PIECE_NAMES = tuple("IOTSZJL")
 # A cell is a "solid" fill when its colour is saturated and bright (a coloured mino) or when its
 # centre is a uniform dark grey fill (garbage).  Ghost outlines have a dark centre and a ring.
 COLOR_SAT = 0.30
-COLOR_VALUE = 70.0
+COLOR_VALUE = 45.0
 COLOR_FILL = 0.65
+SOLID_FILL = 0.90
+SOLID_COLOR = 0.30
 GARBAGE_CENTRE = 12.0
 GARBAGE_FILL = 0.88
 GARBAGE_STRONG = 0.45
@@ -373,10 +375,9 @@ def _features(array, lattice, column, row):
 
 
 def _is_colored(features):
-    if features["colored"] > COLOR_FILL and features["fill"] > 0.80:
-        return True
-    # A cell clipped by the screenshot edge can show only part of a coloured cell.
-    return features["colored"] > 0.40 and features["fill"] > 0.85
+    # A solid mino fills the cell with saturated colour.  Score popups leave dark gaps, so
+    # their glyphs (even saturated ones) have a lower fill fraction and stay empty.
+    return features["fill"] > SOLID_FILL and features["colored"] > SOLID_COLOR
 
 
 def _is_garbage(features):
@@ -386,7 +387,8 @@ def _is_garbage(features):
         return True
     return (features["strong"] > GARBAGE_STRONG
             and features["fill"] > GARBAGE_STRONG_FILL
-            and features["edge_bright"] < 0.25)
+            and features["edge_bright"] < 0.25
+            and features["center"] < 150.0)
 
 
 def _is_ghost(features):
@@ -502,6 +504,7 @@ def _find_active(kinds, features, preferred_piece=None):
     solid = {cell for cell, kind in kinds.items()
              if kind in ("colored", "garbage") and 0 <= cell[1] < ROWS}
     colored_cells = {cell for cell, kind in kinds.items() if kind == "colored"}
+    solid_colored = {cell for cell in colored_cells if cell in solid}
     colors = {cell: features[cell]["color"] for cell in colored_cells if cell in features}
     groups = _color_components(colored_cells, colors)
     group_of = {cell: index for index, group in enumerate(groups) for cell in group}
@@ -524,20 +527,40 @@ def _find_active(kinds, features, preferred_piece=None):
                     if any(kinds.get(cell) != "colored" for cell in visible):
                         continue
                     group_ids = {group_of.get(cell) for cell in visible}
-                    if None in group_ids or len(group_ids) > len(visible):
+                    if None in group_ids:
                         continue
                     if any(len(groups[gid]) > 8 for gid in group_ids):
                         continue  # part of a large coloured background/UI region
                     whole = set().union(*(groups[gid] for gid in group_ids))
+                    # All but at most one cell must share a colour: a piece is monochrome,
+                    # except where a thin fault cross overlays a single cell.
+                    palette = [features[cell]["color"] for cell in visible]
+                    same = max(sum(1 for other in palette
+                                   if float(np.dot(color - other, color - other)) ** 0.5 < 48.0)
+                               for color in palette)
+                    if same < len(visible) - 1:
+                        continue
                     solo = whole == set(visible) and other_colored <= len(visible) + 1
+                    highlighted = False
                     if not solo:
+                        # A bright active piece can rest on or beside a dimmer coloured stack.
+                        # Accept such a piece only when its whole monochrome group is the
+                        # candidate and it is much brighter than the rest of the stack.
+                        others = [features[cell]["center"] for cell in solid_colored
+                                  if cell not in visible]
+                        if len(others) >= 2 and whole == set(visible):
+                            mean_center = float(np.mean([features[cell]["center"]
+                                                         for cell in visible]))
+                            median_other = float(np.median(others))
+                            highlighted = (mean_center > 80.0
+                                           and mean_center > 1.35 * median_other)
                         detached = True
                         for c, r in candidate:
                             below = (c, r - 1)
                             if below in solid and below not in candidate:
                                 detached = False
                                 break
-                        if not detached:
+                        if not detached and not highlighted:
                             continue
                     score = sum(features[cell]["colored"] for cell in visible)
                     if score < 1.5:
@@ -546,7 +569,10 @@ def _find_active(kinds, features, preferred_piece=None):
                     in_zone = top >= top_zone
                     if not in_zone and not solo:
                         projected = _project_ghost(piece, candidate, solid - candidate)
-                        if _ghost_evidence(projected, features) < 2:
+                        if projected == candidate:
+                            if not highlighted:
+                                continue
+                        elif _ghost_evidence(projected, features) < 2:
                             continue
                     key = (in_zone, round(score, 3), top)
                     if best is None or key > best[0]:
@@ -578,7 +604,7 @@ def _ghost_evidence(ghost_cells, features):
         feature = features.get(cell)
         if feature is None:
             continue
-        if feature["colored"] > COLOR_FILL or _is_garbage(feature):
+        if _is_colored(feature) or _is_garbage(feature):
             continue
         if feature["center"] > GHOST_CENTRE:
             continue
