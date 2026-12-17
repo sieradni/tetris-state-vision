@@ -62,12 +62,16 @@ lists that command's flags.
   ([QUEUE_HOLD_READ.md](QUEUE_HOLD_READ.md)).
 - It cannot refuse a single board cell. It writes a value for every cell, so a
   wrong cell looks like a read cell.
-- It does not read **real screenshots** from this project. The owner did not
-  approve that image set. The packaged model is trained on synthetic images
-  only.
-- It does not claim accuracy. The project's instrument measured the packaged
-  model on `120` held-out synthetic boards: `0` exact boards, a per-cell F1 of
-  `0.455638`, `0` of `480` queue slots and `0` holds settled
+- It reads **clean, unrotated screenshots** with a structural clean read: the
+  board frame, locked cells (including floating cells and garbage), queue, hold,
+  active piece and ghost. Rotated, blurred, low-resolution, cropped or heavily
+  occluded images fall back to the packaged learned model, which is trained on
+  synthetic images only. Clean-read results and limits are in
+  [REAL_CLEAN_ACCURACY.md](REAL_CLEAN_ACCURACY.md) and
+  [REAL_CLEAN_INDEPENDENT_R2.md](REAL_CLEAN_INDEPENDENT_R2.md).
+- It does not claim accuracy. On `120` held-out synthetic boards the packaged
+  learned model reads `0` exact boards, a per-cell F1 of `0.455638`, `0` of
+  `480` queue slots and `0` holds settled
   ([READ_TOOL.md](READ_TOOL.md) section 12). Those are record figures, not
   re-measured for this page.
 - It is not on PyPI, and its public text makes no claim. The wheel is built and
@@ -484,11 +488,12 @@ section 8 records this run. The steps that cut a release are in
 
 ## 12. Honest limits
 
-- **No accuracy promise.** The packaged model is a deterministic fit on
-  synthetic images. It is not trained on real screenshots.
-- **The measured numbers are low.** On `120` held-out synthetic boards: `0`
-  exact boards, per-cell F1 `0.455638`, a piece type named on `40` of `1,004`
-  occupied cells, and no queue slot or hold settled
+- **No accuracy promise.** The structural clean read covers clean, unrotated
+  screenshots. Other images use the packaged learned model, a deterministic fit
+  on synthetic images. Neither makes a release accuracy claim.
+- **The learned fallback's measured numbers are low.** On `120` held-out
+  synthetic boards: `0` exact boards, per-cell F1 `0.455638`, a piece type named
+  on `40` of `1,004` occupied cells, and no queue slot or hold settled
   ([READ_TOOL.md](READ_TOOL.md) section 12).
 - **The queue and hold are read, with no accuracy claim.** Their slots are in the
   document with their own states; a refused slot stays `untyped` or `unknown`, and a

@@ -7,7 +7,11 @@ separate handoff ZIP supplies current ignored model/run artifacts.
 An independent image-to-state model research project. It includes state contracts,
 exact-state scoring, synthetic scenes and a scratch lattice-query model with
 optional joint queue/hold heads.
-**There is no released complete screenshot parser or validated model yet.**
+**There is no released complete screenshot parser or validated model yet.** The read
+path includes a structural clean read for clean, unrotated real screenshots (board,
+queue, hold, active piece and ghost); other images use the packaged synthetic model.
+Every read is a review request. The measured clean-read results and limits are in
+[docs/REAL_CLEAN_INDEPENDENT_R2.md](docs/REAL_CLEAN_INDEPENDENT_R2.md).
 
 **Owner direction (2026-12-16): the top priority is accuracy on real screenshots.**
 Real Tetris screenshots are almost always clean, perfect-quality images with no
@@ -65,7 +69,7 @@ Requires Python 3.11+ and uv.
 
 ```powershell
 uv venv .venv
-uv pip install --python .venv/Scripts/python.exe "dist/tetris_state_vision-0.5.3-py3-none-any.whl[train]"
+uv pip install --python .venv/Scripts/python.exe "dist/tetris_state_vision-0.5.4-py3-none-any.whl[train]"
 tetris-vision generate --count 3 --seed 20261202 --output runs/install-demo
 tetris-vision read runs/install-demo/state-20261204-dense-diverse-clean/image.png --checkpoint example --out runs/install-read.json
 ```
@@ -98,7 +102,7 @@ and `weights.pt`); this repository's are kept outside the wheel under
 the packaged data is missing, `read --checkpoint example` exits `6` with reason
 `checkpoint-missing` and names the path, so a broken install never looks like an
 empty read. The wheel's metadata version, `tetris_vision.__version__` and the
-document's `tool_version` are the same `0.5.3`.
+document's `tool_version` are the same `0.5.4`.
 
 ### Releases and updates
 
@@ -160,7 +164,7 @@ which needs no web host of its own: a release serves `feed.json` and its wheels 
 channel. Install from a release by the wheel's own URL, and save that address:
 
 ```powershell
-uv pip install --python .venv/Scripts/python.exe "tetris-state-vision[train] @ https://github.com/sieradni/tetris-state-vision/releases/download/v0.5.3/tetris_state_vision-0.5.3-py3-none-any.whl"
+uv pip install --python .venv/Scripts/python.exe "tetris-state-vision[train] @ https://github.com/sieradni/tetris-state-vision/releases/download/v0.5.4/tetris_state_vision-0.5.4-py3-none-any.whl"
 tetris-vision update --feed https://github.com/sieradni/tetris-state-vision/releases/latest/download --save
 ```
 

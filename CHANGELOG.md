@@ -10,6 +10,29 @@ release does not promise a complete screenshot parser.
 
 ## [Unreleased]
 
+## [0.5.4] - 2026-12-17
+
+### Added
+
+- Structural clean read for clean, unrotated real screenshots. The read path finds the
+  board frame, then reads the locked board (including floating cells and garbage), queue,
+  hold, active piece and ghost with image-generic rules, and falls back to the packaged
+  learned model when no clean frame or queue panel is found. Measurements and limits are in
+  [docs/REAL_CLEAN_ACCURACY.md](docs/REAL_CLEAN_ACCURACY.md),
+  [docs/REAL_CLEAN_INDEPENDENT.md](docs/REAL_CLEAN_INDEPENDENT.md) and
+  [docs/REAL_CLEAN_INDEPENDENT_R2.md](docs/REAL_CLEAN_INDEPENDENT_R2.md). Every read is
+  still a review request, and this release makes no accuracy claim.
+- Clean-read coverage for bright GOAL panels, outlined and small preview cells, dark
+  backgrounds and rock textures, translucent and dark ghost styles, tall UI screenshots
+  with a lower playfield, and active pieces tinted by a translucent banner.
+
+### Changed
+
+- Improved clean-read frame detection, panel piece selection and cell classification,
+  measured on the 166-frame fixture and on held-out and blind independent screenshots
+  (see the reports above).
+- No API or schema change: `api 1.0`, document schema `1.4`, state schema `1.1`.
+
 ### Research record
 
 - EXP-227 (2026-12-16): the 3-seed report records that a one-sixteenth diagonal-offset jitter mixture (`[0.75, 1.0]` cells) on the EXP-224 wider-context reader clears the `0.975000` learned-frame bar (`0.982489`/`0.982260`/`0.983599` against baseline `0.956647`/`0.946244`/`0.969402`) and the `0.980000` truth-frame bar (`0.984379`/`0.989986`/`0.990104` against `0.958018`/`0.960227`/`0.970327`) in every seed, beats its matched control (`+0.929179`/`+0.925553`/`+0.940712`), and clears every client median, mild gate and geometry variant, but refuses claim `2` in seed `1` on the diagonal `(1.0, 1.0)` stress condition (`0.643923` against `0.669556`, `-0.025633`, `0.005633` beyond the `-0.020000` margin); truth false positives are `128`/`73`/`72` against `317`/`229`/`244`; no kill fires, all nine gates pass at clean `d278782`, and attribution is `sparse-diagonal-mixture-lifts-but-ood-short`.
