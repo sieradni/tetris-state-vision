@@ -1,0 +1,4978 @@
+{
+ "format": "real-clean-robustness-1",
+ "fixture_id": "holdout-r1",
+ "image_root": "data/real-clean-benchmark/holdout-r1",
+ "frozen_parser": {
+  "head": "d2361e0fcdd6d8288d992a7acbf4571dbbddce52",
+  "clean_py_sha256": "ea4ea0796ea8f167e80fed587f77bf8e90b4f4c0a7d4612713fa035227f7e4a4",
+  "checkpoint": "src/tetris_vision/example-checkpoint",
+  "note": "Parser frozen before the first run on these 32 derived frames; labels were copied from previously frozen real-frame readings and deterministic transform provenance before any parser prediction was seen."
+ },
+ "provenance": {
+  "reader": "Freebuff coding agent; deterministic PIL transforms applied to previously frozen real-frame labels from independent-r2/r3, using base frames not used in robustness-r1.",
+  "source": "32 frames in data/real-clean-benchmark/holdout-r1 derived from real screenshots in independent-r3 and independent-r2 fixtures. Each frame records the base fixture, base image path and SHA-256, transform recipe and output SHA-256. Base sample ids: 20260910_172011, 20260910_173951 (r3); 20260910_201529, 20260910_165427, 20261211_050612, 20260910_202229, 20260629_031520, 20261211_050646, 20260910_165540, 20260910_203401, 20261211_050722, 20260910_204535, 20260910_232614, 20260910_203547, 20260910_232802, 20260910_203721, 20260904_230432 (r2). None of these base frames appears in robustness-r1.",
+  "selection": "Conditions never used for tuning the clean parser: perspective/keystone skew (4), rotation +/-3.5 to 7.0 degrees (4), downscale 0.40x-0.25x (4), JPEG q45-q18 (4), Gaussian blur radius 1.6-4.0 px (4), severe partial board occlusions (6: opaque/semi-transparent, rectangles/ellipse, dark/light/colored, 30-50% board regions), and theme/aspect/panel-coverage combinations (6: opposite-theme letterbox/pillarbox padding, square/wide aspects, NEXT or HOLD panel fully cropped then padded).",
+  "method": "Geometric/compression/blur/pad transforms keep board, queue, hold, active and ghost labels unchanged from the frozen base reading; board_rect scales for resize and shifts for padding, and is null for rotation/perspective. Panel crops remove the cropped panel: queue [] for a cropped NEXT side and hold empty for a cropped HOLD side, per the existing crop convention. Occlusions keep full state labels and record occluded_cells for visible-cell scoring. No parser prediction was consulted before freeze.",
+  "limits": "Labels are transferred from the prior frozen real-frame readings; rotated, warped, blurred, occluded and padded pixels were not independently re-read. Occluded cells are not visible in the degraded image, so visible-cell metrics exclude them; frame-exact scoring still counts them. Derived variants simulate capture variation; they are not new game clients, real camera photos or video frames. n=32 with repeated base states across severe conditions.",
+  "blindness": "No parser run, including exploratory feature extraction, was performed on these 32 images before this fixture was committed. The first parser run on this fixture is the raw blind pre-fix baseline; the fixture is not used to fit the confidence rule. Errors found will be reported; any later general parser fixes are reported separately with the pre-fix number kept visible."
+ },
+ "frames": [
+  {
+   "sample_id": "hold_per_172011",
+   "image": "hold_per_172011.png",
+   "client_family": "yellow-goal-board-only",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 172011.png",
+   "source_image_sha256": "5ee403884ed4920a1a316438246e41d5d68e5b6ecf54e009e0f5c68d453064b5",
+   "derived_from_fixture": "data/real-clean-benchmark/independent-r3-expected.json",
+   "derived_from_sample_id": "20260910_172011",
+   "derived_from_image": "data/real-clean-benchmark/independent-r3/20260910_172011.p.png",
+   "derived_from_sha256": "5ee403884ed4920a1a316438246e41d5d68e5b6ecf54e009e0f5c68d453064b5",
+   "transform": {
+    "kind": "perspective",
+    "params": {
+     "output_corners": [
+      [
+       0.035,
+       0.015
+      ],
+      [
+       0.965,
+       0.005
+      ],
+      [
+       0.99,
+       0.94
+      ],
+      [
+       0.01,
+       0.985
+      ]
+     ],
+     "mapping": "source_corners_to_output_corners"
+    }
+   },
+   "image_sha256": "1f33fcd54c5ba22718bc908f8409d37ef3c030d25a367fd7e18391a1bf6d6755",
+   "image_shape": [
+    1214,
+    678
+   ],
+   "board_rect": null,
+   "board_rows_bottom_first": [
+    "##.######.",
+    "#..######.",
+    "#..##GGG..",
+    "....##GG..",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [],
+   "hold": "empty",
+   "active": {
+    "piece": "T",
+    "cells": [
+     [
+      3,
+      18
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      18
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "T",
+    "cells": [
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      5,
+      4
+     ]
+    ]
+   },
+   "reading_notes": "Deterministic holdout variant of real screenshot C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 172011.png (r3 fixture frame 20260910_172011, yellow-goal-board-only). Transform: perspective {'output_corners': [(0.035, 0.015), (0.965, 0.005), (0.99, 0.94), (0.01, 0.985)], 'mapping': 'source_corners_to_output_corners'}. Labels are copied from the frozen real-frame reading. No parser prediction was consulted before freeze. Keystone/projective warp of the full frame; labels unchanged, board_rect null."
+  },
+  {
+   "sample_id": "hold_per_201529",
+   "image": "hold_per_201529.png",
+   "client_family": "tetrio-beveled-dark",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 201529.png",
+   "source_image_sha256": "8fc7f99aeb723f03fc81c06a49f3416f183375dcddd7dc3a2234a56f46840939",
+   "derived_from_fixture": "data/real-clean-benchmark/independent-r2-expected.json",
+   "derived_from_sample_id": "20260910_201529",
+   "derived_from_image": "data/real-clean-benchmark/independent-r2/20260910_201529.png",
+   "derived_from_sha256": "8fc7f99aeb723f03fc81c06a49f3416f183375dcddd7dc3a2234a56f46840939",
+   "transform": {
+    "kind": "perspective",
+    "params": {
+     "output_corners": [
+      [
+       0.02,
+       0.05
+      ],
+      [
+       0.985,
+       0.025
+      ],
+      [
+       0.955,
+       0.985
+      ],
+      [
+       0.005,
+       0.95
+      ]
+     ],
+     "mapping": "source_corners_to_output_corners"
+    }
+   },
+   "image_sha256": "6b211738f05f0e06744378b7d3128f81150e1c89af02d3bd89d847d02f90d885",
+   "image_shape": [
+    1180,
+    1184
+   ],
+   "board_rect": null,
+   "board_rows_bottom_first": [
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "T",
+    "L",
+    "I",
+    "Z",
+    "S"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "J",
+    "cells": [
+     [
+      8,
+      13
+     ],
+     [
+      8,
+      14
+     ],
+     [
+      8,
+      15
+     ],
+     [
+      9,
+      15
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "J",
+    "cells": [
+     [
+      8,
+      0
+     ],
+     [
+      8,
+      1
+     ],
+     [
+      8,
+      2
+     ],
+     [
+      9,
+      2
+     ]
+    ]
+   },
+   "reading_notes": "Deterministic holdout variant of real screenshot C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 201529.png (r2 fixture frame 20260910_201529, tetrio-beveled-dark). Transform: perspective {'output_corners': [(0.02, 0.05), (0.985, 0.025), (0.955, 0.985), (0.005, 0.95)], 'mapping': 'source_corners_to_output_corners'}. Labels are copied from the frozen real-frame reading. No parser prediction was consulted before freeze. Keystone/projective warp of the full frame; labels unchanged, board_rect null."
+  },
+  {
+   "sample_id": "hold_per_165427",
+   "image": "hold_per_165427.png",
+   "client_family": "yellow-goal",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 165427.png",
+   "source_image_sha256": "0f517318f279258c141bf2f3822568a54ba428edbf8d26a5f9a5ceacab5aa12a",
+   "derived_from_fixture": "data/real-clean-benchmark/independent-r2-expected.json",
+   "derived_from_sample_id": "20260910_165427",
+   "derived_from_image": "data/real-clean-benchmark/independent-r2/20260910_165427.png",
+   "derived_from_sha256": "0f517318f279258c141bf2f3822568a54ba428edbf8d26a5f9a5ceacab5aa12a",
+   "transform": {
+    "kind": "perspective",
+    "params": {
+     "output_corners": [
+      [
+       0.02,
+       0.01
+      ],
+      [
+       0.94,
+       0.06
+      ],
+      [
+       0.98,
+       0.96
+      ],
+      [
+       0.04,
+       0.99
+      ]
+     ],
+     "mapping": "source_corners_to_output_corners"
+    }
+   },
+   "image_sha256": "f6127953248bb5df7a160110ce34e0ba952eb63b7c44b2f9306e635aa4ad099f",
+   "image_shape": [
+    742,
+    1152
+   ],
+   "board_rect": null,
+   "board_rows_bottom_first": [
+    "#####.#...",
+    "####......",
+    "##........",
+    "#.........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "Z",
+    "T"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "L",
+    "cells": [
+     [
+      3,
+      18
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      5,
+      18
+     ],
+     [
+      5,
+      19
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "L",
+    "cells": [
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      3
+     ]
+    ]
+   },
+   "reading_notes": "Deterministic holdout variant of real screenshot C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 165427.png (r2 fixture frame 20260910_165427, yellow-goal). Transform: perspective {'output_corners': [(0.02, 0.01), (0.94, 0.06), (0.98, 0.96), (0.04, 0.99)], 'mapping': 'source_corners_to_output_corners'}. Labels are copied from the frozen real-frame reading. No parser prediction was consulted before freeze. Keystone/projective warp of the full frame; labels unchanged, board_rect null."
+  },
+  {
+   "sample_id": "hold_per_050612",
+   "image": "hold_per_050612.png",
+   "client_family": "replay-rock",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-12-11 050612.png",
+   "source_image_sha256": "0012dbc5374e3372e75a587841d0c2969fbb3770bceef4c79953f04a3bd1b4fd",
+   "derived_from_fixture": "data/real-clean-benchmark/independent-r2-expected.json",
+   "derived_from_sample_id": "20261211_050612",
+   "derived_from_image": "data/real-clean-benchmark/independent-r2/20261211_050612.png",
+   "derived_from_sha256": "0012dbc5374e3372e75a587841d0c2969fbb3770bceef4c79953f04a3bd1b4fd",
+   "transform": {
+    "kind": "perspective",
+    "params": {
+     "output_corners": [
+      [
+       0.06,
+       0.02
+      ],
+      [
+       0.99,
+       0.04
+      ],
+      [
+       0.96,
+       0.99
+      ],
+      [
+       0.015,
+       0.95
+      ]
+     ],
+     "mapping": "source_corners_to_output_corners"
+    }
+   },
+   "image_sha256": "93165b925d48a1a6e5d1484d7c1e4826adbd528b5b4c87986a9c78cd0a8dae3c",
+   "image_shape": [
+    912,
+    944
+   ],
+   "board_rect": null,
+   "board_rows_bottom_first": [
+    "GGGGG.GGGG",
+    "GGGGG.GGGG",
+    "GGGGG.GGGG",
+    "GGGGG.GGGG",
+    "GGGGG.GGGG",
+    "######.###",
+    "##.##..###",
+    "##..##.###",
+    "#..###.###",
+    "##.##..###",
+    "##..##.###",
+    "##.....###",
+    "#.....##..",
+    "#.........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     9,
+     2
+    ],
+    [
+     9,
+     3
+    ],
+    [
+     9,
+     4
+    ]
+   ],
+   "queue": [
+    "O",
+    "T",
+    "Z",
+    "I",
+    "Z"
+   ],
+   "hold": "J",
+   "active": {
+    "piece": "L",
+    "cells": [
+     [
+      3,
+      16
+     ],
+     [
+      4,
+      16
+     ],
+     [
+      5,
+      16
+     ],
+     [
+      5,
+      17
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "L",
+    "cells": [
+     [
+      3,
+      11
+     ],
+     [
+      4,
+      11
+     ],
+     [
+      5,
+      11
+     ],
+     [
+      5,
+      12
+     ]
+    ]
+   },
+   "reading_notes": "Deterministic holdout variant of real screenshot C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-12-11 050612.png (r2 fixture frame 20261211_050612, replay-rock). Transform: perspective {'output_corners': [(0.06, 0.02), (0.99, 0.04), (0.96, 0.99), (0.015, 0.95)], 'mapping': 'source_corners_to_output_corners'}. Labels are copied from the frozen real-frame reading. No parser prediction was consulted before freeze. Keystone/projective warp of the full frame; labels unchanged, board_rect null."
+  },
+  {
+   "sample_id": "hold_rot_173951",
+   "image": "hold_rot_173951.png",
+   "client_family": "yellow-goal-board-only",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 173951.png",
+   "source_image_sha256": "13e561286ad61936cdee212edc3536e3a71c583ea2e0459152ccae6adaaf0954",
+   "derived_from_fixture": "data/real-clean-benchmark/independent-r3-expected.json",
+   "derived_from_sample_id": "20260910_173951",
+   "derived_from_image": "data/real-clean-benchmark/independent-r3/20260910_173951.p.png",
+   "derived_from_sha256": "13e561286ad61936cdee212edc3536e3a71c583ea2e0459152ccae6adaaf0954",
+   "transform": {
+    "kind": "rotate",
+    "params": {
+     "angle_degrees": 3.5,
+     "resample": "bicubic",
+     "expand": false,
+     "fill_rgb": [
+      252,
+      215,
+      80
+     ]
+    }
+   },
+   "image_sha256": "c65db21b518c9d5c4c5338ddf07d53e76154821995d2991296d0437a031b3cb4",
+   "image_shape": [
+    1216,
+    640
+   ],
+   "board_rect": null,
+   "board_rows_bottom_first": [
+    "#########.",
+    "#########.",
+    "#########.",
+    "#########.",
+    "####......",
+    "#####.....",
+    "####......",
+    "####......",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [],
+   "hold": "empty",
+   "active": {
+    "piece": "T",
+    "cells": [
+     [
+      4,
+      17
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      18
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "T",
+    "cells": [
+     [
+      4,
+      6
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      5,
+      7
+     ]
+    ]
+   },
+   "reading_notes": "Deterministic holdout variant of real screenshot C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 173951.png (r3 fixture frame 20260910_173951, yellow-goal-board-only). Transform: rotate {'angle_degrees': 3.5, 'resample': 'bicubic', 'expand': False, 'fill_rgb': [252, 215, 80]}. Labels are copied from the frozen real-frame reading. No parser prediction was consulted before freeze. In-plane rotation beyond the +/-2 degree tuning range; board_rect null."
+  },
+  {
+   "sample_id": "hold_rot_202229",
+   "image": "hold_rot_202229.png",
+   "client_family": "tetrio-beveled-dark",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 202229.png",
+   "source_image_sha256": "8560f7deca2a1a465e382324007d8c95302537fb22afe0fd37e6022430b7ad9b",
+   "derived_from_fixture": "data/real-clean-benchmark/independent-r2-expected.json",
+   "derived_from_sample_id": "20260910_202229",
+   "derived_from_image": "data/real-clean-benchmark/independent-r2/20260910_202229.png",
+   "derived_from_sha256": "8560f7deca2a1a465e382324007d8c95302537fb22afe0fd37e6022430b7ad9b",
+   "transform": {
+    "kind": "rotate",
+    "params": {
+     "angle_degrees": -5.5,
+     "resample": "bicubic",
+     "expand": false,
+     "fill_rgb": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "image_sha256": "ed825282adabaeac07eda2659a6f46ff80268c47c744b3986818981bcaadb88c",
+   "image_shape": [
+    1122,
+    1088
+   ],
+   "board_rect": null,
+   "board_rows_bottom_first": [
+    "#....##...",
+    ".....#....",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "T",
+    "L",
+    "Z",
+    "O",
+    "S"
+   ],
+   "hold": "O",
+   "active": {
+    "piece": "J",
+    "cells": [
+     [
+      3,
+      11
+     ],
+     [
+      4,
+      11
+     ],
+     [
+      5,
+      10
+     ],
+     [
+      5,
+      11
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "J",
+    "cells": [
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      3
+     ]
+    ]
+   },
+   "reading_notes": "Deterministic holdout variant of real screenshot C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 202229.png (r2 fixture frame 20260910_202229, tetrio-beveled-dark). Transform: rotate {'angle_degrees': -5.5, 'resample': 'bicubic', 'expand': False, 'fill_rgb': [0, 0, 0]}. Labels are copied from the frozen real-frame reading. No parser prediction was consulted before freeze. In-plane rotation beyond the +/-2 degree tuning range; board_rect null."
+  },
+  {
+   "sample_id": "hold_rot_031520",
+   "image": "hold_rot_031520.png",
+   "client_family": "tetrio-orange-panel",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-06-29 031520.png",
+   "source_image_sha256": "ea8f7e2a8177d8f5220557bd86de12b9cf2251b226df786d7d89c78a3f297831",
+   "derived_from_fixture": "data/real-clean-benchmark/independent-r2-expected.json",
+   "derived_from_sample_id": "20260629_031520",
+   "derived_from_image": "data/real-clean-benchmark/independent-r2/20260629_031520.png",
+   "derived_from_sha256": "ea8f7e2a8177d8f5220557bd86de12b9cf2251b226df786d7d89c78a3f297831",
+   "transform": {
+    "kind": "rotate",
+    "params": {
+     "angle_degrees": 4.2,
+     "resample": "bicubic",
+     "expand": false,
+     "fill_rgb": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "image_sha256": "20d31f4783c762ea167bd6eb120bf345533fe72a8165de1016fd07f66a475372",
+   "image_shape": [
+    974,
+    862
+   ],
+   "board_rect": null,
+   "board_rows_bottom_first": [
+    "####.#####",
+    "####.#####",
+    "####.#####",
+    "####.#####",
+    "###...####",
+    "###..#####",
+    "##...#####",
+    "##......##",
+    "##.......#",
+    ".........#",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "S",
+    "O",
+    "Z",
+    "I",
+    "J"
+   ],
+   "hold": "S",
+   "active": {
+    "piece": "T",
+    "cells": [
+     [
+      3,
+      21
+     ],
+     [
+      4,
+      21
+     ],
+     [
+      4,
+      22
+     ],
+     [
+      5,
+      21
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "T",
+    "cells": [
+     [
+      3,
+      7
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      5,
+      7
+     ]
+    ]
+   },
+   "reading_notes": "Deterministic holdout variant of real screenshot C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-06-29 031520.png (r2 fixture frame 20260629_031520, tetrio-orange-panel). Transform: rotate {'angle_degrees': 4.2, 'resample': 'bicubic', 'expand': False, 'fill_rgb': [0, 0, 0]}. Labels are copied from the frozen real-frame reading. No parser prediction was consulted before freeze. In-plane rotation beyond the +/-2 degree tuning range; board_rect null."
+  },
+  {
+   "sample_id": "hold_rot_050646",
+   "image": "hold_rot_050646.png",
+   "client_family": "replay-rock",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-12-11 050646.png",
+   "source_image_sha256": "6d91501bd954ee85f4de59a0a8ff4681a44c632602df575897c1bcc77d8bf025",
+   "derived_from_fixture": "data/real-clean-benchmark/independent-r2-expected.json",
+   "derived_from_sample_id": "20261211_050646",
+   "derived_from_image": "data/real-clean-benchmark/independent-r2/20261211_050646.png",
+   "derived_from_sha256": "6d91501bd954ee85f4de59a0a8ff4681a44c632602df575897c1bcc77d8bf025",
+   "transform": {
+    "kind": "rotate",
+    "params": {
+     "angle_degrees": -7.0,
+     "resample": "bicubic",
+     "expand": false,
+     "fill_rgb": [
+      89,
+      91,
+      121
+     ]
+    }
+   },
+   "image_sha256": "74d1fc637e41dd9edb0e373382c9a9cbb62860f4063d8a68d0c6ce2306877774",
+   "image_shape": [
+    870,
+    862
+   ],
+   "board_rect": null,
+   "board_rows_bottom_first": [
+    "######.###",
+    "##.##..###",
+    "##..#..###",
+    "#......###",
+    "##.....###",
+    "##......##",
+    "##......##",
+    "#.........",
+    "#.........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "S",
+    "J",
+    "L",
+    "O",
+    "T"
+   ],
+   "hold": "L",
+   "active": {
+    "piece": "J",
+    "cells": [
+     [
+      3,
+      7
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      5,
+      7
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "J",
+    "cells": [
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      3
+     ]
+    ]
+   },
+   "reading_notes": "Deterministic holdout variant of real screenshot C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-12-11 050646.png (r2 fixture frame 20261211_050646, replay-rock). Transform: rotate {'angle_degrees': -7.0, 'resample': 'bicubic', 'expand': False, 'fill_rgb': [89, 91, 121]}. Labels are copied from the frozen real-frame reading. No parser prediction was consulted before freeze. In-plane rotation beyond the +/-2 degree tuning range; board_rect null."
+  },
+  {
+   "sample_id": "hold_s040_172011",
+   "image": "hold_s040_172011.png",
+   "client_family": "yellow-goal-board-only",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 172011.png",
+   "source_image_sha256": "5ee403884ed4920a1a316438246e41d5d68e5b6ecf54e009e0f5c68d453064b5",
+   "derived_from_fixture": "data/real-clean-benchmark/independent-r3-expected.json",
+   "derived_from_sample_id": "20260910_172011",
+   "derived_from_image": "data/real-clean-benchmark/independent-r3/20260910_172011.p.png",
+   "derived_from_sha256": "5ee403884ed4920a1a316438246e41d5d68e5b6ecf54e009e0f5c68d453064b5",
+   "transform": {
+    "kind": "downscale",
+    "params": {
+     "factor": 0.4,
+     "resample": "lanczos"
+    }
+   },
+   "image_sha256": "d58e1982367f5fbdf0ef4df15257775963526546ebf2ec1d51ff9c206134236d",
+   "image_shape": [
+    486,
+    271
+   ],
+   "board_rect": [
+    14.0,
+    2.4000000000000004,
+    232.4,
+    464.8
+   ],
+   "board_rows_bottom_first": [
+    "##.######.",
+    "#..######.",
+    "#..##GGG..",
+    "....##GG..",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [],
+   "hold": "empty",
+   "active": {
+    "piece": "T",
+    "cells": [
+     [
+      3,
+      18
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      18
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "T",
+    "cells": [
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      5,
+      4
+     ]
+    ]
+   },
+   "reading_notes": "Deterministic holdout variant of real screenshot C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 172011.png (r3 fixture frame 20260910_172011, yellow-goal-board-only). Transform: downscale {'factor': 0.4, 'resample': 'lanczos'}. Labels are copied from the frozen real-frame reading. No parser prediction was consulted before freeze. Downscale below 0.5x; labels and board_rect scaled."
+  },
+  {
+   "sample_id": "hold_s035_165540",
+   "image": "hold_s035_165540.png",
+   "client_family": "yellow-goal",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 165540.png",
+   "source_image_sha256": "f1d81127134c347153853dd3f2964e81039aeece44ecd324ae9ac45b2d12f5d9",
+   "derived_from_fixture": "data/real-clean-benchmark/independent-r2-expected.json",
+   "derived_from_sample_id": "20260910_165540",
+   "derived_from_image": "data/real-clean-benchmark/independent-r2/20260910_165540.png",
+   "derived_from_sha256": "f1d81127134c347153853dd3f2964e81039aeece44ecd324ae9ac45b2d12f5d9",
+   "transform": {
+    "kind": "downscale",
+    "params": {
+     "factor": 0.35,
+     "resample": "lanczos"
+    }
+   },
+   "image_sha256": "a49009d72eba0205bbe7c803a248231a67dc563c0265170f1c9b738a084c3612",
+   "image_shape": [
+    417,
+    465
+   ],
+   "board_rect": [
+    5.472727272727281,
+    5.171212121212152,
+    202.99999999999994,
+    406.5909090909091
+   ],
+   "board_rows_bottom_first": [
+    "####...###",
+    "###.....##",
+    "##.......#",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "Z",
+    "T"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "S",
+    "cells": [
+     [
+      3,
+      18
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      19
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "S",
+    "cells": [
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      5,
+      2
+     ]
+    ]
+   },
+   "reading_notes": "Deterministic holdout variant of real screenshot C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 165540.png (r2 fixture frame 20260910_165540, yellow-goal). Transform: downscale {'factor': 0.35, 'resample': 'lanczos'}. Labels are copied from the frozen real-frame reading. No parser prediction was consulted before freeze. Downscale below 0.5x; labels and board_rect scaled."
+  },
+  {
+   "sample_id": "hold_s030_203401",
+   "image": "hold_s030_203401.png",
+   "client_family": "tetrio-beveled-dark",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 203401.png",
+   "source_image_sha256": "0491ac59e6f58eaac040ac24c7d13b90eb5e7f74b8b7378df09ad83689d59d06",
+   "derived_from_fixture": "data/real-clean-benchmark/independent-r2-expected.json",
+   "derived_from_sample_id": "20260910_203401",
+   "derived_from_image": "data/real-clean-benchmark/independent-r2/20260910_203401.png",
+   "derived_from_sha256": "0491ac59e6f58eaac040ac24c7d13b90eb5e7f74b8b7378df09ad83689d59d06",
+   "transform": {
+    "kind": "downscale",
+    "params": {
+     "factor": 0.3,
+     "resample": "lanczos"
+    }
+   },
+   "image_sha256": "c1acc8bd2bb4b2232cb742d56bacd80f7e0a1afd16ad6606083c457b3ad4af3a",
+   "image_shape": [
+    407,
+    380
+   ],
+   "board_rect": [
+    97.20000000000002,
+    60.02987012987015,
+    151.25454545454542,
+    302.45454545454544
+   ],
+   "board_rows_bottom_first": [
+    "####.#####",
+    "####.#####",
+    "####.#####",
+    "#####.....",
+    "###.##....",
+    "#.........",
+    "#.........",
+    "#.........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "S",
+    "L",
+    "Z",
+    "T",
+    "O"
+   ],
+   "hold": "I",
+   "active": {
+    "piece": "J",
+    "cells": [
+     [
+      7,
+      20
+     ],
+     [
+      8,
+      20
+     ],
+     [
+      8,
+      21
+     ],
+     [
+      8,
+      22
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "J",
+    "cells": [
+     [
+      7,
+      3
+     ],
+     [
+      8,
+      3
+     ],
+     [
+      8,
+      4
+     ],
+     [
+      8,
+      5
+     ]
+    ]
+   },
+   "reading_notes": "Deterministic holdout variant of real screenshot C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 203401.png (r2 fixture frame 20260910_203401, tetrio-beveled-dark). Transform: downscale {'factor': 0.3, 'resample': 'lanczos'}. Labels are copied from the frozen real-frame reading. No parser prediction was consulted before freeze. Downscale below 0.5x; labels and board_rect scaled."
+  },
+  {
+   "sample_id": "hold_s025_050722",
+   "image": "hold_s025_050722.png",
+   "client_family": "replay-rock",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-12-11 050722.png",
+   "source_image_sha256": "2b2881c0a7450cb681b06e38ad1fdd5dc12aaec1e4b684603a383f1e14c25eeb",
+   "derived_from_fixture": "data/real-clean-benchmark/independent-r2-expected.json",
+   "derived_from_sample_id": "20261211_050722",
+   "derived_from_image": "data/real-clean-benchmark/independent-r2/20261211_050722.png",
+   "derived_from_sha256": "2b2881c0a7450cb681b06e38ad1fdd5dc12aaec1e4b684603a383f1e14c25eeb",
+   "transform": {
+    "kind": "downscale",
+    "params": {
+     "factor": 0.25,
+     "resample": "lanczos"
+    }
+   },
+   "image_sha256": "5b838df26fc72559383fa6b308123296cb1ce46afeca7314c90dacc8287ed835",
+   "image_shape": [
+    215,
+    233
+   ],
+   "board_rect": [
+    66.375,
+    5.286796536796552,
+    96.15909090909092,
+    192.11688311688312
+   ],
+   "board_rows_bottom_first": [
+    "GGGGG.GGGG",
+    "GGGGG.GGGG",
+    "GGGGG.GGGG",
+    "GGGGG.GGGG",
+    "GGGGG.GGGG",
+    "######.###",
+    "##.##..###",
+    "##..##.###",
+    "#..###.###",
+    "##.##..###",
+    "##..##.###",
+    "##.....###",
+    "#.....##..",
+    "#.........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     9,
+     2
+    ],
+    [
+     9,
+     3
+    ],
+    [
+     9,
+     4
+    ]
+   ],
+   "queue": [
+    "O",
+    "T",
+    "Z",
+    "I",
+    "Z"
+   ],
+   "hold": "J",
+   "active": {
+    "piece": "L",
+    "cells": [
+     [
+      3,
+      17
+     ],
+     [
+      4,
+      17
+     ],
+     [
+      5,
+      17
+     ],
+     [
+      5,
+      18
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "L",
+    "cells": [
+     [
+      3,
+      11
+     ],
+     [
+      4,
+      11
+     ],
+     [
+      5,
+      11
+     ],
+     [
+      5,
+      12
+     ]
+    ]
+   },
+   "reading_notes": "Deterministic holdout variant of real screenshot C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-12-11 050722.png (r2 fixture frame 20261211_050722, replay-rock). Transform: downscale {'factor': 0.25, 'resample': 'lanczos'}. Labels are copied from the frozen real-frame reading. No parser prediction was consulted before freeze. Downscale below 0.5x; labels and board_rect scaled."
+  },
+  {
+   "sample_id": "hold_jpeg45_173951",
+   "image": "hold_jpeg45_173951.png",
+   "client_family": "yellow-goal-board-only",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 173951.png",
+   "source_image_sha256": "13e561286ad61936cdee212edc3536e3a71c583ea2e0459152ccae6adaaf0954",
+   "derived_from_fixture": "data/real-clean-benchmark/independent-r3-expected.json",
+   "derived_from_sample_id": "20260910_173951",
+   "derived_from_image": "data/real-clean-benchmark/independent-r3/20260910_173951.p.png",
+   "derived_from_sha256": "13e561286ad61936cdee212edc3536e3a71c583ea2e0459152ccae6adaaf0954",
+   "transform": {
+    "kind": "jpeg_roundtrip",
+    "params": {
+     "quality": 45,
+     "subsampling": "default"
+    }
+   },
+   "image_sha256": "c774a724e4b742dccd8bf6583cbbfdbc6f56b82426203985bab6e6746ed39a7a",
+   "image_shape": [
+    1216,
+    640
+   ],
+   "board_rect": [
+    17.0,
+    18.0,
+    581.0,
+    1162.0
+   ],
+   "board_rows_bottom_first": [
+    "#########.",
+    "#########.",
+    "#########.",
+    "#########.",
+    "####......",
+    "#####.....",
+    "####......",
+    "####......",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [],
+   "hold": "empty",
+   "active": {
+    "piece": "T",
+    "cells": [
+     [
+      4,
+      17
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      18
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "T",
+    "cells": [
+     [
+      4,
+      6
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      5,
+      7
+     ]
+    ]
+   },
+   "reading_notes": "Deterministic holdout variant of real screenshot C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 173951.png (r3 fixture frame 20260910_173951, yellow-goal-board-only). Transform: jpeg_roundtrip {'quality': 45, 'subsampling': 'default'}. Labels are copied from the frozen real-frame reading. No parser prediction was consulted before freeze. JPEG re-encode with stronger compression than q70; labels unchanged."
+  },
+  {
+   "sample_id": "hold_jpeg35_204535",
+   "image": "hold_jpeg35_204535.png",
+   "client_family": "tetrio-beveled-dark",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 204535.png",
+   "source_image_sha256": "4c2c5a3fa6f5314c22891b4d2547810f21dbe84775252887c20892c0ee3d27c8",
+   "derived_from_fixture": "data/real-clean-benchmark/independent-r2-expected.json",
+   "derived_from_sample_id": "20260910_204535",
+   "derived_from_image": "data/real-clean-benchmark/independent-r2/20260910_204535.png",
+   "derived_from_sha256": "4c2c5a3fa6f5314c22891b4d2547810f21dbe84775252887c20892c0ee3d27c8",
+   "transform": {
+    "kind": "jpeg_roundtrip",
+    "params": {
+     "quality": 35,
+     "subsampling": "default"
+    }
+   },
+   "image_sha256": "06995ab22167a8b610a4b39164772dd06fb47f35936dfe57b591c81515a3a987",
+   "image_shape": [
+    1356,
+    1368
+   ],
+   "board_rect": [
+    386.86363636363654,
+    172.05194805194807,
+    504.81818181818176,
+    1008.181818181818
+   ],
+   "board_rows_bottom_first": [
+    "#.########",
+    "########.#",
+    "..##......",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "I",
+    "T",
+    "S",
+    "L",
+    "O"
+   ],
+   "hold": "Z",
+   "active": {
+    "piece": "J",
+    "cells": [
+     [
+      3,
+      21
+     ],
+     [
+      4,
+      21
+     ],
+     [
+      5,
+      20
+     ],
+     [
+      5,
+      21
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "J",
+    "cells": [
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      3
+     ]
+    ]
+   },
+   "reading_notes": "Deterministic holdout variant of real screenshot C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 204535.png (r2 fixture frame 20260910_204535, tetrio-beveled-dark). Transform: jpeg_roundtrip {'quality': 35, 'subsampling': 'default'}. Labels are copied from the frozen real-frame reading. No parser prediction was consulted before freeze. JPEG re-encode with stronger compression than q70; labels unchanged."
+  },
+  {
+   "sample_id": "hold_jpeg25_232614",
+   "image": "hold_jpeg25_232614.png",
+   "client_family": "yellow-goal",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 232614.png",
+   "source_image_sha256": "e572227fee7a0ccc092f2c1dfc364cd8b89904f81ee3631d4df5ea2b69e789dd",
+   "derived_from_fixture": "data/real-clean-benchmark/independent-r2-expected.json",
+   "derived_from_sample_id": "20260910_232614",
+   "derived_from_image": "data/real-clean-benchmark/independent-r2/20260910_232614.png",
+   "derived_from_sha256": "e572227fee7a0ccc092f2c1dfc364cd8b89904f81ee3631d4df5ea2b69e789dd",
+   "transform": {
+    "kind": "jpeg_roundtrip",
+    "params": {
+     "quality": 25,
+     "subsampling": "default"
+    }
+   },
+   "image_sha256": "72436bb12d36e437d7a48b142fb2e9177f1c6a8d16ab5a5a244f8f1ce82f2268",
+   "image_shape": [
+    1212,
+    1432
+   ],
+   "board_rect": [
+    21.227272727272716,
+    14.363636363636402,
+    579.5454545454545,
+    1161.5584415584417
+   ],
+   "board_rows_bottom_first": [
+    "#######.##",
+    "#####...##",
+    "#####...##",
+    "........##",
+    ".........#",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "S",
+    "Z",
+    "T",
+    "J",
+    "O",
+    "T"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "L",
+    "cells": [
+     [
+      4,
+      17
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      17
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "L",
+    "cells": [
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      5,
+      3
+     ]
+    ]
+   },
+   "reading_notes": "Deterministic holdout variant of real screenshot C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 232614.png (r2 fixture frame 20260910_232614, yellow-goal). Transform: jpeg_roundtrip {'quality': 25, 'subsampling': 'default'}. Labels are copied from the frozen real-frame reading. No parser prediction was consulted before freeze. JPEG re-encode with stronger compression than q70; labels unchanged."
+  },
+  {
+   "sample_id": "hold_jpeg18_202229",
+   "image": "hold_jpeg18_202229.png",
+   "client_family": "tetrio-beveled-dark",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 202229.png",
+   "source_image_sha256": "8560f7deca2a1a465e382324007d8c95302537fb22afe0fd37e6022430b7ad9b",
+   "derived_from_fixture": "data/real-clean-benchmark/independent-r2-expected.json",
+   "derived_from_sample_id": "20260910_202229",
+   "derived_from_image": "data/real-clean-benchmark/independent-r2/20260910_202229.png",
+   "derived_from_sha256": "8560f7deca2a1a465e382324007d8c95302537fb22afe0fd37e6022430b7ad9b",
+   "transform": {
+    "kind": "jpeg_roundtrip",
+    "params": {
+     "quality": 18,
+     "subsampling": "default"
+    }
+   },
+   "image_sha256": "920747323bc50a2b0973cc7c911605f15d2643b364ff59770be6012fb7fe4ab7",
+   "image_shape": [
+    1122,
+    1088
+   ],
+   "board_rect": [
+    304.27272727272737,
+    80.29437229437241,
+    504.909090909091,
+    1006.9350649350649
+   ],
+   "board_rows_bottom_first": [
+    "#....##...",
+    ".....#....",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "T",
+    "L",
+    "Z",
+    "O",
+    "S"
+   ],
+   "hold": "O",
+   "active": {
+    "piece": "J",
+    "cells": [
+     [
+      3,
+      11
+     ],
+     [
+      4,
+      11
+     ],
+     [
+      5,
+      10
+     ],
+     [
+      5,
+      11
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "J",
+    "cells": [
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      3
+     ]
+    ]
+   },
+   "reading_notes": "Deterministic holdout variant of real screenshot C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 202229.png (r2 fixture frame 20260910_202229, tetrio-beveled-dark). Transform: jpeg_roundtrip {'quality': 18, 'subsampling': 'default'}. Labels are copied from the frozen real-frame reading. No parser prediction was consulted before freeze. JPEG re-encode with stronger compression than q70; labels unchanged."
+  },
+  {
+   "sample_id": "hold_blur16_172011",
+   "image": "hold_blur16_172011.png",
+   "client_family": "yellow-goal-board-only",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 172011.png",
+   "source_image_sha256": "5ee403884ed4920a1a316438246e41d5d68e5b6ecf54e009e0f5c68d453064b5",
+   "derived_from_fixture": "data/real-clean-benchmark/independent-r3-expected.json",
+   "derived_from_sample_id": "20260910_172011",
+   "derived_from_image": "data/real-clean-benchmark/independent-r3/20260910_172011.p.png",
+   "derived_from_sha256": "5ee403884ed4920a1a316438246e41d5d68e5b6ecf54e009e0f5c68d453064b5",
+   "transform": {
+    "kind": "gaussian_blur",
+    "params": {
+     "radius_px": 1.6,
+     "filter": "PIL GaussianBlur"
+    }
+   },
+   "image_sha256": "2854c02e710a5eca726972901ba62625a7865910cafb8f7885997369eea081f7",
+   "image_shape": [
+    1214,
+    678
+   ],
+   "board_rect": [
+    35.0,
+    6.0,
+    581.0,
+    1162.0
+   ],
+   "board_rows_bottom_first": [
+    "##.######.",
+    "#..######.",
+    "#..##GGG..",
+    "....##GG..",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [],
+   "hold": "empty",
+   "active": {
+    "piece": "T",
+    "cells": [
+     [
+      3,
+      18
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      18
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "T",
+    "cells": [
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      5,
+      4
+     ]
+    ]
+   },
+   "reading_notes": "Deterministic holdout variant of real screenshot C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 172011.png (r3 fixture frame 20260910_172011, yellow-goal-board-only). Transform: gaussian_blur {'radius_px': 1.6, 'filter': 'PIL GaussianBlur'}. Labels are copied from the frozen real-frame reading. No parser prediction was consulted before freeze. Gaussian blur applied to full frame; labels unchanged."
+  },
+  {
+   "sample_id": "hold_blur22_203547",
+   "image": "hold_blur22_203547.png",
+   "client_family": "tetrio-beveled-dark",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 203547.png",
+   "source_image_sha256": "f7af557a28bb61d701b4d8741d8f43ffd7c0ed8ce9a5137d5e1f03fb6fdc6720",
+   "derived_from_fixture": "data/real-clean-benchmark/independent-r2-expected.json",
+   "derived_from_sample_id": "20260910_203547",
+   "derived_from_image": "data/real-clean-benchmark/independent-r2/20260910_203547.png",
+   "derived_from_sha256": "f7af557a28bb61d701b4d8741d8f43ffd7c0ed8ce9a5137d5e1f03fb6fdc6720",
+   "transform": {
+    "kind": "gaussian_blur",
+    "params": {
+     "radius_px": 2.2,
+     "filter": "PIL GaussianBlur"
+    }
+   },
+   "image_sha256": "43b91fea78039524777c54372a5d0dfac3e874017091d97beb0ed28f99ac0054",
+   "image_shape": [
+    1304,
+    1214
+   ],
+   "board_rect": [
+    303.227272727273,
+    99.69264069264082,
+    501.5454545454544,
+    1003.6623376623377
+   ],
+   "board_rows_bottom_first": [
+    "####.##..#",
+    "..#.......",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "L",
+    "O",
+    "Z",
+    "J",
+    "T"
+   ],
+   "hold": "S",
+   "active": {
+    "piece": "I",
+    "cells": [
+     [
+      3,
+      20
+     ],
+     [
+      4,
+      20
+     ],
+     [
+      5,
+      20
+     ],
+     [
+      6,
+      20
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "I",
+    "cells": [
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      6,
+      1
+     ]
+    ]
+   },
+   "reading_notes": "Deterministic holdout variant of real screenshot C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 203547.png (r2 fixture frame 20260910_203547, tetrio-beveled-dark). Transform: gaussian_blur {'radius_px': 2.2, 'filter': 'PIL GaussianBlur'}. Labels are copied from the frozen real-frame reading. No parser prediction was consulted before freeze. Gaussian blur applied to full frame; labels unchanged."
+  },
+  {
+   "sample_id": "hold_blur30_202229",
+   "image": "hold_blur30_202229.png",
+   "client_family": "tetrio-beveled-dark",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 202229.png",
+   "source_image_sha256": "8560f7deca2a1a465e382324007d8c95302537fb22afe0fd37e6022430b7ad9b",
+   "derived_from_fixture": "data/real-clean-benchmark/independent-r2-expected.json",
+   "derived_from_sample_id": "20260910_202229",
+   "derived_from_image": "data/real-clean-benchmark/independent-r2/20260910_202229.png",
+   "derived_from_sha256": "8560f7deca2a1a465e382324007d8c95302537fb22afe0fd37e6022430b7ad9b",
+   "transform": {
+    "kind": "gaussian_blur",
+    "params": {
+     "radius_px": 3.0,
+     "filter": "PIL GaussianBlur"
+    }
+   },
+   "image_sha256": "5eb21e3d4152a6fa868d22450814f4090576ffe1a0cd4abc1d5f4c63a1759fc4",
+   "image_shape": [
+    1122,
+    1088
+   ],
+   "board_rect": [
+    304.27272727272737,
+    80.29437229437241,
+    504.909090909091,
+    1006.9350649350649
+   ],
+   "board_rows_bottom_first": [
+    "#....##...",
+    ".....#....",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "T",
+    "L",
+    "Z",
+    "O",
+    "S"
+   ],
+   "hold": "O",
+   "active": {
+    "piece": "J",
+    "cells": [
+     [
+      3,
+      11
+     ],
+     [
+      4,
+      11
+     ],
+     [
+      5,
+      10
+     ],
+     [
+      5,
+      11
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "J",
+    "cells": [
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      3
+     ]
+    ]
+   },
+   "reading_notes": "Deterministic holdout variant of real screenshot C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 202229.png (r2 fixture frame 20260910_202229, tetrio-beveled-dark). Transform: gaussian_blur {'radius_px': 3.0, 'filter': 'PIL GaussianBlur'}. Labels are copied from the frozen real-frame reading. No parser prediction was consulted before freeze. Gaussian blur applied to full frame; labels unchanged."
+  },
+  {
+   "sample_id": "hold_blur40_050612",
+   "image": "hold_blur40_050612.png",
+   "client_family": "replay-rock",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-12-11 050612.png",
+   "source_image_sha256": "0012dbc5374e3372e75a587841d0c2969fbb3770bceef4c79953f04a3bd1b4fd",
+   "derived_from_fixture": "data/real-clean-benchmark/independent-r2-expected.json",
+   "derived_from_sample_id": "20261211_050612",
+   "derived_from_image": "data/real-clean-benchmark/independent-r2/20261211_050612.png",
+   "derived_from_sha256": "0012dbc5374e3372e75a587841d0c2969fbb3770bceef4c79953f04a3bd1b4fd",
+   "transform": {
+    "kind": "gaussian_blur",
+    "params": {
+     "radius_px": 4.0,
+     "filter": "PIL GaussianBlur"
+    }
+   },
+   "image_sha256": "41a073ec9f9179d2ed8d464350b6445eb7a35e0993a23e1dfe7d5b7799e621ab",
+   "image_shape": [
+    912,
+    944
+   ],
+   "board_rect": [
+    290.59,
+    36.86,
+    384.64,
+    766.0
+   ],
+   "board_rows_bottom_first": [
+    "GGGGG.GGGG",
+    "GGGGG.GGGG",
+    "GGGGG.GGGG",
+    "GGGGG.GGGG",
+    "GGGGG.GGGG",
+    "######.###",
+    "##.##..###",
+    "##..##.###",
+    "#..###.###",
+    "##.##..###",
+    "##..##.###",
+    "##.....###",
+    "#.....##..",
+    "#.........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     9,
+     2
+    ],
+    [
+     9,
+     3
+    ],
+    [
+     9,
+     4
+    ]
+   ],
+   "queue": [
+    "O",
+    "T",
+    "Z",
+    "I",
+    "Z"
+   ],
+   "hold": "J",
+   "active": {
+    "piece": "L",
+    "cells": [
+     [
+      3,
+      16
+     ],
+     [
+      4,
+      16
+     ],
+     [
+      5,
+      16
+     ],
+     [
+      5,
+      17
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "L",
+    "cells": [
+     [
+      3,
+      11
+     ],
+     [
+      4,
+      11
+     ],
+     [
+      5,
+      11
+     ],
+     [
+      5,
+      12
+     ]
+    ]
+   },
+   "reading_notes": "Deterministic holdout variant of real screenshot C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-12-11 050612.png (r2 fixture frame 20261211_050612, replay-rock). Transform: gaussian_blur {'radius_px': 4.0, 'filter': 'PIL GaussianBlur'}. Labels are copied from the frozen real-frame reading. No parser prediction was consulted before freeze. Gaussian blur applied to full frame; labels unchanged."
+  },
+  {
+   "sample_id": "hold_occ_a_165427",
+   "image": "hold_occ_a_165427.png",
+   "client_family": "yellow-goal",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 165427.png",
+   "source_image_sha256": "0f517318f279258c141bf2f3822568a54ba428edbf8d26a5f9a5ceacab5aa12a",
+   "derived_from_fixture": "data/real-clean-benchmark/independent-r2-expected.json",
+   "derived_from_sample_id": "20260910_165427",
+   "derived_from_image": "data/real-clean-benchmark/independent-r2/20260910_165427.png",
+   "derived_from_sha256": "0f517318f279258c141bf2f3822568a54ba428edbf8d26a5f9a5ceacab5aa12a",
+   "transform": {
+    "kind": "occlusion_overlay",
+    "params": {
+     "rect_rel_board": [
+      0.0,
+      0.45,
+      0.45,
+      0.78
+     ],
+     "box_px": [
+      47,
+      348,
+      201,
+      576
+     ],
+     "rgba": [
+      25,
+      28,
+      44,
+      245
+     ],
+     "shape": "rect",
+     "alpha": 245,
+     "occluded_cell_rule": "cell centre inside opaque/semi-opaque overlay"
+    }
+   },
+   "image_sha256": "71b4d55e2d64ae91d0c3abf21815508fe88d4aef0baeea30b178be10ae38223c",
+   "image_shape": [
+    742,
+    1152
+   ],
+   "board_rect": [
+    46.7,
+    38.0,
+    342.5,
+    690.0
+   ],
+   "board_rows_bottom_first": [
+    "#####.#...",
+    "####......",
+    "##........",
+    "#.........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "Z",
+    "T"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "L",
+    "cells": [
+     [
+      3,
+      18
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      5,
+      18
+     ],
+     [
+      5,
+      19
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "L",
+    "cells": [
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      3
+     ]
+    ]
+   },
+   "reading_notes": "Deterministic holdout variant of real screenshot C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 165427.png (r2 fixture frame 20260910_165427, yellow-goal). Transform: occlusion_overlay {'rect_rel_board': (0.0, 0.45, 0.45, 0.78), 'box_px': [47, 348, 201, 576], 'rgba': [25, 28, 44, 245], 'shape': 'rect', 'alpha': 245, 'occluded_cell_rule': 'cell centre inside opaque/semi-opaque overlay'}. Labels are copied from the frozen real-frame reading. No parser prediction was consulted before freeze. Severe partial rect occlusion over board region; occluded_cells records 35 covered cells for visible-cell scoring.",
+   "occluded_cells": [
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     0,
+     8
+    ],
+    [
+     0,
+     9
+    ],
+    [
+     0,
+     10
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     1,
+     8
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     1,
+     10
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     2,
+     9
+    ],
+    [
+     2,
+     10
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     3,
+     9
+    ],
+    [
+     3,
+     10
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     4,
+     9
+    ],
+    [
+     4,
+     10
+    ]
+   ]
+  },
+  {
+   "sample_id": "hold_occ_b_165540",
+   "image": "hold_occ_b_165540.png",
+   "client_family": "yellow-goal",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 165540.png",
+   "source_image_sha256": "f1d81127134c347153853dd3f2964e81039aeece44ecd324ae9ac45b2d12f5d9",
+   "derived_from_fixture": "data/real-clean-benchmark/independent-r2-expected.json",
+   "derived_from_sample_id": "20260910_165540",
+   "derived_from_image": "data/real-clean-benchmark/independent-r2/20260910_165540.png",
+   "derived_from_sha256": "f1d81127134c347153853dd3f2964e81039aeece44ecd324ae9ac45b2d12f5d9",
+   "transform": {
+    "kind": "occlusion_overlay",
+    "params": {
+     "rect_rel_board": [
+      0.5,
+      0.1,
+      0.95,
+      0.48
+     ],
+     "box_px": [
+      306,
+      131,
+      567,
+      572
+     ],
+     "rgba": [
+      245,
+      245,
+      245,
+      235
+     ],
+     "shape": "rect",
+     "alpha": 235,
+     "occluded_cell_rule": "cell centre inside opaque/semi-opaque overlay"
+    }
+   },
+   "image_sha256": "e10d5064950763063b13dc729291473f026747a90bb0406d6f58c8564dd2e498",
+   "image_shape": [
+    1192,
+    1330
+   ],
+   "board_rect": [
+    15.63636363636366,
+    14.774891774891863,
+    579.9999999999999,
+    1161.6883116883118
+   ],
+   "board_rows_bottom_first": [
+    "####...###",
+    "###.....##",
+    "##.......#",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "Z",
+    "T"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "S",
+    "cells": [
+     [
+      3,
+      18
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      19
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "S",
+    "cells": [
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      5,
+      2
+     ]
+    ]
+   },
+   "reading_notes": "Deterministic holdout variant of real screenshot C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 165540.png (r2 fixture frame 20260910_165540, yellow-goal). Transform: occlusion_overlay {'rect_rel_board': (0.5, 0.1, 0.95, 0.48), 'box_px': [306, 131, 567, 572], 'rgba': [245, 245, 245, 235], 'shape': 'rect', 'alpha': 235, 'occluded_cell_rule': 'cell centre inside opaque/semi-opaque overlay'}. Labels are copied from the frozen real-frame reading. No parser prediction was consulted before freeze. Severe partial rect occlusion over board region; occluded_cells records 40 covered cells for visible-cell scoring.",
+   "occluded_cells": [
+    [
+     5,
+     10
+    ],
+    [
+     5,
+     11
+    ],
+    [
+     5,
+     12
+    ],
+    [
+     5,
+     13
+    ],
+    [
+     5,
+     14
+    ],
+    [
+     5,
+     15
+    ],
+    [
+     5,
+     16
+    ],
+    [
+     5,
+     17
+    ],
+    [
+     6,
+     10
+    ],
+    [
+     6,
+     11
+    ],
+    [
+     6,
+     12
+    ],
+    [
+     6,
+     13
+    ],
+    [
+     6,
+     14
+    ],
+    [
+     6,
+     15
+    ],
+    [
+     6,
+     16
+    ],
+    [
+     6,
+     17
+    ],
+    [
+     7,
+     10
+    ],
+    [
+     7,
+     11
+    ],
+    [
+     7,
+     12
+    ],
+    [
+     7,
+     13
+    ],
+    [
+     7,
+     14
+    ],
+    [
+     7,
+     15
+    ],
+    [
+     7,
+     16
+    ],
+    [
+     7,
+     17
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     8,
+     11
+    ],
+    [
+     8,
+     12
+    ],
+    [
+     8,
+     13
+    ],
+    [
+     8,
+     14
+    ],
+    [
+     8,
+     15
+    ],
+    [
+     8,
+     16
+    ],
+    [
+     8,
+     17
+    ],
+    [
+     9,
+     10
+    ],
+    [
+     9,
+     11
+    ],
+    [
+     9,
+     12
+    ],
+    [
+     9,
+     13
+    ],
+    [
+     9,
+     14
+    ],
+    [
+     9,
+     15
+    ],
+    [
+     9,
+     16
+    ],
+    [
+     9,
+     17
+    ]
+   ]
+  },
+  {
+   "sample_id": "hold_occ_c_232802",
+   "image": "hold_occ_c_232802.png",
+   "client_family": "yellow-goal",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 232802.png",
+   "source_image_sha256": "f99adaf6fb198635527b5a7e39df6e83171737f986e3cc07e35e984ea4712fc9",
+   "derived_from_fixture": "data/real-clean-benchmark/independent-r2-expected.json",
+   "derived_from_sample_id": "20260910_232802",
+   "derived_from_image": "data/real-clean-benchmark/independent-r2/20260910_232802.png",
+   "derived_from_sha256": "f99adaf6fb198635527b5a7e39df6e83171737f986e3cc07e35e984ea4712fc9",
+   "transform": {
+    "kind": "occlusion_overlay",
+    "params": {
+     "rect_rel_board": [
+      0.15,
+      0.2,
+      0.85,
+      0.42
+     ],
+     "box_px": [
+      164,
+      273,
+      570,
+      529
+     ],
+     "rgba": [
+      90,
+      140,
+      220,
+      220
+     ],
+     "shape": "rect",
+     "alpha": 220,
+     "occluded_cell_rule": "cell centre inside opaque/semi-opaque overlay"
+    }
+   },
+   "image_sha256": "9a6715452baa692de19d5dcb81be83245b2c84c71bd55e30afdddc8b11700240",
+   "image_shape": [
+    1216,
+    1372
+   ],
+   "board_rect": [
+    76.63636363636371,
+    40.71428571428578,
+    579.9999999999999,
+    1161.7142857142858
+   ],
+   "board_rows_bottom_first": [
+    "########.#",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "S",
+    "S",
+    "Z",
+    "Z",
+    "Z",
+    "J",
+    "J"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "S",
+    "cells": [
+     [
+      3,
+      18
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      19
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "S",
+    "cells": [
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      5,
+      2
+     ]
+    ]
+   },
+   "reading_notes": "Deterministic holdout variant of real screenshot C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 232802.png (r2 fixture frame 20260910_232802, yellow-goal). Transform: occlusion_overlay {'rect_rel_board': (0.15, 0.2, 0.85, 0.42), 'box_px': [164, 273, 570, 529], 'rgba': [90, 140, 220, 220], 'shape': 'rect', 'alpha': 220, 'occluded_cell_rule': 'cell centre inside opaque/semi-opaque overlay'}. Labels are copied from the frozen real-frame reading. No parser prediction was consulted before freeze. Severe partial rect occlusion over board region; occluded_cells records 28 covered cells for visible-cell scoring.",
+   "occluded_cells": [
+    [
+     2,
+     12
+    ],
+    [
+     2,
+     13
+    ],
+    [
+     2,
+     14
+    ],
+    [
+     2,
+     15
+    ],
+    [
+     3,
+     12
+    ],
+    [
+     3,
+     13
+    ],
+    [
+     3,
+     14
+    ],
+    [
+     3,
+     15
+    ],
+    [
+     4,
+     12
+    ],
+    [
+     4,
+     13
+    ],
+    [
+     4,
+     14
+    ],
+    [
+     4,
+     15
+    ],
+    [
+     5,
+     12
+    ],
+    [
+     5,
+     13
+    ],
+    [
+     5,
+     14
+    ],
+    [
+     5,
+     15
+    ],
+    [
+     6,
+     12
+    ],
+    [
+     6,
+     13
+    ],
+    [
+     6,
+     14
+    ],
+    [
+     6,
+     15
+    ],
+    [
+     7,
+     12
+    ],
+    [
+     7,
+     13
+    ],
+    [
+     7,
+     14
+    ],
+    [
+     7,
+     15
+    ],
+    [
+     8,
+     12
+    ],
+    [
+     8,
+     13
+    ],
+    [
+     8,
+     14
+    ],
+    [
+     8,
+     15
+    ]
+   ]
+  },
+  {
+   "sample_id": "hold_occ_d_201529",
+   "image": "hold_occ_d_201529.png",
+   "client_family": "tetrio-beveled-dark",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 201529.png",
+   "source_image_sha256": "8fc7f99aeb723f03fc81c06a49f3416f183375dcddd7dc3a2234a56f46840939",
+   "derived_from_fixture": "data/real-clean-benchmark/independent-r2-expected.json",
+   "derived_from_sample_id": "20260910_201529",
+   "derived_from_image": "data/real-clean-benchmark/independent-r2/20260910_201529.png",
+   "derived_from_sha256": "8fc7f99aeb723f03fc81c06a49f3416f183375dcddd7dc3a2234a56f46840939",
+   "transform": {
+    "kind": "occlusion_overlay",
+    "params": {
+     "rect_rel_board": [
+      0.22,
+      0.55,
+      0.78,
+      0.88
+     ],
+     "box_px": [
+      484,
+      610,
+      765,
+      941
+     ],
+     "rgba": [
+      45,
+      45,
+      45,
+      240
+     ],
+     "shape": "ellipse",
+     "alpha": 240,
+     "occluded_cell_rule": "cell centre inside opaque/semi-opaque overlay"
+    }
+   },
+   "image_sha256": "f484efc26c14319957f7c807cfa8f406d79d6b0c709ec78bfd8413047bcef7d7",
+   "image_shape": [
+    1180,
+    1184
+   ],
+   "board_rect": [
+    374.00000000000006,
+    57.95670995671011,
+    501.8181818181819,
+    1003.0389610389609
+   ],
+   "board_rows_bottom_first": [
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "T",
+    "L",
+    "I",
+    "Z",
+    "S"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "J",
+    "cells": [
+     [
+      8,
+      13
+     ],
+     [
+      8,
+      14
+     ],
+     [
+      8,
+      15
+     ],
+     [
+      9,
+      15
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "J",
+    "cells": [
+     [
+      8,
+      0
+     ],
+     [
+      8,
+      1
+     ],
+     [
+      8,
+      2
+     ],
+     [
+      9,
+      2
+     ]
+    ]
+   },
+   "reading_notes": "Deterministic holdout variant of real screenshot C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 201529.png (r2 fixture frame 20260910_201529, tetrio-beveled-dark). Transform: occlusion_overlay {'rect_rel_board': (0.22, 0.55, 0.78, 0.88), 'box_px': [484, 610, 765, 941], 'rgba': [45, 45, 45, 240], 'shape': 'ellipse', 'alpha': 240, 'occluded_cell_rule': 'cell centre inside opaque/semi-opaque overlay'}. Labels are copied from the frozen real-frame reading. No parser prediction was consulted before freeze. Severe partial ellipse occlusion over board region; occluded_cells records 30 covered cells for visible-cell scoring.",
+   "occluded_cells": [
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     7,
+     6
+    ]
+   ]
+  },
+  {
+   "sample_id": "hold_occ_e_203721",
+   "image": "hold_occ_e_203721.png",
+   "client_family": "tetrio-beveled-dark",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 203721.png",
+   "source_image_sha256": "99f56ba66249b35ffa5377579805d0b30c76490eb1bcc606def7cd4b21b94736",
+   "derived_from_fixture": "data/real-clean-benchmark/independent-r2-expected.json",
+   "derived_from_sample_id": "20260910_203721",
+   "derived_from_image": "data/real-clean-benchmark/independent-r2/20260910_203721.png",
+   "derived_from_sha256": "99f56ba66249b35ffa5377579805d0b30c76490eb1bcc606def7cd4b21b94736",
+   "transform": {
+    "kind": "occlusion_overlay",
+    "params": {
+     "rect_rel_board": [
+      0.55,
+      0.0,
+      1.0,
+      0.3
+     ],
+     "box_px": [
+      603,
+      168,
+      830,
+      469
+     ],
+     "rgba": [
+      220,
+      80,
+      60,
+      230
+     ],
+     "shape": "rect",
+     "alpha": 230,
+     "occluded_cell_rule": "cell centre inside opaque/semi-opaque overlay"
+    }
+   },
+   "image_sha256": "8c0e197ea6a885e17c526afec933bc613977a7f1a689037f2edc6c17d209278d",
+   "image_shape": [
+    1364,
+    1280
+   ],
+   "board_rect": [
+    325.13636363636374,
+    167.92207792207793,
+    505.18181818181824,
+    1005.012987012987
+   ],
+   "board_rows_bottom_first": [
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "L",
+    "S",
+    "I",
+    "J",
+    "O"
+   ],
+   "hold": "Z",
+   "active": {
+    "piece": "T",
+    "cells": [
+     [
+      3,
+      21
+     ],
+     [
+      4,
+      20
+     ],
+     [
+      4,
+      21
+     ],
+     [
+      5,
+      21
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "T",
+    "cells": [
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      5,
+      1
+     ]
+    ]
+   },
+   "reading_notes": "Deterministic holdout variant of real screenshot C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 203721.png (r2 fixture frame 20260910_203721, tetrio-beveled-dark). Transform: occlusion_overlay {'rect_rel_board': (0.55, 0.0, 1.0, 0.3), 'box_px': [603, 168, 830, 469], 'rgba': [220, 80, 60, 230], 'shape': 'rect', 'alpha': 230, 'occluded_cell_rule': 'cell centre inside opaque/semi-opaque overlay'}. Labels are copied from the frozen real-frame reading. No parser prediction was consulted before freeze. Severe partial rect occlusion over board region; occluded_cells records 24 covered cells for visible-cell scoring.",
+   "occluded_cells": [
+    [
+     6,
+     14
+    ],
+    [
+     6,
+     15
+    ],
+    [
+     6,
+     16
+    ],
+    [
+     6,
+     17
+    ],
+    [
+     6,
+     18
+    ],
+    [
+     6,
+     19
+    ],
+    [
+     7,
+     14
+    ],
+    [
+     7,
+     15
+    ],
+    [
+     7,
+     16
+    ],
+    [
+     7,
+     17
+    ],
+    [
+     7,
+     18
+    ],
+    [
+     7,
+     19
+    ],
+    [
+     8,
+     14
+    ],
+    [
+     8,
+     15
+    ],
+    [
+     8,
+     16
+    ],
+    [
+     8,
+     17
+    ],
+    [
+     8,
+     18
+    ],
+    [
+     8,
+     19
+    ],
+    [
+     9,
+     14
+    ],
+    [
+     9,
+     15
+    ],
+    [
+     9,
+     16
+    ],
+    [
+     9,
+     17
+    ],
+    [
+     9,
+     18
+    ],
+    [
+     9,
+     19
+    ]
+   ]
+  },
+  {
+   "sample_id": "hold_occ_f_050646",
+   "image": "hold_occ_f_050646.png",
+   "client_family": "replay-rock",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-12-11 050646.png",
+   "source_image_sha256": "6d91501bd954ee85f4de59a0a8ff4681a44c632602df575897c1bcc77d8bf025",
+   "derived_from_fixture": "data/real-clean-benchmark/independent-r2-expected.json",
+   "derived_from_sample_id": "20261211_050646",
+   "derived_from_image": "data/real-clean-benchmark/independent-r2/20261211_050646.png",
+   "derived_from_sha256": "6d91501bd954ee85f4de59a0a8ff4681a44c632602df575897c1bcc77d8bf025",
+   "transform": {
+    "kind": "occlusion_overlay",
+    "params": {
+     "rect_rel_board": [
+      0.0,
+      0.72,
+      0.35,
+      1.0
+     ],
+     "box_px": [
+      244,
+      599,
+      378,
+      813
+     ],
+     "rgba": [
+      10,
+      14,
+      26,
+      255
+     ],
+     "shape": "rect",
+     "alpha": 255,
+     "occluded_cell_rule": "cell centre inside opaque/semi-opaque overlay"
+    }
+   },
+   "image_sha256": "a46766bdfe12263ef4ed2dc59a6f2d79cea2171b961a58b7d65835a2d00a66f8",
+   "image_shape": [
+    870,
+    862
+   ],
+   "board_rect": [
+    244.5,
+    47.0,
+    381.5,
+    766.0
+   ],
+   "board_rows_bottom_first": [
+    "######.###",
+    "##.##..###",
+    "##..#..###",
+    "#......###",
+    "##.....###",
+    "##......##",
+    "##......##",
+    "#.........",
+    "#.........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "S",
+    "J",
+    "L",
+    "O",
+    "T"
+   ],
+   "hold": "L",
+   "active": {
+    "piece": "J",
+    "cells": [
+     [
+      3,
+      7
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      5,
+      7
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "J",
+    "cells": [
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      3
+     ]
+    ]
+   },
+   "reading_notes": "Deterministic holdout variant of real screenshot C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-12-11 050646.png (r2 fixture frame 20261211_050646, replay-rock). Transform: occlusion_overlay {'rect_rel_board': (0.0, 0.72, 0.35, 1.0), 'box_px': [244, 599, 378, 813], 'rgba': [10, 14, 26, 255], 'shape': 'rect', 'alpha': 255, 'occluded_cell_rule': 'cell centre inside opaque/semi-opaque overlay'}. Labels are copied from the frozen real-frame reading. No parser prediction was consulted before freeze. Severe partial rect occlusion over board region; occluded_cells records 18 covered cells for visible-cell scoring.",
+   "occluded_cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     5
+    ]
+   ]
+  },
+  {
+   "sample_id": "hold_pad_dark_to_light_232614",
+   "image": "hold_pad_dark_to_light_232614.png",
+   "client_family": "yellow-goal",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 232614.png",
+   "source_image_sha256": "e572227fee7a0ccc092f2c1dfc364cd8b89904f81ee3631d4df5ea2b69e789dd",
+   "derived_from_fixture": "data/real-clean-benchmark/independent-r2-expected.json",
+   "derived_from_sample_id": "20260910_232614",
+   "derived_from_image": "data/real-clean-benchmark/independent-r2/20260910_232614.png",
+   "derived_from_sha256": "e572227fee7a0ccc092f2c1dfc364cd8b89904f81ee3631d4df5ea2b69e789dd",
+   "transform": {
+    "kind": "pad_aspect_theme",
+    "params": {
+     "pad_px": [
+      160,
+      70,
+      160,
+      70
+     ],
+     "color": [
+      245,
+      245,
+      245
+     ],
+     "original_size": [
+      1432,
+      1212
+     ],
+     "output_size": [
+      1752,
+      1352
+     ]
+    }
+   },
+   "image_sha256": "5f9c3ccb4c54d15fc96efd39afa7b407730721bb11a7579770c383e9ce01aa49",
+   "image_shape": [
+    1352,
+    1752
+   ],
+   "board_rect": [
+    181.22727272727272,
+    84.3636363636364,
+    579.5454545454545,
+    1161.5584415584417
+   ],
+   "board_rows_bottom_first": [
+    "#######.##",
+    "#####...##",
+    "#####...##",
+    "........##",
+    ".........#",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "S",
+    "Z",
+    "T",
+    "J",
+    "O",
+    "T"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "L",
+    "cells": [
+     [
+      4,
+      17
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      17
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "L",
+    "cells": [
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      5,
+      3
+     ]
+    ]
+   },
+   "reading_notes": "Deterministic holdout variant of real screenshot C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 232614.png (r2 fixture frame 20260910_232614, yellow-goal). Transform: pad_aspect_theme {'pad_px': [160, 70, 160, 70], 'color': [245, 245, 245], 'original_size': [1432, 1212], 'output_size': [1752, 1352]}. Labels are copied from the frozen real-frame reading. No parser prediction was consulted before freeze. Aspect ratio changed by padding with an opposite-theme border; labels unchanged."
+  },
+  {
+   "sample_id": "hold_pad_light_to_dark_230432",
+   "image": "hold_pad_light_to_dark_230432.png",
+   "client_family": "flat-dark-client",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-04 230432.png",
+   "source_image_sha256": "7b836a75e052527287173a57992e6c59f30fd93ed39baab9956e795d90ca63ea",
+   "derived_from_fixture": "data/real-clean-benchmark/independent-r2-expected.json",
+   "derived_from_sample_id": "20260904_230432",
+   "derived_from_image": "data/real-clean-benchmark/independent-r2/20260904_230432.png",
+   "derived_from_sha256": "7b836a75e052527287173a57992e6c59f30fd93ed39baab9956e795d90ca63ea",
+   "transform": {
+    "kind": "pad_aspect_theme",
+    "params": {
+     "pad_px": [
+      240,
+      0,
+      240,
+      140
+     ],
+     "color": [
+      18,
+      20,
+      26
+     ],
+     "original_size": [
+      822,
+      1166
+     ],
+     "output_size": [
+      1302,
+      1306
+     ]
+    }
+   },
+   "image_sha256": "fb827e8ae365863792a2b6244dad969e0954c9cb8b210d90b756d75762bd6108",
+   "image_shape": [
+    1306,
+    1302
+   ],
+   "board_rect": [
+    279.13636363636374,
+    51.268398268398336,
+    549.0,
+    1091.5584415584415
+   ],
+   "board_rows_bottom_first": [
+    "GGG.GGGGGG",
+    "GGG.GGGGGG",
+    "GGG.GGGGGG",
+    "G##.GGG.GG",
+    "##...GG.GG",
+    "###......G",
+    "###.......",
+    "##........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     9,
+     2
+    ],
+    [
+     9,
+     3
+    ],
+    [
+     9,
+     4
+    ],
+    [
+     9,
+     5
+    ]
+   ],
+   "queue": [
+    "O",
+    "S",
+    "Z",
+    "J",
+    "T",
+    "J",
+    "J",
+    "I"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "T",
+    "cells": [
+     [
+      3,
+      19
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      4,
+      20
+     ],
+     [
+      5,
+      19
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "T",
+    "cells": [
+     [
+      3,
+      5
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      5,
+      5
+     ]
+    ]
+   },
+   "reading_notes": "Deterministic holdout variant of real screenshot C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-04 230432.png (r2 fixture frame 20260904_230432, flat-dark-client). Transform: pad_aspect_theme {'pad_px': [240, 0, 240, 140], 'color': [18, 20, 26], 'original_size': [822, 1166], 'output_size': [1302, 1306]}. Labels are copied from the frozen real-frame reading. No parser prediction was consulted before freeze. Aspect ratio changed by padding with an opposite-theme border; labels unchanged."
+  },
+  {
+   "sample_id": "hold_pad_square_173951",
+   "image": "hold_pad_square_173951.png",
+   "client_family": "yellow-goal-board-only",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 173951.png",
+   "source_image_sha256": "13e561286ad61936cdee212edc3536e3a71c583ea2e0459152ccae6adaaf0954",
+   "derived_from_fixture": "data/real-clean-benchmark/independent-r3-expected.json",
+   "derived_from_sample_id": "20260910_173951",
+   "derived_from_image": "data/real-clean-benchmark/independent-r3/20260910_173951.p.png",
+   "derived_from_sha256": "13e561286ad61936cdee212edc3536e3a71c583ea2e0459152ccae6adaaf0954",
+   "transform": {
+    "kind": "pad_aspect_theme",
+    "params": {
+     "pad_px": [
+      130,
+      90,
+      130,
+      90
+     ],
+     "color": [
+      240,
+      240,
+      240
+     ],
+     "original_size": [
+      640,
+      1216
+     ],
+     "output_size": [
+      900,
+      1396
+     ]
+    }
+   },
+   "image_sha256": "e5a80a6d41c67f3e601ea9b6f98760c1d0a43ffdfb46d779558823275413e5c9",
+   "image_shape": [
+    1396,
+    900
+   ],
+   "board_rect": [
+    147.0,
+    108.0,
+    581.0,
+    1162.0
+   ],
+   "board_rows_bottom_first": [
+    "#########.",
+    "#########.",
+    "#########.",
+    "#########.",
+    "####......",
+    "#####.....",
+    "####......",
+    "####......",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [],
+   "hold": "empty",
+   "active": {
+    "piece": "T",
+    "cells": [
+     [
+      4,
+      17
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      18
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "T",
+    "cells": [
+     [
+      4,
+      6
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      5,
+      7
+     ]
+    ]
+   },
+   "reading_notes": "Deterministic holdout variant of real screenshot C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 173951.png (r3 fixture frame 20260910_173951, yellow-goal-board-only). Transform: pad_aspect_theme {'pad_px': [130, 90, 130, 90], 'color': [240, 240, 240], 'original_size': [640, 1216], 'output_size': [900, 1396]}. Labels are copied from the frozen real-frame reading. No parser prediction was consulted before freeze. Aspect ratio changed by padding with an opposite-theme border; labels unchanged."
+  },
+  {
+   "sample_id": "hold_pad_wide_202229",
+   "image": "hold_pad_wide_202229.png",
+   "client_family": "tetrio-beveled-dark",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 202229.png",
+   "source_image_sha256": "8560f7deca2a1a465e382324007d8c95302537fb22afe0fd37e6022430b7ad9b",
+   "derived_from_fixture": "data/real-clean-benchmark/independent-r2-expected.json",
+   "derived_from_sample_id": "20260910_202229",
+   "derived_from_image": "data/real-clean-benchmark/independent-r2/20260910_202229.png",
+   "derived_from_sha256": "8560f7deca2a1a465e382324007d8c95302537fb22afe0fd37e6022430b7ad9b",
+   "transform": {
+    "kind": "pad_aspect_theme",
+    "params": {
+     "pad_px": [
+      260,
+      120,
+      260,
+      120
+     ],
+     "color": [
+      32,
+      34,
+      44
+     ],
+     "original_size": [
+      1088,
+      1122
+     ],
+     "output_size": [
+      1608,
+      1362
+     ]
+    }
+   },
+   "image_sha256": "f7649d945416218de0141f64b2649b2e2a30d71f021aaa8c6cdfa2d1785ec9d2",
+   "image_shape": [
+    1362,
+    1608
+   ],
+   "board_rect": [
+    564.2727272727274,
+    200.2943722943724,
+    504.909090909091,
+    1006.9350649350649
+   ],
+   "board_rows_bottom_first": [
+    "#....##...",
+    ".....#....",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "T",
+    "L",
+    "Z",
+    "O",
+    "S"
+   ],
+   "hold": "O",
+   "active": {
+    "piece": "J",
+    "cells": [
+     [
+      3,
+      11
+     ],
+     [
+      4,
+      11
+     ],
+     [
+      5,
+      10
+     ],
+     [
+      5,
+      11
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "J",
+    "cells": [
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      3
+     ]
+    ]
+   },
+   "reading_notes": "Deterministic holdout variant of real screenshot C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 202229.png (r2 fixture frame 20260910_202229, tetrio-beveled-dark). Transform: pad_aspect_theme {'pad_px': [260, 120, 260, 120], 'color': [32, 34, 44], 'original_size': [1088, 1122], 'output_size': [1608, 1362]}. Labels are copied from the frozen real-frame reading. No parser prediction was consulted before freeze. Aspect ratio changed by padding with an opposite-theme border; labels unchanged."
+  },
+  {
+   "sample_id": "hold_crop_nonext_pad_031520",
+   "image": "hold_crop_nonext_pad_031520.png",
+   "client_family": "tetrio-orange-panel",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-06-29 031520.png",
+   "source_image_sha256": "ea8f7e2a8177d8f5220557bd86de12b9cf2251b226df786d7d89c78a3f297831",
+   "derived_from_fixture": "data/real-clean-benchmark/independent-r2-expected.json",
+   "derived_from_sample_id": "20260629_031520",
+   "derived_from_image": "data/real-clean-benchmark/independent-r2/20260629_031520.png",
+   "derived_from_sha256": "ea8f7e2a8177d8f5220557bd86de12b9cf2251b226df786d7d89c78a3f297831",
+   "transform": {
+    "kind": "panel_crop_and_pad",
+    "params": {
+     "crop_box": [
+      0,
+      0,
+      638,
+      974
+     ],
+     "removed_right_px": 224,
+     "removed_panel": "queue",
+     "pad_px": [
+      0,
+      90,
+      0,
+      90
+     ],
+     "pad_color": [
+      24,
+      26,
+      36
+     ]
+    }
+   },
+   "image_sha256": "5cf59169f704ebe8ab810fb8238634e4aef2da3c7ebe35f1763b6b908f156767",
+   "image_shape": [
+    1154,
+    638
+   ],
+   "board_rect": [
+    238.90909090909093,
+    232.7575757575758,
+    380.18181818181824,
+    758.961038961039
+   ],
+   "board_rows_bottom_first": [
+    "####.#####",
+    "####.#####",
+    "####.#####",
+    "####.#####",
+    "###...####",
+    "###..#####",
+    "##...#####",
+    "##......##",
+    "##.......#",
+    ".........#",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [],
+   "hold": "S",
+   "active": {
+    "piece": "T",
+    "cells": [
+     [
+      3,
+      21
+     ],
+     [
+      4,
+      21
+     ],
+     [
+      4,
+      22
+     ],
+     [
+      5,
+      21
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "T",
+    "cells": [
+     [
+      3,
+      7
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      5,
+      7
+     ]
+    ]
+   },
+   "reading_notes": "Deterministic holdout variant of real screenshot C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-06-29 031520.png (r2 fixture frame 20260629_031520, tetrio-orange-panel). Transform: panel_crop_and_pad {'crop_box': [0, 0, 638, 974], 'removed_right_px': 224, 'removed_panel': 'queue', 'pad_px': [0, 90, 0, 90], 'pad_color': [24, 26, 36]}. Labels are copied from the frozen real-frame reading, with visible panel labels adjusted where a panel is fully cropped. No parser prediction was consulted before freeze. Right panel fully cropped off, then opposite-theme padding changes aspect ratio; panel label follows the frozen crop convention."
+  },
+  {
+   "sample_id": "hold_crop_nohold_pad_203547",
+   "image": "hold_crop_nohold_pad_203547.png",
+   "client_family": "tetrio-beveled-dark",
+   "source_image": "C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 203547.png",
+   "source_image_sha256": "f7af557a28bb61d701b4d8741d8f43ffd7c0ed8ce9a5137d5e1f03fb6fdc6720",
+   "derived_from_fixture": "data/real-clean-benchmark/independent-r2-expected.json",
+   "derived_from_sample_id": "20260910_203547",
+   "derived_from_image": "data/real-clean-benchmark/independent-r2/20260910_203547.png",
+   "derived_from_sha256": "f7af557a28bb61d701b4d8741d8f43ffd7c0ed8ce9a5137d5e1f03fb6fdc6720",
+   "transform": {
+    "kind": "panel_crop_and_pad",
+    "params": {
+     "crop_box": [
+      278,
+      0,
+      1214,
+      1304
+     ],
+     "removed_left_px": 278,
+     "removed_panel": "hold",
+     "pad_px": [
+      150,
+      50,
+      60,
+      50
+     ],
+     "pad_color": [
+      238,
+      238,
+      242
+     ]
+    }
+   },
+   "image_sha256": "65067b352a7a91147d16b8cddefc58f4600948e567201e13e07b58d62c099146",
+   "image_shape": [
+    1404,
+    1146
+   ],
+   "board_rect": [
+    175.22727272727298,
+    149.69264069264082,
+    501.5454545454544,
+    1003.6623376623377
+   ],
+   "board_rows_bottom_first": [
+    "####.##..#",
+    "..#.......",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "L",
+    "O",
+    "Z",
+    "J",
+    "T"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "I",
+    "cells": [
+     [
+      3,
+      20
+     ],
+     [
+      4,
+      20
+     ],
+     [
+      5,
+      20
+     ],
+     [
+      6,
+      20
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "I",
+    "cells": [
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      6,
+      1
+     ]
+    ]
+   },
+   "reading_notes": "Deterministic holdout variant of real screenshot C:\\Users\\micha\\Pictures\\Screenshots\\Screenshot 2026-09-10 203547.png (r2 fixture frame 20260910_203547, tetrio-beveled-dark). Transform: panel_crop_and_pad {'crop_box': [278, 0, 1214, 1304], 'removed_left_px': 278, 'removed_panel': 'hold', 'pad_px': [150, 50, 60, 50], 'pad_color': [238, 238, 242]}. Labels are copied from the frozen real-frame reading, with visible panel labels adjusted where a panel is fully cropped. No parser prediction was consulted before freeze. Left panel fully cropped off, then opposite-theme padding changes aspect ratio; panel label follows the frozen crop convention."
+  }
+ ]
+}
