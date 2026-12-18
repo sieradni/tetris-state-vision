@@ -966,6 +966,14 @@ class CleanReadTests(unittest.TestCase):
         frame = next(item for item in fixture["frames"] if item["sample_id"] == "h2_jpeg_1_04232601")
         state, info = read_clean(Image.open(root / frame["image"]))
         self.assertEqual([list(cell) for cell in state.active.cells], frame["active"]["cells"])
+        robust_fixture = json.loads(Path("data/real-clean-benchmark/robustness-r1-expected.json").read_text())
+        robust_root = Path(robust_fixture.get("image_root", "data/real-clean-benchmark/robustness-r1"))
+        frame = next(item for item in robust_fixture["frames"] if item["sample_id"] == "20260910_175003_rot1p5")
+        state, info = read_clean(Image.open(robust_root / frame["image"]))
+        self.assertEqual(state.active.piece, frame["active"]["piece"])
+        self.assertEqual(sorted(list(cell) for cell in state.active.cells), sorted(frame["active"]["cells"]))
+        self.assertEqual(state.ghost.piece, frame["ghost"]["piece"])
+        self.assertEqual(sorted(list(cell) for cell in state.ghost.cells), sorted(frame["ghost"]["cells"]))
 
             
 if __name__ == "__main__":

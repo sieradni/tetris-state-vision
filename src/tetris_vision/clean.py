@@ -1326,7 +1326,6 @@ def _find_active(kinds, features, preferred_piece=None):
                     if score < 1.5:
                         continue
                     top = max(r for _, r in candidate)
-                    visible_top = max(r for _, r in visible)
                     in_zone = top >= top_zone
                     if not in_zone and not solo:
                         projected = _project_ghost(piece, candidate, solid - candidate)
@@ -1335,7 +1334,7 @@ def _find_active(kinds, features, preferred_piece=None):
                                 continue
                         elif _ghost_evidence(projected, features) < 2:
                             continue
-                    key = (in_zone, round(score, 3), len(strong_visible), visible_top)
+                    key = (in_zone, round(score, 3), len(visible), len(strong_visible))
                     candidate_best = (key, piece, candidate, set(visible))
                     if best is None or key > best[0]:
                         best = candidate_best
