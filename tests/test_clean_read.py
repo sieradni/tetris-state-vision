@@ -599,6 +599,32 @@ class CleanReadTests(unittest.TestCase):
         self.assertEqual(state.queue.visibility, "absent")
         self.assertEqual(state.hold.status, "empty")
 
+    def test_degraded_envelope_conditions_read_the_same_state(self):
+        from PIL import ImageFilter
+        base = clean_scene()
+        base_state, _ = read_clean(base)
+        variants = {
+            "rotate": base.rotate(8.5, resample=Image.BICUBIC, expand=False,
+                                  fillcolor=(0, 0, 0)),
+            "downscale": base.resize((int(base.width * 0.4), int(base.height * 0.4)),
+                                     Image.LANCZOS),
+            "blur": base.filter(ImageFilter.GaussianBlur(1.5)),
+        }
+        for name, image in variants.items():
+            with self.subTest(condition=name):
+                state, info = read_clean(image)
+                self.assertIsNotNone(state)
+                self.assertEqual([[cell.occupied for cell in row] for row in state.board.rows],
+                                 [[cell.occupied for cell in row] for row in base_state.board.rows])
+                self.assertEqual([item.piece for item in state.queue.items],
+                                 [item.piece for item in base_state.queue.items])
+                self.assertEqual((state.hold.status, state.hold.piece),
+                                 (base_state.hold.status, base_state.hold.piece))
+                self.assertEqual((state.active.piece, set(state.active.cells)),
+                                 (base_state.active.piece, set(base_state.active.cells)))
+                self.assertEqual((state.ghost.piece, set(state.ghost.cells)),
+                                 (base_state.ghost.piece, set(base_state.ghost.cells)))
+
     def test_the_confidence_verdict_is_calibrated_and_refuses_an_unvalidated_fallback(self):
         from tetris_vision.clean_confidence import FEATURES, evaluate
         clean_features = {

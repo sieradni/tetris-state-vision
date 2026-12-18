@@ -14,7 +14,7 @@ from __future__ import annotations
 import math
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 
 from .shapes import SHAPES, normalize, rotated_shape
 from .state import Board, Cell, FallingPiece, Icon, Lattice, Queue, VisionState
@@ -43,7 +43,7 @@ EDGE_BRIGHT = 0.08
 # highlighted panel slot into one large component.
 PANEL_COLOR_VALUE = 110.0
 PANEL_NEUTRAL_FLOOR = 18.0
-SKEW_LIMIT = 8.0
+SKEW_LIMIT = 15.0
 SKEW_MIN = 0.35
 
 
@@ -106,6 +106,40 @@ def _skew_search(array):
             "clamped": bool(clamped)}
 
 
+def _upscale_array(array, factor):
+    image = Image.fromarray(np.clip(array, 0, 255).astype(np.uint8), mode="RGB")
+    width, height = image.size
+    resized = image.resize((int(round(width * factor)), int(round(height * factor))),
+                           Image.LANCZOS)
+    return np.asarray(resized).astype(np.float32)
+
+
+def _detect_work_lattice(array, skew):
+    """Deskew and recover a lattice on small/downscaled frames before cell sampling."""
+    base = _rotate_array(array, skew) if skew != 0.0 else array
+    work = base
+    factor = 1.0
+    work_lattice, confidence = _detect_lattice_array(work)
+    pitch = abs(work_lattice.u[0]) if work_lattice is not None else 0.0
+    if work_lattice is None or pitch < 22.0:
+        best = None
+        for candidate_factor in (2.0, 3.0, 4.0, 6.0):
+            if max(base.shape[:2]) * candidate_factor > 2600:
+                break
+            scaled = _upscale_array(base, candidate_factor)
+            candidate, cconf = _detect_lattice_array(scaled)
+            if candidate is None:
+                continue
+            cpit = abs(candidate.u[0])
+            if best is None or cpit > best[0]:
+                best = (cpit, candidate, cconf, scaled, candidate_factor)
+            if cpit >= 22.0:
+                break
+        if best is not None:
+            _, work_lattice, confidence, work, factor = best
+    return work, work_lattice, confidence, factor
+
+
 def _skew_angle(array):
     """Estimate the rotation angle that makes the dominant grid lines axis-aligned.
 
@@ -115,6 +149,12 @@ def _skew_angle(array):
     unrotated tolerance, so unrotated frames take the unchanged path.
     """
     return _skew_search(array)["angle"]
+
+
+def _scale_lattice(lattice, factor):
+    return Lattice((lattice.origin[0] / factor, lattice.origin[1] / factor),
+                   (lattice.u[0] / factor, lattice.u[1] / factor),
+                   (lattice.v[0] / factor, lattice.v[1] / factor))
 
 
 def _map_lattice_back(lattice, skew, width, height):
@@ -324,18 +364,34 @@ def detect_lattice(image):
     """
     array = _rgb(image)
     skew = _skew_angle(array)
+    work, work_lattice, confidence, factor = _detect_work_lattice(array, skew)
+    if work_lattice is None:
+        return None, 0.0
+    if factor != 1.0:
+        work_lattice = _scale_lattice(work_lattice, factor)
     if skew != 0.0:
-        work = _rotate_array(array, skew)
-        lattice, confidence = _detect_lattice_array(work)
-        if lattice is None:
-            return None, 0.0
-        return _map_lattice_back(lattice, skew, array.shape[1], array.shape[0]), confidence
-    return _detect_lattice_array(array)
+        return _map_lattice_back(work_lattice, skew, array.shape[1], array.shape[0]), confidence
+    return work_lattice, confidence
 
 
 def _detect_lattice_array(array):
     height, width, _ = array.shape
     vertical, horizontal = _edge_support(array)
+    gray = array.mean(2)
+    gx = np.abs(np.diff(gray, axis=1))
+    gy = np.abs(np.diff(gray, axis=0))
+    gx_local = gx.copy()
+    for shift in range(1, 3):
+        gx_local[:, shift:] = np.maximum(gx_local[:, shift:], gx[:, :-shift])
+        gx_local[:, :-shift] = np.maximum(gx_local[:, :-shift], gx[:, shift:])
+    gy_local = gy.copy()
+    for shift in range(1, 3):
+        gy_local[shift:, :] = np.maximum(gy_local[shift:, :], gy[:-shift, :])
+        gy_local[:-shift, :] = np.maximum(gy_local[:-shift, :], gy[shift:, :])
+    v_str = np.zeros((height + 1, gx.shape[1]), dtype=np.float32)
+    v_str[1:] = np.cumsum(gx_local, axis=0)
+    h_str = np.zeros((gy.shape[0], width + 1), dtype=np.float32)
+    h_str[:, 1:] = np.cumsum(gy_local, axis=1)
     vx, hy = _line_profiles(array)
     xpeaks = _peaks(vx, 36)
 
@@ -345,6 +401,23 @@ def _detect_lattice_array(array):
             value = (vertical[y1, xx] - vertical[y0, xx]) / np.maximum(1, y1 - y0)
             best = value if best is None else np.maximum(best, value)
         return best.astype(np.float32)
+
+    def col_strength(x, y0, y1):
+        length = np.maximum(1, y1 - y0 + 1)
+        result = np.zeros_like(y0, dtype=np.float32)
+        for xx in range(max(0, x - 2), min(gx.shape[1] - 1, x + 2) + 1):
+            values = (v_str[y1 + 1, xx] - v_str[y0, xx]) / length
+            result = np.maximum(result, values.astype(np.float32))
+        return result
+
+    def row_strength(y, xl, xr):
+        length = max(1, xr - xl + 1)
+        values = (h_str[:, xr + 1] - h_str[:, xl]) / length
+        base = np.clip(y, 0, gy.shape[0] - 1)
+        result = values[base].astype(np.float32)
+        for shift in (-2, -1, 1, 2):
+            result = np.maximum(result, values[np.clip(base + shift, 0, gy.shape[0] - 1)].astype(np.float32))
+        return result
 
     def evaluate(xl, xr, span, yt_arr, yb_arr, mode):
         valid = ((yt_arr >= -0.12 * height) & (yt_arr <= 0.35 * height)
@@ -358,6 +431,10 @@ def _detect_lattice_array(array):
         right = col_support(xr, yt_arr, yb_arr)
         bottom = (horizontal[yb_arr, xr] - horizontal[yb_arr, xl]) / span
         top = (horizontal[yt_arr, xr] - horizontal[yt_arr, xl]) / span
+        lstr = col_strength(xl, yt_arr, yb_arr)
+        rstr = col_strength(xr, yt_arr, yb_arr)
+        bstr = row_strength(yb_arr, xl, xr)
+        tstr = row_strength(yt_arr, xl, xr)
         # A real top frame joins the two vertical frames, so the frames must also be present just
         # under it.  This stops text or panel lines above the board from posing as the top edge.
         band = max(4, int(round(0.10 * span)))
@@ -374,7 +451,9 @@ def _detect_lattice_array(array):
             yy = np.clip(np.round(yb_arr - k * span / 10.0).astype(int), 0, height - 1)
             rows += ((horizontal[yy, xr] - horizontal[yy, xl]) / span > 0.25)
         present = (columns / 9.0 + rows / 19.0) / 2.0
-        score = border + 0.25 * top + 0.8 * present + 0.06 * (yb_arr / height)
+        strength = (lstr + rstr + bstr + 0.5 * tstr) / 3.5
+        score = (border + 0.25 * top + 0.8 * present + 0.06 * (yb_arr / height)
+                 + 0.0025 * strength)
         if mode == "bottom":
             ok = valid & (left > 0.4) & (right > 0.4) & (bottom > 0.4)
             lim = np.minimum(height - 1, yb_arr + max(1, int(round(span / 10.0 * 0.5))))
@@ -515,7 +594,7 @@ def _features(array, lattice, column, row):
     }
 
 
-def _is_colored(features):
+def _is_colored(features, soft=False):
     # A pale translucent ghost cell can have enough tinted pixels to pass the solid-colour
     # fraction on a bright panel; the bright-ghost gate distinguishes it from a solid mino.
     if _is_bright_ghost(features):
@@ -524,7 +603,9 @@ def _is_colored(features):
     # their glyphs (even saturated ones) have a lower fill fraction and stay empty.  A
     # saturated score glyph drawn over a neutral grey garbage cell leaves most of the cell
     # neutral, so it does not turn that cell into a coloured mino.
-    if features["fill"] <= SOLID_FILL or features["colored"] <= SOLID_COLOR:
+    soft_fill = (soft and features["fill"] > 0.82 and features["colored"] > 0.78
+                 and features.get("strong", 0.0) > 0.78)
+    if (features["fill"] <= SOLID_FILL and not soft_fill) or features["colored"] <= SOLID_COLOR:
         return False
     if features.get("neutral", 0.0) > NEUTRAL_GARBAGE and features["colored"] < 0.75:
         return False
@@ -600,10 +681,10 @@ def _is_ghost(features):
             and color_max < 60.0)
 
 
-def _classify(features):
+def _classify(features, soft=False):
     if features is None:
         return "out"
-    if _is_colored(features):
+    if _is_colored(features, soft=soft):
         return "colored"
     if _is_garbage(features):
         return "garbage"
@@ -898,38 +979,48 @@ def _panel_grid(aspect):
 def _panel_piece(array, box, pitch):
     x0, y0, x1, y1 = box
     box_w, box_h = x1 - x0, y1 - y0
-    if box_w < 0.55 * pitch or box_h < 0.42 * pitch:
+    if max(box_w, box_h) < 0.80 * pitch or min(box_w, box_h) < 0.20 * pitch:
+        return None
+    aspect = box_w / max(1.0, float(box_h))
+    if aspect < 0.22 or aspect > 4.60:
         return None
     if box_w > 4.4 * pitch or box_h > 4.4 * pitch:
         return None
-    grid = _panel_grid(box_w / max(1.0, float(box_h)))
-    if grid is None:
-        return None
-    columns, rows = grid
-    if box_w / columns > 1.30 * pitch or box_h / rows > 1.30 * pitch:
-        return None  # too large to be one mino per cell (for example a UI badge)
     patch = array[y0:y1, x0:x1]
     lum = patch.mean(2)
     mx = patch.max(2)
     mn = patch.min(2)
     sat = (mx - mn) / np.maximum(mx, 1.0)
     mask = ((sat > COLOR_SAT) & (mx > PANEL_COLOR_VALUE)) | ((sat < 0.20) & (lum > PANEL_NEUTRAL_FLOOR) & (lum < 170.0))
-    cells = []
-    for gy in range(rows):
-        for gx in range(columns):
-            cx0 = int(round(gx * box_w / columns))
-            cx1 = int(round((gx + 1) * box_w / columns))
-            cy0 = int(round(gy * box_h / rows))
-            cy1 = int(round((gy + 1) * box_h / rows))
-            sub = mask[cy0:cy1, cx0:cx1]
-            if sub.size and sub.mean() > 0.45:
-                cells.append((gx, rows - 1 - gy))
-    if len(cells) != 4:
-        return None
-    piece = piece_from_cells(cells)
-    if piece is None:
-        return None
-    return piece
+    # The page/panel fill can be saturated (for example a yellow theme).  Remove it before
+    # splitting the piece bounding box into cells so the empty part of the box is not counted.
+    border_color = np.asarray(_fill_color(array), dtype=np.float32)
+    mask &= np.linalg.norm(patch - border_color, axis=2) > 40.0
+    # Small outlined preview icons can have a bounding box aspect distorted by their outline or
+    # shadow.  Try each tetromino bounding grid and keep the best valid 4-cell interpretation.
+    best = None
+    for columns, rows in ((2, 2), (3, 2), (2, 3), (4, 1), (1, 4)):
+        if box_w / columns > 1.30 * pitch or box_h / rows > 1.30 * pitch:
+            continue
+        cells = []
+        for gy in range(rows):
+            for gx in range(columns):
+                cx0 = int(round(gx * box_w / columns))
+                cx1 = int(round((gx + 1) * box_w / columns))
+                cy0 = int(round(gy * box_h / rows))
+                cy1 = int(round((gy + 1) * box_h / rows))
+                sub = mask[cy0:cy1, cx0:cx1]
+                if sub.size and sub.mean() > 0.45:
+                    cells.append((gx, rows - 1 - gy))
+        if len(cells) != 4:
+            continue
+        piece = piece_from_cells(cells)
+        if piece is None:
+            continue
+        squareness = abs(box_w / columns - box_h / rows) / max(1.0, pitch)
+        if best is None or squareness < best[0]:
+            best = (squareness, piece)
+    return None if best is None else best[1]
 
 
 def _panel_read(array, lattice):
@@ -944,6 +1035,10 @@ def _panel_read(array, lattice):
     mn = array.min(2)
     sat = (mx - mn) / np.maximum(mx, 1.0)
     mask = ((sat > 0.30) & (mx > PANEL_COLOR_VALUE)) | ((sat < 0.20) & (lum > PANEL_NEUTRAL_FLOOR) & (lum < 170.0))
+    # Remove the page background colour (sampled from the image border) so a saturated
+    # theme background cannot bridge panel icons into one large component.
+    border_color = np.asarray(_fill_color(array), dtype=np.float32)
+    mask &= np.linalg.norm(array - border_color, axis=2) > 28.0
     outside = np.ones((height, width), dtype=bool)
     x0, x1 = int(max(0, np.floor(left))), int(min(width, np.ceil(right)))
     y0, y1 = int(max(0, np.floor(top - 0.02 * pitch))), int(min(height, np.ceil(oy)))
@@ -1529,32 +1624,54 @@ def read_clean(image):
     array = _rgb(image)
     skew_metrics = _skew_search(array)
     skew = skew_metrics["angle"]
+    work, work_lattice, confidence, factor = _detect_work_lattice(array, skew)
+    diag = _grid_diagnostics(work, work_lattice) if work_lattice is not None else None
+    support = float(diag["grid_support"]) if diag is not None else -1.0
+    sharpness = float(diag["board_sharpness"]) if diag is not None else 99.0
+    if work_lattice is None or (support < 0.15 and sharpness < 1.85):
+        # Soft/blurred frames lose the weak grid edges.  Sharpen a copy and retry the same
+        # physical lattice search; keep the result only when it recovers grid support.
+        sharpened = np.asarray(Image.fromarray(np.clip(array, 0, 255).astype(np.uint8),
+                                                mode="RGB").filter(
+            ImageFilter.UnsharpMask(radius=2, percent=250, threshold=0))).astype(np.float32)
+        sharp_skew_metrics = _skew_search(sharpened)
+        sharp_skew = sharp_skew_metrics["angle"]
+        swork, swl, sconf, sfactor = _detect_work_lattice(sharpened, sharp_skew)
+        if swl is not None:
+            ssupport = float(_grid_diagnostics(swork, swl)["grid_support"])
+            if work_lattice is None or ssupport > support + 0.08:
+                work, work_lattice, confidence, factor = swork, swl, sconf, sfactor
+                skew_metrics, skew = sharp_skew_metrics, sharp_skew
+    if work_lattice is None:
+        return None, {"reason": "no-lattice"}
+    lattice = _scale_lattice(work_lattice, factor) if factor != 1.0 else work_lattice
     if skew != 0.0:
-        work = _rotate_array(array, skew)
-        work_lattice, confidence = _detect_lattice_array(work)
-        if work_lattice is None:
-            return None, {"reason": "no-lattice"}
-        lattice = _map_lattice_back(work_lattice, skew, array.shape[1], array.shape[0])
-    else:
-        work = array
-        work_lattice, confidence = _detect_lattice_array(array)
-        if work_lattice is None:
-            return None, {"reason": "no-lattice"}
-        lattice = work_lattice
+        lattice = _map_lattice_back(lattice, skew, array.shape[1], array.shape[0])
     # Geometry checks below use the working (deskewed) lattice and image; the returned state
     # carries the lattice mapped back to the original image coordinates.
     kinds = {}
     features = {}
     colors = {}
+    border_color = np.asarray(_fill_color(work), dtype=np.float32)
+    border_span = float(border_color.max() - border_color.min())
+    mask_border_fill = border_color.max() > 100.0 and border_span / max(1.0, float(border_color.max())) > 0.22
     for row in range(ROWS + ABOVE_ROWS):
         for column in range(COLUMNS):
             feature = _features(work, work_lattice, column, row)
             if feature is None:
                 kinds[(column, row)] = "out"
                 continue
+            # Rotation/rectification fills clipped corners with a saturated image-border colour.
+            # A flat patch that matches that border is missing image, not a coloured piece.
+            if (mask_border_fill and abs(skew) > 0.15
+                    and float(np.linalg.norm(np.asarray(feature["color"], dtype=np.float32)
+                                             - border_color)) < 18.0
+                    and feature.get("center_std", 99.0) < 8.0 and feature.get("strong", 0.0) > 0.5):
+                kinds[(column, row)] = "out"
+                continue
             features[(column, row)] = feature
             colors[(column, row)] = feature["color"]
-            kinds[(column, row)] = _classify(feature)
+            kinds[(column, row)] = _classify(feature, soft=abs(skew) > 0.15)
     pixel_ghost_piece, pixel_ghost_cells = _find_ghost_pixels(kinds, features)
     active_piece, active_full, active_visible = _find_active(kinds, features, pixel_ghost_piece)
     if active_piece is None and pixel_ghost_piece is not None:
@@ -1601,7 +1718,14 @@ def read_clean(image):
                 occupied = False
             line.append(Cell(occupied, semantic=None))
         board_rows.append(tuple(line))
-    queue_pieces, hold_piece = _panel_read(work, work_lattice)
+    panel_work, panel_lattice = work, work_lattice
+    if factor != 1.0 and abs(work_lattice.u[0]) < 50.0 and max(work.shape[:2]) * 1.5 <= 2600:
+        panel_work = (_upscale_array(array, factor * 1.5) if skew == 0.0
+                      else _upscale_array(work, 1.5))
+        panel_lattice = Lattice((work_lattice.origin[0] * 1.5, work_lattice.origin[1] * 1.5),
+                                (work_lattice.u[0] * 1.5, work_lattice.u[1] * 1.5),
+                                (work_lattice.v[0] * 1.5, work_lattice.v[1] * 1.5))
+    queue_pieces, hold_piece = _panel_read(panel_work, panel_lattice)
     pitch = abs(work_lattice.u[0])
     right_margin = work.shape[1] - (work_lattice.origin[0] + COLUMNS * work_lattice.u[0])
     # A tightly cropped board-only frame has no room beside the playfield for a queue panel;
