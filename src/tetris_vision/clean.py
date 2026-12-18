@@ -2653,7 +2653,8 @@ def read_clean(image, _sharpen=True, _soft=False):
             features[(column, row)] = feature
             colors[(column, row)] = feature["color"]
             kinds[(column, row)] = _classify(feature, soft=abs(skew) > 0.15)
-    for cell in _overlay_cell_mask(work, work_lattice, features):
+    overlay_cells = set(_overlay_cell_mask(work, work_lattice, features))
+    for cell in overlay_cells:
         kinds[cell] = "out"
         features.pop(cell, None)
         colors.pop(cell, None)
@@ -2693,7 +2694,11 @@ def read_clean(image, _sharpen=True, _soft=False):
     elif active_piece is None:
         active = FallingPiece("absent")
     else:
-        active = FallingPiece("observed", active_piece, tuple(sorted(active_visible)))
+        # Report only cells that are either image-visible or hidden by a detected overlay; cells
+        # outside the screenshot/valid frame stay outside the observed footprint.
+        state_active_cells = {cell for cell in active_full
+                              if cell in features or cell in overlay_cells}
+        active = FallingPiece("observed", active_piece, tuple(sorted(state_active_cells)))
     ghost = (FallingPiece("observed", ghost_piece, tuple(sorted(ghost_cells)))
              if ghost_piece is not None else FallingPiece("absent"))
     active_set = set(active_full)

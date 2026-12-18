@@ -2615,16 +2615,13 @@
     }
    },
    "has_clean_state": true,
-   "exact": false,
-   "visible_exact": false,
-   "failures": [
-    "active_cells",
-    "frame_inexact"
-   ],
+   "exact": true,
+   "visible_exact": true,
+   "failures": [],
    "board_exact": true,
    "queue_exact": true,
    "hold_exact": true,
-   "active_exact": false,
+   "active_exact": true,
    "ghost_exact": true,
    "features": {
     "pitch_px": 58.09965576490105,
