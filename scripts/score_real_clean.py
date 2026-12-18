@@ -146,8 +146,10 @@ def score_piece_field(expected, document, key):
                 "exact": piece is None, "expected_cells": [], "predicted_cells": sorted(predicted_cells)}
     identity = piece == expected_piece
     if expected_piece is not None and expected.get("clipped") and len(expected_cells) < 4:
-        # The fixture records only cells inside the screenshot; the read may infer the rest.
-        cells = expected_cells <= predicted_cells and len(predicted_cells) == 4
+        # The fixture records only cells inside the screenshot; the read may report those
+        # visible cells alone (a valid partial footprint) or complete them to four cells.
+        cells = (expected_cells <= predicted_cells
+                 and len(predicted_cells) in (len(expected_cells), 4))
     else:
         cells = predicted_cells == expected_cells
     return {"scored": True, "expected": expected_piece, "predicted": piece,

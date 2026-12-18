@@ -9287,3 +9287,10 @@ fails if the rule cannot find it - the case the real frames alone would not dist
 - Root cause: `FallingPiece` required exactly four cells for `observed`, while the clean parser computed `active_visible` and then threw it away; a rotated frame whose active cell lies outside the screenshot edge cannot be represented.
 - Repair: `FallingPiece` accepts `observed` pieces with 1-4 distinct cells when fewer than four are completable to a rotation of the named piece (`is_piece_subset`), and `read_clean` reports the active footprint minus cells outside the screenshot/valid frame while keeping cells hidden by a detected overlay (those remain part of the inferred piece). The full footprint still removes the active piece from the locked board. Regression test in `test_ghost_hint_uses_in_board_ghost_pixels_and_visible_colored_active_evidence` now asserts clipped active cells match the fixture.
 - Detection class: **clean parser clipped-piece state contract**. First occurrence; holdout-r2, corpus166 and the regression test are the standing instrument.
+
+## V-463 - corpus scorer rejected an exact visible footprint for a clipped active piece
+
+- Symptom: after V-462 reported only the three visible cells of clipped corpus frame `frame-00023-01394bed45ad`, `scripts/score_real_clean.py` marked the cell set wrong even though predicted cells equalled the fixture's visible cells.
+- Root cause: the clipped-label branch accepted only a four-cell completion (`len(predicted_cells) == 4`) and rejected the exact visible subset.
+- Repair: the scorer accepts either the exact visible subset or a four-cell completion containing it, matching the V-462 state contract. Corpus166 stays 166/166 exact.
+- Detection class: **clipped-label evaluation contract**. First occurrence; corpus166 is the standing instrument.
