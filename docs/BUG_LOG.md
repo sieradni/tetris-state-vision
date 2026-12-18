@@ -9187,3 +9187,11 @@ fails if the rule cannot find it - the case the real frames alone would not dist
 - Root cause: blur softened the low-contrast internal grid lines below the fixed edge threshold before lattice detection and cell sampling.
 - Repair: when a frame has low grid support and low board sharpness (or no lattice), `read_clean` retries the same deskew/lattice/cell path on an unsharp-masked copy and keeps it only when it recovers grid support; regression test covers a 1.5 px Gaussian blur.
 - Detection class: **clean parser blur sensitivity defect**. First occurrence; calibration-r2 blur rows and the synthetic regression test are the standing instrument.
+
+
+## V-449 - border-edge lattice scoring shifted rows and an extra panel upscale or tight fill dropped preview pieces
+
+- Symptom: after extending the parser to degraded frames, clean regression fixtures changed from exact to wrong cells: two corpus frames had one extra board cell or one lost queue icon, a robustness-r1 frame moved the active piece up one row and added a board false positive, and another robustness-r1 frame read only the first queue icon instead of three.
+- Root cause: adding the border-edge strength term to the lattice score changed the chosen vertical grid position on a small clean frame; the extra 1.5x panel upscale used for downscaled rooms resampled small preview icons and its area filter dropped smaller pieces; requiring cell fill above `0.55` rejected a valid narrow I-piece preview whose fill was just above the old `0.45` threshold.
+- Repair: the lattice score keeps the established frame/border/grid terms without the border-edge strength term; `_panel_piece` uses the established `0.45` cell-fill threshold; when the panel is read on the extra upscaled copy, `read_clean` also reads the original-scale panel and keeps the reading that observes more pieces; regression test `test_small_frames_keep_row_alignment_and_fall_back_to_original_panel_scale` added.
+- Detection class: **clean parser regression and multi-scale panel selection defect**. First occurrence; corpus166, robustness-r1 and the regression test are the standing instrument. Named clean run: corpus166 166/166, robustness-r1 30/30, r2 30/30, r3 10/10, holdout-r1 20/32 with zero false-confident.

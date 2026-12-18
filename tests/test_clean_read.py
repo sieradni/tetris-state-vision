@@ -675,6 +675,15 @@ class CleanReadTests(unittest.TestCase):
         self.assertEqual(refused["verdict"], "refused")
         self.assertEqual(refused["reasons"], ["no-clean-lattice"])
 
+    def test_small_frames_keep_row_alignment_and_fall_back_to_original_panel_scale(self):
+        from pathlib import Path
+        root = Path("data/real-clean-benchmark/robustness-r1")
+        aligned = read_clean(Image.open(root / "r3_20260909_002245_s075.png"))[0]
+        self.assertEqual(aligned.active.cells, ((3, 18), (4, 18), (5, 18), (5, 19)))
+        self.assertEqual(aligned.ghost.cells, ((3, 3), (4, 3), (5, 3), (5, 4)))
+        panel = read_clean(Image.open(root / "r3_20260919_000637_s050.png"))[0]
+        self.assertEqual([icon.piece for icon in panel.queue.items], ["I", "Z", "O"])
+
     def test_the_learned_read_stays_the_fallback_without_a_queue(self):
         image = Image.new("RGB", (160, 192), (10, 20, 30))
         parser = ImageParser.from_checkpoint(example.example_checkpoint())

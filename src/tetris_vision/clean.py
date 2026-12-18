@@ -431,10 +431,6 @@ def _detect_lattice_array(array):
         right = col_support(xr, yt_arr, yb_arr)
         bottom = (horizontal[yb_arr, xr] - horizontal[yb_arr, xl]) / span
         top = (horizontal[yt_arr, xr] - horizontal[yt_arr, xl]) / span
-        lstr = col_strength(xl, yt_arr, yb_arr)
-        rstr = col_strength(xr, yt_arr, yb_arr)
-        bstr = row_strength(yb_arr, xl, xr)
-        tstr = row_strength(yt_arr, xl, xr)
         # A real top frame joins the two vertical frames, so the frames must also be present just
         # under it.  This stops text or panel lines above the board from posing as the top edge.
         band = max(4, int(round(0.10 * span)))
@@ -451,9 +447,7 @@ def _detect_lattice_array(array):
             yy = np.clip(np.round(yb_arr - k * span / 10.0).astype(int), 0, height - 1)
             rows += ((horizontal[yy, xr] - horizontal[yy, xl]) / span > 0.25)
         present = (columns / 9.0 + rows / 19.0) / 2.0
-        strength = (lstr + rstr + bstr + 0.5 * tstr) / 3.5
-        score = (border + 0.25 * top + 0.8 * present + 0.06 * (yb_arr / height)
-                 + 0.0025 * strength)
+        score = border + 0.25 * top + 0.8 * present + 0.06 * (yb_arr / height)
         if mode == "bottom":
             ok = valid & (left > 0.4) & (right > 0.4) & (bottom > 0.4)
             lim = np.minimum(height - 1, yb_arr + max(1, int(round(span / 10.0 * 0.5))))
@@ -1010,7 +1004,7 @@ def _panel_piece(array, box, pitch):
                 cy0 = int(round(gy * box_h / rows))
                 cy1 = int(round((gy + 1) * box_h / rows))
                 sub = mask[cy0:cy1, cx0:cx1]
-                if sub.size and sub.mean() > 0.55:
+                if sub.size and sub.mean() > 0.45:
                     cells.append((gx, rows - 1 - gy))
         if len(cells) != 4:
             continue
@@ -1725,13 +1719,24 @@ def read_clean(image):
             line.append(Cell(occupied, semantic=None))
         board_rows.append(tuple(line))
     panel_work, panel_lattice = work, work_lattice
+    panel_upgraded = False
     if factor != 1.0 and abs(work_lattice.u[0]) < 50.0 and max(work.shape[:2]) * 1.5 <= 2600:
         panel_work = (_upscale_array(array, factor * 1.5) if skew == 0.0
                       else _upscale_array(work, 1.5))
         panel_lattice = Lattice((work_lattice.origin[0] * 1.5, work_lattice.origin[1] * 1.5),
                                 (work_lattice.u[0] * 1.5, work_lattice.u[1] * 1.5),
                                 (work_lattice.v[0] * 1.5, work_lattice.v[1] * 1.5))
+        panel_upgraded = True
     queue_pieces, hold_piece = _panel_read(panel_work, panel_lattice)
+    if panel_upgraded:
+        # Preview icons are small UI elements, and a resampled panel can merge or drop them.
+        # Also read the original-scale panel and prefer the reading that observes more pieces.
+        low_lattice = (_scale_lattice(work_lattice, factor) if skew == 0.0
+                       else work_lattice)
+        low_array = array if skew == 0.0 else work
+        low_queue, low_hold = _panel_read(low_array, low_lattice)
+        if (len(low_queue), low_hold != "empty") > (len(queue_pieces), hold_piece != "empty"):
+            queue_pieces, hold_piece = low_queue, low_hold
     pitch = abs(work_lattice.u[0])
     right_margin = work.shape[1] - (work_lattice.origin[0] + COLUMNS * work_lattice.u[0])
     # A tightly cropped board-only frame has no room beside the playfield for a queue panel;
