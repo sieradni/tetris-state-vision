@@ -365,6 +365,15 @@ reports the new version and the unchanged schema. What it does not establish: an
 claim, or a public release. The feed is a file path on this machine; a public destination is
 still not chosen, so publishing is the one step that waits for the owner.
 
+### The 0.5.5 feed, verified
+
+Receipt `runs/feed-install-r5-job.json` (`passed`, exit `0`, `56.912` s, peak job commit
+`835,375,104` B under the declared `2,048` MiB, `git_dirty: false` at `8797ef9`) and report
+[feed-install-r3.json](feed-install-r3.json): the wheel
+`tetris_state_vision-0.5.5-py3-none-any.whl` (`sha256 09565ede...73b91`) installs from
+`dist/feed` into `C:/tmp/feed-env-055`, imports from `site-packages`, reports `0.5.5`, and
+completes the CLI read (`needs_review`) and the console review round trip (`valid`).
+
 ### The install, upgrade and roll-back cycle, re-run 2026-12-12
 
 One temporary folder and one new environment, on Windows with Python `3.13.5`, using only
