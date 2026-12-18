@@ -996,8 +996,6 @@ def _panel_piece(array, box, pitch):
     # splitting the piece bounding box into cells so the empty part of the box is not counted.
     border_color = np.asarray(_fill_color(array), dtype=np.float32)
     mask &= np.linalg.norm(patch - border_color, axis=2) > 40.0
-    if float(np.linalg.norm(patch.reshape(-1, 3).mean(0) - border_color)) < 45.0:
-        return None
     # Small outlined preview icons can have a bounding box aspect distorted by their outline or
     # shadow.  Try each tetromino bounding grid and keep the best valid 4-cell interpretation.
     best = None
@@ -1012,14 +1010,19 @@ def _panel_piece(array, box, pitch):
                 cy0 = int(round(gy * box_h / rows))
                 cy1 = int(round((gy + 1) * box_h / rows))
                 sub = mask[cy0:cy1, cx0:cx1]
-                if sub.size and sub.mean() > 0.45:
+                if sub.size and sub.mean() > 0.55:
                     cells.append((gx, rows - 1 - gy))
         if len(cells) != 4:
             continue
         piece = piece_from_cells(cells)
         if piece is None:
             continue
-        squareness = abs(box_w / columns - box_h / rows) / max(1.0, pitch)
+        cell_w = box_w / columns
+        cell_h = box_h / max(1, rows)
+        cell_aspect = cell_w / max(1.0, cell_h)
+        if cell_aspect < 0.72 or cell_aspect > 1.38:
+            continue
+        squareness = abs(cell_w - cell_h) / max(1.0, pitch)
         if best is None or squareness < best[0]:
             best = (squareness, piece)
     return None if best is None else best[1]
