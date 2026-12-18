@@ -9273,3 +9273,10 @@ fails if the rule cannot find it - the case the real frames alone would not dist
 - Root cause: adjacent-column retention compared a discarded single-piece cluster against `0.6 * min(area)` instead of the largest preview, so a tiny aligned side icon passed; the dark-UI glyph filter admitted large neutral-dark footer bars because it only tested component size and not area relative to the queue previews.
 - Repair: adjacent-column retention requires the single-piece area to be at least `0.6 * max(preview area)`; a neutral-dark panel component is treated as UI text/footer when it is either smaller than `1.8 * pitch` or smaller than `0.5 * max(preview area)`. Regression test `test_small_adjacent_icons_and_dark_footer_bars_do_not_enter_the_queue` added; holdout-r1 `24/32` with zero false-confident.
 - Detection class: **clean parser panel-size regression**. First occurrence; holdout-r1, corpus166 and the two-frame regression test are the standing instrument.
+
+## V-461 - zero-evidence pixel ghost hard-filtered the active search and top-edge ties preferred taller off-screen shapes
+
+- Symptom: blind holdout-r2 JPEG frame `h2_jpeg_1_04232601` reported a vertical I active piece and horizontal I ghost for a visible S piece, despite its board, queue and hold being exact.
+- Root cause: a dark board-edge background component above the top row formed a four-cell ghost component with zero fill/colour evidence and selected piece I; `_find_active` then hard-filtered all candidates to that piece. Separately, `_find_active` scored only cells classified `colored` (ignoring the partial coloured cell of a clipped active shape) and broke ties by full candidate height including off-image cells.
+- Repair: `_find_active` scores all visible coloured evidence, breaks clipped ties by visible footprint and visible top row, and uses the pixel-ghost piece only as a tie-breaker rather than a hard filter. Regression test `test_jpeg_piece_shapes_prefer_visible_colored_evidence_over_a_zero_evidence_pixel_ghost` added.
+- Detection class: **clean parser top-edge piece localization**. First occurrence; holdout-r2 and the regression test are the standing instrument.

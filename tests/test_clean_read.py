@@ -951,6 +951,22 @@ class CleanReadTests(unittest.TestCase):
             self.assertIsNotNone(state)
             self.assertEqual([icon.piece for icon in state.queue.items], frame["queue"], sample_id)
 
+    def test_jpeg_piece_shapes_prefer_visible_colored_evidence_over_a_zero_evidence_pixel_ghost(self):
+        import json
+        from pathlib import Path
+        fixture = json.loads(Path("data/real-clean-benchmark/holdout-r2-expected.json").read_text())
+        root = Path(fixture.get("image_root", "data/real-clean-benchmark/holdout-r2"))
+        for sample_id in ("h2_jpeg_1_04232601", "h2_rotate_1_81c2014f"):
+            frame = next(item for item in fixture["frames"] if item["sample_id"] == sample_id)
+            state, info = read_clean(Image.open(root / frame["image"]))
+            self.assertIsNotNone(state)
+            self.assertEqual(state.active.piece, frame["active"]["piece"], sample_id)
+            self.assertEqual(state.ghost.piece, frame["ghost"]["piece"], sample_id)
+            self.assertEqual([list(cell) for cell in state.ghost.cells], frame["ghost"]["cells"], sample_id)
+        frame = next(item for item in fixture["frames"] if item["sample_id"] == "h2_jpeg_1_04232601")
+        state, info = read_clean(Image.open(root / frame["image"]))
+        self.assertEqual([list(cell) for cell in state.active.cells], frame["active"]["cells"])
+
             
 if __name__ == "__main__":
     unittest.main()

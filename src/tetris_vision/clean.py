@@ -1255,10 +1255,9 @@ def _find_active(kinds, features, preferred_piece=None):
     group_of = {cell: index for index, group in enumerate(groups) for cell in group}
     other_colored = len(colored_cells)
     best = None
+    preferred_best = None
     top_zone = ROWS - 2
     for piece in SHAPES:
-        if preferred_piece is not None and piece != preferred_piece:
-            continue
         for rotation in range(4):
             shape = rotated_shape(piece, rotation)
             shape_top = max(r for _, r in shape)
@@ -1322,10 +1321,12 @@ def _find_active(kinds, features, preferred_piece=None):
                                 break
                         if not detached and not highlighted:
                             continue
-                    score = sum(features[cell]["colored"] for cell in strong_visible)
+                    score = sum(features[cell]["colored"] for cell in visible
+                                if cell in features)
                     if score < 1.5:
                         continue
                     top = max(r for _, r in candidate)
+                    visible_top = max(r for _, r in visible)
                     in_zone = top >= top_zone
                     if not in_zone and not solo:
                         projected = _project_ghost(piece, candidate, solid - candidate)
@@ -1334,9 +1335,14 @@ def _find_active(kinds, features, preferred_piece=None):
                                 continue
                         elif _ghost_evidence(projected, features) < 2:
                             continue
-                    key = (in_zone, round(score, 3), top)
+                    key = (in_zone, round(score, 3), len(strong_visible), visible_top)
+                    candidate_best = (key, piece, candidate, set(visible))
                     if best is None or key > best[0]:
-                        best = (key, piece, candidate, set(visible))
+                        best = candidate_best
+                    if piece == preferred_piece and (preferred_best is None or key > preferred_best[0]):
+                        preferred_best = candidate_best
+    if preferred_best is not None and (best is None or preferred_best[0] == best[0]):
+        best = preferred_best
     if best is None:
         return None, set(), set()
     return best[1], best[2], best[3]
