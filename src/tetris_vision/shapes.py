@@ -32,3 +32,20 @@ def rotated_shape(piece, rotation=0):
     for _ in range(rotation % 4):
         shape = tuple((-r, c) for c, r in shape)
     return normalize(shape)
+
+
+def is_piece_subset(piece, cells):
+    """True when visible cells can be completed to one rotation of the named piece."""
+    cells = tuple(cells)
+    if not 1 <= len(cells) < 4 or len(set(cells)) != len(cells):
+        return False
+    shape = SHAPES[piece]
+    for _ in range(4):
+        normalized = normalize(shape)
+        for anchor_c, anchor_r in normalized:
+            dc = anchor_c - cells[0][0]
+            dr = anchor_r - cells[0][1]
+            if all((c + dc, r + dr) in normalized for c, r in cells):
+                return True
+        shape = tuple((-r, c) for c, r in shape)
+    return False

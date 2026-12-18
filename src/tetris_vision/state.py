@@ -84,12 +84,18 @@ class FallingPiece:
         check(self.status in {"observed", "absent", "unknown", "cropped"}, "invalid piece status")
         if self.status == "observed":
             check(self.piece in PIECES, "observed piece needs identity")
-            check(len(self.cells) == 4 and len(set(self.cells)) == 4, "piece needs four distinct cells")
+            check(1 <= len(self.cells) <= 4 and len(set(self.cells)) == len(self.cells),
+                  "piece needs one to four distinct cells")
             check(all(len(cell) == 2 and all(type(x) is int for x in cell) for cell in self.cells),
                   "canonical integer cells required")
             # Rotation-independent tetromino shape, without trusting caller rotation labels.
-            from .shapes import is_piece_shape
-            check(is_piece_shape(self.piece, self.cells), "footprint disagrees with piece type")
+            # A piece clipped by the screenshot edge reports only its visible cells, which must
+            # be completable to one rotation of the named piece; a full footprint must match.
+            from .shapes import is_piece_shape, is_piece_subset
+            if len(self.cells) == 4:
+                check(is_piece_shape(self.piece, self.cells), "footprint disagrees with piece type")
+            else:
+                check(is_piece_subset(self.piece, self.cells), "partial footprint disagrees with piece type")
         else:
             check(self.piece is None and not self.cells, "unobserved piece cannot leak latent state")
 

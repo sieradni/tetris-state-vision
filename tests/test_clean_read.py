@@ -961,6 +961,8 @@ class CleanReadTests(unittest.TestCase):
             state, info = read_clean(Image.open(root / frame["image"]))
             self.assertIsNotNone(state)
             self.assertEqual(state.active.piece, frame["active"]["piece"], sample_id)
+            self.assertEqual(sorted(list(cell) for cell in state.active.cells),
+                             sorted(frame["active"]["cells"]), sample_id)
             self.assertEqual(state.ghost.piece, frame["ghost"]["piece"], sample_id)
             self.assertEqual([list(cell) for cell in state.ghost.cells], frame["ghost"]["cells"], sample_id)
         frame = next(item for item in fixture["frames"] if item["sample_id"] == "h2_jpeg_1_04232601")

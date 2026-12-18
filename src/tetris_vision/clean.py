@@ -2693,7 +2693,7 @@ def read_clean(image, _sharpen=True, _soft=False):
     elif active_piece is None:
         active = FallingPiece("absent")
     else:
-        active = FallingPiece("observed", active_piece, tuple(sorted(active_full)))
+        active = FallingPiece("observed", active_piece, tuple(sorted(active_visible)))
     ghost = (FallingPiece("observed", ghost_piece, tuple(sorted(ghost_cells)))
              if ghost_piece is not None else FallingPiece("absent"))
     active_set = set(active_full)

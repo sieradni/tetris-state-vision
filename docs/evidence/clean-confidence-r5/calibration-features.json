@@ -1104,16 +1104,13 @@
     }
    },
    "has_clean_state": true,
-   "exact": false,
-   "visible_exact": false,
-   "failures": [
-    "active_cells",
-    "frame_inexact"
-   ],
+   "exact": true,
+   "visible_exact": true,
+   "failures": [],
    "board_exact": true,
    "queue_exact": true,
    "hold_exact": true,
-   "active_exact": false,
+   "active_exact": true,
    "ghost_exact": true,
    "features": {
     "pitch_px": 46.824993326214155,
@@ -2618,13 +2615,16 @@
     }
    },
    "has_clean_state": true,
-   "exact": true,
-   "visible_exact": true,
-   "failures": [],
+   "exact": false,
+   "visible_exact": false,
+   "failures": [
+    "active_cells",
+    "frame_inexact"
+   ],
    "board_exact": true,
    "queue_exact": true,
    "hold_exact": true,
-   "active_exact": true,
+   "active_exact": false,
    "ghost_exact": true,
    "features": {
     "pitch_px": 58.09965576490105,
@@ -9492,16 +9492,13 @@
     }
    },
    "has_clean_state": true,
-   "exact": false,
-   "visible_exact": false,
-   "failures": [
-    "active_cells",
-    "frame_inexact"
-   ],
+   "exact": true,
+   "visible_exact": true,
+   "failures": [],
    "board_exact": true,
    "queue_exact": true,
    "hold_exact": true,
-   "active_exact": false,
+   "active_exact": true,
    "ghost_exact": true,
    "features": {
     "pitch_px": 46.874939999961605,
@@ -9574,16 +9571,13 @@
     }
    },
    "has_clean_state": true,
-   "exact": false,
-   "visible_exact": false,
-   "failures": [
-    "active_cells",
-    "frame_inexact"
-   ],
+   "exact": true,
+   "visible_exact": true,
+   "failures": [],
    "board_exact": true,
    "queue_exact": true,
    "hold_exact": true,
-   "active_exact": false,
+   "active_exact": true,
    "ghost_exact": true,
    "features": {
     "pitch_px": 46.42499326871249,
@@ -9755,16 +9749,13 @@
     }
    },
    "has_clean_state": true,
-   "exact": false,
-   "visible_exact": false,
-   "failures": [
-    "active_cells",
-    "frame_inexact"
-   ],
+   "exact": true,
+   "visible_exact": true,
+   "failures": [],
    "board_exact": true,
    "queue_exact": true,
    "hold_exact": true,
-   "active_exact": false,
+   "active_exact": true,
    "ghost_exact": true,
    "features": {
     "pitch_px": 23.723406163533937,
