@@ -993,6 +993,10 @@ def _panel_piece(array, box, pitch):
     # Small outlined preview icons can have a bounding box aspect distorted by their outline or
     # shadow.  Try each tetromino bounding grid and keep the best valid 4-cell interpretation.
     best = None
+    # A one-row/one-column I icon has a thinner visible bar than compact icons; use the
+    # relaxed fill floor only for those extreme box shapes so small UI fragments do not
+    # become false whole pieces on outlined panels.
+    fill_floor = 0.45 if aspect > 2.0 or aspect < 0.5 else 0.55
     for columns, rows in ((2, 2), (3, 2), (2, 3), (4, 1), (1, 4)):
         if box_w / columns > 1.30 * pitch or box_h / rows > 1.30 * pitch:
             continue
@@ -1004,7 +1008,7 @@ def _panel_piece(array, box, pitch):
                 cy0 = int(round(gy * box_h / rows))
                 cy1 = int(round((gy + 1) * box_h / rows))
                 sub = mask[cy0:cy1, cx0:cx1]
-                if sub.size and sub.mean() > 0.45:
+                if sub.size and sub.mean() > fill_floor:
                     cells.append((gx, rows - 1 - gy))
         if len(cells) != 4:
             continue

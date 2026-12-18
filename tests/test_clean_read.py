@@ -683,6 +683,14 @@ class CleanReadTests(unittest.TestCase):
         self.assertEqual(aligned.ghost.cells, ((3, 3), (4, 3), (5, 3), (5, 4)))
         panel = read_clean(Image.open(root / "r3_20260919_000637_s050.png"))[0]
         self.assertEqual([icon.piece for icon in panel.queue.items], ["I", "Z", "O"])
+        import json
+        fixture = json.loads(Path("data/real-clean-benchmark/calibration-r2-expected.json").read_text())
+        frame = next(item for item in fixture["frames"]
+                     if item["sample_id"] == "cal2_6_93ee52_jpeg")
+        image = Image.open(Path(fixture.get("image_root", "data/real-clean-benchmark/calibration-r2"))
+                           / frame["image"])
+        self.assertEqual([icon.piece for icon in read_clean(image)[0].queue.items],
+                         ["I", "L", "Z", "T", "T"])
 
     def test_the_learned_read_stays_the_fallback_without_a_queue(self):
         image = Image.new("RGB", (160, 192), (10, 20, 30))
