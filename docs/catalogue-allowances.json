@@ -1,10 +1,10 @@
 {
   "format": "tetris-vision-catalogue-allowance",
   "version": 1,
-  "live": "44260a3b64c3d9369be3f1c6940a71fbf5682047ce6ed362e049b1f5257e0c24",
+  "live": "91e8ce7cf91d60ca8f2404fc7900d1bfa32a574f5dafb4a04689556ede3056b4",
   "covers": [
     "EXP-022",
     "EXP-028"
   ],
-  "reason": "The clean degraded-envelope pass (V-451 to V-458) changes src/tetris_vision/clean.py row-pitch scope, quad/homography perspective rectification, blur normalization, overlay occlusion mask and queue-panel segmentation; evidence under docs/evidence/clean-confidence-r5 and calibration-r2 plus synthetic degradations are the deciding population; holdout-r2 is the single post-freeze measurement."
+  "reason": "The 0.5.5 release moves the package version in src/tetris_vision/__init__.py and pyproject.toml from 0.5.4 to 0.5.5; no read or inference code changed since the clean degraded-envelope allowance (clean.py digest unchanged)."
 }
