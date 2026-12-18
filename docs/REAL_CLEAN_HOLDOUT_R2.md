@@ -95,3 +95,31 @@ Blind holdout-r2 was scored on the final clean tree at `3aa6e96` ([post-r3.json]
 Accepted-frame error rate is `0/1 = 0.0%`, accepted coverage is `1/36 = 2.8%`, and no frame is false-confident. Regression fixtures on the same clean source: corpus166 `166/166`, robustness-r1 `30/30`, r3 `10/10`, r2 `28/30` (two frozen-label errata), holdout-r1 `19/32` with 2 accepted exact and 0 false-confident ([clean-confidence-r3](evidence/clean-confidence-r3/)).
 
 **Accuracy guarantee verdict: not justified.** Although the conservative rule made no blind false-confident errors, its accepted coverage is too small (`9/142` calibration CV, `1/36` blind), discrimination is weak (CV AUC `0.6813`), and the parser still fails most rotation (1/5), perspective (0/5), blur (0/4) and occlusion (0/6) frames on holdout-r2. The specific blocking conditions are perspective/keystone and rotated lattice normalization, soft blur recovery, and principled occlusion cell evidence, followed by weak separability of residual parser failures.
+
+
+## Final clean degraded-envelope pass (2026-12-18, clean `1fb817e`)
+
+The final parser freeze for this pass is commit `1fb817e`, with bounded evidence receipts at `git_dirty: false`. General parser fixes for this pass (V-450) add continuous horizontal/vertical grid support to deskewed/upscaled lattice scoring so panel stripes cannot shift the board phase, and mask rotation-clipped page-fill cells with a validity mask derived from the rotation geometry. The full calibration-r2 score is **81/151 exact** (baseline at `c3cbffd` was 80/151): rotation **10/21** (was 9/21), perspective **6/21** (unchanged), blur **4/21** (unchanged), occlusion **1/9** (unchanged), downscale **11/21** (unchanged), JPEG 14/21, identity 20/21, pad/aspect/theme 15/16. The target of at least 4/5 exact on calibration rotation cases is **not met** (10/21 = 47.6%); perspective, blur and occlusion also did not improve numerically over the baseline, while downscale did not regress.
+
+Refit confidence (`clean-confidence-r2`, threshold `0.71`) uses grouped 5-fold CV by base on the 143 clean-state calibration rows: **AUC 0.6790, Brier 0.3843, 5-bin ECE 0.4142, accepted 29/143 (20.3% coverage), 29 exact, 0 false-confident, accepted error 0.0%, failure refusal 100%**. The accepted count improved from 9/142 (6.3%) at baseline, but the ~40% coverage target is **not met**. Gate thresholds and conditions in `scripts/calibrate_clean_confidence.py`: `rotation` (measured tilt > 0.1 deg or clamped), `perspective` (median residual > 0.02), `occlusion-boundary` (off-grid run > 0.9 cells), `scale-floor` (pitch < 24.0 px), `blur-support` (grid support < 0.22 and sharpness < 2.5), `active-missing`, `ghost-missing` and `queue-missing`. Evidence: [calibration.json](evidence/clean-confidence-r4/calibration.json), [calibration-features.json](evidence/clean-confidence-r4/calibration-features.json), bounded receipt [calibration-features-job.json](evidence/clean-confidence-r4/calibration-features-job.json).
+
+Blind holdout-r2 was scored once after freeze at clean `1fb817e`: **10/36 exact** (pre-fix 9/36; unchanged from `c3cbffd`'s 10/36). Holdout-r1 was **19/32 exact** with 6 `in_envelope` (all exact) and 0 false-confident. Existing fixtures: corpus166 **166/166**, robustness-r1 **30/30**, r3 **10/10**, r2 **28/30**. Evidence receipts for the same commit: [post-r4.json](evidence/real-clean-holdout-r2/post-r4.json) / [post-r4-job.json](evidence/real-clean-holdout-r2/post-r4-job.json) and [clean-confidence-r4](evidence/clean-confidence-r4/).
+
+| Holdout-r2 degradation class | Exact (pre-fix -> final) | Final verdicts | Gate reasons on refused frames |
+|---|---|---|---|
+| Clean/identity | 3/4 -> 3/4 | 2 in_envelope, 2 refused | ghost-missing, occlusion-boundary |
+| Perspective/keystone | 0/5 -> 0/5 | 5 refused | rotation 4, perspective 4, occlusion-boundary 4, queue-missing 3, no-clean-lattice 1 |
+| Rotation +/-8.5 to 11.5 deg | 1/5 -> 1/5 | 5 refused | rotation 5, perspective 4, blur-support 2 |
+| Downscale 0.40x to 0.20x | 3/4 -> 3/4 | 1 in_envelope, 3 refused | occlusion-boundary 3, perspective 2, ghost-missing 1 |
+| JPEG q32 to q12 | 1/4 -> 1/4 | 1 in_envelope, 3 refused | ghost-missing 2, occlusion-boundary 1, queue-missing 1 |
+| Gaussian blur 3.5 to 6.0 px | 0/4 -> 0/4 | 4 refused | blur-support 3, rotation 2, occlusion-boundary 2, no-clean-lattice 1 |
+| Severe occlusion | 0/6 -> 0/6 | 6 refused | occlusion-boundary 6, ghost-missing 3, queue-missing 2 |
+| Panel crop+pad | 1/2 -> 1/2 | 2 refused | occlusion-boundary 2, active-missing 2, ghost-missing 2, blur-support 1 |
+| Pad/aspect/theme | 1/2 -> 1/2 | 2 refused | occlusion-boundary 1, blur-support 1 |
+| **Total** | **9/36 -> 10/36** | **4 in_envelope, 0 uncertain, 32 refused** | - |
+
+Holdout-r2 accepted-frame error is **1/4 = 25%**: the false-confident frame id is **`h2_jpeg_1_04232601`** (active/ghost identity and cells wrong), while the other accepted frames are exact (`h2_clean_0_18164258`, `h2_clean_2_04232601`, `h2_downscale_0_57aed325`). All 6 occlusions, all 5 perspectives and all 5 rotations were refused; no frame was `uncertain`. This single false-confident frame is an honest general result of relaxing the CV threshold from 0.05 to 0.71 and was not used to retune any feature or threshold on holdout-r2.
+
+## Does this final pass justify an accuracy guarantee?
+
+**No.** The parser improved calibration rotation from 9/21 to 10/21 and preserved all regression fixtures, but did not reach the calibration rotation target, did not improve perspective/blur/occlusion exact rates, and the CV confidence rule accepts only 29/143 (20.3%) clean rows against the ~40% target with weak AUC 0.679 and ECE 0.414. On blind holdout-r2 it accepts 4 frames and makes 1 confident wrong board (`h2_jpeg_1_04232601`), so neither the parser accuracy nor the confidence separation supports an accuracy guarantee in actual use. The envelope gates correctly refuse the unreadable perspective/rotation/occlusion/blur classes, but useful coverage on readable degraded frames remains missing.
