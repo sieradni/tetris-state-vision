@@ -4734,8 +4734,11 @@
    "exact": false,
    "visible_exact": false,
    "failures": [
+    "board_false_positive",
     "board_false_negative",
     "board_occluded_cell_error",
+    "active_identity",
+    "active_cells",
     "ghost_identity",
     "ghost_cells",
     "frame_inexact"
@@ -4743,7 +4746,7 @@
    "board_exact": false,
    "queue_exact": true,
    "hold_exact": true,
-   "active_exact": true,
+   "active_exact": false,
    "ghost_exact": false,
    "features": {
     "pitch_px": 58.1498065345019,

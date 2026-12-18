@@ -951,7 +951,7 @@ class CleanReadTests(unittest.TestCase):
             self.assertIsNotNone(state)
             self.assertEqual([icon.piece for icon in state.queue.items], frame["queue"], sample_id)
 
-    def test_jpeg_piece_shapes_prefer_visible_colored_evidence_over_a_zero_evidence_pixel_ghost(self):
+    def test_ghost_hint_uses_in_board_ghost_pixels_and_visible_colored_active_evidence(self):
         import json
         from pathlib import Path
         fixture = json.loads(Path("data/real-clean-benchmark/holdout-r2-expected.json").read_text())
