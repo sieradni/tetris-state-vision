@@ -576,7 +576,7 @@ def _detect_lattice_array(array, use_strength=False, deskewed=False):
     span = xr - xl
     step = span / 10.0
     yb = _inner_floor(horizontal, xl, xr, yb, step, height)
-    prefer_comb = deskewed or _compression_blockiness(array) >= 1.3
+    prefer_comb = deskewed or _compression_blockiness(array) >= 1.40
     row_step = _row_pitch(array, xl, xr, yb, step, use_comb=prefer_comb)
     lattice = Lattice((float(xl), float(yb)), (step, 0.0), (0.0, -row_step))
     return lattice, float(border)
@@ -904,7 +904,7 @@ def _rectify_perspective(work, lattice):
     best_score = _grid_alignment_score(H_canon_work, np.abs(np.gradient(work.mean(2), axis=1)),
                                        np.abs(np.gradient(work.mean(2), axis=0)),
                                        height, width)
-    if start_score <= 0.0 or best_score / start_score < 1.25:
+    if start_score <= 0.0 or best_score / start_score < 1.55:
         return None
     bl, br, tr, tl = corners
     bottom_w = float(np.linalg.norm(br - bl))
@@ -1793,7 +1793,9 @@ def _panel_read(array, lattice, soft=False):
             cols = patch[sub] if sub.any() else patch.reshape(-1, 3)
             if len(cols):
                 sat = (cols.max(1) - cols.min(1)) / np.maximum(cols.max(1), 1.0)
-                if float(np.median(sat)) < 0.12 and float(np.median(cols.max(1))) < 170.0:
+                small_glyph = max(bx1 - bx0, by1 - by0) < 1.8 * pitch
+                if (small_glyph and float(np.median(sat)) < 0.12
+                        and float(np.median(cols.max(1))) < 170.0):
                     continue  # neutral dark UI header text is not a coloured preview
             kept.append((box, piece))
         return kept
@@ -1803,7 +1805,29 @@ def _panel_read(array, lattice, soft=False):
     assembled_right = area_filter(assembled_right)
     # Solid icons and outlined icons can appear in the same queue (for example a blurred
     # preview merges one piece while another stays assembled).  Keep both sets and dedupe.
-    right_pieces = whole_right + assembled_right + extra_right
+    main_right = whole_right + assembled_right
+
+    def drop_contained_extras(extras, main_items):
+        kept = []
+        for box, piece in extras:
+            cx = (box[0] + box[2]) / 2.0
+            cy = (box[1] + box[3]) / 2.0
+            area = (box[2] - box[0]) * (box[3] - box[1])
+            duplicate = False
+            for mbox, _ in main_items:
+                if (mbox[0] - 0.1 * pitch <= cx <= mbox[2] + 0.1 * pitch
+                        and mbox[1] - 0.1 * pitch <= cy <= mbox[3] + 0.1 * pitch):
+                    marea = (mbox[2] - mbox[0]) * (mbox[3] - mbox[1])
+                    if area <= 1.2 * max(1.0, marea):
+                        duplicate = True
+                        break
+            if not duplicate:
+                kept.append((box, piece))
+        return kept
+
+    extra_right = drop_contained_extras(extra_right, main_right)
+    extra_left = drop_contained_extras(extra_left, whole_left + assembled_left)
+    right_pieces = main_right + extra_right
     left_pieces = area_filter(whole_left + assembled_left) + extra_left
     hold = "empty"
     if left_pieces:
@@ -1853,7 +1877,25 @@ def _panel_read(array, lattice, soft=False):
             n = len(matched["items"])
             matched["cx"] = (matched["cx"] * (n - 1) + cx) / n
         best_cluster = max(clusters, key=lambda c: (len(c["items"]), c["cy_sum"] / max(1, len(c["items"]))))
-        right_pieces = best_cluster["items"]
+        chosen = list(best_cluster["items"])
+        if chosen:
+            areas = [(it[0][2] - it[0][0]) * (it[0][3] - it[0][1]) for it in chosen]
+            order_areas = sorted(areas)
+            area_lo = 0.6 * order_areas[0]
+            area_hi = 1.4 * order_areas[-1]
+            cy_lo = min((it[0][1] + it[0][3]) / 2.0 for it in chosen) - 0.6 * pitch
+            cy_hi = max((it[0][1] + it[0][3]) / 2.0 for it in chosen) + 0.6 * pitch
+            for cluster in clusters:
+                if cluster is best_cluster or len(cluster["items"]) != 1:
+                    continue
+                box, _ = cluster["items"][0]
+                area = (box[2] - box[0]) * (box[3] - box[1])
+                cy = (box[1] + box[3]) / 2.0
+                if area_lo <= area <= area_hi and cy_lo <= cy <= cy_hi:
+                    # An adjacent queue column (for example a separate next-piece
+                    # lane) has full-size previews aligned with the main queue.
+                    chosen.extend(cluster["items"])
+        right_pieces = chosen
     if soft and len(right_pieces) >= 2:
         ordered = sorted(right_pieces, key=lambda item: (item[0][1] + item[0][3]) / 2.0)
         groups = []

@@ -880,6 +880,66 @@ class CleanReadTests(unittest.TestCase):
         state, info = read_clean(image)
         self.assertEqual([icon.piece for icon in state.queue.items], frame["queue"])
 
+    def test_regressions_from_existing_corpus_keep_panel_and_row_pitch_general(self):
+        from unittest.mock import patch
+        from PIL import ImageDraw
+        import tetris_vision.clean as clean_module
+        from tetris_vision.clean import _panel_read, _rgb, _detect_lattice_array
+        from tetris_vision.state import Lattice
+        # A real neutral-dark L preview is a full-size piece, not small header text.
+        image = Image.new("RGB", (760, 640), (250, 246, 228))
+        draw = ImageDraw.Draw(image)
+        for cx, cy in ((520, 200), (520, 224), (520, 248), (544, 248)):
+            draw.rectangle((cx, cy, cx + 23, cy + 23), fill=(43, 41, 41))
+        draw.rectangle((520, 150, 527, 158), fill=(43, 41, 41))
+        # A full-size preview in an aligned adjacent queue column is kept.
+        for cx, cy in ((620, 200), (620, 224), (644, 200), (644, 224)):
+            draw.rectangle((cx, cy, cx + 23, cy + 23), fill=(70, 90, 220))
+        lattice = Lattice((200, 600), (24, 0), (0, -24))
+        queue, hold = _panel_read(_rgb(image), lattice)
+        self.assertEqual(hold, "empty")
+        self.assertEqual(sorted(queue), ["L", "O"])
+        # A contained highlight icon must not duplicate an already read preview.
+        with patch.object(clean_module, "_highlight_icon",
+                          return_value=[("O", (1.0, 544.0, 224.0))]):
+            bar = Image.new("RGB", (760, 640), (250, 246, 228))
+            bar_draw = ImageDraw.Draw(bar)
+            for cx, cy in ((520, 200), (520, 224), (520, 248), (544, 248)):
+                bar_draw.rectangle((cx, cy, cx + 23, cy + 23), fill=(43, 41, 41))
+            bar_draw.rectangle((470, 180, 680, 196), fill=(252, 215, 80))
+            self.assertEqual(_panel_read(_rgb(bar), lattice)[0], ["L"])
+        # Blockiness below 1.40 does not enable the row-pitch comb on an intact frame;
+        # at 1.40+ the comb remains available for compressed frames.
+        seen = []
+        original = clean_module._row_pitch
+        def spy(*args, **kwargs):
+            seen.append(kwargs.get("use_comb", False))
+            return original(*args, **kwargs)
+        with patch.object(clean_module, "_row_pitch", side_effect=spy):
+            with patch.object(clean_module, "_compression_blockiness", return_value=1.32):
+                _detect_lattice_array(_rgb(clean_scene()))
+            with patch.object(clean_module, "_compression_blockiness", return_value=1.41):
+                _detect_lattice_array(_rgb(clean_scene()))
+        self.assertEqual(seen, [False, True])
+
+    def test_perspective_rectification_does_not_warp_an_already_aligned_frame(self):
+        import json
+        from pathlib import Path
+        fixture = json.loads(Path("data/real-clean-benchmark/independent-r2-expected.json").read_text())
+        frame = next(item for item in fixture["frames"]
+                     if item["sample_id"] == "20260910_165427")
+        image = Image.open(Path(fixture.get("image_root", "data/real-clean-benchmark/independent-r2"))
+                           / frame["image"])
+        state, info = read_clean(image)
+        self.assertIsNotNone(state)
+        rows = ["".join("#" if cell.occupied else "." for cell in row)
+                for row in state.board.rows]
+        self.assertEqual(rows, frame["board_rows_bottom_first"])
+        self.assertEqual([icon.piece for icon in state.queue.items], frame["queue"])
+        self.assertEqual((state.hold.status, state.active.piece),
+                         (frame["hold"], frame["active"]["piece"]))
+        self.assertEqual(state.ghost.piece, frame["ghost"]["piece"])
+
             
 if __name__ == "__main__":
     unittest.main()
