@@ -996,6 +996,8 @@ def _panel_piece(array, box, pitch):
     # splitting the piece bounding box into cells so the empty part of the box is not counted.
     border_color = np.asarray(_fill_color(array), dtype=np.float32)
     mask &= np.linalg.norm(patch - border_color, axis=2) > 40.0
+    if float(np.linalg.norm(patch.reshape(-1, 3).mean(0) - border_color)) < 45.0:
+        return None
     # Small outlined preview icons can have a bounding box aspect distorted by their outline or
     # shadow.  Try each tetromino bounding grid and keep the best valid 4-cell interpretation.
     best = None
@@ -1164,8 +1166,9 @@ def _panel_read(array, lattice):
             if other_area > 0 and inter / other_area > 0.8 and area > 1.2 * other_area:
                 contains = True
                 break
-        if not contains:
-            whole_kept.append((box, piece))
+        # Keep tight tetromino components even when small assembled cells lie inside them;
+        # clipped/outlined preview art can produce inner fragments of the same piece.
+        whole_kept.append((box, piece))
     whole = whole_kept
 
     def area_filter(items):
@@ -1189,21 +1192,12 @@ def _panel_read(array, lattice):
     assembled_right = [(box, piece) for box, piece in assembled if box[0] >= right - 0.55 * pitch]
     whole_right = area_filter(whole_right)
     assembled_right = area_filter(assembled_right)
-    right_pieces = list(whole_right)
-    for box, piece in assembled_right:
-        duplicate = False
-        for other, _ in right_pieces:
-            ix0 = max(box[0], other[0])
-            iy0 = max(box[1], other[1])
-            ix1 = min(box[2], other[2])
-            iy1 = min(box[3], other[3])
-            inter = max(0, ix1 - ix0) * max(0, iy1 - iy0)
-            area = max(1, (box[2] - box[0]) * (box[3] - box[1]))
-            if inter / area > 0.5:
-                duplicate = True
-                break
-        if not duplicate:
-            right_pieces.append((box, piece))
+    if len(whole_right) >= 2:
+        right_pieces = whole_right
+    elif assembled_right:
+        right_pieces = assembled_right
+    else:
+        right_pieces = whole_right
     left_pieces = area_filter(whole_left + assembled_left)
     hold = "empty"
     if left_pieces:
