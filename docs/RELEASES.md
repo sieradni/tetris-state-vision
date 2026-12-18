@@ -564,7 +564,13 @@ The server is local, and the certificate is a test CA.
 
 ### The published release, checked from the real address
 
-`v0.5.3` is published at
+`v0.5.4` was published 2026-12-17 at
+<https://github.com/sieradni/tetris-state-vision/releases/tag/v0.5.4> (tag commit
+`2512315`; `feed.json` and wheels `0.5.0` to `0.5.4` attached), after the local feed
+install proof at `b2ce65f` ([feed-install-r2.json](feed-install-r2.json), receipt
+`runs/feed-install-r4-job.json`).
+
+The first release checked from the real address was `v0.5.3` at
 <https://github.com/sieradni/tetris-state-vision/releases/tag/v0.5.3>.
 `scripts/verify_release_feed.py` reads it the way a user does: the public certificate with no
 trust override, the feed at `.../latest/download/feed.json`, the wheel at its tagged URL, the

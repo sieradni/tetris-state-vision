@@ -10,6 +10,30 @@ release does not promise a complete screenshot parser.
 
 ## [Unreleased]
 
+## [0.5.5] - 2026-12-18
+
+### Added
+
+- Calibrated clean-read confidence in every read document: the `confidence` block
+  (`clean-confidence-r5`) reports `in_envelope`, `uncertain` or `refused`, the explicit
+  envelope gate reasons and the measured frame features. A read without a clean lattice,
+  or with a failed envelope gate, is `refused`; `in_envelope` is not an accuracy
+  guarantee. Measurements and limits are in
+  [docs/REAL_CLEAN_HOLDOUT_R2.md](docs/REAL_CLEAN_HOLDOUT_R2.md).
+- Clean-read coverage for rotated (about +/-8.5-11.5 degrees), downscaled, compressed,
+  blurred, perspective-skewed and partially occluded screenshots, and for clipped active
+  pieces reported with their visible cells (one to four cells) while overlay-hidden
+  cells stay in the footprint.
+
+### Changed
+
+- Improved clean-read lattice scoring, queue panel selection, active shape selection,
+  ghost hints and panel preview reading, measured on the calibration-r2 fixture, blind
+  holdout-r1 and holdout-r2 and the frozen fixtures
+  ([docs/REAL_CLEAN_HOLDOUT_R2.md](docs/REAL_CLEAN_HOLDOUT_R2.md),
+  [docs/REAL_CLEAN_ROBUSTNESS_R1.md](docs/REAL_CLEAN_ROBUSTNESS_R1.md)).
+- No API or schema change: `api 1.0`, document schema `1.4`, state schema `1.1`.
+
 ## [0.5.4] - 2026-12-17
 
 ### Added
