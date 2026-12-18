@@ -2,7 +2,7 @@
   "format": "corpus-drift-pin/1",
   "policy": "a routine check recomputes this pin on every checkout: any change to the generation or audit source it names, to the committed artifact's bytes, or to the declared probe's pixels and labels fails tests/test_corpus_drift.py until the gate is re-run",
   "audit": {
-    "artifact": "C:/Users/micha/Code/tetris-state-vision/docs/corpus-v3-audit.json",
+    "artifact": "docs/corpus-v3-audit.json",
     "sha256": "633e0eae4ee90e888ec3550875097abd95c8480afb9848ac47e6048e6bdf0972",
     "verdict": "corpus-valid",
     "cases": 864,
@@ -39,7 +39,7 @@
     "src/tetris_vision/play.py": "8dee56c906b857da15f1333f04a307c09fcc489d5ebc92142c62dae5e83ef29a",
     "src/tetris_vision/render.py": "6e726b4ace0266d98bae2e40fb081e8e4fe15ccbe3ebad93d0c3163f89f28f63",
     "src/tetris_vision/render_v3.py": "713fe4177c7e0a35b8cbea7b7f98b4f4c667e0fea1a5c009b73cd689bee78d26",
-    "src/tetris_vision/shapes.py": "1136fd9970638996680e9815e1b60ceed76e5371583c71802beea0e9f650bbb0",
-    "src/tetris_vision/state.py": "1debb26547baac50807944ff677fa5cbff322fe734905c0a0648e36a5cc285a4"
+    "src/tetris_vision/shapes.py": "8f4023322aa9cac0a1334d4b4a6484028be3d83a01737cb852a99d74bbbf8da6",
+    "src/tetris_vision/state.py": "0247341910a3416b446b8db199f732f4f70fe419e4f9b22bd97901274c081ec0"
   }
 }
