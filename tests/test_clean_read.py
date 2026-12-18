@@ -940,6 +940,17 @@ class CleanReadTests(unittest.TestCase):
                          (frame["hold"], frame["active"]["piece"]))
         self.assertEqual(state.ghost.piece, frame["ghost"]["piece"])
 
+    def test_small_adjacent_icons_and_dark_footer_bars_do_not_enter_the_queue(self):
+        import json
+        from pathlib import Path
+        fixture = json.loads(Path("data/real-clean-benchmark/holdout-r1-expected.json").read_text())
+        root = Path(fixture.get("image_root", "data/real-clean-benchmark/holdout-r1"))
+        for sample_id in ("hold_s025_050722", "hold_blur30_202229"):
+            frame = next(item for item in fixture["frames"] if item["sample_id"] == sample_id)
+            state, info = read_clean(Image.open(root / frame["image"]))
+            self.assertIsNotNone(state)
+            self.assertEqual([icon.piece for icon in state.queue.items], frame["queue"], sample_id)
+
             
 if __name__ == "__main__":
     unittest.main()

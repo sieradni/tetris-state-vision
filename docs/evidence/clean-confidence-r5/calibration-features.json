@@ -3475,6 +3475,7 @@
    "exact": false,
    "visible_exact": false,
    "failures": [
+    "queue_length",
     "queue_piece",
     "frame_inexact"
    ],
@@ -3531,7 +3532,7 @@
     "right_panel_contrast": 61.66667175292969,
     "left_panel_saturation": 0.0,
     "right_panel_saturation": 140.7284698486328,
-    "queue_len": 4.0,
+    "queue_len": 3.0,
     "hold_present": 0.0,
     "board_only": 0.0,
     "queue_missing": 0.0,

@@ -1784,6 +1784,9 @@ def _panel_read(array, lattice, soft=False):
     whole_right = [(box, piece) for box, piece in whole if box[0] >= right - 0.55 * pitch]
     assembled_left = [(box, piece) for box, piece in assembled if box[2] <= left + 0.55 * pitch]
     assembled_right = [(box, piece) for box, piece in assembled if box[0] >= right - 0.55 * pitch]
+    panel_items = whole_right + assembled_right
+    panel_max_area = max(((b[2] - b[0]) * (b[3] - b[1]) for b, _ in panel_items), default=1)
+
     def non_text(items):
         kept = []
         for box, piece in items:
@@ -1793,10 +1796,12 @@ def _panel_read(array, lattice, soft=False):
             cols = patch[sub] if sub.any() else patch.reshape(-1, 3)
             if len(cols):
                 sat = (cols.max(1) - cols.min(1)) / np.maximum(cols.max(1), 1.0)
-                small_glyph = max(bx1 - bx0, by1 - by0) < 1.8 * pitch
-                if (small_glyph and float(np.median(sat)) < 0.12
+                area = (bx1 - bx0) * (by1 - by0)
+                ui_glyph = (max(bx1 - bx0, by1 - by0) < 1.8 * pitch
+                            or area < 0.5 * panel_max_area)
+                if (ui_glyph and float(np.median(sat)) < 0.12
                         and float(np.median(cols.max(1))) < 170.0):
-                    continue  # neutral dark UI header text is not a coloured preview
+                    continue  # neutral dark UI header/footer is not a coloured preview
             kept.append((box, piece))
         return kept
     whole_right = non_text(whole_right)
@@ -1881,7 +1886,7 @@ def _panel_read(array, lattice, soft=False):
         if chosen:
             areas = [(it[0][2] - it[0][0]) * (it[0][3] - it[0][1]) for it in chosen]
             order_areas = sorted(areas)
-            area_lo = 0.6 * order_areas[0]
+            area_lo = 0.6 * order_areas[-1]
             area_hi = 1.4 * order_areas[-1]
             cy_lo = min((it[0][1] + it[0][3]) / 2.0 for it in chosen) - 0.6 * pitch
             cy_hi = max((it[0][1] + it[0][3]) / 2.0 for it in chosen) + 0.6 * pitch
