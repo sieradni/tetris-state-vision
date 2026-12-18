@@ -979,7 +979,7 @@ def _panel_grid(aspect):
 def _panel_piece(array, box, pitch):
     x0, y0, x1, y1 = box
     box_w, box_h = x1 - x0, y1 - y0
-    if max(box_w, box_h) < 0.80 * pitch or min(box_w, box_h) < 0.20 * pitch:
+    if max(box_w, box_h) < 0.55 * pitch or min(box_w, box_h) < 0.20 * pitch:
         return None
     aspect = box_w / max(1.0, float(box_h))
     if aspect < 0.22 or aspect > 4.60:
@@ -1189,12 +1189,21 @@ def _panel_read(array, lattice):
     assembled_right = [(box, piece) for box, piece in assembled if box[0] >= right - 0.55 * pitch]
     whole_right = area_filter(whole_right)
     assembled_right = area_filter(assembled_right)
-    if len(whole_right) >= 2:
-        right_pieces = whole_right
-    elif assembled_right:
-        right_pieces = assembled_right
-    else:
-        right_pieces = whole_right
+    right_pieces = list(whole_right)
+    for box, piece in assembled_right:
+        duplicate = False
+        for other, _ in right_pieces:
+            ix0 = max(box[0], other[0])
+            iy0 = max(box[1], other[1])
+            ix1 = min(box[2], other[2])
+            iy1 = min(box[3], other[3])
+            inter = max(0, ix1 - ix0) * max(0, iy1 - iy0)
+            area = max(1, (box[2] - box[0]) * (box[3] - box[1]))
+            if inter / area > 0.5:
+                duplicate = True
+                break
+        if not duplicate:
+            right_pieces.append((box, piece))
     left_pieces = area_filter(whole_left + assembled_left)
     hold = "empty"
     if left_pieces:
