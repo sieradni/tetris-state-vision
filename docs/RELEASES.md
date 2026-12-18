@@ -297,6 +297,32 @@ packaged `panel-reader/` files and to record the worklist row the demo read repo
 | base install | `read` exits `8` `read-unavailable`; `generate` completes |
 | missing package data | `read` exits `6` `checkpoint-missing` |
 
+### The 0.5.5 artifact, proven
+
+Receipt `runs/artifact-check-r28-job.json` (`passed`, exit `0`, `279.456` s, peak job commit
+`864,923,648` B under the declared `1,024` MiB, `git_dirty: false` at `3c4ad08`) and report
+[artifact-check-r14.json](artifact-check-r14.json). Attempts `r26` (failed before launch on a
+relative child path, V-030) and `r27` (refused admission by the system pressure guard on
+host commit reservation) are retained.
+
+| fact | value |
+|---|---|
+| wheel | `tetris_state_vision-0.5.5-py3-none-any.whl`, `3,388,311` B, `sha256 09565ede91bc8d134567aee8bd2a007dd49c463b2cc70ed9ff572742cab73b91` |
+| package data | `example-checkpoint/{manifest.json,weights.pt}` and `example-checkpoint/panel-reader/{manifest.json,weights.pt}` |
+| versions | metadata, code, document and generator all `0.5.5`, under Python `3.14.7` |
+| quickstart `read` | exit `0`, schema `1.4`, `needs_review`, review `required` with 1 row, `model_id` the packaged digest |
+| console | 1 work row, one cell type recorded, the exported pair validates, `review_status: valid` |
+| library | the same document as the CLI in state, review, abstentions, reason, decision and versions |
+| exits | `2`, `3`, `4`, `5`, `6`, `9`, no traceback |
+| release-local `read` | exit `0`, `needs_review`, `required` with 1 row, 200 settled cells, 28 typed cells |
+| base install | `read` exits `8` `read-unavailable`; `generate` completes |
+| missing package data | `read` exits `6` `checkpoint-missing` |
+
+The digest is the one `dist/release.json` records for the locally built wheel, so the shipped
+digest and the proven artifact name the same bytes. This is one build on one host of the
+synthetic example artifact: it establishes that the release installs and runs, not an
+accuracy claim and not a public release.
+
 ## 8. The local feed, verified
 
 `scripts/verify_feed.py` is the instrument that proves the two documented commands. It
