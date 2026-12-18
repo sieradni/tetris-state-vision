@@ -119,7 +119,7 @@ def _detect_work_lattice(array, skew):
     base = _rotate_array(array, skew) if skew != 0.0 else array
     work = base
     factor = 1.0
-    work_lattice, confidence = _detect_lattice_array(work)
+    work_lattice, confidence = _detect_lattice_array(work, use_strength=abs(skew) > 0.15)
     pitch = abs(work_lattice.u[0]) if work_lattice is not None else 0.0
     if work_lattice is None or pitch < 22.0:
         best = None
@@ -127,7 +127,7 @@ def _detect_work_lattice(array, skew):
             if max(base.shape[:2]) * candidate_factor > 2600:
                 break
             scaled = _upscale_array(base, candidate_factor)
-            candidate, cconf = _detect_lattice_array(scaled)
+            candidate, cconf = _detect_lattice_array(scaled, use_strength=True)
             if candidate is None:
                 continue
             cpit = abs(candidate.u[0])
@@ -374,7 +374,7 @@ def detect_lattice(image):
     return work_lattice, confidence
 
 
-def _detect_lattice_array(array):
+def _detect_lattice_array(array, use_strength=False):
     height, width, _ = array.shape
     vertical, horizontal = _edge_support(array)
     gray = array.mean(2)
@@ -448,6 +448,10 @@ def _detect_lattice_array(array):
             rows += ((horizontal[yy, xr] - horizontal[yy, xl]) / span > 0.25)
         present = (columns / 9.0 + rows / 19.0) / 2.0
         score = border + 0.25 * top + 0.8 * present + 0.06 * (yb_arr / height)
+        if use_strength:
+            strength = ((col_strength(xl, yt_arr, yb_arr) + col_strength(xr, yt_arr, yb_arr)
+                         + row_strength(yb_arr, xl, xr) + 0.5 * row_strength(yt_arr, xl, xr)) / 3.5)
+            score = score + 0.0025 * strength
         if mode == "bottom":
             ok = valid & (left > 0.4) & (right > 0.4) & (bottom > 0.4)
             lim = np.minimum(height - 1, yb_arr + max(1, int(round(span / 10.0 * 0.5))))
@@ -993,10 +997,7 @@ def _panel_piece(array, box, pitch):
     # Small outlined preview icons can have a bounding box aspect distorted by their outline or
     # shadow.  Try each tetromino bounding grid and keep the best valid 4-cell interpretation.
     best = None
-    # A one-row/one-column I icon has a thinner visible bar than compact icons; use the
-    # relaxed fill floor only for those extreme box shapes so small UI fragments do not
-    # become false whole pieces on outlined panels.
-    fill_floor = 0.45 if aspect > 2.0 or aspect < 0.5 else 0.55
+    fill_floor = 0.45 if aspect > 2.5 or aspect < 0.4 else 0.55
     for columns, rows in ((2, 2), (3, 2), (2, 3), (4, 1), (1, 4)):
         if box_w / columns > 1.30 * pitch or box_h / rows > 1.30 * pitch:
             continue
@@ -1018,7 +1019,7 @@ def _panel_piece(array, box, pitch):
         cell_w = box_w / columns
         cell_h = box_h / max(1, rows)
         cell_aspect = cell_w / max(1.0, cell_h)
-        if cell_aspect < 0.72 or cell_aspect > 1.38:
+        if cell_aspect < 0.60 or cell_aspect > 1.65:
             continue
         squareness = abs(cell_w - cell_h) / max(1.0, pitch)
         if best is None or squareness < best[0]:
@@ -1193,7 +1194,7 @@ def _panel_read(array, lattice):
     assembled_right = [(box, piece) for box, piece in assembled if box[0] >= right - 0.55 * pitch]
     whole_right = area_filter(whole_right)
     assembled_right = area_filter(assembled_right)
-    if len(whole_right) >= 2:
+    if len(whole_right) >= 2 and len(whole_right) >= len(assembled_right):
         right_pieces = whole_right
     elif assembled_right:
         right_pieces = assembled_right
