@@ -374,6 +374,13 @@ Receipt `runs/feed-install-r5-job.json` (`passed`, exit `0`, `56.912` s, peak jo
 `dist/feed` into `C:/tmp/feed-env-055`, imports from `site-packages`, reports `0.5.5`, and
 completes the CLI read (`needs_review`) and the console review round trip (`valid`).
 
+Receipt `runs/feed-upgrade-r2-job.json` (`passed`, exit `0`, `37.090` s, peak job commit
+`836,075,520` B under the declared `2,048` MiB, `git_dirty: false` at `2e4ca28`) and report
+[feed-upgrade-r2.json](feed-upgrade-r2.json): the same environment rolled back to `0.5.4`
+with the documented command (`tetris-vision version` reported `0.5.4`), then
+`verify_feed.py --action upgrade` installed `0.5.5` from `dist/feed`, reported `0.5.5` and
+repeated the CLI read and console round trip.
+
 ### The install, upgrade and roll-back cycle, re-run 2026-12-12
 
 One temporary folder and one new environment, on Windows with Python `3.13.5`, using only
