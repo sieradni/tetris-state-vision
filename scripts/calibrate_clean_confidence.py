@@ -36,7 +36,7 @@ FOLDS = 5
 #   clean/pad median is <=0.04 (p95 0.035).
 # occlusion-boundary: 90th percentile of off-grid strong-edge run on exact clean/pad.
 # scale-floor: 0.95 * minimum exact calibration pitch (25.37 px).
-# blur-support: blur rows have grid_support <=0.11 with sharpness <=2.65.
+# blur-support: blur rows have grid_support <=0.22 with sharpness <=2.65; exact blur frames are lower or sharper.
 # structural gates: every non-exact frame that passes the geometric gates has
 #   active_present <0.5, ghost_present <0.5, or queue_len <4.
 GATE_THRESHOLDS = {
@@ -45,7 +45,7 @@ GATE_THRESHOLDS = {
     "perspective_residual_median": 0.02,
     "occlusion_run_cells": 0.9,
     "pitch_px": 24.0,
-    "blur_grid_support": 0.15,
+    "blur_grid_support": 0.22,
     "blur_board_sharpness": 2.5,
     "active_present": 0.5,
     "ghost_present": 0.5,
@@ -151,14 +151,14 @@ def main():
             cv_probs[test] = predict(fit_logistic(X[~test], y[~test]), X[test])
     cv_probs[~pass_mask] = 1.0
     threshold = 0.01
-    for candidate in np.arange(0.01, 0.91, 0.01):
+    best_count = -1
+    for candidate in np.arange(0.01, 1.0, 0.01):
         accepted = cv_probs < candidate
         count = int(accepted.sum())
         errors = int((accepted & (y == 1)).sum())
-        error_rate = errors / max(1, count)
-        if error_rate <= TARGET_ACCEPTED_ERROR and count / len(rows) >= MIN_COVERAGE:
+        if errors <= 0 and count >= MIN_COVERAGE * len(rows) and count > best_count:
+            best_count = count
             threshold = round(float(candidate), 2)
-            break
     accepted = cv_probs < threshold
     accepted_count = int(accepted.sum())
     false_confident = int((accepted & (y == 1)).sum())
@@ -192,7 +192,7 @@ def main():
         "groups": len(set(groups)),
         "target_accepted_error": TARGET_ACCEPTED_ERROR,
         "min_coverage": MIN_COVERAGE,
-        "threshold_rule": "smallest threshold in grouped 5-fold CV with accepted error <= 0.0 and accepted coverage >= 0.05",
+        "threshold_rule": "largest-coverage threshold in grouped 5-fold CV with accepted error <= 0.0; ties use the smallest threshold",
         "threshold": threshold,
         "gate_thresholds": GATE_THRESHOLDS,
         "gate_counts": gate_counts,

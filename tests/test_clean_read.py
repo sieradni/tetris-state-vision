@@ -692,6 +692,38 @@ class CleanReadTests(unittest.TestCase):
         self.assertEqual([icon.piece for icon in read_clean(image)[0].queue.items],
                          ["I", "L", "Z", "T", "T"])
 
+    def test_rotated_panel_stripes_do_not_shift_the_lattice_phase(self):
+        page = (247, 213, 84)
+        image = Image.new("RGB", (900, 760), page)
+        draw = ImageDraw.Draw(image)
+        left, bottom, cell = 250, 680, 24
+        top = bottom - 20 * cell
+        right = left + 10 * cell
+        draw.rectangle((left, top, right, bottom), outline=(245, 245, 245), width=2)
+        for column in range(1, 10):
+            x = left + column * cell
+            draw.line((x, top, x, bottom), fill=(50, 50, 50))
+        for row in range(1, 20):
+            y = bottom - row * cell
+            draw.line((left, y, right, y), fill=(50, 50, 50))
+        for column in range(10, 26):
+            x = left + column * cell
+            draw.line((x, top, x, bottom), fill=(50, 50, 50))
+        for column in range(10):
+            x0 = left + column * cell
+            draw.rectangle((x0, bottom - cell, x0 + cell - 1, bottom - 1),
+                           fill=COLORS["L" if column % 2 else "J"])
+            x0 = left + column * cell
+            draw.rectangle((x0, bottom - 2 * cell, x0 + cell - 1, bottom - cell - 1),
+                           fill=COLORS["S"])
+        rotated = image.rotate(7.0, resample=Image.BILINEAR, expand=False, fillcolor=page)
+        state, info = read_clean(rotated)
+        self.assertIsNotNone(state)
+        occupied = [[cell_state.occupied for cell_state in row] for row in state.board.rows]
+        self.assertEqual(occupied[0], [True] * 10, "the floor must align with the real board, not panel stripes")
+        self.assertEqual(occupied[1], [True] * 10)
+        self.assertFalse(any(occupied[row][column] for row in range(2, 20) for column in range(10)))
+
     def test_the_learned_read_stays_the_fallback_without_a_queue(self):
         image = Image.new("RGB", (160, 192), (10, 20, 30))
         parser = ImageParser.from_checkpoint(example.example_checkpoint())

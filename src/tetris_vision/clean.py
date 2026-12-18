@@ -427,15 +427,25 @@ def _detect_lattice_array(array, use_strength=False):
         raw_yt = yt_arr
         yt_arr = np.clip(yt_arr, 0, height - 1)
         yb_arr = np.clip(yb_arr, 0, height - 1)
-        left = col_support(xl, yt_arr, yb_arr)
-        right = col_support(xr, yt_arr, yb_arr)
         bottom = (horizontal[yb_arr, xr] - horizontal[yb_arr, xl]) / span
         top = (horizontal[yt_arr, xr] - horizontal[yt_arr, xl]) / span
-        # A real top frame joins the two vertical frames, so the frames must also be present just
-        # under it.  This stops text or panel lines above the board from posing as the top edge.
         band = max(4, int(round(0.10 * span)))
         y_end = np.minimum(height - 1, yt_arr + band)
-        gate = np.minimum(col_support(xl, yt_arr, y_end), col_support(xr, yt_arr, y_end))
+        if use_strength:
+            # Rotation clipping erases the outer frame near corners, so measure the side
+            # frames over the board interior and let either side confirm the top join.
+            inset = max(2, int(round(0.15 * span)))
+            side_top = np.minimum(yb_arr - 1, yt_arr + inset)
+            side_bottom = np.maximum(side_top + 1, yb_arr - inset)
+            left = col_support(xl, side_top, side_bottom)
+            right = col_support(xr, side_top, side_bottom)
+            gate = np.maximum(col_support(xl, yt_arr, y_end), col_support(xr, yt_arr, y_end))
+        else:
+            left = col_support(xl, yt_arr, yb_arr)
+            right = col_support(xr, yt_arr, yb_arr)
+            gate = np.minimum(col_support(xl, yt_arr, y_end), col_support(xr, yt_arr, y_end))
+        # A real top frame joins a vertical frame, so a side frame must also be present just
+        # under it.  This stops text or panel lines above the board from posing as the top edge.
         gate = np.clip((gate - 0.70) / 0.25, 0.0, 1.0)
         top = top * gate
         border = (left + right + bottom) / 3.0
@@ -452,6 +462,14 @@ def _detect_lattice_array(array, use_strength=False):
             strength = ((col_strength(xl, yt_arr, yb_arr) + col_strength(xr, yt_arr, yb_arr)
                          + row_strength(yb_arr, xl, xr) + 0.5 * row_strength(yt_arr, xl, xr)) / 3.5)
             score = score + 0.0025 * strength
+            col_cont = np.zeros(len(yt_arr), dtype=np.float32)
+            for k in range(1, 10):
+                col_cont += col_support(int(round(xl + k * span / 10.0)), yt_arr, yb_arr)
+            row_cont = np.zeros(len(yt_arr), dtype=np.float32)
+            for k in range(1, 20):
+                yy = np.clip(np.round(yb_arr - k * span / 10.0).astype(int), 0, height - 1)
+                row_cont += ((horizontal[yy, xr] - horizontal[yy, xl]) / span).astype(np.float32)
+            score = score + 0.40 * (row_cont / 19.0) + 0.10 * (col_cont / 9.0)
         if mode == "bottom":
             ok = valid & (left > 0.4) & (right > 0.4) & (bottom > 0.4)
             lim = np.minimum(height - 1, yb_arr + max(1, int(round(span / 10.0 * 0.5))))
@@ -1660,6 +1678,11 @@ def read_clean(image):
     border_color = np.asarray(_fill_color(work), dtype=np.float32)
     border_span = float(border_color.max() - border_color.min())
     mask_border_fill = border_color.max() > 100.0 and border_span / max(1.0, float(border_color.max())) > 0.22
+    valid_work = None
+    if mask_border_fill and abs(skew) > 0.15:
+        valid_image = Image.new("L", (array.shape[1], array.shape[0]), 255)
+        valid_work = np.asarray(valid_image.rotate(float(skew), resample=Image.NEAREST,
+                                                   expand=False, fillcolor=0)) > 127
     for row in range(ROWS + ABOVE_ROWS):
         for column in range(COLUMNS):
             feature = _features(work, work_lattice, column, row)
@@ -1667,13 +1690,19 @@ def read_clean(image):
                 kinds[(column, row)] = "out"
                 continue
             # Rotation/rectification fills clipped corners with a saturated image-border colour.
-            # A flat patch that matches that border is missing image, not a coloured piece.
-            if (mask_border_fill and abs(skew) > 0.15
+            # A border-coloured patch that still lies mostly inside the valid image is fill, not
+            # a coloured piece; heavily clipped patches keep their visible cells.
+            if (valid_work is not None
                     and float(np.linalg.norm(np.asarray(feature["color"], dtype=np.float32)
-                                             - border_color)) < 18.0
-                    and feature.get("center_std", 99.0) < 8.0 and feature.get("strong", 0.0) > 0.5):
-                kinds[(column, row)] = "out"
-                continue
+                                             - border_color)) < 18.0):
+                x0, y0, x1, y1 = _cell_box(work_lattice, column, row)
+                ix0, ix1 = max(0, int(round(x0))), min(work.shape[1], int(round(x1)) + 1)
+                iy0, iy1 = max(0, int(round(y0))), min(work.shape[0], int(round(y1)) + 1)
+                visible = (float(valid_work[iy0:iy1, ix0:ix1].mean())
+                           if iy1 > iy0 and ix1 > ix0 else 0.0)
+                if visible >= 0.5:
+                    kinds[(column, row)] = "out"
+                    continue
             features[(column, row)] = feature
             colors[(column, row)] = feature["color"]
             kinds[(column, row)] = _classify(feature, soft=abs(skew) > 0.15)
