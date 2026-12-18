@@ -1,0 +1,71 @@
+{
+  "supervisor_pid": 4384,
+  "command": [
+    "C:\\Users\\micha\\Code\\tetris-state-vision\\.venv\\Scripts\\python.exe",
+    "runs/_probe/calibration_features_parallel.py",
+    "data/real-clean-benchmark/calibration-r2-expected.json",
+    "runs/final-r4/tmp8.json",
+    "2"
+  ],
+  "git_head": "4724b5599dd0e5d79605275aaf0ea8d9cdb4c446",
+  "git_dirty": true,
+  "git_worktree": "C:\\Users\\micha\\Code\\tetris-state-vision",
+  "memory_bytes": 2306867200,
+  "wall_seconds": 700.0,
+  "work_items": 100000,
+  "cpu_library_threads": {
+    "OMP_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "2",
+    "OPENBLAS_DEFAULT_NUM_THREADS": "2",
+    "GOTO_NUM_THREADS": "2"
+  },
+  "thread_policy": {
+    "threads": 2,
+    "mode": "multi"
+  },
+  "accelerator": {
+    "gpu_mib": null
+  },
+  "launch_budget": {
+    "verdict": "launch-budget-bypassed",
+    "command": [
+      "C:\\Users\\micha\\Code\\tetris-state-vision\\.venv\\Scripts\\python.exe",
+      "runs/_probe/calibration_features_parallel.py",
+      "data/real-clean-benchmark/calibration-r2-expected.json",
+      "runs/final-r4/tmp8.json",
+      "2"
+    ],
+    "reason": "fresh calibration measurement"
+  },
+  "child_executable": "C:\\Users\\micha\\Code\\tetris-state-vision\\.venv\\Scripts\\python.exe",
+  "job_name": "Local\\TetrisStateVision-bc74e2a5e8c74496ad76d0d3475da26f",
+  "guard": "readback-verified Windows aggregate Job commit + kill-on-close",
+  "supervisor_script_sha256": "412ed16232b6a8b6dfd359fb835fba267b325f5bf57dd537ef150ac5cd40ddb5",
+  "system_pressure_guard": "GetPerformanceInfo/0.2s",
+  "system_at_admission": {
+    "commit_bytes": 28420988928,
+    "commit_limit_bytes": 36065972224,
+    "physical_bytes": 33515835392,
+    "available_physical_bytes": 14401052672,
+    "counter_source": "GetPerformanceInfo"
+  },
+  "system_pressure": {
+    "reason": null,
+    "stop_commit_bytes": 32459375001,
+    "minimum_available_physical_bytes": 2147483648,
+    "reserved_job_bytes": 0
+  },
+  "status": "passed",
+  "exit_code": 0,
+  "elapsed_seconds": 393.372,
+  "child_pid": 31132,
+  "last_system_memory": {
+    "commit_bytes": 27857682432,
+    "commit_limit_bytes": 36065972224,
+    "physical_bytes": 33515835392,
+    "available_physical_bytes": 14983143424,
+    "counter_source": "GetPerformanceInfo"
+  },
+  "peak_job_commit_bytes": 1126920192
+}

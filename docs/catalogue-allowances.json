@@ -1,10 +1,10 @@
 {
   "format": "tetris-vision-catalogue-allowance",
   "version": 1,
-  "live": "cbab246eb4e4f511aa0f847b1117710369c0f501d45b02649bff5875ddab545c",
+  "live": "b6516e77c48ca7031a5ff2f455cb0ae98d39b93045195018095b28225188ef8b",
   "covers": [
     "EXP-022",
     "EXP-028"
   ],
-  "reason": "The clean degraded-envelope pass (V-450, commit 1fb817e) changes src/tetris_vision/clean.py lattice phase scoring and rotation clipped-fill masking; the live source catalogue digest is declared so the EXP-022 catalogue-drift guard can record the read-path change."
+  "reason": "The clean degraded-envelope pass (V-451 to V-454) changes src/tetris_vision/clean.py rotation valid-mask sampling, row-pitch comb, highlighted queue icon extraction, overlay ghost projection and the fitted confidence model; the live source catalogue digest is declared so the EXP-022/EXP-028 catalogue-drift guards record the read-path change."
 }

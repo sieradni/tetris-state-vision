@@ -643,6 +643,7 @@ class CleanReadTests(unittest.TestCase):
             "ghost_present": 1.0, "ghost_without_active": 0.0, "queue_missing": 0.0,
             "left_panel_ink_fraction": 0.117, "right_panel_ink_fraction": 0.239,
             "right_panel_contrast": 135.0, "left_panel_contrast": 85.6667,
+            "right_side_std": 80.0,
         }
         self.assertEqual(set(clean_features), set(FEATURES))
         inside = evaluate(clean_features)
@@ -650,15 +651,21 @@ class CleanReadTests(unittest.TestCase):
         self.assertEqual(inside["verdict"], "in_envelope")
         self.assertTrue(0.0 <= inside["confidence"] <= 1.0)
         low = dict(clean_features)
-        low.update({"ghost_without_active": 1.0, "partial_fraction": 0.5,
-                    "offgrid_edge_fraction": 0.6})
+        low.update({"ghost_without_active": 1.0, "partial_fraction": 0.1,
+                    "offgrid_edge_fraction": 0.4, "offgrid_edge_density": 0.05,
+                    "offgrid_run_max_cells": 2.0, "offgrid_long_runs": 30.0,
+                    "perspective_residual_p90": 0.3, "occupied_texture_p10": 2.0,
+                    "mean_cell_margin": 0.0, "cell_margin_p10": 0.0,
+                    "fill_separation": 0.2, "color_separation": 1.0,
+                    "right_panel_contrast": 20.0, "left_panel_contrast": 20.0,
+                    "left_panel_ink_fraction": 0.5, "right_panel_ink_fraction": 0.5,
+                    "hold_present": 1.0})
         uncertain = evaluate(low)
         self.assertFalse(uncertain["in_envelope"])
         self.assertEqual(uncertain["verdict"], "uncertain")
         self.assertEqual(uncertain["reasons"], ["failure-probability-at-or-above-threshold"])
         gate_cases = {
-            "rotation_abs_deg": 3.5, "perspective_residual_median": 0.15,
-            "offgrid_run_max_cells": 2.0, "pitch_px": 15.0,
+            "rotation_peak_ratio": 50.0, "perspective_residual_median": 0.15,
             "active_present": 0.0, "ghost_present": 0.0, "queue_len": 3.0,
         }
         for name, value in gate_cases.items():
@@ -667,6 +674,15 @@ class CleanReadTests(unittest.TestCase):
             result = evaluate(gated)
             self.assertEqual(result["verdict"], "refused", name)
             self.assertTrue(result["reasons"][0].startswith("envelope-gate:"), name)
+        occlusion = dict(clean_features)
+        occlusion.update({"offgrid_run_max_cells": 3.0, "offgrid_long_runs": 4.0})
+        self.assertIn("envelope-gate:occlusion-boundary", evaluate(occlusion)["reasons"])
+        clipped = dict(clean_features)
+        clipped.update({"lattice_confidence": 0.8, "right_side_std": 30.0})
+        self.assertIn("envelope-gate:clipped-edge", evaluate(clipped)["reasons"])
+        downscale = dict(clean_features)
+        downscale.update({"grid_support": 0.16, "frame_support_min": 1.0})
+        self.assertIn("envelope-gate:downscale-grid-aliasing", evaluate(downscale)["reasons"])
         blurred = dict(clean_features)
         blurred.update({"grid_support": 0.05, "board_sharpness": 1.2})
         self.assertEqual(evaluate(blurred)["reasons"], ["envelope-gate:blur-support"])
@@ -745,6 +761,61 @@ class CleanReadTests(unittest.TestCase):
         self.assertNotEqual(state.producer, "clean-structure")
         self.assertEqual(confidence["verdict"], "refused")
         self.assertEqual(confidence["reasons"], ["learned-read-uncalibrated"])
+
+
+
+    def test_valid_mask_sampling_ignores_rotated_clipped_corner_fill(self):
+        from tetris_vision.clean import _features
+        array = np.zeros((120, 120, 3), dtype=np.float32)
+        # A red/blue cell whose left half is outside the valid image (red border fill).
+        array[40:60, 40:50] = (255, 0, 0)
+        array[40:60, 50:60] = (0, 0, 255)
+        valid = np.zeros((120, 120), dtype=bool)
+        valid[40:60, 50:60] = True
+        feature = _features(array, Lattice((50, 60), (20, 0), (0, -20)), 0, 0, valid_mask=valid)
+        self.assertIsNotNone(feature)
+        self.assertLess(feature["color"][0], 60.0)
+        self.assertGreater(feature["color"][2], 200.0)
+
+    def test_row_pitch_comb_recovers_pitch_when_side_frames_are_short(self):
+        from tetris_vision.clean import _row_pitch
+        image = Image.new("RGB", (420, 420), (0, 0, 0))
+        draw = ImageDraw.Draw(image)
+        for k in range(0, 16):
+            y = 380 - int(round(24.0 * k))
+            draw.line((100, y, 340, y), fill=(200, 200, 200), width=2)
+        draw.line((100, 220, 100, 380), fill=(240, 240, 240), width=2)
+        draw.line((340, 220, 340, 380), fill=(240, 240, 240), width=2)
+        pitch = _row_pitch(_rgb(image), 100, 340, 380, 22.0)
+        self.assertLessEqual(abs(pitch - 24.0), 0.3)
+
+    def test_overlay_projection_recovers_a_missing_ghost(self):
+        from tetris_vision.clean import _overlay_present, _skew_search, _detect_work_lattice
+        image, draw = empty_board_scene()
+        for cell in ((4, 20), (5, 20), (6, 20), (5, 21)):
+            _block(draw, *cell, "T")
+        for index in range(10):
+            x = int(round(LEFT + (0.35 + index * 0.78) * CELL))
+            draw.line((x, TOP + 2 * CELL, x, BOTTOM - 2 * CELL), fill=(230, 80, 220), width=3)
+        array = _rgb(image)
+        skew = _skew_search(array)["angle"]
+        work, lattice, _, _ = _detect_work_lattice(array, skew)
+        self.assertTrue(_overlay_present(work, lattice))
+        state, info = read_clean(image)
+        self.assertIsNotNone(state)
+        self.assertEqual((state.active.status, state.active.piece), ("observed", "T"))
+        self.assertEqual((state.ghost.status, state.ghost.piece), ("observed", "T"))
+        self.assertEqual(set(state.ghost.cells), {(4, 0), (5, 0), (6, 0), (5, 1)})
+
+    def test_a_wide_highlighted_queue_bar_yields_its_icon(self):
+        image = Image.new("RGB", (640, 640), (250, 246, 228))
+        draw = ImageDraw.Draw(image)
+        draw.rectangle((495, 145, 635, 190), fill=(252, 215, 80))
+        for x in (520, 531, 542, 553):
+            draw.rectangle((x, 160, x + 6, 168), fill=(48, 171, 186))
+        lattice = Lattice((LEFT, BOTTOM), (CELL, 0), (0, -CELL))
+        queue, hold = _panel_read(_rgb(image), lattice)
+        self.assertEqual(queue, ["I"])
 
 
 if __name__ == "__main__":

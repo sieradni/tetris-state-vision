@@ -24,6 +24,7 @@ FEATURES = [
     "hold_present", "board_only", "active_present", "ghost_present",
     "ghost_without_active", "queue_missing", "left_panel_ink_fraction",
     "right_panel_ink_fraction", "right_panel_contrast", "left_panel_contrast",
+    "right_side_std",
 ]
 LAMBDA = 2.0
 TARGET_ACCEPTED_ERROR = 0.0
@@ -40,31 +41,49 @@ FOLDS = 5
 # structural gates: every non-exact frame that passes the geometric gates has
 #   active_present <0.5, ghost_present <0.5, or queue_len <4.
 GATE_THRESHOLDS = {
-    "rotation_abs_deg": 0.1,
-    "rotation_clamped": 0.5,
-    "perspective_residual_median": 0.02,
-    "occlusion_run_cells": 0.9,
-    "pitch_px": 24.0,
+    "compression_blockiness": 1.0,
+    "compression_sharpness": 2.0,
+    "rotation_peak_ratio": 40.0,
+    "lattice_confidence_clip": 0.83,
+    "right_side_std_clip": 35.0,
+    "perspective_median_hard": 0.14,
+    "perspective_median_soft": 0.08,
+    "perspective_rectilinearity_soft": 0.55,
+    "occlusion_run_cells": 2.75,
+    "occlusion_long_runs": 3.0,
     "blur_grid_support": 0.22,
     "blur_board_sharpness": 2.5,
+    "downscale_grid_support": 0.17,
+    "frame_support_min": 1.0,
     "active_present": 0.5,
     "ghost_present": 0.5,
     "queue_len": 4.0,
 }
 
-
 def gate_reasons(f):
     reasons = []
-    if f["rotation_abs_deg"] > GATE_THRESHOLDS["rotation_abs_deg"] or f["rotation_clamped"] >= GATE_THRESHOLDS["rotation_clamped"]:
-        reasons.append("envelope-gate:rotation")
-    if f["perspective_residual_median"] > GATE_THRESHOLDS["perspective_residual_median"]:
+    if (f["blockiness"] >= GATE_THRESHOLDS["compression_blockiness"]
+            and f["board_sharpness"] < GATE_THRESHOLDS["compression_sharpness"]):
+        reasons.append("envelope-gate:compression-low-sharpness")
+    if f["rotation_peak_ratio"] >= GATE_THRESHOLDS["rotation_peak_ratio"]:
+        reasons.append("envelope-gate:rotation-ambiguity")
+    if (f["lattice_confidence"] <= GATE_THRESHOLDS["lattice_confidence_clip"]
+            and f["right_side_std"] <= GATE_THRESHOLDS["right_side_std_clip"]):
+        reasons.append("envelope-gate:clipped-edge")
+    if (f["perspective_residual_median"] > GATE_THRESHOLDS["perspective_median_hard"]
+            or (f["perspective_residual_median"] > GATE_THRESHOLDS["perspective_median_soft"]
+                and f["rectilinearity"] < GATE_THRESHOLDS["perspective_rectilinearity_soft"])):
         reasons.append("envelope-gate:perspective")
-    if f["offgrid_run_max_cells"] > GATE_THRESHOLDS["occlusion_run_cells"]:
+    if (f["offgrid_run_max_cells"] > GATE_THRESHOLDS["occlusion_run_cells"]
+            and f["offgrid_long_runs"] >= GATE_THRESHOLDS["occlusion_long_runs"]):
         reasons.append("envelope-gate:occlusion-boundary")
-    if f["pitch_px"] < GATE_THRESHOLDS["pitch_px"]:
-        reasons.append("envelope-gate:scale-floor")
-    if f["grid_support"] < GATE_THRESHOLDS["blur_grid_support"] and f["board_sharpness"] < GATE_THRESHOLDS["blur_board_sharpness"]:
+    if (f["grid_support"] < GATE_THRESHOLDS["blur_grid_support"]
+            and f["board_sharpness"] < GATE_THRESHOLDS["blur_board_sharpness"]):
         reasons.append("envelope-gate:blur-support")
+    if (f["grid_support"] <= GATE_THRESHOLDS["downscale_grid_support"]
+            and f["frame_support_min"] >= GATE_THRESHOLDS["frame_support_min"]
+            and f["board_sharpness"] >= GATE_THRESHOLDS["blur_board_sharpness"]):
+        reasons.append("envelope-gate:downscale-grid-aliasing")
     if f["active_present"] < GATE_THRESHOLDS["active_present"]:
         reasons.append("envelope-gate:active-missing")
     if f["ghost_present"] < GATE_THRESHOLDS["ghost_present"]:
@@ -72,7 +91,6 @@ def gate_reasons(f):
     if f["queue_len"] < GATE_THRESHOLDS["queue_len"]:
         reasons.append("envelope-gate:queue-missing")
     return reasons
-
 
 def fit_logistic(X, y, lam=LAMBDA, iterations=100):
     mean = X.mean(0)
@@ -254,7 +272,7 @@ def main():
         '"""',
         "import math",
         "",
-        'MODEL_VERSION = "clean-confidence-r2"',
+        'MODEL_VERSION = "clean-confidence-r5"',
         f"THRESHOLD = {py(threshold)}",
         f"TARGET_ACCEPTED_ERROR = {py(TARGET_ACCEPTED_ERROR)}",
         f"FEATURES = {FEATURES!r}",
@@ -268,16 +286,28 @@ def main():
         "def gate_reasons(f):",
         '    """Explicit out-of-envelope gates derived from calibration-r2 distributions."""',
         "    reasons = []",
-        '    if f["rotation_abs_deg"] > GATE_THRESHOLDS["rotation_abs_deg"] or f["rotation_clamped"] >= GATE_THRESHOLDS["rotation_clamped"]:',
-        '        reasons.append("envelope-gate:rotation")',
-        '    if f["perspective_residual_median"] > GATE_THRESHOLDS["perspective_residual_median"]:',
+        '    if (f["blockiness"] >= GATE_THRESHOLDS["compression_blockiness"]',
+        '            and f["board_sharpness"] < GATE_THRESHOLDS["compression_sharpness"]):',
+        '        reasons.append("envelope-gate:compression-low-sharpness")',
+        '    if f["rotation_peak_ratio"] >= GATE_THRESHOLDS["rotation_peak_ratio"]:',
+        '        reasons.append("envelope-gate:rotation-ambiguity")',
+        '    if (f["lattice_confidence"] <= GATE_THRESHOLDS["lattice_confidence_clip"]',
+        '            and f["right_side_std"] <= GATE_THRESHOLDS["right_side_std_clip"]):',
+        '        reasons.append("envelope-gate:clipped-edge")',
+        '    if (f["perspective_residual_median"] > GATE_THRESHOLDS["perspective_median_hard"]',
+        '            or (f["perspective_residual_median"] > GATE_THRESHOLDS["perspective_median_soft"]',
+        '                and f["rectilinearity"] < GATE_THRESHOLDS["perspective_rectilinearity_soft"])):',
         '        reasons.append("envelope-gate:perspective")',
-        '    if f["offgrid_run_max_cells"] > GATE_THRESHOLDS["occlusion_run_cells"]:',
+        '    if (f["offgrid_run_max_cells"] > GATE_THRESHOLDS["occlusion_run_cells"]',
+        '            and f["offgrid_long_runs"] >= GATE_THRESHOLDS["occlusion_long_runs"]):',
         '        reasons.append("envelope-gate:occlusion-boundary")',
-        '    if f["pitch_px"] < GATE_THRESHOLDS["pitch_px"]:',
-        '        reasons.append("envelope-gate:scale-floor")',
-        '    if f["grid_support"] < GATE_THRESHOLDS["blur_grid_support"] and f["board_sharpness"] < GATE_THRESHOLDS["blur_board_sharpness"]:',
+        '    if (f["grid_support"] < GATE_THRESHOLDS["blur_grid_support"]',
+        '            and f["board_sharpness"] < GATE_THRESHOLDS["blur_board_sharpness"]):',
         '        reasons.append("envelope-gate:blur-support")',
+        '    if (f["grid_support"] <= GATE_THRESHOLDS["downscale_grid_support"]',
+        '            and f["frame_support_min"] >= GATE_THRESHOLDS["frame_support_min"]',
+        '            and f["board_sharpness"] >= GATE_THRESHOLDS["blur_board_sharpness"]):',
+        '        reasons.append("envelope-gate:downscale-grid-aliasing")',
         '    if f["active_present"] < GATE_THRESHOLDS["active_present"]:',
         '        reasons.append("envelope-gate:active-missing")',
         '    if f["ghost_present"] < GATE_THRESHOLDS["ghost_present"]:',
