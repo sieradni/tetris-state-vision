@@ -476,3 +476,6 @@ What this costs a reader: a document cannot say "I am not sure about this cell".
 written as a guess and counted against the read, which is why refusals are scored as failures in section 12 and
 why `0` of `120` boards are exact. The curve says a reviewer who accepted "half the cells, at `4.34%` error" would
 get a much cleaner board, and the record does not offer that trade as a product.
+
+
+Clean degraded-envelope confidence r3 (2026-12-17): the clean parser now retries upscaled/deskewed lattices and sharpened frames, rectifies rotation-clipped cells and uses page-colour-free multi-grid panel reading with original-scale fallback. Calibration-r2 refit (`clean-confidence-r2`, threshold `0.05`) has grouped-CV AUC `0.6813`, Brier `0.3689`, ECE `0.3868`, accepted `9/142` (`6.3%`) all exact with 0 false-confident; explicit gates still refuse rotation, perspective, occlusion, blur, scale and missing structure. Blind holdout-r2 scores `10/36` exact (pre-fix `9/36`), with `1/36` accepted exact and zero false-confident; see `docs/REAL_CLEAN_HOLDOUT_R2.md`. No accuracy guarantee is justified.
