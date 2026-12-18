@@ -1,15 +1,15 @@
 {
-  "supervisor_pid": 27160,
+  "supervisor_pid": 21048,
   "command": [
     "C:\\Users\\micha\\Code\\tetris-state-vision\\.venv\\Scripts\\python.exe",
     "runs/_probe/calibration_partial.py",
     "data/real-clean-benchmark/calibration-r2-expected.json",
-    "runs/final-r4/tmp27-parts/part-0.json",
+    "runs/final-r14/cal-part-0.json",
     "0",
     "31"
   ],
-  "git_head": "31a3a2de54b64c5d72630b76bd823c3e0dd1fa72",
-  "git_dirty": true,
+  "git_head": "8323768873fd44b23cb9d4097224317ddc00c368",
+  "git_dirty": false,
   "git_worktree": "C:\\Users\\micha\\Code\\tetris-state-vision",
   "memory_bytes": 838860800,
   "wall_seconds": 300.0,
@@ -34,22 +34,22 @@
       "C:\\Users\\micha\\Code\\tetris-state-vision\\.venv\\Scripts\\python.exe",
       "runs/_probe/calibration_partial.py",
       "data/real-clean-benchmark/calibration-r2-expected.json",
-      "runs/final-r4/tmp27-parts/part-0.json",
+      "runs/final-r14/cal-part-0.json",
       "0",
       "31"
     ],
-    "reason": "calibration feature chunk after V-462 overlay clip"
+    "reason": "calibration feature clean final chunk"
   },
   "child_executable": "C:\\Users\\micha\\Code\\tetris-state-vision\\.venv\\Scripts\\python.exe",
-  "job_name": "Local\\TetrisStateVision-bd918332fe624971b9f9e129beeb12b3",
+  "job_name": "Local\\TetrisStateVision-c9b6a1c058d2441291958bfcbef23ce1",
   "guard": "readback-verified Windows aggregate Job commit + kill-on-close",
   "supervisor_script_sha256": "412ed16232b6a8b6dfd359fb835fba267b325f5bf57dd537ef150ac5cd40ddb5",
   "system_pressure_guard": "GetPerformanceInfo/0.2s",
   "system_at_admission": {
-    "commit_bytes": 30373650432,
+    "commit_bytes": 30598479872,
     "commit_limit_bytes": 36065972224,
     "physical_bytes": 33515835392,
-    "available_physical_bytes": 12539871232,
+    "available_physical_bytes": 11983671296,
     "counter_source": "GetPerformanceInfo"
   },
   "system_pressure": {
@@ -60,14 +60,14 @@
   },
   "status": "passed",
   "exit_code": 0,
-  "elapsed_seconds": 69.406,
-  "child_pid": 30536,
+  "elapsed_seconds": 54.043,
+  "child_pid": 30476,
   "last_system_memory": {
-    "commit_bytes": 30558871552,
+    "commit_bytes": 30815887360,
     "commit_limit_bytes": 36065972224,
     "physical_bytes": 33515835392,
-    "available_physical_bytes": 12427485184,
+    "available_physical_bytes": 11827310592,
     "counter_source": "GetPerformanceInfo"
   },
-  "peak_job_commit_bytes": 475459584
+  "peak_job_commit_bytes": 476250112
 }
