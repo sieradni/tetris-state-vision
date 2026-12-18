@@ -24,7 +24,7 @@ FEATURES = [
     "hold_present", "board_only", "active_present", "ghost_present",
     "ghost_without_active", "queue_missing", "left_panel_ink_fraction",
     "right_panel_ink_fraction", "right_panel_contrast", "left_panel_contrast",
-    "right_side_std",
+    "right_side_std", "uniform_patch_fraction",
 ]
 LAMBDA = 2.0
 TARGET_ACCEPTED_ERROR = 0.0
@@ -43,6 +43,11 @@ FOLDS = 5
 GATE_THRESHOLDS = {
     "compression_blockiness": 1.0,
     "compression_sharpness": 2.0,
+    "compression_blockiness_extreme": 1.72,
+    "ghost_ambiguity_uniform_patch": 0.11,
+    "occlusion_low_sharpness_long_runs": 6.0,
+    "occlusion_low_sharpness_run_cells": 1.0,
+    "occlusion_low_sharpness_board": 2.5,
     "rotation_peak_ratio": 40.0,
     "lattice_confidence_clip": 0.83,
     "right_side_std_clip": 35.0,
@@ -51,6 +56,7 @@ GATE_THRESHOLDS = {
     "perspective_rectilinearity_soft": 0.55,
     "occlusion_run_cells": 2.75,
     "occlusion_long_runs": 3.0,
+    "occlusion_many_runs": 16.0,
     "blur_grid_support": 0.22,
     "blur_board_sharpness": 2.5,
     "downscale_grid_support": 0.17,
@@ -62,8 +68,9 @@ GATE_THRESHOLDS = {
 
 def gate_reasons(f):
     reasons = []
-    if (f["blockiness"] >= GATE_THRESHOLDS["compression_blockiness"]
-            and f["board_sharpness"] < GATE_THRESHOLDS["compression_sharpness"]):
+    if ((f["blockiness"] >= GATE_THRESHOLDS["compression_blockiness"]
+            and f["board_sharpness"] < GATE_THRESHOLDS["compression_sharpness"])
+            or f["blockiness"] >= GATE_THRESHOLDS["compression_blockiness_extreme"]):
         reasons.append("envelope-gate:compression-low-sharpness")
     if f["rotation_peak_ratio"] >= GATE_THRESHOLDS["rotation_peak_ratio"]:
         reasons.append("envelope-gate:rotation-ambiguity")
@@ -74,8 +81,12 @@ def gate_reasons(f):
             or (f["perspective_residual_median"] > GATE_THRESHOLDS["perspective_median_soft"]
                 and f["rectilinearity"] < GATE_THRESHOLDS["perspective_rectilinearity_soft"])):
         reasons.append("envelope-gate:perspective")
-    if (f["offgrid_run_max_cells"] > GATE_THRESHOLDS["occlusion_run_cells"]
-            and f["offgrid_long_runs"] >= GATE_THRESHOLDS["occlusion_long_runs"]):
+    if ((f["offgrid_run_max_cells"] > GATE_THRESHOLDS["occlusion_run_cells"]
+            and f["offgrid_long_runs"] >= GATE_THRESHOLDS["occlusion_long_runs"])
+            or f["offgrid_long_runs"] >= GATE_THRESHOLDS["occlusion_many_runs"]
+            or (f["offgrid_long_runs"] >= GATE_THRESHOLDS["occlusion_low_sharpness_long_runs"]
+                and f["offgrid_run_max_cells"] >= GATE_THRESHOLDS["occlusion_low_sharpness_run_cells"]
+                and f["board_sharpness"] < GATE_THRESHOLDS["occlusion_low_sharpness_board"])):
         reasons.append("envelope-gate:occlusion-boundary")
     if (f["grid_support"] < GATE_THRESHOLDS["blur_grid_support"]
             and f["board_sharpness"] < GATE_THRESHOLDS["blur_board_sharpness"]):
@@ -86,7 +97,12 @@ def gate_reasons(f):
         reasons.append("envelope-gate:downscale-grid-aliasing")
     if f["active_present"] < GATE_THRESHOLDS["active_present"]:
         reasons.append("envelope-gate:active-missing")
-    if f["ghost_present"] < GATE_THRESHOLDS["ghost_present"]:
+    # A client can legitimately draw no ghost (active near the top). Refuse a
+    # missing ghost only when its absence is not explained by the clean
+    # top-active/no-ghost pattern (uniform patch texture and flat occupancy).
+    if (f["ghost_present"] < GATE_THRESHOLDS["ghost_present"]
+            and not (f["active_present"] >= GATE_THRESHOLDS["active_present"]
+                     and f["uniform_patch_fraction"] <= GATE_THRESHOLDS["ghost_ambiguity_uniform_patch"])):
         reasons.append("envelope-gate:ghost-missing")
     if f["queue_len"] < GATE_THRESHOLDS["queue_len"]:
         reasons.append("envelope-gate:queue-missing")
@@ -286,8 +302,9 @@ def main():
         "def gate_reasons(f):",
         '    """Explicit out-of-envelope gates derived from calibration-r2 distributions."""',
         "    reasons = []",
-        '    if (f["blockiness"] >= GATE_THRESHOLDS["compression_blockiness"]',
-        '            and f["board_sharpness"] < GATE_THRESHOLDS["compression_sharpness"]):',
+        '    if ((f["blockiness"] >= GATE_THRESHOLDS["compression_blockiness"]',
+        '            and f["board_sharpness"] < GATE_THRESHOLDS["compression_sharpness"])',
+        '            or f["blockiness"] >= GATE_THRESHOLDS["compression_blockiness_extreme"]):',
         '        reasons.append("envelope-gate:compression-low-sharpness")',
         '    if f["rotation_peak_ratio"] >= GATE_THRESHOLDS["rotation_peak_ratio"]:',
         '        reasons.append("envelope-gate:rotation-ambiguity")',
@@ -298,8 +315,12 @@ def main():
         '            or (f["perspective_residual_median"] > GATE_THRESHOLDS["perspective_median_soft"]',
         '                and f["rectilinearity"] < GATE_THRESHOLDS["perspective_rectilinearity_soft"])):',
         '        reasons.append("envelope-gate:perspective")',
-        '    if (f["offgrid_run_max_cells"] > GATE_THRESHOLDS["occlusion_run_cells"]',
-        '            and f["offgrid_long_runs"] >= GATE_THRESHOLDS["occlusion_long_runs"]):',
+        '    if ((f["offgrid_run_max_cells"] > GATE_THRESHOLDS["occlusion_run_cells"]',
+        '            and f["offgrid_long_runs"] >= GATE_THRESHOLDS["occlusion_long_runs"])',
+        '            or f["offgrid_long_runs"] >= GATE_THRESHOLDS["occlusion_many_runs"]',
+        '            or (f["offgrid_long_runs"] >= GATE_THRESHOLDS["occlusion_low_sharpness_long_runs"]',
+        '                and f["offgrid_run_max_cells"] >= GATE_THRESHOLDS["occlusion_low_sharpness_run_cells"]',
+        '                and f["board_sharpness"] < GATE_THRESHOLDS["occlusion_low_sharpness_board"])):',
         '        reasons.append("envelope-gate:occlusion-boundary")',
         '    if (f["grid_support"] < GATE_THRESHOLDS["blur_grid_support"]',
         '            and f["board_sharpness"] < GATE_THRESHOLDS["blur_board_sharpness"]):',
@@ -310,7 +331,9 @@ def main():
         '        reasons.append("envelope-gate:downscale-grid-aliasing")',
         '    if f["active_present"] < GATE_THRESHOLDS["active_present"]:',
         '        reasons.append("envelope-gate:active-missing")',
-        '    if f["ghost_present"] < GATE_THRESHOLDS["ghost_present"]:',
+        '    if (f["ghost_present"] < GATE_THRESHOLDS["ghost_present"]',
+        '            and not (f["active_present"] >= GATE_THRESHOLDS["active_present"]',
+        '                     and f["uniform_patch_fraction"] <= GATE_THRESHOLDS["ghost_ambiguity_uniform_patch"])):',
         '        reasons.append("envelope-gate:ghost-missing")',
         '    if f["queue_len"] < GATE_THRESHOLDS["queue_len"]:',
         '        reasons.append("envelope-gate:queue-missing")',

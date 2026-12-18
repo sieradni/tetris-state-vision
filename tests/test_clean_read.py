@@ -643,7 +643,7 @@ class CleanReadTests(unittest.TestCase):
             "ghost_present": 1.0, "ghost_without_active": 0.0, "queue_missing": 0.0,
             "left_panel_ink_fraction": 0.117, "right_panel_ink_fraction": 0.239,
             "right_panel_contrast": 135.0, "left_panel_contrast": 85.6667,
-            "right_side_std": 80.0,
+            "right_side_std": 80.0, "uniform_patch_fraction": 0.045,
         }
         self.assertEqual(set(clean_features), set(FEATURES))
         inside = evaluate(clean_features)
@@ -651,22 +651,25 @@ class CleanReadTests(unittest.TestCase):
         self.assertEqual(inside["verdict"], "in_envelope")
         self.assertTrue(0.0 <= inside["confidence"] <= 1.0)
         low = dict(clean_features)
-        low.update({"ghost_without_active": 1.0, "partial_fraction": 0.1,
-                    "offgrid_edge_fraction": 0.4, "offgrid_edge_density": 0.05,
-                    "offgrid_run_max_cells": 2.0, "offgrid_long_runs": 30.0,
-                    "perspective_residual_p90": 0.3, "occupied_texture_p10": 2.0,
+        low.update({"ghost_without_active": 1.0, "partial_fraction": 0.4,
+                    "offgrid_edge_fraction": 0.5, "offgrid_edge_density": 0.05,
+                    "offgrid_run_max_cells": 2.0, "offgrid_long_runs": 14.0,
+                    "perspective_residual_p90": 0.3, "occupied_texture_p10": 5.0,
                     "mean_cell_margin": 0.0, "cell_margin_p10": 0.0,
-                    "fill_separation": 0.2, "color_separation": 1.0,
+                    "fill_separation": 0.0, "color_separation": 2.0,
                     "right_panel_contrast": 20.0, "left_panel_contrast": 20.0,
                     "left_panel_ink_fraction": 0.5, "right_panel_ink_fraction": 0.5,
-                    "hold_present": 1.0})
+                    "hold_present": 1.0, "uniform_patch_fraction": 1.0,
+                    "pitch_px": 15.0, "right_room_cells": 0.0,
+                    "crop_margin_cells": 0.0, "opposing_edge_ratio": 0.0,
+                    "frame_support_min": 0.0})
         uncertain = evaluate(low)
         self.assertFalse(uncertain["in_envelope"])
         self.assertEqual(uncertain["verdict"], "uncertain")
         self.assertEqual(uncertain["reasons"], ["failure-probability-at-or-above-threshold"])
         gate_cases = {
             "rotation_peak_ratio": 50.0, "perspective_residual_median": 0.15,
-            "active_present": 0.0, "ghost_present": 0.0, "queue_len": 3.0,
+            "active_present": 0.0, "queue_len": 3.0,
         }
         for name, value in gate_cases.items():
             gated = dict(clean_features)
@@ -674,6 +677,12 @@ class CleanReadTests(unittest.TestCase):
             result = evaluate(gated)
             self.assertEqual(result["verdict"], "refused", name)
             self.assertTrue(result["reasons"][0].startswith("envelope-gate:"), name)
+        ghost_gated = dict(clean_features)
+        ghost_gated.update({"ghost_present": 0.0, "uniform_patch_fraction": 0.2})
+        self.assertIn("envelope-gate:ghost-missing", evaluate(ghost_gated)["reasons"])
+        ghost_absent = dict(clean_features)
+        ghost_absent.update({"ghost_present": 0.0, "uniform_patch_fraction": 0.05})
+        self.assertNotIn("envelope-gate:ghost-missing", evaluate(ghost_absent)["reasons"])
         occlusion = dict(clean_features)
         occlusion.update({"offgrid_run_max_cells": 3.0, "offgrid_long_runs": 4.0})
         self.assertIn("envelope-gate:occlusion-boundary", evaluate(occlusion)["reasons"])
@@ -818,5 +827,59 @@ class CleanReadTests(unittest.TestCase):
         self.assertEqual(queue, ["I"])
 
 
+    def test_blur_normalization_reads_the_blurred_queue_and_board(self):
+        import json
+        from pathlib import Path
+        fixture = json.loads(Path("data/real-clean-benchmark/calibration-r2-expected.json").read_text())
+        frame = next(item for item in fixture["frames"]
+                     if item["sample_id"] == "cal2_2_b11850_blur")
+        image = Image.open(Path(fixture.get("image_root", "data/real-clean-benchmark/calibration-r2"))
+                           / frame["image"])
+        state, info = read_clean(image)
+        self.assertTrue(info.get("blur_normalized"))
+        self.assertEqual([icon.piece for icon in state.queue.items], frame["queue"])
+
+    def test_overlay_mask_removes_a_flat_occlusion_from_locked_cells(self):
+        import json
+        from pathlib import Path
+        fixture = json.loads(Path("data/real-clean-benchmark/calibration-r2-expected.json").read_text())
+        frame = next(item for item in fixture["frames"]
+                     if item["sample_id"] == "cal2_1_b5460e_occ")
+        image = Image.open(Path(fixture.get("image_root", "data/real-clean-benchmark/calibration-r2"))
+                           / frame["image"])
+        state, info = read_clean(image)
+        self.assertIsNotNone(state)
+        occupied = [[cell_state.occupied for cell_state in row] for row in state.board.rows]
+        for column, row in frame["occluded_cells"]:
+            self.assertFalse(occupied[row][column])
+        self.assertEqual([icon.piece for icon in state.queue.items], frame["queue"])
+
+    def test_perspective_quad_rectification_keeps_active_and_ghost_cells(self):
+        import json
+        from pathlib import Path
+        fixture = json.loads(Path("data/real-clean-benchmark/calibration-r2-expected.json").read_text())
+        frame = next(item for item in fixture["frames"]
+                     if item["sample_id"] == "cal2_c_1_89671f_per")
+        image = Image.open(Path(fixture.get("image_root", "data/real-clean-benchmark/calibration-r2"))
+                           / frame["image"])
+        state, info = read_clean(image)
+        self.assertIsNotNone(state)
+        self.assertEqual(state.active.piece, frame["active"]["piece"])
+        self.assertEqual(set(state.active.cells), {tuple(cell) for cell in frame["active"]["cells"]})
+        self.assertEqual(state.ghost.piece, frame["ghost"]["piece"])
+        self.assertEqual(set(state.ghost.cells), {tuple(cell) for cell in frame["ghost"]["cells"]})
+
+    def test_panel_mixed_solid_and_outlined_icons_with_header_text(self):
+        import json
+        from pathlib import Path
+        fixture = json.loads(Path("data/real-clean-benchmark/calibration-r2-expected.json").read_text())
+        frame = next(item for item in fixture["frames"]
+                     if item["sample_id"] == "cal2_0_935b03_occ")
+        image = Image.open(Path(fixture.get("image_root", "data/real-clean-benchmark/calibration-r2"))
+                           / frame["image"])
+        state, info = read_clean(image)
+        self.assertEqual([icon.piece for icon in state.queue.items], frame["queue"])
+
+            
 if __name__ == "__main__":
     unittest.main()

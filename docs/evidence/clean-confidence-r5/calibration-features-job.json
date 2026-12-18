@@ -1,17 +1,17 @@
 {
-  "supervisor_pid": 4384,
+  "supervisor_pid": 30896,
   "command": [
     "C:\\Users\\micha\\Code\\tetris-state-vision\\.venv\\Scripts\\python.exe",
     "runs/_probe/calibration_features_parallel.py",
     "data/real-clean-benchmark/calibration-r2-expected.json",
-    "runs/final-r4/tmp8.json",
+    "runs/final-r4/tmp17.json",
     "2"
   ],
-  "git_head": "4724b5599dd0e5d79605275aaf0ea8d9cdb4c446",
+  "git_head": "31514e525b056c458d73d2a49ea025e24cdda868",
   "git_dirty": true,
   "git_worktree": "C:\\Users\\micha\\Code\\tetris-state-vision",
-  "memory_bytes": 2306867200,
-  "wall_seconds": 700.0,
+  "memory_bytes": 1363148800,
+  "wall_seconds": 900.0,
   "work_items": 100000,
   "cpu_library_threads": {
     "OMP_NUM_THREADS": "2",
@@ -33,21 +33,21 @@
       "C:\\Users\\micha\\Code\\tetris-state-vision\\.venv\\Scripts\\python.exe",
       "runs/_probe/calibration_features_parallel.py",
       "data/real-clean-benchmark/calibration-r2-expected.json",
-      "runs/final-r4/tmp8.json",
+      "runs/final-r4/tmp17.json",
       "2"
     ],
-    "reason": "fresh calibration measurement"
+    "reason": "final calibration feature collection after sparse soft-panel group preservation"
   },
   "child_executable": "C:\\Users\\micha\\Code\\tetris-state-vision\\.venv\\Scripts\\python.exe",
-  "job_name": "Local\\TetrisStateVision-bc74e2a5e8c74496ad76d0d3475da26f",
+  "job_name": "Local\\TetrisStateVision-50ceb1b9074046899c77b762f0137821",
   "guard": "readback-verified Windows aggregate Job commit + kill-on-close",
   "supervisor_script_sha256": "412ed16232b6a8b6dfd359fb835fba267b325f5bf57dd537ef150ac5cd40ddb5",
   "system_pressure_guard": "GetPerformanceInfo/0.2s",
   "system_at_admission": {
-    "commit_bytes": 28420988928,
+    "commit_bytes": 29201424384,
     "commit_limit_bytes": 36065972224,
     "physical_bytes": 33515835392,
-    "available_physical_bytes": 14401052672,
+    "available_physical_bytes": 13036142592,
     "counter_source": "GetPerformanceInfo"
   },
   "system_pressure": {
@@ -58,14 +58,14 @@
   },
   "status": "passed",
   "exit_code": 0,
-  "elapsed_seconds": 393.372,
-  "child_pid": 31132,
+  "elapsed_seconds": 260.878,
+  "child_pid": 14632,
   "last_system_memory": {
-    "commit_bytes": 27857682432,
+    "commit_bytes": 30006943744,
     "commit_limit_bytes": 36065972224,
     "physical_bytes": 33515835392,
-    "available_physical_bytes": 14983143424,
+    "available_physical_bytes": 12293656576,
     "counter_source": "GetPerformanceInfo"
   },
-  "peak_job_commit_bytes": 1126920192
+  "peak_job_commit_bytes": 1223008256
 }

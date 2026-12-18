@@ -1,10 +1,10 @@
 {
   "format": "tetris-vision-catalogue-allowance",
   "version": 1,
-  "live": "b6516e77c48ca7031a5ff2f455cb0ae98d39b93045195018095b28225188ef8b",
+  "live": "1e681a15f43667e1e70ae1007fddd78ee3ee77aa1d8a79356716ff1b16f60d10",
   "covers": [
     "EXP-022",
     "EXP-028"
   ],
-  "reason": "The clean degraded-envelope pass (V-451 to V-454) changes src/tetris_vision/clean.py rotation valid-mask sampling, row-pitch comb, highlighted queue icon extraction, overlay ghost projection and the fitted confidence model; the live source catalogue digest is declared so the EXP-022/EXP-028 catalogue-drift guards record the read-path change."
+  "reason": "The clean degraded-envelope pass (V-451 to V-458) changes src/tetris_vision/clean.py row-pitch scope, quad/homography perspective rectification, blur normalization, overlay occlusion mask and queue-panel segmentation; evidence under docs/evidence/clean-confidence-r5 and calibration-r2 plus synthetic degradations are the deciding population; holdout-r2 is the single post-freeze measurement."
 }
