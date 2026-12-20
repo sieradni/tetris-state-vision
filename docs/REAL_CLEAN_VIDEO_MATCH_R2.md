@@ -204,6 +204,8 @@ added. Committed as `ae25fe6`, `be4ed86` and refined at `242f5be` and `885f704`.
 - Limits: 32 frames from one 1280x720 compressed replay video with a REPLAY banner and
   side-cropped playfields; labels are agent-read with occluded cells documented and five
   corrections recorded. The confidence envelope refuses all 32 frames
-  (`envelope-gate:occlusion-boundary`), so every read remains a review request. The
+  (`envelope-gate:occlusion-boundary`), so every read remains a review request; see
+  [CLEAN_CONFIDENCE_REAL_SCREENSHOTS.md](CLEAN_CONFIDENCE_REAL_SCREENSHOTS.md) for the
+  measured cause and the proposed cell-evidence changes. The
   structural read makes no claim for rotated, perspective or heavily distorted inputs. No
   release statement is made beyond the measured fixture results.
