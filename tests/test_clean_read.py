@@ -1070,6 +1070,74 @@ class CleanReadTests(unittest.TestCase):
         self.assertEqual(state.ghost.piece, frame["ghost"]["piece"])
         self.assertEqual(sorted(list(cell) for cell in state.ghost.cells), sorted(frame["ghost"]["cells"]))
 
+    def test_locked_piece_types_read_from_panel_palette_and_prior(self):
+        # Panel shows Z (hold) and T, I, O, S (queue).  Locked J and L are absent from the
+        # panel, so their types must come from the fitted palette prior, while S and T match
+        # the panel colours directly.  Garbage stays G and occupied active cells stay untyped.
+        image, draw = empty_board_scene()
+        for column in range(10):
+            _block(draw, column, 0, "L" if column % 2 else "J")
+            _block(draw, column, 1, "S")
+        _block(draw, 4, 2, "T")
+        x0, y0, x1, y1 = _cell_box(8, 5)
+        draw.rectangle((x0, y0, x1 - 1, y1 - 1), fill=(32, 32, 32))
+        _piece(draw, 100, 180, "Z", ((0, 1), (1, 1), (1, 0), (2, 0)))
+        shapes = {"T": ((0, 0), (1, 0), (2, 0), (1, 1)),
+                  "I": ((0, 0), (1, 0), (2, 0), (3, 0)),
+                  "O": ((0, 0), (1, 0), (0, 1), (1, 1)),
+                  "S": ((0, 0), (1, 0), (1, 1), (2, 1))}
+        for index, piece in enumerate(("T", "I", "O", "S")):
+            _piece(draw, 500, 130 + index * 100, piece, shapes[piece])
+        state, info = read_clean(image)
+        self.assertEqual(info["hold"], "Z")
+        self.assertEqual(info["queue"], ["T", "I", "O", "S"])
+        self.assertEqual("".join(cell.semantic or "?" for cell in state.board.rows[0]),
+                         "JLJLJLJLJL")
+        self.assertEqual("".join(cell.semantic or "?" for cell in state.board.rows[1]),
+                         "SSSSSSSSSS")
+        self.assertEqual(state.board.rows[2][4].semantic, "T")
+        self.assertEqual(state.board.rows[5][8].semantic, "G")
+
+    def test_a_colliding_piece_palette_is_not_guessed(self):
+        # T and I previews share one colour.  Their board cells also share that colour, so
+        # neither can be named safely; S keeps its unique colour and garbage stays G.
+        image, draw = empty_board_scene()
+        draw.rectangle((LEFT, BOTTOM - CELL, LEFT + 10 * CELL - 1, BOTTOM - 1),
+                       fill=(210, 60, 60))
+        _block(draw, 4, 2, "S")
+        x0, y0, x1, y1 = _cell_box(8, 5)
+        draw.rectangle((x0, y0, x1 - 1, y1 - 1), fill=(32, 32, 32))
+        shapes = {"T": ((0, 0), (1, 0), (2, 0), (1, 1)),
+                  "I": ((0, 0), (1, 0), (2, 0), (3, 0)),
+                  "O": ((0, 0), (1, 0), (0, 1), (1, 1)),
+                  "S": ((0, 0), (1, 0), (1, 1), (2, 1))}
+        colors = {"T": (210, 60, 60), "I": (210, 60, 60),
+                  "O": (230, 190, 40), "S": (90, 210, 70)}
+        for index, piece in enumerate(("T", "I", "O", "S")):
+            for c, r in shapes[piece]:
+                x = 500 + c * CELL
+                y = 130 + index * 100 + (max(rr for _, rr in shapes[piece]) - r) * CELL
+                draw.rectangle((x, y, x + CELL - 1, y + CELL - 1), fill=colors[piece])
+        state, info = read_clean(image)
+        self.assertEqual(info["queue"], ["T", "I", "O", "S"])
+        for cell in state.board.rows[0]:
+            self.assertTrue(cell.occupied)
+            self.assertIsNone(cell.semantic)
+        self.assertEqual(state.board.rows[2][4].semantic, "S")
+        self.assertEqual(state.board.rows[5][8].semantic, "G")
+
+    def test_real_agent_labelled_piece_type_frames(self):
+        import json
+        from pathlib import Path
+        fixture = json.loads(Path("data/real-clean-benchmark/piece-types-r1-expected.json").read_text())
+        root = Path(fixture.get("image_root", "data/real-clean-benchmark/piece-types-r1"))
+        for sample_id in ("t015_L", "t025_R", "t300_L", "20260910_203154"):
+            frame = next(item for item in fixture["frames"] if item["sample_id"] == sample_id)
+            state, info = read_clean(Image.open(root / frame["image"]))
+            rows = ["".join(cell.semantic or "." for cell in row)
+                    for row in state.board.rows]
+            self.assertEqual(rows, frame["typed_rows_bottom_first"], sample_id)
+
     def test_video_match_side_crops_read_full_state(self):
         self._check_video_match_fixture("video-match-r1")
 

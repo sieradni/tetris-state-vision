@@ -46,6 +46,25 @@ PANEL_NEUTRAL_FLOOR = 40.0
 PANEL_NEUTRAL_CEIL = 215.0
 SKEW_LIMIT = 15.0
 SKEW_MIN = 0.35
+# Piece-type colour matching: a locked cell is typed only when its sampled colour is close to
+# one panel/active palette colour and clearly closer than to any other palette colour.  An
+# unknown type stays None; it is never guessed from a close second colour or from shape.
+PIECE_COLOR_LIMIT = 36.0
+PIECE_COLOR_MARGIN = 8.0
+PIECE_CLUSTER_DISTANCE = 26.0
+PIECE_PANEL_LIMIT = 36.0
+PIECE_PANEL_MARGIN = 8.0
+PIECE_PRIOR_LIMIT = 150.0
+# The generator zoo's default TETR.IO-like palette (`clients._BASE`).  It is only a prior:
+# per-image panel and active colours come first, and a missing type is predicted from this
+# prior through a colour map fitted to the frame's own observed pieces only when those
+# observed colours are distinct and the fit is well conditioned.  A client with a shared
+# or non-identifiable palette gets no prior rather than a guess.
+PIECE_PRIOR_RGB = {
+    "I": (32, 216, 216), "O": (232, 208, 32), "T": (160, 80, 216),
+    "S": (56, 200, 72), "Z": (224, 64, 64), "J": (56, 88, 216),
+    "L": (232, 136, 48),
+}
 
 
 def _rgb(image):
@@ -1918,7 +1937,171 @@ def _highlight_icon(array, mask, box, pitch):
     return out
 
 
-def _panel_read(array, lattice, soft=False):
+def _panel_box_color(array, box):
+    """Median saturated colour of the drawn mino pixels inside a panel piece box."""
+    height, width, _ = array.shape
+    x0 = max(0, min(width, int(math.floor(box[0]))))
+    y0 = max(0, min(height, int(math.floor(box[1]))))
+    x1 = max(0, min(width, int(math.ceil(box[2]))))
+    y1 = max(0, min(height, int(math.ceil(box[3]))))
+    if x1 <= x0 or y1 <= y0:
+        return None
+    patch = array[y0:y1, x0:x1].reshape(-1, 3).astype(np.float32)
+    peak = patch.max(1)
+    low = patch.min(1)
+    sat = (peak - low) / np.maximum(peak, 1.0)
+    strong = patch[(sat > 0.25) & (peak > 55.0)]
+    if len(strong) < 4:
+        return None
+    return np.median(strong, axis=0)
+
+
+def _board_palette(samples):
+    """piece -> median colour for panel/active samples that are actually coloured."""
+    grouped = {}
+    for piece, color in samples:
+        if piece not in PIECE_NAMES or color is None:
+            continue
+        grouped.setdefault(piece, []).append(np.asarray(color, dtype=np.float32))
+    return {piece: np.median(np.stack(values), axis=0)
+            for piece, values in grouped.items() if values}
+
+
+def _color_distance(first, second):
+    """Chromaticity distance: scale each RGB colour to its brightest channel.
+
+    A brighter panel icon or a dimmer locked cell keeps its hue and colour proportions, so
+    brightness/shading offsets do not look like a different piece type.
+    """
+    a = np.asarray(first, dtype=np.float32)
+    b = np.asarray(second, dtype=np.float32)
+    a = a / max(float(a.max()), 1.0)
+    b = b / max(float(b.max()), 1.0)
+    return float(np.linalg.norm(a - b)) * 255.0
+
+
+def _piece_distances(color, prototypes):
+    """Sorted (distance, piece) over prototypes, keeping the closest colour per piece."""
+    closest = {}
+    for piece, value in prototypes:
+        distance = _color_distance(color, value)
+        if piece not in closest or distance < closest[piece]:
+            closest[piece] = distance
+    return sorted((distance, piece) for piece, distance in closest.items())
+
+
+def _piece_type_from_color(color, prototypes, limit=None, margin=None):
+    """Name a locked mino from its colour, or None when no single palette colour fits."""
+    if not prototypes or color is None:
+        return None
+    limit = PIECE_COLOR_LIMIT if limit is None else limit
+    margin = PIECE_COLOR_MARGIN if margin is None else margin
+    distances = _piece_distances(color, prototypes)
+    best_distance, best_piece = distances[0]
+    if best_distance > limit:
+        return None
+    if len(distances) > 1 and distances[1][0] - best_distance < margin:
+        return None
+    return best_piece
+
+
+def _cluster_board_colors(cells, features, distance=PIECE_CLUSTER_DISTANCE):
+    """Group locked coloured cells into small colour clusters, returning list of cell sets."""
+    ordered = [cell for cell in sorted(cells) if cell in features]
+    colors = {cell: np.asarray(features[cell]["color"], dtype=np.float32) for cell in ordered}
+    parent = {cell: cell for cell in ordered}
+
+    def find(cell):
+        while parent[cell] != cell:
+            parent[cell] = parent[parent[cell]]
+            cell = parent[cell]
+        return cell
+
+    for i, cell in enumerate(ordered):
+        for other in ordered[i + 1:]:
+            if _color_distance(colors[cell], colors[other]) <= distance:
+                root_a, root_b = find(cell), find(other)
+                if root_a != root_b:
+                    parent[root_b] = root_a
+    groups = {}
+    for cell in ordered:
+        groups.setdefault(find(cell), set()).add(cell)
+    return list(groups.values())
+
+
+def _prior_missing_palette(observed):
+    """Predict colours of piece types absent from the panel, from the frame's palette fit."""
+    pieces = [piece for piece in PIECE_NAMES if piece in observed]
+    if len(pieces) < 4:
+        return {}
+    for index, piece in enumerate(pieces):
+        for other in pieces[index + 1:]:
+            if _color_distance(observed[piece], observed[other]) < 28.0:
+                return {}
+    base = np.asarray([PIECE_PRIOR_RGB[piece] for piece in pieces], dtype=np.float64) / 255.0
+    design = np.hstack([base, np.ones((len(pieces), 1))])
+    target = np.asarray([np.asarray(observed[piece], dtype=np.float64) / 255.0
+                         for piece in pieces])
+    try:
+        weights = np.linalg.solve(design.T @ design + 0.02 * np.eye(4), design.T @ target)
+    except np.linalg.LinAlgError:
+        return {}
+    # A frame whose observed colours this linear map does not reproduce is not a palette
+    # this prior can speak for (for example a two-hue or custom-rotated client).
+    fitted = np.clip(design @ weights, 0.0, 1.0) * 255.0
+    if max(_color_distance(fitted[i], target[i] * 255.0) for i in range(len(pieces))) > 55.0:
+        return {}
+    predicted = {}
+    for piece in PIECE_NAMES:
+        if piece in observed:
+            continue
+        reference = np.r_[np.asarray(PIECE_PRIOR_RGB[piece], dtype=np.float64) / 255.0, 1.0]
+        color = np.clip(reference @ weights, 0.0, 1.0) * 255.0
+        if min(_color_distance(color, value) for value in observed.values()) < 24.0:
+            continue
+        predicted[piece] = color
+    return predicted
+
+
+def _assign_missing_clusters(missing, unmatched):
+    """Injectively map missing piece names to unmatched board colour clusters."""
+    names = sorted(missing)
+    if not names or not unmatched:
+        return {}
+    best = [None]
+
+    def search(index, used, pairs):
+        if index == len(names):
+            # Prefer naming every missing type, then explaining the most locked cells, then
+            # the closest colour match.  A one-cell tinted overlay fragment must not take
+            # the name of a missing type from its real multi-cell cluster.
+            covered = sum(len(unmatched[cluster_index][0])
+                          for _, _, cluster_index in pairs)
+            score = (len(pairs), covered, -sum(distance for distance, _, _ in pairs))
+            if best[0] is None or score > best[0][0]:
+                best[0] = (score, list(pairs))
+            return
+        if best[0] is not None and len(pairs) + (len(names) - index) < best[0][0][0]:
+            return
+        piece = names[index]
+        color = missing[piece]
+        for cluster_index, (cluster, median) in enumerate(unmatched):
+            if cluster_index in used:
+                continue
+            distance = _color_distance(color, median)
+            if distance > PIECE_PRIOR_LIMIT:
+                continue
+            search(index + 1, used | {cluster_index},
+                   pairs + [(distance, piece, cluster_index)])
+        search(index + 1, used, pairs)
+
+    search(0, set(), [])
+    if best[0] is None:
+        return {}
+    return {cluster_index: piece for _, piece, cluster_index in best[0][1]}
+
+
+def _panel_read(array, lattice, soft=False, return_palette=False):
     height, width, _ = array.shape
     ox, oy = lattice.origin
     pitch = abs(lattice.u[0])
@@ -2262,6 +2445,7 @@ def _panel_read(array, lattice, soft=False):
     right_pieces = main_right + extra_right
     left_pieces = area_filter(whole_left + assembled_left) + extra_left
     hold = "empty"
+    hold_box = None
     if left_pieces:
         # The hold panel sits at the top-left of the frame; UI text and a combo/attack badge
         # can draw small or larger tetromino-shaped components on the left.  Drop the small
@@ -2271,7 +2455,8 @@ def _panel_read(array, lattice, soft=False):
             box = item[0]
             area = (box[2] - box[0]) * (box[3] - box[1])
             return ((box[1] + box[3]) / 2.0, -area)
-        hold = min(left_pieces, key=_hold_key)[1]
+        hold_item = min(left_pieces, key=_hold_key)
+        hold, hold_box = hold_item[1], hold_item[0]
     right_pieces.sort(key=lambda item: (item[0][1] + item[0][3]) / 2.0)
     deduped = []
     for box, piece in right_pieces:
@@ -2351,6 +2536,17 @@ def _panel_read(array, lattice, soft=False):
                 right_pieces = [item for group in groups for item in group]
     right_pieces.sort(key=lambda item: (item[0][1] + item[0][3]) / 2.0)
     queue = [piece for _, piece in right_pieces]
+    if return_palette:
+        samples = []
+        for box, piece in right_pieces:
+            color = _panel_box_color(array, box)
+            if color is not None:
+                samples.append((piece, color))
+        if hold_box is not None:
+            color = _panel_box_color(array, hold_box)
+            if color is not None:
+                samples.append((hold, color))
+        return queue, hold, samples
     return queue, hold
 
 
@@ -3212,17 +3408,6 @@ def read_clean(image, _sharpen=True, _soft=False):
     ghost = (FallingPiece("observed", ghost_piece, tuple(sorted(ghost_cells)))
              if ghost_piece is not None else FallingPiece("absent"))
     active_set = set(active_full)
-    board_rows = []
-    for row in range(ROWS):
-        line = []
-        for column in range(COLUMNS):
-            kind = kinds.get((column, row), "out")
-            if kind == "colored" or kind == "garbage":
-                occupied = (column, row) not in active_set
-            else:
-                occupied = False
-            line.append(Cell(occupied, semantic=None))
-        board_rows.append(tuple(line))
     panel_work, panel_lattice = work, work_lattice
     panel_upgraded = False
     if factor != 1.0 and abs(work_lattice.u[0]) < 50.0 and max(work.shape[:2]) * 1.5 <= 2600:
@@ -3232,16 +3417,18 @@ def read_clean(image, _sharpen=True, _soft=False):
                                 (work_lattice.u[0] * 1.5, work_lattice.u[1] * 1.5),
                                 (work_lattice.v[0] * 1.5, work_lattice.v[1] * 1.5))
         panel_upgraded = True
-    queue_pieces, hold_piece = _panel_read(panel_work, panel_lattice, soft=soft_panel)
+    queue_pieces, hold_piece, panel_palette = _panel_read(panel_work, panel_lattice,
+                                                          soft=soft_panel, return_palette=True)
     if panel_upgraded:
         # Preview icons are small UI elements, and a resampled panel can merge or drop them.
         # Also read the original-scale panel and prefer the reading that observes more pieces.
         low_lattice = (_scale_lattice(work_lattice, factor) if skew == 0.0
                        else work_lattice)
         low_array = array if skew == 0.0 else work
-        low_queue, low_hold = _panel_read(low_array, low_lattice, soft=soft_panel)
+        low_queue, low_hold, low_palette = _panel_read(low_array, low_lattice,
+                                                       soft=soft_panel, return_palette=True)
         if (len(low_queue), low_hold != "empty") > (len(queue_pieces), hold_piece != "empty"):
-            queue_pieces, hold_piece = low_queue, low_hold
+            queue_pieces, hold_piece, panel_palette = low_queue, low_hold, low_palette
     pitch = abs(work_lattice.u[0])
     right_margin = work.shape[1] - (work_lattice.origin[0] + COLUMNS * work_lattice.u[0])
     # A tightly cropped board-only frame has no room beside the playfield for a queue panel;
@@ -3260,6 +3447,69 @@ def read_clean(image, _sharpen=True, _soft=False):
         queue = Queue(tuple(Icon("observed", piece) for piece in queue_pieces), "visible",
                       bool(queue_pieces), bool(queue_pieces))
     hold = Icon("observed", hold_piece) if hold_piece != "empty" else Icon("empty")
+    palette_samples = list(panel_palette)
+    if active_piece is not None and active_piece not in {piece for piece, _ in palette_samples}:
+        active_colors = [features[cell]["color"] for cell in active_full
+                         if cell in features and cell in kinds and kinds[cell] == "colored"]
+        if active_colors:
+            palette_samples.append((active_piece, np.median(np.stack(active_colors), axis=0)))
+    palette = _board_palette(palette_samples)
+    panel_prototypes = [(piece, color) for piece, color in palette.items()]
+    locked_colored = {cell for cell, kind in kinds.items()
+                      if kind == "colored" and 0 <= cell[1] < ROWS and cell not in active_set}
+    cluster_names = {}
+    named_clusters = []
+    unmatched = []
+    observed_board = {}
+    for cluster in _cluster_board_colors(locked_colored, features):
+        colors = np.stack([np.asarray(features[cell]["color"], dtype=np.float32)
+                           for cell in cluster if cell in features])
+        if not len(colors):
+            continue
+        median = np.median(colors, axis=0)
+        name = _piece_type_from_color(median, panel_prototypes,
+                                      limit=PIECE_PANEL_LIMIT, margin=PIECE_PANEL_MARGIN)
+        if name is None:
+            unmatched.append((cluster, median))
+            continue
+        named_clusters.append((name, median))
+        observed_board.setdefault(name, []).append(median)
+        for cell in cluster:
+            cluster_names[cell] = name
+    observed_for_prior = dict(palette)
+    for piece, values in observed_board.items():
+        observed_for_prior[piece] = np.median(np.stack(values), axis=0)
+    missing = _prior_missing_palette(observed_for_prior)
+    assignments = _assign_missing_clusters(missing, unmatched)
+    for cluster_index, piece in assignments.items():
+        cluster, median = unmatched[cluster_index]
+        named_clusters.append((piece, median))
+        for cell in cluster:
+            cluster_names[cell] = piece
+    prototypes = panel_prototypes + named_clusters
+    palette = _board_palette(prototypes)
+    board_rows = []
+    for row in range(ROWS):
+        line = []
+        for column in range(COLUMNS):
+            cell = (column, row)
+            kind = kinds.get(cell, "out")
+            semantic = None
+            if kind == "colored" or kind == "garbage":
+                occupied = cell not in active_set
+                if occupied:
+                    if kind == "garbage":
+                        semantic = "G"
+                    else:
+                        semantic = cluster_names.get(cell)
+                        if semantic is None:
+                            feature = features.get(cell)
+                            semantic = _piece_type_from_color(
+                                None if feature is None else feature["color"], prototypes)
+            else:
+                occupied = False
+            line.append(Cell(occupied, semantic=semantic))
+        board_rows.append(tuple(line))
     state = VisionState(Board(tuple(board_rows), lattice), active, ghost, queue, hold,
                         "needs_review", producer="clean-structure", model_id=None)
     confidence_features = _confidence_features(
@@ -3275,6 +3525,8 @@ def read_clean(image, _sharpen=True, _soft=False):
         "queue": queue_pieces,
         "hold": hold_piece,
         "board_only": bool(board_only),
+        "board_palette": {piece: [float(value) for value in color]
+                          for piece, color in palette.items()},
         "features": confidence_features,
     }
     return state, info

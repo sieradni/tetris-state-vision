@@ -11,7 +11,16 @@
   "reading_method": "Each agent viewed runs/piece-type-work/crops/<fixture>__<sample_id>__board.png and the panel/full crops listed in the guide, and labelled every locked board cell: # cells from mino colour against the panel colours and standard TETR.IO palette (I cyan, O yellow, T purple, S green, Z red, J blue, L orange), garbage cells as G. Active and ghost cells outside the occupancy guide were ignored. No parser output was used.",
   "independence": "Labels were produced before the parser was run on these images for piece-type scoring. The images are unmodified copies of frozen real-screenshot fixtures already in data/real-clean-benchmark/.",
   "verification": "Eight of the 30 frames were re-read blind by two separate vision agents (verify-1.json, verify-2.json under the ignored work folder). Agreement was 554 of 555 typed/garbage cells. The single disagreement (holdout-r2/h2_clean_0_18164258 row 5 column 4, T vs Z) was adjudicated by viewing the cell crop and its RGB hue against the frame palette: purple T.",
-  "splits": "dev: 16 frames; test: 14 frames. The test frames were not used while the piece-type reader was designed."
+  "splits": "dev: 16 frames; test: 14 frames. Both splits were scored after the parser change; the split field is retained for per-split reporting.",
+  "label_corrections": [
+   {
+    "sample_id": "t015_L",
+    "field": "typed_rows_bottom_first[7]",
+    "before": "IJZ.GGGGOO",
+    "after": "IJZ.SSSSOO",
+    "reason": "The four cells are green S-coloured locked minos in the board crop; the source occupancy mask marked them G, and the first labelling pass copied G from the guide. Visually re-read from the board crop and confirmed by palette-S colour."
+   }
+  ]
  },
  "frames": [
   {
@@ -35,7 +44,7 @@
     "GGGGGG.GGG",
     "GGGGGG.GGG",
     "GGGGG.GGGG",
-    "###.GGGG##",
+    "###.######",
     "##...#####",
     "###..#####",
     "###..#####",
@@ -57,7 +66,7 @@
     "GGGGGG.GGG",
     "GGGGGG.GGG",
     "GGGGG.GGGG",
-    "IJZ.GGGGOO",
+    "IJZ.SSSSOO",
     "IJ...ZSLOO",
     "IJJ..ZZLLL",
     "IOO..TZJJJ",
@@ -373,22 +382,6 @@
     [
      9,
      6
-    ],
-    [
-     4,
-     7
-    ],
-    [
-     5,
-     7
-    ],
-    [
-     6,
-     7
-    ],
-    [
-     7,
-     7
     ]
    ],
    "occluded_cells": [
@@ -425,7 +418,7 @@
      19
     ]
    ],
-   "reading_notes": "Read mino colours from the enlarged board crop (zoomed rows 6-15) using the standard TETR.IO palette confirmed by the queue/hold panel; garbage cells from guide are grey."
+   "reading_notes": "Read mino colours from the enlarged board crop (zoomed rows 6-15) using the standard TETR.IO palette confirmed by the queue/hold panel; garbage cells from guide are grey. | Label correction: row 7 columns 4-7 are green S locked minos in the image (source fixture garbage mask had called them G; colour is palette S)."
   },
   {
    "sample_id": "t050_R",
