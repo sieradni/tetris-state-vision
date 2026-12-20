@@ -10,6 +10,21 @@ release does not promise a complete screenshot parser.
 
 ## [Unreleased]
 
+## [0.5.6] - 2026-12-20
+
+### Changed
+
+- Improved the clean structural read on TETR.IO replay/video screenshots: border snapping
+  with a square-pitch guard keeps double frame lines aligned to cells, dark playfield
+  scenery and pale bright panel backgrounds stay out of locked cells and minos,
+  translucent neutral ghosts and tinted active pieces are read at their landing and
+  visible cells, pale cream background does not become a coloured mino, and hold/queue
+  panel preview reading handles small and merged icons. Measured on the frozen 20-frame
+  agent-read video-match fixture (`0/20` baseline to `20/20` exact after the fixes) in
+  [docs/REAL_CLEAN_VIDEO_MATCH.md](docs/REAL_CLEAN_VIDEO_MATCH.md); every read remains a
+  review request. No API or schema change: `api 1.0`, document schema `1.4`, state schema
+  `1.1`.
+
 ## [0.5.5] - 2026-12-18
 
 ### Added
