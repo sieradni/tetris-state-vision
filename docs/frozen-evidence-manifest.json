@@ -3,7 +3,7 @@
   "what_this_is": "Recorded state of every committed evidence directory under docs/evidence/: the full relative file listing and each file's sha256, keyed to the commit that last recorded that directory, plus the loose files at the evidence root. An evidence directory is an atomic record keyed by its name (the recorders refuse an existing evidence path), so its file set is part of the record: a file must never be planted in, moved out of, or edited inside a recorded directory (V-041). tools/check_frozen_evidence.py enforces this.",
   "digest": "sha256 over content with CRLF normalized to LF, so a checkout's line-ending policy is not drift while every content change still fails.",
   "derivation": {
-    "generated_at_commit": "94d1dd71717fc38aa1f530729bd1a1e6fa836813",
+    "generated_at_commit": "d3d37254f1bddfd6486dbb00c38e54cd3e10c326",
     "method": "walk docs/evidence/<name>/; sha256 each file with CRLF->LF normalization; key the directory to `git log -1 --format=%H -- docs/evidence/<name>`; do the same for loose files at the evidence root",
     "regeneration": "Regenerate only as a reviewed commit that adds a new record or repairs the manifest; the checker never writes it, so re-baselining cannot happen silently."
   },
@@ -32,7 +32,8 @@
     "m23-contrast-r1-inertness.json": "7cef9b7d50395fe4f30148917c55ca636e0d7b1297c5d577488239795e19bbf7",
     "setup.json": "e7b96b85a773ff3357eb49cb8033bc19a2e51db108b98cd3435364c9b9a76417",
     "setup.log": "5708135b677933fe2dfaa783a4f303c49daf27aad7a90f39e553e8960f79dc95",
-    "setup.stderr.log": "c0a3eff150e53a00407da93eeecb6419ef3ccb49405f09cef8c040c6cbcfa0f1"
+    "setup.stderr.log": "c0a3eff150e53a00407da93eeecb6419ef3ccb49405f09cef8c040c6cbcfa0f1",
+    "teacher-mix-v4.json": "ab434072f5b4b1143200ea586ef23c5bbc7122c99f9a4e903317f53b8c05a84b"
   },
   "directories": {
     "accumulation-arm-balanced-errors-r1": {
@@ -389,6 +390,73 @@
         "identity-factor-fullsuite-r1.stderr.log": "c2181026286077bfd02174c5f4eab611a11c22b9612ec96bc647cf57593a46da"
       }
     },
+    "clean-confidence-r1": {
+      "record_commit": "855206c011bd298366196d4d8154782425f8be8b",
+      "files": {
+        "calibration-features-job.json": "41ce1cd9da2e6c063d842af910145deadf1a6a381064418eb1758071d9d14bc1",
+        "calibration-features.json": "3122cb179948ccef2bb56d34368b1a155cf8f95ec7ab6537905d89d03edb1e68",
+        "calibration.json": "ce4b93f776cf8531edc65b7368e14e023135baa1c143c291bc7a2e6a671b8d5c"
+      }
+    },
+    "clean-confidence-r2": {
+      "record_commit": "4e7a3ae982fdea1648d4e4ad01728aa7f7590aa3",
+      "files": {
+        "calibration-features-job.json": "97038491aaffcb15e588accd8087881062097208bb2600dc947d0ddd53187d7a",
+        "calibration-features.json": "fb8ed7b8cae1ef87855a42f2e7a5443f8c7f4ee3f0f3f450361950644825500f",
+        "calibration.json": "06b9fd7942c0a1de6d974216fe2e2fb43b098e408e25b5f70a6c6d19566871b1"
+      }
+    },
+    "clean-confidence-r3": {
+      "record_commit": "c3cbffd6b12510c39e207df05ea1b695400dc7a7",
+      "files": {
+        "calibration-features-job.json": "15e59772cc00a4897e478ce216c5a8e05a038674edeb032384b8492d302bbc21",
+        "calibration-features.json": "40b16543880709e2283eb413657945f32674e1caadc23726f5b95fb121c80742",
+        "calibration.json": "469de7a5ff0be53ae408169712538225bcc3d49151ba5d2021f97051c4909519",
+        "corpus166-job.json": "29cdf78db8c5c5f2a378101d4ae2de067a8da209abbd98db55372034a1eb5bc8",
+        "corpus166.json": "fd5ec42936ef428ae46068bce489c20b0db4da87ca3b26c51c6db81f6ad832cb",
+        "holdout-r1-job.json": "8ae96220a70bd2da68089b917a602430947908afda95ecb091f463c43987f40b",
+        "holdout-r1.json": "19aa267793d5268bcc3c6372d4d037a9b423bb43c5b1d56d3911c1035da217df",
+        "r2-job.json": "d2063a5eecceddfbb514c3466d7815b50c3883a6196f4849ea93035f73c57465",
+        "r2.json": "8dbadae146f6b9863a7a5ad94310d4f6e5439bed9378caa7eb34f0c46a4f7072",
+        "r3-job.json": "c569e001874fd4308be1a5e87183023b12b139f6abaa6b3d930958902b20a5b7",
+        "r3.json": "c7d3f94be98d10ccc0746ab26c82e6771d4eb8b85db722e6d1b74b52f8d0481d",
+        "robustness-r1-job.json": "39ede4197c918a51e01ef1e0d65e7e3216159a1097b817c8d1a2f1dc9a7c3a05",
+        "robustness-r1.json": "899568937e0af7fc1b7ac594229dcac1749cbe879b90c73d557176cee671c1e5"
+      }
+    },
+    "clean-confidence-r4": {
+      "record_commit": "4724b5599dd0e5d79605275aaf0ea8d9cdb4c446",
+      "files": {
+        "calibration-features-job.json": "64407cf1521b7e75affb168a71263deca15f52761a19ed1c52f3b88aae2b0918",
+        "calibration-features.json": "33ebebd568dc395685b874c3fa7c3d2149760acd56d7deac49c86d88f866cfa8",
+        "calibration.json": "cb19156d171593f50f5fa9c75c3e016a001b1ea8e66a04f1ff9acb46b54f11d4",
+        "corpus166-job.json": "d16cab51296be23b8cb641d57cf8ce39232a7871831b7ca4415c5c7d7af52a9e",
+        "corpus166.json": "bfad17e7222eb4d22775cea2c69d5154d0e459b0724cdc0e75d495d0bb510d17",
+        "holdout-r1-job.json": "406abac6e7c39ea5f43ec5346b19515f8881815c5774a52ac399ddbd4d20ce92",
+        "holdout-r1.json": "7d487c1a7abde30e193b805b541e649922dbbd50cc8fac5c6b6efcc67995cb52",
+        "r2-job.json": "0eed4b116f0bf72c3ae3fc44f2038813a25d6e2664983e458fb226151736bef7",
+        "r2.json": "d4bb7f1bb199035e5d02c0e62e2fbd8e6f9d43ca64499176c14fcc1f0b3c5bb6",
+        "r3-job.json": "70b9a70c7de925f0386c8fb227059fb433481addcd47d1b1a4ea64ad1bcd94bd",
+        "r3.json": "ec58368121792857543f3986f0864c3cb17fe8d3b2fdeae7ea530fa74649a637",
+        "robustness-r1-job.json": "0f8f381f6d4a8c849118bb6d4989ddcf925b35ff804025da424fdfa2e0e7dfc9",
+        "robustness-r1.json": "0590f87e721016c89730535e96168f445ae4a000526f4111e59dd7d43723cca5"
+      }
+    },
+    "clean-confidence-r5": {
+      "record_commit": "2aa4debc8b78542038e4a8786998b0c3a305d63b",
+      "files": {
+        "calibration-features-chunk-1-job.json": "3faa0de0a19805921fd54161f16ec62b2da06fc28934b03139a789bd2101531b",
+        "calibration-features-chunk-2-job.json": "058858fba6734630859ef1aeb417843d81cad57f4fc96735d3072eacf47876eb",
+        "calibration-features-chunk-3-job.json": "5baa06618ff7a366aca0252e7961a60f1ee4bca6ee86ba4dc63d10b3ff41f19c",
+        "calibration-features-chunk-4a-job.json": "1b0370e7b867279f744d23da65bd7fc6850ca407a7bcada6c4b84c8b7970bbd4",
+        "calibration-features-chunk-4b-job.json": "4ef24247848fb7564c2a2f045856c231a77518770eb18481f7fd95fbe7197c78",
+        "calibration-features-job.json": "1fbce8359ab2ff1908a7726dcbf3a616f7c1ee49bd22679ce1dbde0ce16e3b7a",
+        "calibration-features.json": "68a809069ed51bcf9a14bb31a9b0f1124e88bedd6bfde507161928bdf37ec242",
+        "calibration.json": "189a278ba953fe9b3c17d0c44678a272020b6c86d951cfe7478146c733bc79f9",
+        "holdout-r2-clean-confidence-r5.json": "9217650bfb8cf91e6c941413c1d484db539358d8601b03ff1ef0a6dc59957c9e",
+        "holdout-r2.json": "9217650bfb8cf91e6c941413c1d484db539358d8601b03ff1ef0a6dc59957c9e"
+      }
+    },
     "conditional-pixel-interleaved-r1": {
       "record_commit": "a89dde653baecb8598068a2c17be6ca6f1975d24",
       "files": {
@@ -453,6 +521,12 @@
         "scope.json": "cee576276835639d0f878713e21d7303cd1e58e15f88399ef7c464dfb1ac1faf"
       }
     },
+    "deciding-draw-replicate-r1": {
+      "record_commit": "494f6c2c1e4885f0784e55c2e96de4566a30ef6b",
+      "files": {
+        "result.json": "b62e1a5fd7faca33059aeac7903623463f7466ec372588c7a4f579455de5abf4"
+      }
+    },
     "default-curriculum-numerics-r1": {
       "record_commit": "4dc47e1c5db41bc1ee0262509ca61afd3e017aed",
       "files": {
@@ -473,6 +547,217 @@
         "error-evidence-tests-r1.log": "1d3eaa6817050366ca85b9faca10f87fc87d737e4970af689ac1e33e143416b6",
         "error-evidence-tests-r1.stderr.log": "796f320553c8a63282f8ed908a728dd9842631354df85f61beb4251823ac433b",
         "scope.json": "c76b0062f228de0210e9030f8550bc566d097b21e1371788b1c63d617679e500"
+      }
+    },
+    "evidence-contract": {
+      "record_commit": "7e6408133cb4545dc414751bddb0b9ca84eb2369",
+      "files": {
+        "corpus-v4-audit-r29-job.json": "db2e4457fa2410cc900d8e20dadf302096457ac40909f9af7f78e2184854b33a",
+        "evidence-contract-suite-r4-job.json": "05a5f491bf546f281accc11538ff2bec501e9469d0a6276ba8d2da7088dfc6da",
+        "result.json": "448057abe636210bd81aab95e227988602dbdad524c437f5a858f2f73893c299"
+      }
+    },
+    "exp022-training-floor": {
+      "record_commit": "cb275be55e7f39b598096b32dc15f56189c5ed03",
+      "files": {
+        "NOTE.md": "21122bef97074b1780a6b66897f32da0848342bd3081609b648f0097ab67ca85",
+        "replay-compare.json": "6224ac889006ec5c1a914a2d701462f6bed25cc1747cacc96a63474f818d91b2",
+        "result.json": "eceaff815ccb3b8cd0d736c196ffdfb1cf04e589a8db39cbbe39e79aa8178d6d",
+        "scan-job.json": "9c6ef45141db59ad7808d20da46f888d608e53617d121779f309722516bac54f",
+        "scan.json": "257fe481262cdd3b69a83cb266fecbe830cf8756c3699b29f61355b4906842e7",
+        "scan_stream_admission.py": "5fb16fd1458b8d956c9f1bb27512eb55ec871d4a916d5804a79822439a0848af",
+        "seg3-failure.stderr.log": "c6909e20c6e7e8fde93f872aa7e46963c80a74df738e2e1a432e7825c368ea14",
+        "seg3-job.json": "065033479ab0bfc725fbf2beb9c16949a0459e0c2c2fafaa5b3c8c1c38b5f4aa"
+      }
+    },
+    "exp023-adaptation": {
+      "record_commit": "2a082ec08e82850a7359c05a91531b5afe7ed864",
+      "files": {
+        "result.json": "a9e75b21513570d86aa5602f7ea658f701d56b919ffc69a1f1bfad8ac14a8187"
+      }
+    },
+    "exp024-appearance": {
+      "record_commit": "0a576821e22e3072dffe7081499c374ef894530e",
+      "files": {
+        "result.json": "ae096a69ce7c1e9fc08ac789f0b88dfbdf2cbc3eaad6134553a13c979bbc8fef"
+      }
+    },
+    "exp025-appearance-1024": {
+      "record_commit": "b943251adc9cb55923565170e469baafee42f656",
+      "files": {
+        "result.json": "be918c06a1609311aca896c6b392bf1400cf525612f3f169ee7e522794127407"
+      }
+    },
+    "exp026-mixed-axis": {
+      "record_commit": "f7f7fc3e16c33c74bc09560735569189838d5b4b",
+      "files": {
+        "result.json": "21dfa05e883ed4be8fb8969724d60ca293a90c25e8d54fc97382a9261bacf69f"
+      }
+    },
+    "exp027-appearance-information": {
+      "record_commit": "02e1bebce4dfde49ac463263efdbb0e60510ab6d",
+      "files": {
+        "result.json": "7c04b9d5a89f1314f6e29fc1e56fe99d5bac77f40dfd673952f954b32a7bd895"
+      }
+    },
+    "exp028-nonink-appearance": {
+      "record_commit": "081771fbe8c8bbded25c8f3bda34aab0a5d3e32e",
+      "files": {
+        "result.json": "bd9700251fbe04455bd4f94b730bc5d1673a8c0269fde948f5744364d441a177"
+      }
+    },
+    "exp029-lattice": {
+      "record_commit": "7323606c4ef8bf81bf155c0cd723d6ef70f35d23",
+      "files": {
+        "result.json": "9bdce521ce9639c3f2931e6382356fbc05ea1d24da6bb286ec7e061232303b94"
+      }
+    },
+    "exp030-stage": {
+      "record_commit": "c8dc5481296753fa748ebadcb23c8cf7d6429a87",
+      "files": {
+        "result.json": "65fcf02ede0643de9643a4fd75a0b9ebac2f1a1fc9bb847deebd72c7c20a9c4a"
+      }
+    },
+    "exp031-convention": {
+      "record_commit": "5e6a74106fbfb8a04886a0a05f8ebb73e424450b",
+      "files": {
+        "exp031-profile-r3-job.json": "577ef27a39b87b82d9d9e526ed1dc682d61dcf968dafb55916ebe0d641f9b563",
+        "result.json": "871cf90075d6df4dfe268f7de67be9bbcc8bb511062697e1091e2d0bfa7bf72f"
+      }
+    },
+    "exp032-student": {
+      "record_commit": "5874dfbda0d8951094c91fc02aeee5c5d11ea16b",
+      "files": {
+        "result.json": "0d6342413aea8e9287d39ee13f17e2306387c28610c5bc9c77e88763d09602c4"
+      }
+    },
+    "exp033-student": {
+      "record_commit": "5874dfbda0d8951094c91fc02aeee5c5d11ea16b",
+      "files": {
+        "result.json": "c6353afe032f097fd71baf4fae53209a410f575b9de855d84b078a6d1e491675"
+      }
+    },
+    "exp034-student": {
+      "record_commit": "6772f3c1a16769602ed8957077216fed69c52deb",
+      "files": {
+        "result.json": "80c7524ef0d799ca1c78708955d790c520d1bf4e5b5e2899290bdf526d81e996"
+      }
+    },
+    "exp035-decode": {
+      "record_commit": "c4faec5ac4cde0f46b7acc8c48e718bba0930f55",
+      "files": {
+        "corpus-v4-audit-r28-job.json": "3507dca397d15a16d2d9efec3a8e6d1908d075e949b776df951807d348cc399e",
+        "exp035-suite-r5-job.json": "9910cf2a9df592838a483a636a0c65cee87e847712956905ec8294c596c94a08",
+        "result.json": "3f938a6a0d8ebb518b9ea4673c1ef97e622973067f7201b602e6373f572760ff"
+      }
+    },
+    "exp036-coverage": {
+      "record_commit": "57c84f32c8ee9e63cc931f7c119afd2b8c1810e8",
+      "files": {
+        "exp036-corpus-r31-job.json": "84b89c832f914d535a6e4ac0f89e842329ed8faa79b931f6f10319192b785e20",
+        "exp036-read-r2-job.json": "f72fb9009ae4ac2565d289cc88bceed6336cc15bb94614870fb4ae78db806396",
+        "exp036-suite-r4-job.json": "c6d827945b5992dba120aa3c06f08535eae6fd0d81c305937ab2b430b8f89047",
+        "result.json": "9b118a352098fc4406ee80cce54e10e6c2d3185607046a8df7c4c6929852a118"
+      }
+    },
+    "exp037-basis": {
+      "record_commit": "9668be25d8790af3eda6765d5b2294c42a311ba8",
+      "files": {
+        "exp037-corpus-r33-job.json": "4a7e815f60629903ddb49a2f8c3f39737673423435980e2a9af2041bb4053b48",
+        "exp037-read-r3-job.json": "891efb355c064d79fc93c3156433bc53002d2301e5000eb7331c11114c363e4a",
+        "exp037-suite-r5-job.json": "a1e722e66df0999893f2c2bf65ea85fe10703eedbdf6f5f273e56c9d62283213",
+        "result.json": "31698b84038a96e63bf22640a5e15faff4df20e161ea32378c89956e737e2251"
+      }
+    },
+    "exp038-refine": {
+      "record_commit": "bc91234bf1fd4391c966d0d6ba85874c97cc5b98",
+      "files": {
+        "exp038-corpus-r3-job.json": "360483e14fea86788a6e8a67531ead16fc0526fded0d89bbcc76eb37fc55a4ed",
+        "exp038-corpus-r8-job.json": "54b2b9f2d1a7a9dfd0561ffcb4b9600b6bdcdc0f1131c8abef5a521c67502c66",
+        "exp038-fit-r4-job.json": "534852e92f456b9ad016574b887c7120f3b4594ecf5d4db7b57b28318b386e1f",
+        "exp038-read-r3-job.json": "cc6ae9862692151a19b6d902739f78791e3293de5dc840dfd065a38c177447a1",
+        "exp038-suite-r2-job.json": "fe5ea190d1c9ed29579852fe0750997c75964416f2347d85373f2cb0a08d7436",
+        "exp038-suite-r8-job.json": "f8835f9ea8d3d56e020f19c00d192b67a15700c423cc97d7f0c050b8d38945c8",
+        "result.json": "dd59a6638458547ab29bb5d45df82f5d4a8e5f1f80814f4a515591f837d05375"
+      }
+    },
+    "exp039-consistency": {
+      "record_commit": "2318fa42c8d967dc2ceaee3679cd5ad5f6fbc83b",
+      "files": {
+        "exp039-corpus-r5-job.json": "63176b7fb4d2a7228e67e5fe39d0cdfb3837ce9fc49f3fa71fdc6c3e0de285c0",
+        "exp039-read-job.json": "f9f6c9a6f40f967b38f0810c9a0a5076f34131488574cbcfe5acad5ae156c381",
+        "exp039-suite-r5-job.json": "a59dc4b84483e7cafd46fdb8f4e70a19a756dc3f5fa084f74f6510f29fd411b8",
+        "result.json": "1692277abf33666b3824cac59a8e72e284974cf33dac2c203c94891d4c2e715c"
+      }
+    },
+    "exp040-occupancy": {
+      "record_commit": "8b4d4c0e82589889719d5feba663f9b19c5518f3",
+      "files": {
+        "exp040-corpus-r4-job.json": "b4bda6aefa5b4888d95bb20bfed5e1f284268919477331da68e17c205ef18f19",
+        "exp040-suite-r2-job.json": "bfc905385d2beb0a59815422639b7e1603cc47f39ada528e71f5b8c29e37ff35",
+        "result.json": "abd343196169b7028c74fa222c8fe859079afddbb25adde7b24b0b89690bcdb3"
+      }
+    },
+    "exp041-capacity": {
+      "record_commit": "0bff8e1a8398c3fea7ae3a7361b9e03911b9b61c",
+      "files": {
+        "exp041-corpus-r2-job.json": "91dbaf5857cdf2c4c739559bb251841e8fc12e77c927e8952eac49c78b3ef574",
+        "exp041-suite-r3-job.json": "711251f7695800dd17e6bf3535c84f9e258deb54b7fc09eb873c68e93cc7325d",
+        "result.json": "0a12f4b4e19c747e69f3af0d5ddd1bb512bf748dbb6f2f8d8d6afc98827ca749"
+      }
+    },
+    "exp042-v4native": {
+      "record_commit": "bd5ff4027ae8ba0c1e5c0f81bc003a056d93fd4a",
+      "files": {
+        "result.json": "ba664372d77c919120ef7c1f87fd9a02748d9c16f794f45ac6e16efc4cae1f3f"
+      }
+    },
+    "exp043-trunkwidth": {
+      "record_commit": "bd5ff4027ae8ba0c1e5c0f81bc003a056d93fd4a",
+      "files": {
+        "result.json": "1892eb469d1f9852a6340fbcd687e3d2606f1017a4df444256f245db5e228aae"
+      }
+    },
+    "exp044-trunkwidth-longer": {
+      "record_commit": "bd5ff4027ae8ba0c1e5c0f81bc003a056d93fd4a",
+      "files": {
+        "result.json": "d4c806e4895b6efdcad8ed3798f6fe7d1e2a6d502acdd8a040fc3c9a06903193"
+      }
+    },
+    "exp045-canonicalizer": {
+      "record_commit": "bd5ff4027ae8ba0c1e5c0f81bc003a056d93fd4a",
+      "files": {
+        "result.json": "281a158c9290b595941472235f8af899ce357a1c68378f827af0361700c66edc"
+      }
+    },
+    "exp046-occupancy-head": {
+      "record_commit": "bd5ff4027ae8ba0c1e5c0f81bc003a056d93fd4a",
+      "files": {
+        "result.json": "0f1e326742fa168eab93cec916a291f2879813183072dff9e59e50b15a81a37e"
+      }
+    },
+    "exp049-exactness-price": {
+      "record_commit": "53b36ed03aaa2e6b56b9f9bbbc0d3e859d922f77",
+      "files": {
+        "result.json": "240682975e4395c76672fecd16234d2fa2f6d1eb8ee4eb52151615bbe2071e4e"
+      }
+    },
+    "exp052-checkpoint-audit": {
+      "record_commit": "402af9cbd251a95848a189f72866d9fe0f88408b",
+      "files": {
+        "result.json": "8f72585df677fc30de377ae949c7644978318cd8ba80354bc0bfed171dcb6c85"
+      }
+    },
+    "exp053-fit-health": {
+      "record_commit": "402af9cbd251a95848a189f72866d9fe0f88408b",
+      "files": {
+        "result.json": "c932f9fe03a4befcd994332f450e9188f4d0a37336783e7a186c9ec8f77b1715"
+      }
+    },
+    "exp055-validity-prior": {
+      "record_commit": "b0ffd571cb1d9ff6b1bcbea69da9d09633756388",
+      "files": {
+        "result.json": "845c81c1cf4ac7afc23142182082590c8a5163a87b26435d558838121825a562"
       }
     },
     "geometry-evidence-contracts": {
@@ -4784,6 +5069,124 @@
         "scope.json": "04feb023010308177733b39fcb4d9c9f852ce1562a3546abdb588c2a566341c0"
       }
     },
+    "real-clean-accuracy-r1": {
+      "record_commit": "a52127bc3319f766a09ef9d3b5d7e022de5d1abc",
+      "files": {
+        "after.json": "2988024f5dd223241f35d1a01383d13c64240fef82545e35c321f148e6977277",
+        "baseline.json": "cf49714da462490163a0f9ae80c97e91e5d6d2580303f219886e41749dbb5c07"
+      }
+    },
+    "real-clean-accuracy-r2": {
+      "record_commit": "ae71e4ca78111004a9fd00337b65d2cfc7648cea",
+      "files": {
+        "after.json": "7c5c093e33622e296a565f503b569793c45b4e51cbb372c26aa15251ce2ce340"
+      }
+    },
+    "real-clean-holdout-r1": {
+      "record_commit": "61fe27e363e47dd5408d54d6a95d349ae21914a0",
+      "files": {
+        "after.json": "cac0d16f6c297d163be49590040bbf7e7b7ec30f070d283ca2658b730ed88c9e",
+        "baseline-learned.json": "fc1a8c10e5655c770eb8a3d1bef523152c2043a88b1a15c99c5ecb8e49053230",
+        "baseline.json": "6661a936b4925349099abcef64b951d077284cd305ae4e0d5fe2e78265fff036",
+        "corpus166-job.json": "2e66d497cdd5cf4df46376b71b4fe9a951e0dfa3ce5d77937a230f66f9266008",
+        "corpus166.json": "1ed02967b166ed341d5c03502b2fed48552377bf45fe75883b87cb169c19465a",
+        "post-job.json": "f3bf93888fb2628b9429fa7a7d0bdda2eee3dd5eea61f5fc94435f1d29636465",
+        "post.json": "07a99dd95e445a4ebee84bbc4eee58f1ea6ae6f911355dec53e6724e52077dd5",
+        "prefix-job.json": "9ab2d77c7063c332b36bbd504fc19eff95d5717b0087651d2a4f40381037180e",
+        "prefix.json": "04a9222586ca0caada63f7ab70fe53e7a2864c49cd5c76362b19875e663b9f45",
+        "r2-job.json": "c7b6f77fe4484e300979e5f112ee9a0092ff2e00aa0893e490f62b980fa792c5",
+        "r2.json": "ee5de5ea9cd8d0a66bf5933350f40baf6be7da92a304e2e3f0a6593f416efdb9",
+        "r3-job.json": "2fb445f9e70c389cee572b9ebccf726c20973663764d1f5778fe48cb4c8b7959",
+        "r3.json": "4644ea6624abb8c6efcd3ac0375a9db41b88b955757a745539745f498a10f762",
+        "robustness-r1-job.json": "e1fe8f30184a8444076ccd6dfa88d388ff948c41e68c9b22ed95d9915b7d81a7",
+        "robustness-r1.json": "e42868d974a8c0bc832f63a7fa728c85300ed4612990e17f4111fe011706e8b8"
+      }
+    },
+    "real-clean-holdout-r2": {
+      "record_commit": "2aa4debc8b78542038e4a8786998b0c3a305d63b",
+      "files": {
+        "corpus-r5-chunk-0-job.json": "c58a8f602cc70db996e0617bfb805eb316e555983f613aa6c7d1906fe5b8c6da",
+        "corpus-r5-chunk-5-job.json": "2807fca1f4bdd34cca4c7f330bf98023db21811d5cf67ed1965e06d6cb914061",
+        "corpus166-job.json": "cb5c4a9c486bf486da84a3333e2acdfe11ca1a55c3f39722cb6b69be70bf7df2",
+        "corpus166-r5.json": "b11c17fcda3df573dfa069dddad756f3bd1442a738204cb2403f853347efd642",
+        "corpus166.json": "41a280db848c3912ce3d03351b26166ede0cbdacb7f5eb5b8fa24e5d2e3d7de9",
+        "holdout-r1-post-r2-job.json": "80748875e6dccbf8861af7ad4daab08a774b64e1077705f17a2e0ed26f2be524",
+        "holdout-r1-post-r2.json": "4ddf18b63982e4b0271d7ffb1dfa9346e9346f2a842728580c593d285aae58b0",
+        "holdout-r1-r5.json": "df86b3b8670c70d88c8481ecb7bddf93a2630873d4e6f240c10426a24a9fffae",
+        "independent-r2-r5.json": "0c00b3033f9b9c4ce7b9feaf35fa46a2a6caa0706fc7c6267b02e86ebf26917d",
+        "independent-r3-r5.json": "8a3f7fdf82c02e13e207d9e46f24a14569d433da60a8b71e9bcbab4a41d70ecf",
+        "post-job.json": "51d87f025f69bd668cb4bdd67fe004eeef044737b7e4f78108a3c78bcb126b1e",
+        "post-r3-job.json": "0e1f263b885fa4afd1dc074783e294438490663fc25d5327dc16670ffc4ee8a9",
+        "post-r3.json": "5e5188e5483d58a20ff2b9abb6ff00587f5ae4ff76ee4e2afa0b70017d7fa5e0",
+        "post-r4-job.json": "dbd456fd3b59414d110502a3a1774988911c21cc13657b2273ecdbc390ab169c",
+        "post-r4.json": "05be8d82c1ca06d37c2b1f1a5e5c639e8ef7073c039b1b60bc9140bf6a2e0ba3",
+        "post-r5-part-0-job.json": "055fac1287211a769d03ee009ba91099d6d1ebfc7cfc84eb2eaf24dbbe4066e1",
+        "post-r5-part-1-job.json": "1207b46ecb84c3b7bc1e6915b52dab7820f4d4e46e5afc0860e820bedb06a114",
+        "post-r5-part-2-job.json": "2e7e495e2de022de494048e1d981c48257771accb2721590e84d4fdd144af50e",
+        "post-r5.json": "9217650bfb8cf91e6c941413c1d484db539358d8601b03ff1ef0a6dc59957c9e",
+        "post.json": "0d7cfe7d556dc415c133b220d1b58713ec30b5067014106f6bb0dd23e5a78ef8",
+        "prefix-job.json": "4ddeead2a812924a4eed5f622c54db373cd35d629495fd5a88b3e33e1a0f286a",
+        "prefix.json": "ac189939499edc5e3b86aa6f8845b80725527cfb36c28376a473a81c87b04494",
+        "r2-job.json": "fb77e2f8440273943b50ceb2ea111a690d9c7b73dde63afdc9438333fd525639",
+        "r2.json": "a46a361418bcfadcc7c4eb47fa445750c4e255f0617d0a66b699ad78ea88fd46",
+        "r3-job.json": "b7b6c35f0bdad9e67eca7bfd3639421f6f12e1632fbbc76e0651ad0b2e583ddc",
+        "r3.json": "4e081de9ff76f49ea55bf5d4dc7905a3e1576178d1a452ddfd4757e3d28ba93b",
+        "robustness-r1-job.json": "e9117405d743b99bc0c685cdff186737261cc69100fadbe72ff1ee2b6f208b19",
+        "robustness-r1-r5.json": "2d13e9b5cfa985c851a1b2ffebcdf230af7deb9d033af7632beef136c825f2a5",
+        "robustness-r1.json": "732be0f8718fec1916e8b68e3d5fa040307982d25cafd188d22b3b0210caab9b"
+      }
+    },
+    "real-clean-independent-r1": {
+      "record_commit": "53c84fab863bed816183c32deec885a61da66011",
+      "files": {
+        "after-job.json": "c7b46144fab310b75a7e1f9c1b309be87d4b8305c6e4dd15eb36b99a239e164c",
+        "after.json": "554426f76092a9de642876d91b1bdcc96b555448b92281995e9befcb85dec394",
+        "baseline-job.json": "1ed528c9d76f31d8350330805929040368152b0af090a38d9fa5691a96a2db15",
+        "baseline.json": "cfe2934256b48b1a1df5c4b6d41eeb6513e3df9ae24d536c1db9b7e81204be72"
+      }
+    },
+    "real-clean-independent-r2": {
+      "record_commit": "7eaaf71fdde1c3e24ebe1324b754d801ba8b3efd",
+      "files": {
+        "after-job.json": "aebb1d9bf6e460ad07f422ab5dfea7ebe1679eb4a717322ece9d743749e6783b",
+        "after.json": "994c03c51c8e6dd955033b7389a2fb82df29959ee116d836fcdbac631223ff1f",
+        "after.log": "9421aa343a2d80cba862d73a5ad8384b49455b13871f1f30bb4591961be22431",
+        "baseline-job.json": "eca07bddf27f4d974278a3f071816f3981ee198320073c4275a3fd2af79af143",
+        "baseline.json": "76ea223bc61dc0bfddc9aaf1efe20f5dacc3fe1b3f545b95f87108cd2d59f856",
+        "baseline.log": "031e22d4f55c1d62123918c12da2d71a7260b0da41599deb155dd79558afe39f",
+        "fixture166-check-job.json": "09d2068041d1601360ca6af0c18850f17ea183a3e17fb2d0a835c232dcee1294",
+        "fixture166-check.json": "2ebcc1f1a4e66c26a46b011f946445d156cb57a2c69e541ea4bb5bf655342c95",
+        "fixture166-check.log": "7fca68513f57073746cd902552cea5ee2d1d9173f11049d14b0bebd37012b19a"
+      }
+    },
+    "real-clean-independent-r3": {
+      "record_commit": "d2361e0fcdd6d8288d992a7acbf4571dbbddce52",
+      "files": {
+        "after-job.json": "bea71e13196097a1c38680cbe198e927f73f64afdeb7a996d9b2da7fc237c14f",
+        "after.json": "aca1bcaa172faf77c394d6703c081792770c6022b84a406b22fa95fe1309c014",
+        "baseline-job.json": "2ce4d8bd5f38ce71af37bca093b9c732108515c5984588ce5ee51110eed18c5b",
+        "baseline.json": "1d19a477dcbe456dd30a62189366122e4a4f8ff536ccf0a1534f2642129adc8e",
+        "fixture166-check-job.json": "6441b2201e800033bf07f82033ee02894383858d96a493cd54f9e2d987ea0394",
+        "fixture166-check.json": "370ccc8a7d608ddd2d791e338d0b58e99af777d6af38803e0d1e260d733dd4c8",
+        "fixture166-final-check-job.json": "a8711a415c5670f4b9469ff1655895d0d7cb488dbce52038fa17ac6f9a1f255e",
+        "fixture166-final-check.json": "5e9df419a24ec91b7864cb1d5466a08d6873db887b4ae6508e23ab576946e180",
+        "r2-check-job.json": "8195915e49777607efb4f477eb21c4fd6c7f863bf2cf2a419a543a109917ded8",
+        "r2-check.json": "2cb0f3ca9b8810c1dbf9b8bc31fb2fe2ba0265c8be708906f3c3a76c19b94a70",
+        "r2-final-check-job.json": "974c9577a429ee76d774921bd71f1185778ef7b0606ea92dd2f65f2700433542",
+        "r2-final-check.json": "66720e752ce2c5eb37a6567f2fc526d7372fe4b0f8b0edcb3b4f50d21dbf73b6",
+        "r3-after-erratum-job.json": "7a92534d0db836716f61ab1bb2c340b12ad1b7299ddd9c34a6cb0a5fd8f92f43",
+        "r3-after-erratum.json": "4954c59ec019a64e10c74d7738cdce047f2a2bc07f17d41b850403c9b1ec26a7"
+      }
+    },
+    "real-clean-robustness-r1": {
+      "record_commit": "d2361e0fcdd6d8288d992a7acbf4571dbbddce52",
+      "files": {
+        "after-job.json": "e56d51ce5fdfbf583edeb38e3fc97cc8e2e036cf6b6712bd4c947e7cd0be624b",
+        "after.json": "1dda8c61514a217540134d2293423480de7cf4e5ead8aa0cc647a875dfa575ac",
+        "baseline-job.json": "2f1682f84577e4b212a40412899d95665b3fba3f1cffdc79d8ee23511a8f2e14",
+        "baseline.json": "f2ca4c65a01a9e9ce67580a2466d717e103bcc8bd73e9b4a03189217d3e060f1"
+      }
+    },
     "real-drafts": {
       "record_commit": "c2572bd01bed181f72fa8d8a3fb8494d6e1befdf",
       "files": {
@@ -4797,6 +5200,12 @@
         "real-drafts-profile.log": "0d52cdb94f4ec3a5a688bbf4cdd0af49128dd9a7fedf1ce4752ebae51751b0e7",
         "real-drafts-profile.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "scope.json": "513a7375fe5263f1b92b3798374eb7e343f5746de41b15b76e9fcfba6383475f"
+      }
+    },
+    "registration-replicate-r1": {
+      "record_commit": "aab9e84ebd301192583d5159920bd6109d9d6d85",
+      "files": {
+        "result.json": "2e60a091280f7ae66aca0a78877224d939f6cbaba565e3199994bd007701b36e"
       }
     },
     "segment-controller-contracts": {
@@ -5253,6 +5662,46 @@
         "v030-preflight-tests-r2.stderr.log": "8a8fd5b27cfb48caae06faf84c56614e57eb0ffb9fe03c83b2045d614b483b44"
       }
     },
+    "video-match-r1": {
+      "record_commit": "8e061468079ead6bf2ee1657cbf5fe059c5cef96",
+      "files": {
+        "after-job.json": "77a2dc0847ed63acee551a59337d867bda98a00a091e968addffcb41f5cb51d6",
+        "after.json": "4f8ef7f6d1af720000fdd8fb0ae13417f90639357adf3951c8c5d6716c696a12",
+        "baseline-job.json": "2b216d5af95c9d05668c370e674a71f4944feab1a08ac69a9f892e2788865711",
+        "baseline-prefix-job.json": "2e7f738a858d2b3cdf97353416ba10912772b3ee7249fd0758db85107d5cdd31",
+        "baseline-prefix.json": "6016119f33be9cfedda62ac52c36f14929ef4daa9e35e4a602e8570913865af8",
+        "baseline.json": "ba7fe6439d26d15c57a76ff2b8350640221e883b4a2c459c20d3ff84443ba626",
+        "fixture166-check-job.json": "b34b8fd2ca581132d88c25ebf10471c0fac1aabd05de4bd128892074e1342e19",
+        "fixture166-check-r2-job.json": "156769323721fe1252759ea7e921d7ebff1ec146cde585fe4d2f215979a67e4b",
+        "fixture166-check-r2.json": "e8335b65df051dece55305331d48a43e9a5447242dd623ad3d8bb21a30aaec20",
+        "fixture166-check.json": "712c127d1a8c40587cb9013c0820f8f3a32c90b366acd61ed6cb0793623c76bd"
+      }
+    },
+    "video-match-r2": {
+      "record_commit": "d3d37254f1bddfd6486dbb00c38e54cd3e10c326",
+      "files": {
+        "after-job.json": "321e81285d814bc921ff88248764fa9e847e898264949532e118f818de82ba59",
+        "after-refined-job.json": "d2d6573ad08a113ded3f03bae3d9bab721703a14cd22d4404c6f3680da5fb1ee",
+        "after-refined.json": "bacd814f8086dd0bbb51827911f27b741dede63822d8cc6d2194637ceb1d6c8a",
+        "after-refined.log": "8152da74a3c2ff703bbfc609a4fac7a04c59973d1fd25ae23f43bbab65ba87d6",
+        "after.json": "629c1187aac784d041d5eb469f43b9390c76c7aa47194a80892c88c8406e6752",
+        "after.log": "75a35bc147e2e1542774cd01fa27279056e9cc451dedbb60c919ce7299ea63c7",
+        "baseline-corrected-receipt.json": "6829627a6b2aa3b3ce853f5dc4f5752a5ad97fc7c50861640b677de743ef62df",
+        "baseline-corrected.json": "d7dc7ecfaf2294d8aa39a24314f5121f043ef693f1c4a7d33520e94431d62c23",
+        "baseline-corrected.log": "6f56b166fba50dc4e925e9ad0195ddc49328d5f7a06aef11f524225355d542f3",
+        "baseline-original-receipt.json": "ad45cf01da247b84bc7eaaa7f7b028105625757d56f2ca56a10090625a22c241",
+        "baseline-original.log": "88190772095e2fb2909b0aa2448d69ad7b45d98c291691a85e5036b2201f7441",
+        "baseline.json": "55ab07dd4bfd1319274752609b5d508c2b655205438e3b4d5b395a1fd3725d19",
+        "fixture166-check-job.json": "ab5d3a451b8e03241dfd371ab8f60f43e43109b4fbafb751b800e53bba347740",
+        "fixture166-check.json": "55a17f47da4888aee1a27f3717755b5739929ecf85cc88bf54ba9162077e708a",
+        "fixture166-check.log": "af7f8e2f8114ae13c04df5d93edfc319a30d279e0d60393179b79f13f009aff1",
+        "r1-regression-job.json": "f5615c4399487e3ac1e2a98d9e231e9baa01da60c1302022e99a08d0c29a2a23",
+        "r1-regression.json": "0521468a327fb97a30d83942dc40711e274d7edfae96697cd28fb451ecf43d08",
+        "r1-regression.log": "78f20047abcbb7c6e0a0f3e1c3f2c4d6500e6e1625ee8f7212bf27d6d33a516d",
+        "unit-job.json": "6810f8e26c47e9ba4f8e49db7f5070ab0b444d7981224466bd3009ae60c6c77f",
+        "unit.log": "65a0b47edb74976efbc19da10638b7b999fbfaa5d5e2c05316dc3de22b3554a8"
+      }
+    },
     "visibleboard-proof-archive-r1": {
       "record_commit": "5988747c83166d9a7f1ee59adac36e730a3efbb4",
       "files": {
@@ -5267,7 +5716,7 @@
     }
   },
   "totals": {
-    "directories": 308,
-    "files": 3716
+    "directories": 355,
+    "files": 3930
   }
 }
