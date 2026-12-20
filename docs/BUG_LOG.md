@@ -9294,3 +9294,52 @@ fails if the rule cannot find it - the case the real frames alone would not dist
 - Root cause: the clipped-label branch accepted only a four-cell completion (`len(predicted_cells) == 4`) and rejected the exact visible subset.
 - Repair: the scorer accepts either the exact visible subset or a four-cell completion containing it, matching the V-462 state contract. Corpus166 stays 166/166 exact.
 - Detection class: **clipped-label evaluation contract**. First occurrence; corpus166 is the standing instrument.
+
+## V-464 - frame-run row pitch overran the board on compressed replay frames
+
+- Symptom: on video-match-r2 side crops, some frames sampled rows off the grid: board false positives/negatives, active and ghost cell errors, and wrong row alignment.
+- Root cause: `_row_pitch` trusted a side-frame run as the 20-row span whenever one existed; scenery, panel border or a compression tail extended that run past the board top/bottom and overstated the pitch. The horizontal grid-line comb was only measured when no frame estimate existed.
+- Repair: `_row_pitch` always measures the comb and uses it when it disagrees strongly with the frame-run estimate (`abs(comb_pitch - pitch) > max(0.03*step, 0.60)`), except when two side-frame runs agree with each other and with the square column pitch within 2% - then the frame runs stay authoritative (V-470). `_board_background_level` also accepts 16 clean neutral samples instead of 20. Regression: `test_row_pitch_comb_overrides_a_frame_run_that_disagrees_strongly`, `test_row_pitch_keeps_two_agreeing_square_side_frames`, `test_video_match_r2_side_crops_read_full_state`. Green run at clean `885f704`: `docs/evidence/video-match-r2/after-refined.json` (32/32), `fixture166-check.json` (166/166), `unit.log` (47/47).
+- Detection class: **clean parser lattice pitch**. First occurrence; the video-match fixture tests and r2 fixture are the standing instrument.
+
+## V-465 - muted shadow cells read as locked minos and dim header blockers hid the active piece
+
+- Symptom: a muted teal/grey cell under a ghost outline was read as a locked mino (r1 `t360_R` cell `(4,6)`), while saturated active cells darkened by a translucent header bar were missed (`t025_L`, `t050_L`).
+- Root cause: `_is_colored` accepted low-coloured, no-bright-edge, mostly neutral/grey cells; `_is_dim_colored` was too strict on fill, neutral fraction and chroma spread.
+- Repair: `_is_colored` rejects dim flat low-chroma cells and dark muted cells (`center<160`, `colored<0.70`, `edge_bright<0.15`, `neutral+grayish>0.45`); `_is_dim_colored` accepts `fill>0.80`, `18<center<60`, `std<10`, `neutral<0.30`, `grayish<0.35`, chroma spread `>0.30`, peak `>=30`, ptp `>=18`. Regression: classifier cases in `tests/test_clean_read.py`. Green run at clean `885f704`: `docs/evidence/video-match-r2/after-refined.json` (32/32), `r1-regression.json` (20/20), `fixture166-check.json` (166/166), `unit.log` (47/47).
+- Detection class: **clean parser cell classifier**. First occurrence; classifier tests and the video-match fixtures are the standing instrument.
+
+## V-466 - translucent ghosts and active pieces lost over bright clouds and opaque neighbours
+
+- Symptom: `t015_L`, `t025_L`, `t050_L`, `t185_R` lost or misidentified active or ghost pieces over bright clouds, and ghost footprint cells touched by the active piece or an overlay were rejected.
+- Root cause: `_is_translucent_ghost` handled only a neutral gray blend; `_find_translucent_ghost` required every candidate cell to be visibly opaque-neutral and gave no allowance for the active piece or one overlay-covered cell; `_find_active` ordered near-tied candidates by score alone.
+- Repair: `_is_translucent_ghost` accepts a neutral branch (`neutral>0.60 and colored<0.30`) or a low-chroma tinted blend (`colored<0.50 and spread<0.35`); `_find_translucent_ghost` requires opaque cells `center_std<30`, counts active-hidden cells as hits, and allows at most one overlay-covered cell while requiring at least three hits; `_find_active` key is `(in_zone, round(score*2)/2, top, round(score,3))`. Regression: classifier and ghost cases in `tests/test_clean_read.py`; fixtures r1/r2. Green run: `runs/clean-read-unit-r1-receipt.json` (46/46), `runs/video-match-r2-after-job.json` (32/32 exact).
+- Detection class: **clean parser active/ghost evidence**. First occurrence; video-match fixtures and unit tests are the standing instrument.
+
+## V-467 - overlay-covered board cells were misread as empty or as isolated streaks
+
+- Symptom: board false positives and false negatives on frames crossed by score glyphs, particles and REPLAY banner edges (`t050_L`, `t120_L`, `t215_R`, `t245_L`, `t375_L`, `t410_L`, `t430_L`), and ghost cells over such cells were dropped.
+- Root cause: per-cell classification had no spatial context: a saturated mino under a translucent overlay kept a low coloured fraction, while an isolated saturated streak kept a high coloured fraction.
+- Repair: `_repair_overlay_cells(kinds, features)` runs before the background estimate and promotes overlay-covered saturated cells with at least two orthogonal same-colour coloured neighbours (`dist<75`) to `colored`, and demotes isolated high-variance `colored` cells with no clean same-colour neighbour (`std<=10`, `dist<60`) to `empty`. Textured gray garbage is never demoted (V-470). Regression: `test_overlay_cell_repair_promotes_supported_minos_and_drops_isolated_streaks`. Green run at clean `885f704`: `docs/evidence/video-match-r2/after-refined.json` (32/32), `fixture166-check.json` (166/166), `unit.log` (47/47).
+- Detection class: **clean parser cell classifier**. First occurrence of the overlay-context rule; unit test and fixtures are the standing instrument.
+
+## V-468 - panel reader dropped gray hold strips and edge-clipped previews and kept neutral banner icons
+
+- Symptom: hold was wrong on `t245_R`, `t410_R`, `t430_R` (gray hold strip rejected or reported empty), queue wrong on `t120_R`, `t215_L` (edge-clipped preview read as wrong length/piece), and a neutral banner could enter a panel.
+- Root cause: `_panel_piece` subtracted a low-saturation border, used a fixed length limit, trimmed sparse tails on non-elongated fragments and used one fill floor; `_panel_read` did not join same-colour neutral full-size fragments of a gray hold; `_highlight_icon` accepted a neutral banner.
+- Repair: border subtraction only when `border_sat>0.30`; edge-clipped limit `4.8*pitch` else `4.4*pitch`; sparse-tail trim only for `original_max_dim>=1.8*pitch` with cell sizes in `[0.75,1.25]*pitch`; base fill floor `0.45` elongated else `0.50`; `_highlight_icon` rejects neutral banners (median saturation `<0.15`); `_panel_read` merges same-colour neutral full-size fragments whose boxes overlap in both axes and whose union reads as a piece. Regression: panel cases in `tests/test_clean_read.py`; fixtures r1/r2. Green run at clean `885f704`: `docs/evidence/video-match-r2/after-refined.json` (32/32), `r1-regression.json` (20/20), `fixture166-check.json` (166/166).
+- Detection class: **clean parser panel reader**. First occurrence; unit tests and video-match fixtures are the standing instrument.
+
+## V-469 - garbage cell with a bright ornament and occluded top fill was rejected
+
+- Symptom: a nearly full neutral gray garbage cell carrying a bright ornament near its border was classified as non-garbage (`t185_R`, `t215_R` board false negatives), and a partially occluded garbage cell failed the top-fill guard.
+- Root cause: `_is_garbage` required `top_fill > 0.85` and had no near-full neutral-gray rule, so a bright border ornament lowered the top fill and texture gates.
+- Repair: `_is_garbage` accepts a near-full neutral gray fill with a bright ornament (`fill>0.88`, `grayish>0.80`, `neutral>0.55`, `std<30`, `strong>0.30`), and the fallback allows `top_fill > 0.25` or a bright centre (`center>95`). Regression: garbage classifier cases in `tests/test_clean_read.py`. Green run at clean `885f704`: `docs/evidence/video-match-r2/after-refined.json` (32/32), `fixture166-check.json` (166/166), `unit.log` (47/47).
+- Detection class: **clean parser cell classifier**. First occurrence of the garbage ornament rule; classifier test and fixtures are the standing instrument.
+
+## V-470 - first video-match-r2 parser pass regressed the corpus166 fixture
+
+- Symptom: the clean-HEAD corpus166 cross-check after `ae25fe6` read `156/166` exact (board F1 `0.9975`; garbage false negatives and one displaced active row), and the intermediate fix at `242f5be` read `163/166` (three flat dark background cells promoted to garbage). The r2 fixture itself read `32/32` on both passes.
+- Root cause: overlay repair demoted unsupported textured gray garbage cells (real garbage has ornaments and pixel texture); the low-`top_fill` garbage fallback was narrowed to `top_fill > 0.25` and lost a real corpus garbage cell; the muted-coloured guard rejected a bright textured mino; the row-pitch comb override displaced a square-pitched corpus board whose two side frames agreed with the column pitch; the near-full neutral garbage rule had no `strong` ornament requirement and matched flat dark panel background cells.
+- Repair: restrict demotion to `colored` streaks only, add the `center<160` muted guard, restore low-top garbage when `center>95`, require two agreeing square side frames to keep the frame pitch, require `strong>0.30` in the near-full garbage rule, and set the background sample minimum to 16 (V-464..V-469 updated). Verified in-process on the failing frames and with bounded clean-HEAD runs at `885f704`: r2 `32/32` (`docs/evidence/video-match-r2/after-refined.json`), r1 `20/20` (`r1-regression.json`), corpus `166/166` (`fixture166-check.json`), unit `47/47` (`unit.log`), all `git_dirty: false`.
+- Detection class: **clean parser cross-fixture regression**. First occurrence; the paired r2 fixture + corpus166 check + clean unit run are the standing instrument.

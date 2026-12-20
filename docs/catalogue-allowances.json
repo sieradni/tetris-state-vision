@@ -1,10 +1,10 @@
 {
   "format": "tetris-vision-catalogue-allowance",
   "version": 1,
-  "live": "fd5034a99fd3b9320c1bf770ee4bb195894629ae54c366762a9c209bea20d6d4",
+  "live": "ab8ad64ca08f0ce394eaa491074e0a18cd1cf216c409178f155d4a81798ad10c",
   "covers": [
     "EXP-022",
     "EXP-028"
   ],
-  "reason": "The video-match clean-read parser changes in src/tetris_vision/clean.py (border snapping with a square-pitch guard, translucent/embedded ghost and background clearing, active-piece selection, panel preview reading and pale bright-background rejection) move the source catalogue; the 0.5.6 release also moves the package version in src/tetris_vision/__init__.py and pyproject.toml from 0.5.5 to 0.5.6."
+  "reason": "The video-match-r2 clean-read parser changes in src/tetris_vision/clean.py (row-pitch comb override with a two-frame square-pitch guard, overlay cell repair limited to coloured streaks, muted/dim/translucent classifier refinements, garbage and active/ghost selection, panel preview reading and neutral hold-strip merging) move the source catalogue; the 0.5.6 release moved the package version in src/tetris_vision/__init__.py and pyproject.toml from 0.5.5 to 0.5.6."
 }

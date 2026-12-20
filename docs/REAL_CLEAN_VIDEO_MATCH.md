@@ -2,7 +2,8 @@
 
 This report records a frozen 20-frame side-crop evaluation from a TETR.IO 1v1 replay video:
 agent-read labels, the blind baseline reading at the frozen clean parser, the failure
-taxonomy it exposed, the generic parser fixes, and the clean after-fix reading.
+taxonomy it exposed, the generic parser fixes, and the clean after-fix reading. A second,
+32-frame set from the same video is in [REAL_CLEAN_VIDEO_MATCH_R2.md](REAL_CLEAN_VIDEO_MATCH_R2.md).
 
 ## Fixture, provenance and blinding
 

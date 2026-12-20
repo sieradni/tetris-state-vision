@@ -1,0 +1,105 @@
+{"supervisor_pid": 1576, "command": ["C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe", "scripts/eval_independent_clean.py", "--fixture", "data/real-clean-benchmark/video-match-r1-expected.json", "--report", "runs/final-885f704-r1.json"], "git_head": "885f7046e9fdfd5bebbae4d8b241633030746d68", "git_dirty": false, "git_worktree": "C:\\Users\\micha\\Code\\tetris-state-vision", "memory_bytes": 1887436800, "wall_seconds": 600.0, "work_items": 20, "cpu_library_threads": {"OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "OPENBLAS_DEFAULT_NUM_THREADS": "1", "GOTO_NUM_THREADS": "1"}, "thread_policy": {"threads": 1, "mode": "single"}, "accelerator": {"gpu_mib": null}, "launch_budget": {"verdict": "launch-budget-unpriced", "command": ["C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe", "scripts/eval_independent_clean.py", "--fixture", "data/real-clean-benchmark/video-match-r1-expected.json", "--report", "runs/final-885f704-r1.json"], "searched": "runs", "reason": "no measured record for this command: no runner receipt under runs/ carries the same argv, so the declaration could not be priced; the launch is admitted unpriced and this verdict is in the receipt"}, "child_executable": "C:\\Users\\micha\\Code\\tetris-state-vision\\.venv\\Scripts\\python.exe", "job_name": "Local\\TetrisStateVision-d722a02726f741cbaeb19b3255c76907", "guard": "readback-verified Windows aggregate Job commit + kill-on-close", "supervisor_script_sha256": "412ed16232b6a8b6dfd359fb835fba267b325f5bf57dd537ef150ac5cd40ddb5", "system_pressure_guard": "GetPerformanceInfo/0.2s", "system_at_admission": {"commit_bytes": 28190265344, "commit_limit_bytes": 35663319040, "physical_bytes": 33515835392, "available_physical_bytes": 13663277056, "counter_source": "GetPerformanceInfo"}, "system_pressure": {"reason": null, "stop_commit_bytes": 32096987136, "minimum_available_physical_bytes": 2147483648, "reserved_job_bytes": 1887436800}, "status": "admitted", "exit_code": null, "elapsed_seconds": 0.199}
+t005_L exact True board True queue True hold True active True ghost True failures []
+t005_R exact True board True queue True hold True active True ghost True failures []
+t040_L exact True board True queue True hold True active True ghost True failures []
+t040_R exact True board True queue True hold True active True ghost True failures []
+t060_L exact True board True queue True hold True active True ghost True failures []
+t060_R exact True board True queue True hold True active True ghost True failures []
+t085_L exact True board True queue True hold True active True ghost True failures []
+t085_R exact True board True queue True hold True active True ghost True failures []
+t160_L exact True board True queue True hold True active True ghost True failures []
+t160_R exact True board True queue True hold True active True ghost True failures []
+t200_L exact True board True queue True hold True active True ghost True failures []
+t200_R exact True board True queue True hold True active True ghost True failures []
+t225_L exact True board True queue True hold True active True ghost True failures []
+t225_R exact True board True queue True hold True active True ghost True failures []
+t260_L exact True board True queue True hold True active True ghost True failures []
+t260_R exact True board True queue True hold True active True ghost True failures []
+t360_L exact True board True queue True hold True active True ghost True failures []
+t360_R exact True board True queue True hold True active True ghost True failures []
+t390_L exact True board True queue True hold True active True ghost True failures []
+t390_R exact True board True queue True hold True active True ghost True failures []
+{
+ "frames": 20,
+ "exact_frames": 20,
+ "exact_rate": 1.0,
+ "board": {
+  "tp": 1039,
+  "fp": 0,
+  "fn": 0,
+  "tn": 2961,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "accuracy": 1.0,
+  "exact_boards": 20,
+  "exact_rate": 1.0,
+  "visible_accuracy": 1.0,
+  "visible_exact_boards": 20,
+  "refused_cells": 0
+ },
+ "queue": {
+  "slot_accuracy": 1.0,
+  "exact_boards": 20,
+  "exact_rate": 1.0
+ },
+ "hold": {
+  "exact_boards": 20,
+  "exact_rate": 1.0
+ },
+ "active": {
+  "scored_boards": 20,
+  "identity_rate": 1.0,
+  "cells_rate": 1.0,
+  "exact_rate": 1.0
+ },
+ "ghost": {
+  "scored_boards": 20,
+  "identity_rate": 1.0,
+  "cells_rate": 1.0,
+  "exact_rate": 1.0
+ },
+ "frame": {
+  "mean_error_cells": 0.03961983051821201,
+  "registered": 20
+ },
+ "confidence": {
+  "frames": 20,
+  "verdicts": {
+   "refused": {
+    "frames": 20,
+    "exact": 20,
+    "sample_ids": [
+     "t005_L",
+     "t005_R",
+     "t040_L",
+     "t040_R",
+     "t060_L",
+     "t060_R",
+     "t085_L",
+     "t085_R",
+     "t160_L",
+     "t160_R",
+     "t200_L",
+     "t200_R",
+     "t225_L",
+     "t225_R",
+     "t260_L",
+     "t260_R",
+     "t360_L",
+     "t360_R",
+     "t390_L",
+     "t390_R"
+    ]
+   }
+  },
+  "in_envelope": 0,
+  "in_envelope_exact": 0,
+  "false_confident": [],
+  "uncertain": 0,
+  "refused": 20,
+  "mean_confidence_in_envelope": 0.0
+ }
+}
+{}
+{"supervisor_pid": 1576, "command": ["C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe", "scripts/eval_independent_clean.py", "--fixture", "data/real-clean-benchmark/video-match-r1-expected.json", "--report", "runs/final-885f704-r1.json"], "git_head": "885f7046e9fdfd5bebbae4d8b241633030746d68", "git_dirty": false, "git_worktree": "C:\\Users\\micha\\Code\\tetris-state-vision", "memory_bytes": 1887436800, "wall_seconds": 600.0, "work_items": 20, "cpu_library_threads": {"OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "OPENBLAS_DEFAULT_NUM_THREADS": "1", "GOTO_NUM_THREADS": "1"}, "thread_policy": {"threads": 1, "mode": "single"}, "accelerator": {"gpu_mib": null}, "launch_budget": {"verdict": "launch-budget-unpriced", "command": ["C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe", "scripts/eval_independent_clean.py", "--fixture", "data/real-clean-benchmark/video-match-r1-expected.json", "--report", "runs/final-885f704-r1.json"], "searched": "runs", "reason": "no measured record for this command: no runner receipt under runs/ carries the same argv, so the declaration could not be priced; the launch is admitted unpriced and this verdict is in the receipt"}, "child_executable": "C:\\Users\\micha\\Code\\tetris-state-vision\\.venv\\Scripts\\python.exe", "job_name": "Local\\TetrisStateVision-d722a02726f741cbaeb19b3255c76907", "guard": "readback-verified Windows aggregate Job commit + kill-on-close", "supervisor_script_sha256": "412ed16232b6a8b6dfd359fb835fba267b325f5bf57dd537ef150ac5cd40ddb5", "system_pressure_guard": "GetPerformanceInfo/0.2s", "system_at_admission": {"commit_bytes": 28190265344, "commit_limit_bytes": 35663319040, "physical_bytes": 33515835392, "available_physical_bytes": 13663277056, "counter_source": "GetPerformanceInfo"}, "system_pressure": {"reason": null, "stop_commit_bytes": 32096987136, "minimum_available_physical_bytes": 2147483648, "reserved_job_bytes": 0}, "status": "passed", "exit_code": 0, "elapsed_seconds": 32.389, "child_pid": 21768, "last_system_memory": {"commit_bytes": 28406177792, "commit_limit_bytes": 35663319040, "physical_bytes": 33515835392, "available_physical_bytes": 13499408384, "counter_source": "GetPerformanceInfo"}, "peak_job_commit_bytes": 339406848}

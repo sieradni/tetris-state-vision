@@ -1,0 +1,403 @@
+{"supervisor_pid": 7304, "command": ["C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe", "scripts/eval_independent_clean.py", "--fixture", "data/real-clean-benchmark/corpus-expected.json", "--report", "runs/final-885f704-corpus.json"], "git_head": "885f7046e9fdfd5bebbae4d8b241633030746d68", "git_dirty": false, "git_worktree": "C:\\Users\\micha\\Code\\tetris-state-vision", "memory_bytes": 1887436800, "wall_seconds": 900.0, "work_items": 166, "cpu_library_threads": {"OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "OPENBLAS_DEFAULT_NUM_THREADS": "1", "GOTO_NUM_THREADS": "1"}, "thread_policy": {"threads": 1, "mode": "single"}, "accelerator": {"gpu_mib": null}, "launch_budget": {"verdict": "launch-budget-unpriced", "command": ["C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe", "scripts/eval_independent_clean.py", "--fixture", "data/real-clean-benchmark/corpus-expected.json", "--report", "runs/final-885f704-corpus.json"], "searched": "runs", "reason": "no measured record for this command: no runner receipt under runs/ carries the same argv, so the declaration could not be priced; the launch is admitted unpriced and this verdict is in the receipt"}, "child_executable": "C:\\Users\\micha\\Code\\tetris-state-vision\\.venv\\Scripts\\python.exe", "job_name": "Local\\TetrisStateVision-65c987c7c2ff41b8b914e8c8fa636ad5", "guard": "readback-verified Windows aggregate Job commit + kill-on-close", "supervisor_script_sha256": "412ed16232b6a8b6dfd359fb835fba267b325f5bf57dd537ef150ac5cd40ddb5", "system_pressure_guard": "GetPerformanceInfo/0.2s", "system_at_admission": {"commit_bytes": 28150673408, "commit_limit_bytes": 35663319040, "physical_bytes": 33515835392, "available_physical_bytes": 13729153024, "counter_source": "GetPerformanceInfo"}, "system_pressure": {"reason": null, "stop_commit_bytes": 32096987136, "minimum_available_physical_bytes": 2147483648, "reserved_job_bytes": 1887436800}, "status": "admitted", "exit_code": null, "elapsed_seconds": 0.211}
+frame-00000-42bdc4c09439 exact True board True queue True hold True active True ghost True failures []
+frame-00001-6bf4fc059542 exact True board True queue True hold True active True ghost True failures []
+frame-00002-bd2181c2014f exact True board True queue True hold True active True ghost True failures []
+frame-00003-e33aa5f5be95 exact True board True queue True hold True active True ghost True failures []
+frame-00004-5420d4bee842 exact True board True queue True hold True active True ghost True failures []
+frame-00005-eb0df2d680ca exact True board True queue True hold True active True ghost True failures []
+frame-00006-ef8057aed325 exact True board True queue True hold True active True ghost True failures []
+frame-00007-94d362e5e16b exact True board True queue True hold True active True ghost True failures []
+frame-00008-6cd637b0fed1 exact True board True queue True hold True active True ghost True failures []
+frame-00009-a8b1510b15a6 exact True board True queue True hold True active True ghost True failures []
+frame-00010-6900022c8b77 exact True board True queue True hold True active True ghost True failures []
+frame-00011-4523e5771357 exact True board True queue True hold True active True ghost True failures []
+frame-00012-a16c0c5c665b exact True board True queue True hold True active True ghost True failures []
+frame-00013-76fbf9328eba exact True board True queue True hold True active True ghost True failures []
+frame-00014-3c968c419c86 exact True board True queue True hold True active True ghost True failures []
+frame-00015-22e06460d592 exact True board True queue True hold True active True ghost True failures []
+frame-00016-99894851fd2b exact True board True queue True hold True active True ghost True failures []
+frame-00017-63500d15d910 exact True board True queue True hold True active True ghost True failures []
+frame-00018-ebdd301eae0e exact True board True queue True hold True active True ghost True failures []
+frame-00019-fa506841fe5a exact True board True queue True hold True active True ghost True failures []
+frame-00020-0e6ab05d96ed exact True board True queue True hold True active True ghost True failures []
+frame-00021-b9493a55d269 exact True board True queue True hold True active True ghost True failures []
+frame-00022-c5da4825b3a2 exact True board True queue True hold True active True ghost True failures []
+frame-00023-01394bed45ad exact True board True queue True hold True active True ghost True failures []
+frame-00024-d54deb398a67 exact True board True queue True hold True active True ghost True failures []
+frame-00025-c906e534d594 exact True board True queue True hold True active True ghost True failures []
+frame-00026-a35d683461d6 exact True board True queue True hold True active True ghost True failures []
+frame-00027-ab8ffe285ce4 exact True board True queue True hold True active True ghost True failures []
+frame-00028-a1a3429cd2a8 exact True board True queue True hold True active True ghost True failures []
+frame-00029-bf962c97b8e4 exact True board True queue True hold True active True ghost True failures []
+frame-00030-a5f7374f3ae1 exact True board True queue True hold True active True ghost True failures []
+frame-00031-6d7e8612f21b exact True board True queue True hold True active True ghost True failures []
+frame-00032-2e39a688fe6d exact True board True queue True hold True active True ghost True failures []
+frame-00033-88dd11e2934d exact True board True queue True hold True active True ghost True failures []
+frame-00034-804bb0813c99 exact True board True queue True hold True active True ghost True failures []
+frame-00035-b2c7a6f8a207 exact True board True queue True hold True active True ghost True failures []
+frame-00036-29379a17d53d exact True board True queue True hold True active True ghost True failures []
+frame-00037-2d1f9e289839 exact True board True queue True hold True active True ghost True failures []
+frame-00038-d465a1c85033 exact True board True queue True hold True active True ghost True failures []
+frame-00039-ad30d3693367 exact True board True queue True hold True active True ghost True failures []
+frame-00040-97442651d74b exact True board True queue True hold True active True ghost True failures []
+frame-00041-998e39bce2e8 exact True board True queue True hold True active True ghost True failures []
+frame-00042-0d277d0fe3f3 exact True board True queue True hold True active True ghost True failures []
+frame-00043-de884a585f43 exact True board True queue True hold True active True ghost True failures []
+frame-00044-ddb9738f0965 exact True board True queue True hold True active True ghost True failures []
+frame-00045-ee3c55869376 exact True board True queue True hold True active True ghost True failures []
+frame-00046-8729caa5c440 exact True board True queue True hold True active True ghost True failures []
+frame-00047-cd1fe1ca8f60 exact True board True queue True hold True active True ghost True failures []
+frame-00048-f1509d868cfb exact True board True queue True hold True active True ghost True failures []
+frame-00049-134954b3b7ff exact True board True queue True hold True active True ghost True failures []
+frame-00050-ea2870278d04 exact True board True queue True hold True active True ghost True failures []
+frame-00051-2a34d639d11c exact True board True queue True hold True active True ghost True failures []
+frame-00052-0e242b795574 exact True board True queue True hold True active True ghost True failures []
+frame-00053-e97122d51d3e exact True board True queue True hold True active True ghost True failures []
+frame-00054-63959f2f5aaa exact True board True queue True hold True active True ghost True failures []
+frame-00055-73740fce237f exact True board True queue True hold True active True ghost True failures []
+frame-00056-301e382f9874 exact True board True queue True hold True active True ghost True failures []
+frame-00057-b7e390b0e6eb exact True board True queue True hold True active True ghost True failures []
+frame-00058-0afdf546d777 exact True board True queue True hold True active True ghost True failures []
+frame-00059-619e5155f3c4 exact True board True queue True hold True active True ghost True failures []
+frame-00060-0ad7a3179adb exact True board True queue True hold True active True ghost True failures []
+frame-00061-0c9de3d0b8d7 exact True board True queue True hold True active True ghost True failures []
+frame-00062-5236f8c9893f exact True board True queue True hold True active True ghost True failures []
+frame-00063-6f1fc539bbaa exact True board True queue True hold True active True ghost True failures []
+frame-00064-a0ef65ec824f exact True board True queue True hold True active True ghost True failures []
+frame-00065-e4aa61d44deb exact True board True queue True hold True active True ghost True failures []
+frame-00066-b108a92cb13a exact True board True queue True hold True active True ghost True failures []
+frame-00067-a6b11f4a153e exact True board True queue True hold True active True ghost True failures []
+frame-00068-b321d6f07b15 exact True board True queue True hold True active True ghost True failures []
+frame-00069-da5eef800ee5 exact True board True queue True hold True active True ghost True failures []
+frame-00070-46258d086500 exact True board True queue True hold True active True ghost True failures []
+frame-00071-61e62fc55208 exact True board True queue True hold True active True ghost True failures []
+frame-00072-904871368845 exact True board True queue True hold True active True ghost True failures []
+frame-00073-1ac5bd53271e exact True board True queue True hold True active True ghost True failures []
+frame-00074-4e765d328ad9 exact True board True queue True hold True active True ghost True failures []
+frame-00075-d895c400272f exact True board True queue True hold True active True ghost True failures []
+frame-00076-60fffbe41ebc exact True board True queue True hold True active True ghost True failures []
+frame-00077-fda6284cb2de exact True board True queue True hold True active True ghost True failures []
+frame-00078-70023b6ec186 exact True board True queue True hold True active True ghost True failures []
+frame-00079-1af60b19437e exact True board True queue True hold True active True ghost True failures []
+frame-00080-03886a0caedf exact True board True queue True hold True active True ghost True failures []
+frame-00081-e1c243c4ad7b exact True board True queue True hold True active True ghost True failures []
+frame-00082-8e4d9bb805eb exact True board True queue True hold True active True ghost True failures []
+frame-00083-8739496c58b9 exact True board True queue True hold True active True ghost True failures []
+frame-00084-e322012ac41d exact True board True queue True hold True active True ghost True failures []
+frame-00085-d1921c2e8a2b exact True board True queue True hold True active True ghost True failures []
+frame-00086-370828df9005 exact True board True queue True hold True active True ghost True failures []
+frame-00087-add6694a9923 exact True board True queue True hold True active True ghost True failures []
+frame-00088-ecb53760a768 exact True board True queue True hold True active True ghost True failures []
+frame-00089-ec21ec097547 exact True board True queue True hold True active True ghost True failures []
+frame-00090-cf0da790083e exact True board True queue True hold True active True ghost True failures []
+frame-00091-2059e5a78e0d exact True board True queue True hold True active True ghost True failures []
+frame-00092-5c802a4cb5f0 exact True board True queue True hold True active True ghost True failures []
+frame-00093-8df950c8b23c exact True board True queue True hold True active True ghost True failures []
+frame-00094-f352628029b2 exact True board True queue True hold True active True ghost True failures []
+frame-00095-249784bd86e5 exact True board True queue True hold True active True ghost True failures []
+frame-00096-e9feb90d9d38 exact True board True queue True hold True active True ghost True failures []
+frame-00097-d88f734d9283 exact True board True queue True hold True active True ghost True failures []
+frame-00098-f862354deee9 exact True board True queue True hold True active True ghost True failures []
+frame-00099-adfe8b05138a exact True board True queue True hold True active True ghost True failures []
+frame-00100-c4e6d0bda6e3 exact True board True queue True hold True active True ghost True failures []
+frame-00101-361049571627 exact True board True queue True hold True active True ghost True failures []
+frame-00102-b96c21064cf3 exact True board True queue True hold True active True ghost True failures []
+frame-00103-c3c589e36b5b exact True board True queue True hold True active True ghost True failures []
+frame-00104-6953727d3265 exact True board True queue True hold True active True ghost True failures []
+frame-00105-123ce5aa3a4c exact True board True queue True hold True active True ghost True failures []
+frame-00106-aa5d1d565ea5 exact True board True queue True hold True active True ghost True failures []
+frame-00107-b853faf2d637 exact True board True queue True hold True active True ghost True failures []
+frame-00108-a26d4047e657 exact True board True queue True hold True active True ghost True failures []
+frame-00109-c33804fa4ad6 exact True board True queue True hold True active True ghost True failures []
+frame-00110-080c85434ff8 exact True board True queue True hold True active True ghost True failures []
+frame-00111-2ce3289960cc exact True board True queue True hold True active True ghost True failures []
+frame-00112-18e554ff438c exact True board True queue True hold True active True ghost True failures []
+frame-00113-d5b34713b9ae exact True board True queue True hold True active True ghost True failures []
+frame-00114-788e02c820ac exact True board True queue True hold True active True ghost True failures []
+frame-00115-01668bfaefea exact True board True queue True hold True active True ghost True failures []
+frame-00116-dc7d3de2c6f2 exact True board True queue True hold True active True ghost True failures []
+frame-00117-f3201900f174 exact True board True queue True hold True active True ghost True failures []
+frame-00118-bcf44fcf6c10 exact True board True queue True hold True active True ghost True failures []
+frame-00119-e318728c1e09 exact True board True queue True hold True active True ghost True failures []
+frame-00120-742413adbba6 exact True board True queue True hold True active True ghost True failures []
+frame-00121-f855b27a0381 exact True board True queue True hold True active True ghost True failures []
+frame-00122-8473c1350024 exact True board True queue True hold True active True ghost True failures []
+frame-00123-90355e2c3159 exact True board True queue True hold True active True ghost True failures []
+frame-00124-4db0b4a828bd exact True board True queue True hold True active True ghost True failures []
+frame-00125-11f4a76e5aca exact True board True queue True hold True active True ghost True failures []
+frame-00126-1bccdae06bef exact True board True queue True hold True active True ghost True failures []
+frame-00127-d8e3b76d9699 exact True board True queue True hold True active True ghost True failures []
+frame-00128-9e416f5dba4c exact True board True queue True hold True active True ghost True failures []
+frame-00129-acd0808a204b exact True board True queue True hold True active True ghost True failures []
+frame-00130-271c1a615b79 exact True board True queue True hold True active True ghost True failures []
+frame-00131-3587d4391808 exact True board True queue True hold True active True ghost True failures []
+frame-00132-4d3bf69aeac4 exact True board True queue True hold True active True ghost True failures []
+frame-00133-8e9e6b9cf88d exact True board True queue True hold True active True ghost True failures []
+frame-00134-e23736b9ad1e exact True board True queue True hold True active True ghost True failures []
+frame-00135-2b35e43ece40 exact True board True queue True hold True active True ghost True failures []
+frame-00136-0d63c7d7702b exact True board True queue True hold True active True ghost True failures []
+frame-00137-deeca8365ef6 exact True board True queue True hold True active True ghost True failures []
+frame-00138-75cc6a562c77 exact True board True queue True hold True active True ghost True failures []
+frame-00139-bbe46344d7e4 exact True board True queue True hold True active True ghost True failures []
+frame-00140-42e8a45d8f7a exact True board True queue True hold True active True ghost True failures []
+frame-00141-a5bb61b9455b exact True board True queue True hold True active True ghost True failures []
+frame-00142-62a1ed4cfd70 exact True board True queue True hold True active True ghost True failures []
+frame-00143-432ede443cfa exact True board True queue True hold True active True ghost True failures []
+frame-00144-8f813ac8c1df exact True board True queue True hold True active True ghost True failures []
+frame-00145-d99f8d0af962 exact True board True queue True hold True active True ghost True failures []
+frame-00146-3f80e781f7ab exact True board True queue True hold True active True ghost True failures []
+frame-00147-8cc3ca015e35 exact True board True queue True hold True active True ghost True failures []
+frame-00148-d6789fdf4906 exact True board True queue True hold True active True ghost True failures []
+frame-00149-c66e679e5923 exact True board True queue True hold True active True ghost True failures []
+frame-00150-89671fcd150a exact True board True queue True hold True active True ghost True failures []
+frame-00151-4e41f6a034d7 exact True board True queue True hold True active True ghost True failures []
+frame-00152-b8544d8bb385 exact True board True queue True hold True active True ghost True failures []
+frame-00153-547ce41359ef exact True board True queue True hold True active True ghost True failures []
+frame-00154-262c8f116d36 exact True board True queue True hold True active True ghost True failures []
+frame-00155-5c81862a2f9d exact True board True queue True hold True active True ghost True failures []
+frame-00156-8e0369a01d26 exact True board True queue True hold True active True ghost True failures []
+frame-00157-b337e3f7ac9c exact True board True queue True hold True active True ghost True failures []
+frame-00158-6af11ed687f8 exact True board True queue True hold True active True ghost True failures []
+frame-00159-e36b6490fdbb exact True board True queue True hold True active True ghost True failures []
+frame-00160-d6e3cbf834fa exact True board True queue True hold True active True ghost True failures []
+frame-00161-7f2362c16fc9 exact True board True queue True hold True active True ghost True failures []
+frame-00162-5504bfcc6d72 exact True board True queue True hold True active True ghost True failures []
+frame-00163-a928a8bc67ec exact True board True queue True hold True active True ghost True failures []
+frame-00164-826f9760ae3d exact True board True queue True hold True active True ghost True failures []
+frame-00165-252ec0b00e1c exact True board True queue True hold True active True ghost True failures []
+{
+ "frames": 166,
+ "exact_frames": 166,
+ "exact_rate": 1.0,
+ "board": {
+  "tp": 5508,
+  "fp": 0,
+  "fn": 0,
+  "tn": 27692,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "accuracy": 1.0,
+  "exact_boards": 166,
+  "exact_rate": 1.0,
+  "visible_accuracy": 1.0,
+  "visible_exact_boards": 166,
+  "refused_cells": 0
+ },
+ "queue": {
+  "slot_accuracy": 1.0,
+  "exact_boards": 166,
+  "exact_rate": 1.0
+ },
+ "hold": {
+  "exact_boards": 166,
+  "exact_rate": 1.0
+ },
+ "active": {
+  "scored_boards": 166,
+  "identity_rate": 1.0,
+  "cells_rate": 1.0,
+  "exact_rate": 1.0
+ },
+ "ghost": {
+  "scored_boards": 166,
+  "identity_rate": 1.0,
+  "cells_rate": 1.0,
+  "exact_rate": 1.0
+ },
+ "frame": {
+  "mean_error_cells": 0.0,
+  "registered": 0
+ },
+ "confidence": {
+  "frames": 166,
+  "verdicts": {
+   "in_envelope": {
+    "frames": 53,
+    "exact": 53,
+    "sample_ids": [
+     "frame-00000-42bdc4c09439",
+     "frame-00002-bd2181c2014f",
+     "frame-00003-e33aa5f5be95",
+     "frame-00004-5420d4bee842",
+     "frame-00005-eb0df2d680ca",
+     "frame-00006-ef8057aed325",
+     "frame-00007-94d362e5e16b",
+     "frame-00008-6cd637b0fed1",
+     "frame-00010-6900022c8b77",
+     "frame-00011-4523e5771357",
+     "frame-00012-a16c0c5c665b",
+     "frame-00013-76fbf9328eba",
+     "frame-00014-3c968c419c86",
+     "frame-00015-22e06460d592",
+     "frame-00017-63500d15d910",
+     "frame-00018-ebdd301eae0e",
+     "frame-00019-fa506841fe5a",
+     "frame-00020-0e6ab05d96ed",
+     "frame-00021-b9493a55d269",
+     "frame-00022-c5da4825b3a2",
+     "frame-00023-01394bed45ad",
+     "frame-00024-d54deb398a67",
+     "frame-00025-c906e534d594",
+     "frame-00026-a35d683461d6",
+     "frame-00028-a1a3429cd2a8",
+     "frame-00029-bf962c97b8e4",
+     "frame-00030-a5f7374f3ae1",
+     "frame-00035-b2c7a6f8a207",
+     "frame-00037-2d1f9e289839",
+     "frame-00038-d465a1c85033",
+     "frame-00041-998e39bce2e8",
+     "frame-00043-de884a585f43",
+     "frame-00051-2a34d639d11c",
+     "frame-00052-0e242b795574",
+     "frame-00064-a0ef65ec824f",
+     "frame-00081-e1c243c4ad7b",
+     "frame-00113-d5b34713b9ae",
+     "frame-00115-01668bfaefea",
+     "frame-00117-f3201900f174",
+     "frame-00121-f855b27a0381",
+     "frame-00123-90355e2c3159",
+     "frame-00135-2b35e43ece40",
+     "frame-00144-8f813ac8c1df",
+     "frame-00145-d99f8d0af962",
+     "frame-00146-3f80e781f7ab",
+     "frame-00147-8cc3ca015e35",
+     "frame-00148-d6789fdf4906",
+     "frame-00149-c66e679e5923",
+     "frame-00151-4e41f6a034d7",
+     "frame-00152-b8544d8bb385",
+     "frame-00153-547ce41359ef",
+     "frame-00155-5c81862a2f9d",
+     "frame-00156-8e0369a01d26"
+    ]
+   },
+   "refused": {
+    "frames": 113,
+    "exact": 113,
+    "sample_ids": [
+     "frame-00001-6bf4fc059542",
+     "frame-00009-a8b1510b15a6",
+     "frame-00016-99894851fd2b",
+     "frame-00027-ab8ffe285ce4",
+     "frame-00031-6d7e8612f21b",
+     "frame-00032-2e39a688fe6d",
+     "frame-00033-88dd11e2934d",
+     "frame-00034-804bb0813c99",
+     "frame-00036-29379a17d53d",
+     "frame-00039-ad30d3693367",
+     "frame-00040-97442651d74b",
+     "frame-00042-0d277d0fe3f3",
+     "frame-00044-ddb9738f0965",
+     "frame-00045-ee3c55869376",
+     "frame-00046-8729caa5c440",
+     "frame-00047-cd1fe1ca8f60",
+     "frame-00048-f1509d868cfb",
+     "frame-00049-134954b3b7ff",
+     "frame-00050-ea2870278d04",
+     "frame-00053-e97122d51d3e",
+     "frame-00054-63959f2f5aaa",
+     "frame-00055-73740fce237f",
+     "frame-00056-301e382f9874",
+     "frame-00057-b7e390b0e6eb",
+     "frame-00058-0afdf546d777",
+     "frame-00059-619e5155f3c4",
+     "frame-00060-0ad7a3179adb",
+     "frame-00061-0c9de3d0b8d7",
+     "frame-00062-5236f8c9893f",
+     "frame-00063-6f1fc539bbaa",
+     "frame-00065-e4aa61d44deb",
+     "frame-00066-b108a92cb13a",
+     "frame-00067-a6b11f4a153e",
+     "frame-00068-b321d6f07b15",
+     "frame-00069-da5eef800ee5",
+     "frame-00070-46258d086500",
+     "frame-00071-61e62fc55208",
+     "frame-00072-904871368845",
+     "frame-00073-1ac5bd53271e",
+     "frame-00074-4e765d328ad9",
+     "frame-00075-d895c400272f",
+     "frame-00076-60fffbe41ebc",
+     "frame-00077-fda6284cb2de",
+     "frame-00078-70023b6ec186",
+     "frame-00079-1af60b19437e",
+     "frame-00080-03886a0caedf",
+     "frame-00082-8e4d9bb805eb",
+     "frame-00083-8739496c58b9",
+     "frame-00084-e322012ac41d",
+     "frame-00085-d1921c2e8a2b",
+     "frame-00086-370828df9005",
+     "frame-00087-add6694a9923",
+     "frame-00088-ecb53760a768",
+     "frame-00089-ec21ec097547",
+     "frame-00090-cf0da790083e",
+     "frame-00091-2059e5a78e0d",
+     "frame-00092-5c802a4cb5f0",
+     "frame-00093-8df950c8b23c",
+     "frame-00094-f352628029b2",
+     "frame-00095-249784bd86e5",
+     "frame-00096-e9feb90d9d38",
+     "frame-00097-d88f734d9283",
+     "frame-00098-f862354deee9",
+     "frame-00099-adfe8b05138a",
+     "frame-00100-c4e6d0bda6e3",
+     "frame-00101-361049571627",
+     "frame-00102-b96c21064cf3",
+     "frame-00103-c3c589e36b5b",
+     "frame-00104-6953727d3265",
+     "frame-00105-123ce5aa3a4c",
+     "frame-00106-aa5d1d565ea5",
+     "frame-00107-b853faf2d637",
+     "frame-00108-a26d4047e657",
+     "frame-00109-c33804fa4ad6",
+     "frame-00110-080c85434ff8",
+     "frame-00111-2ce3289960cc",
+     "frame-00112-18e554ff438c",
+     "frame-00114-788e02c820ac",
+     "frame-00116-dc7d3de2c6f2",
+     "frame-00118-bcf44fcf6c10",
+     "frame-00119-e318728c1e09",
+     "frame-00120-742413adbba6",
+     "frame-00122-8473c1350024",
+     "frame-00124-4db0b4a828bd",
+     "frame-00125-11f4a76e5aca",
+     "frame-00126-1bccdae06bef",
+     "frame-00127-d8e3b76d9699",
+     "frame-00128-9e416f5dba4c",
+     "frame-00129-acd0808a204b",
+     "frame-00130-271c1a615b79",
+     "frame-00131-3587d4391808",
+     "frame-00132-4d3bf69aeac4",
+     "frame-00133-8e9e6b9cf88d",
+     "frame-00134-e23736b9ad1e",
+     "frame-00136-0d63c7d7702b",
+     "frame-00137-deeca8365ef6",
+     "frame-00138-75cc6a562c77",
+     "frame-00139-bbe46344d7e4",
+     "frame-00140-42e8a45d8f7a",
+     "frame-00141-a5bb61b9455b",
+     "frame-00142-62a1ed4cfd70",
+     "frame-00143-432ede443cfa",
+     "frame-00150-89671fcd150a",
+     "frame-00154-262c8f116d36",
+     "frame-00157-b337e3f7ac9c",
+     "frame-00158-6af11ed687f8",
+     "frame-00159-e36b6490fdbb",
+     "frame-00160-d6e3cbf834fa",
+     "frame-00161-7f2362c16fc9",
+     "frame-00162-5504bfcc6d72",
+     "frame-00163-a928a8bc67ec",
+     "frame-00164-826f9760ae3d",
+     "frame-00165-252ec0b00e1c"
+    ]
+   }
+  },
+  "in_envelope": 53,
+  "in_envelope_exact": 53,
+  "false_confident": [],
+  "uncertain": 0,
+  "refused": 113,
+  "mean_confidence_in_envelope": 0.9033237924528302
+ }
+}
+{}
+{"supervisor_pid": 7304, "command": ["C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe", "scripts/eval_independent_clean.py", "--fixture", "data/real-clean-benchmark/corpus-expected.json", "--report", "runs/final-885f704-corpus.json"], "git_head": "885f7046e9fdfd5bebbae4d8b241633030746d68", "git_dirty": false, "git_worktree": "C:\\Users\\micha\\Code\\tetris-state-vision", "memory_bytes": 1887436800, "wall_seconds": 900.0, "work_items": 166, "cpu_library_threads": {"OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "OPENBLAS_DEFAULT_NUM_THREADS": "1", "GOTO_NUM_THREADS": "1"}, "thread_policy": {"threads": 1, "mode": "single"}, "accelerator": {"gpu_mib": null}, "launch_budget": {"verdict": "launch-budget-unpriced", "command": ["C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe", "scripts/eval_independent_clean.py", "--fixture", "data/real-clean-benchmark/corpus-expected.json", "--report", "runs/final-885f704-corpus.json"], "searched": "runs", "reason": "no measured record for this command: no runner receipt under runs/ carries the same argv, so the declaration could not be priced; the launch is admitted unpriced and this verdict is in the receipt"}, "child_executable": "C:\\Users\\micha\\Code\\tetris-state-vision\\.venv\\Scripts\\python.exe", "job_name": "Local\\TetrisStateVision-65c987c7c2ff41b8b914e8c8fa636ad5", "guard": "readback-verified Windows aggregate Job commit + kill-on-close", "supervisor_script_sha256": "412ed16232b6a8b6dfd359fb835fba267b325f5bf57dd537ef150ac5cd40ddb5", "system_pressure_guard": "GetPerformanceInfo/0.2s", "system_at_admission": {"commit_bytes": 28150673408, "commit_limit_bytes": 35663319040, "physical_bytes": 33515835392, "available_physical_bytes": 13729153024, "counter_source": "GetPerformanceInfo"}, "system_pressure": {"reason": null, "stop_commit_bytes": 32096987136, "minimum_available_physical_bytes": 2147483648, "reserved_job_bytes": 0}, "status": "passed", "exit_code": 0, "elapsed_seconds": 287.307, "child_pid": 16328, "last_system_memory": {"commit_bytes": 28543266816, "commit_limit_bytes": 35663319040, "physical_bytes": 33515835392, "available_physical_bytes": 13557391360, "counter_source": "GetPerformanceInfo"}, "peak_job_commit_bytes": 580743168}
