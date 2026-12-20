@@ -5,7 +5,8 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 from tetris_vision.clean import (_classify, _edge_support, _find_active, _find_embedded_ghost,
-                                 _ghost_evidence, _inner_floor, _panel_read, _rgb, _row_pitch,
+                                 _ghost_evidence, _inner_floor, _is_dim_colored, _is_translucent_ghost,
+                                 _panel_read, _repair_overlay_cells, _rgb, _row_pitch,
                                  detect_lattice, read_clean, piece_from_cells)
 from tetris_vision.state import Lattice
 from tetris_vision.runtime import ImageParser
@@ -169,7 +170,49 @@ class CleanReadTests(unittest.TestCase):
                          edge_bright=1.0, center_std=0.0)
         self.assertEqual(_classify(pale), "ghost")
         self.assertEqual(_ghost_evidence({(0, 0): pale}, {(0, 0): pale}), 1)
+        # A muted teal/grey shadow cell below a ghost outline has no bright edge and is not a
+        # locked mino; a dark header-dimmed saturated mino still passes the dim-active gate.
+        self.assertEqual(_classify(_features(colored=0.63, neutral=0.22, grayish=0.31,
+                                            fill=1.0, strong=0.57, center=82.2,
+                                            center_std=9.62, edge_bright=0.07,
+                                            color=np.array([32.7, 93.2, 123.9]))), "empty")
+        dim_active = _features(colored=0.0, neutral=0.10, grayish=0.10, fill=0.95,
+                               center=40.0, center_std=4.0, edge_bright=0.05,
+                               color=np.array([90.0, 30.0, 30.0]))
+        self.assertTrue(_is_dim_colored(dim_active))
+        self.assertFalse(_is_dim_colored(_features(colored=0.6, neutral=0.2, grayish=0.2,
+                                                   fill=0.95, center=40.0, center_std=4.0,
+                                                   color=np.array([40.0, 50.0, 55.0]))))
+        # A near-full neutral grey garbage cell with a bright ornament near its border stays
+        # garbage; a bluish-tinted translucent ghost stays a ghost over a dark panel.
+        self.assertEqual(_classify(_features(center=120.0, fill=0.92, grayish=0.88,
+                                            neutral=0.62, center_std=24.0)), "garbage")
+        tinted_ghost = _features(center=52.0, fill=0.96, center_std=5.0, colored=0.35,
+                                 neutral=0.40, color=np.array([35.0, 42.0, 48.0]))
+        self.assertTrue(_is_translucent_ghost(tinted_ghost, 36.7))
+        self.assertFalse(_is_translucent_ghost(_features(center=52.0, fill=0.96,
+                                                        center_std=5.0, colored=0.62,
+                                                        neutral=0.10,
+                                                        color=np.array([80.0, 40.0, 20.0])), 36.7))
 
+    def test_overlay_cell_repair_promotes_supported_minos_and_drops_isolated_streaks(self):
+        color = np.array([70.0, 90.0, 220.0])
+        kinds = {(2, 3): "empty", (1, 3): "colored", (3, 3): "colored"}
+        features = {
+            (2, 3): _features(colored=0.50, neutral=0.18, grayish=0.31, fill=0.92,
+                              strong=0.42, center=58.0, center_std=30.0, color=color),
+            (1, 3): _features(colored=1.0, fill=1.0, strong=1.0, center=100.0,
+                              center_std=4.0, color=color),
+            (3, 3): _features(colored=1.0, fill=1.0, strong=1.0, center=100.0,
+                              center_std=4.0, color=color),
+        }
+        kinds[(7, 8)] = "colored"
+        features[(7, 8)] = _features(colored=0.63, fill=1.0, strong=0.57, center=82.0,
+                                     center_std=19.0, edge_bright=0.05,
+                                     color=np.array([160.0, 70.0, 190.0]))
+        _repair_overlay_cells(kinds, features)
+        self.assertEqual(kinds[(2, 3)], "colored")
+        self.assertEqual(kinds[(7, 8)], "empty")
     def test_a_large_coloured_background_is_not_an_active_piece(self):
         kinds = {(c, r): "colored" for c in range(4) for r in (20, 21, 22)}
         features = {cell: _features(colored=1.0, color=np.array([200.0, 60.0, 60.0]))
@@ -801,6 +844,18 @@ class CleanReadTests(unittest.TestCase):
         pitch = _row_pitch(_rgb(image), 100, 340, 380, 22.0)
         self.assertLessEqual(abs(pitch - 24.0), 0.3)
 
+    def test_row_pitch_comb_overrides_a_frame_run_that_disagrees_strongly(self):
+        image = Image.new("RGB", (420, 580), (0, 0, 0))
+        draw = ImageDraw.Draw(image)
+        # Interior horizontal grid lines sit at 22 px pitch, while the vertical side frames run
+        # 420 px (21 px/row) and overstate their 20-row span slightly.
+        for k in range(0, 20):
+            y = 500 - 22 * k
+            draw.line((100, y, 340, y), fill=(200, 200, 200), width=2)
+        draw.line((100, 80, 100, 500), fill=(240, 240, 240), width=2)
+        draw.line((340, 80, 340, 500), fill=(240, 240, 240), width=2)
+        pitch = _row_pitch(_rgb(image), 100, 340, 500, 20.5)
+        self.assertAlmostEqual(pitch, 22.0, delta=0.35)
     def test_overlay_projection_recovers_a_missing_ghost(self):
         from tetris_vision.clean import _overlay_present, _skew_search, _detect_work_lattice
         image, draw = empty_board_scene()
@@ -981,10 +1036,16 @@ class CleanReadTests(unittest.TestCase):
         self.assertEqual(sorted(list(cell) for cell in state.ghost.cells), sorted(frame["ghost"]["cells"]))
 
     def test_video_match_side_crops_read_full_state(self):
+        self._check_video_match_fixture("video-match-r1")
+
+    def test_video_match_r2_side_crops_read_full_state(self):
+        self._check_video_match_fixture("video-match-r2")
+
+    def _check_video_match_fixture(self, name):
         import json
         from pathlib import Path
-        fixture = json.loads(Path("data/real-clean-benchmark/video-match-r1-expected.json").read_text())
-        root = Path(fixture.get("image_root", "data/real-clean-benchmark/video-match-r1"))
+        fixture = json.loads(Path(f"data/real-clean-benchmark/{name}-expected.json").read_text())
+        root = Path(fixture.get("image_root", f"data/real-clean-benchmark/{name}"))
         for frame in fixture["frames"]:
             sample_id = frame["sample_id"]
             state, info = read_clean(Image.open(root / frame["image"]))
@@ -1004,7 +1065,6 @@ class CleanReadTests(unittest.TestCase):
             self.assertEqual(state.ghost.piece, frame["ghost"]["piece"], sample_id)
             self.assertEqual(sorted(list(cell) for cell in state.ghost.cells),
                              sorted(frame["ghost"]["cells"]), sample_id)
-
 
 if __name__ == "__main__":
     unittest.main()
