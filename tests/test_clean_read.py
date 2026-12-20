@@ -199,7 +199,10 @@ class CleanReadTests(unittest.TestCase):
         # A near-full neutral grey garbage cell with a bright ornament near its border stays
         # garbage; a bluish-tinted translucent ghost stays a ghost over a dark panel.
         self.assertEqual(_classify(_features(center=120.0, fill=0.92, grayish=0.88,
-                                            neutral=0.62, center_std=24.0)), "garbage")
+                                            neutral=0.62, center_std=24.0, strong=0.5)), "garbage")
+        # A flat near-full neutral background cell with no bright ornament is not garbage.
+        self.assertEqual(_classify(_features(center=50.9, fill=0.91, grayish=0.91,
+                                            neutral=0.91, center_std=0.6, strong=0.0)), "empty")
         tinted_ghost = _features(center=52.0, fill=0.96, center_std=5.0, colored=0.35,
                                  neutral=0.40, color=np.array([35.0, 42.0, 48.0]))
         self.assertTrue(_is_translucent_ghost(tinted_ghost, 36.7))

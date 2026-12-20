@@ -1206,7 +1206,8 @@ def _is_garbage(features):
     # A near-full neutral grey fill with a bright ornament near its border is still garbage
     # when the grey fill dominates and the cell texture stays moderate.
     if (features["fill"] > 0.88 and features.get("grayish", 0.0) > 0.80
-            and features.get("neutral", 0.0) > 0.55 and features["center_std"] < 30.0):
+            and features.get("neutral", 0.0) > 0.55 and features["center_std"] < 30.0
+            and features.get("strong", 0.0) > 0.30):
         return True
     return (features["strong"] > GARBAGE_STRONG
             and features["fill"] > GARBAGE_STRONG_FILL
