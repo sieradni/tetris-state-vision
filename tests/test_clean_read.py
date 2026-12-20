@@ -151,9 +151,12 @@ class CleanReadTests(unittest.TestCase):
         # A real coloured mino under a white score glyph keeps a saturated background.
         self.assertEqual(_classify(_features(colored=0.33, neutral=0.28, fill=0.99, strong=0.50,
                                             center=171, center_std=86, edge_bright=0.14)), "colored")
-        # A bright unsaturated cream panel background is not garbage.
+        # A bright unsaturated cream panel background is not garbage or a pale mino.
         self.assertEqual(_classify(_features(center=230, fill=1.0, strong=1.0, neutral=0.0,
                                             colored=0.0, top_fill=1.0)), "empty")
+        self.assertEqual(_classify(_features(center=216.7, fill=1.0, strong=0.89, colored=0.308,
+                                            edge_bright=0.805, center_std=58.2,
+                                            color=np.array([229.0, 220.0, 200.0]))), "empty")
         # A bright translucent ghost on a bright panel is a ghost and counts as ghost evidence
         # before the dark-centre gate.
         bright = _features(center=185, fill=0.98, strong=0.95, neutral=0.05, colored=0.18,
@@ -977,6 +980,31 @@ class CleanReadTests(unittest.TestCase):
         self.assertEqual(state.ghost.piece, frame["ghost"]["piece"])
         self.assertEqual(sorted(list(cell) for cell in state.ghost.cells), sorted(frame["ghost"]["cells"]))
 
-            
+    def test_video_match_side_crops_read_full_state(self):
+        import json
+        from pathlib import Path
+        fixture = json.loads(Path("data/real-clean-benchmark/video-match-r1-expected.json").read_text())
+        root = Path(fixture.get("image_root", "data/real-clean-benchmark/video-match-r1"))
+        for frame in fixture["frames"]:
+            sample_id = frame["sample_id"]
+            state, info = read_clean(Image.open(root / frame["image"]))
+            self.assertIsNotNone(state, sample_id)
+            rows = ["".join("#" if cell.occupied else "." for cell in row)
+                    for row in state.board.rows]
+            expected_rows = [row.replace("G", "#")
+                             for row in frame["board_rows_bottom_first"]]
+            self.assertEqual(rows, expected_rows, sample_id)
+            self.assertEqual([icon.piece for icon in state.queue.items],
+                             frame["queue"], sample_id)
+            hold = "empty" if state.hold.status == "empty" else state.hold.piece
+            self.assertEqual(hold, frame["hold"], sample_id)
+            self.assertEqual(state.active.piece, frame["active"]["piece"], sample_id)
+            self.assertEqual(sorted(list(cell) for cell in state.active.cells),
+                             sorted(frame["active"]["cells"]), sample_id)
+            self.assertEqual(state.ghost.piece, frame["ghost"]["piece"], sample_id)
+            self.assertEqual(sorted(list(cell) for cell in state.ghost.cells),
+                             sorted(frame["ghost"]["cells"]), sample_id)
+
+
 if __name__ == "__main__":
     unittest.main()

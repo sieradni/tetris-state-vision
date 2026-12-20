@@ -42,7 +42,8 @@ EDGE_BRIGHT = 0.08
 # have saturation, so a brightness floor is needed to keep them from joining adjacent cells or a
 # highlighted panel slot into one large component.
 PANEL_COLOR_VALUE = 110.0
-PANEL_NEUTRAL_FLOOR = 18.0
+PANEL_NEUTRAL_FLOOR = 40.0
+PANEL_NEUTRAL_CEIL = 215.0
 SKEW_LIMIT = 15.0
 SKEW_MIN = 0.35
 
@@ -525,7 +526,10 @@ def _detect_lattice_array(array, use_strength=False, deskewed=False):
                     x2 = min(width - 1, max(0, xx + dx))
                     value = (vertical[lim, x2] - vertical[start, x2]) / np.maximum(1, lim - start)
                     drop = value if drop is None else np.maximum(drop, value)
-                ok = ok & (~below | (drop < 0.80))
+                # A real floor line can sit against a decorative side frame or health bar that
+                # continues just below it, which lifts the vertical support after the floor
+                # slightly; an interior grid line keeps stronger vertical support below it.
+                ok = ok & (~below | (drop < 0.85))
             score = np.where(ok, score, -1)
         elif mode == "top":
             ok = valid & (left > 0.4) & (right > 0.4) & (top > 0.4) & (bottom < 0.5) & (raw_yt >= 0)
@@ -573,11 +577,69 @@ def _detect_lattice_array(array, use_strength=False, deskewed=False):
     score, border, xl, xr, yb, yt = best
     if border < 0.55:
         return None, 0.0
+
+    def _snap_line(profile, position, radius, clusters=False, single=False):
+        lo = max(0, int(round(position - radius)))
+        hi = min(len(profile) - 1, int(round(position + radius)))
+        if hi < lo:
+            return float(position)
+        segment = profile[lo:hi + 1]
+        peak = float(segment.max())
+        if peak <= 0:
+            return float(position)
+        strong = [i for i in range(lo, hi + 1) if profile[i] >= 0.5 * peak]
+        runs = []
+        for index in strong:
+            if runs and index <= runs[-1][-1] + 1:
+                runs[-1].append(index)
+            else:
+                runs.append([index])
+        if single:
+            # A horizontal floor line is one thick run.  Two separate runs are an interior
+            # grid line plus a frame edge; averaging them moves an already aligned floor.
+            if len(runs) != 1:
+                return float(position)
+            run = runs[0]
+            if position < run[0] - 1 or position > run[-1] + 1:
+                return float(position)
+            strong = run
+        elif clusters and len(runs) > 1:
+            # A double border line pair can have two nearby peaks; keep the cluster that
+            # contains or is nearest the candidate edge instead of averaging both.
+            def run_distance(run):
+                if run[0] <= position <= run[-1]:
+                    return 0.0
+                return min(abs(run[0] - position), abs(run[-1] - position))
+            strong = min(runs, key=lambda run: (run_distance(run),
+                                               abs(float(np.mean(run)) - position)))
+        weights = np.array([profile[i] for i in strong], dtype=np.float64)
+        return float(np.dot(np.array(strong, dtype=np.float64), weights) / weights.sum())
+
     span = xr - xl
     step = span / 10.0
+    snap_xl = _snap_line(vx, xl, 0.20 * step, clusters=True)
+    snap_xr = _snap_line(vx, xr, 0.20 * step, clusters=True)
+    same_translation = (abs(snap_xl - xl) > 0.75 and abs(snap_xr - xr) > 0.75
+                        and (snap_xl - xl) * (snap_xr - xr) > 0.0)
+    snap_y = _snap_line(hy, yb, 0.20 * step, single=True)
+    if abs(snap_y - yb) <= 0.20 * step:
+        yb = int(round(snap_y))
     yb = _inner_floor(horizontal, xl, xr, yb, step, height)
     prefer_comb = deskewed or _compression_blockiness(array) >= 1.40
     row_step = _row_pitch(array, xl, xr, yb, step, use_comb=prefer_comb)
+    snapped_pitch = (snap_xr - snap_xl) / 10.0
+    # Do not let a border snap that locks onto the far edge of a thick frame line stretch
+    # the columns away from the measured square row pitch; keep the snap only when it does
+    # not worsen that mismatch beyond a small tolerance.
+    square_ok = (abs(snapped_pitch - row_step)
+                 <= max(abs(step - row_step) + 0.05, 0.20))
+    if (square_ok and abs(snap_xl - xl) <= 0.20 * step and abs(snap_xr - xr) <= 0.20 * step
+            and not same_translation
+            and snap_xr - snap_xl >= span - 0.5 and snap_xr - snap_xl >= 120.0):
+        xl, xr = int(round(snap_xl)), int(round(snap_xr))
+        span = xr - xl
+        step = span / 10.0
+        yb = _inner_floor(horizontal, xl, xr, yb, step, height)
     lattice = Lattice((float(xl), float(yb)), (step, 0.0), (0.0, -row_step))
     return lattice, float(border)
 
@@ -1053,18 +1115,41 @@ def _features(array, lattice, column, row, valid_mask=None):
     }
 
 
+def _is_pale_background(features):
+    """A bright cream/white board background cell, not a mino or a bright ghost."""
+    color = features.get("color")
+    if color is None or len(color) == 0:
+        return False
+    peak = max(float(np.max(color)), 1.0)
+    return (peak > 150.0 and features["center"] > 180.0 and features["fill"] > 0.95
+            and features["strong"] > 0.80 and features.get("colored", 0.0) < 0.50
+            and float(np.ptp(color)) < 0.20 * peak)
+
+
 def _is_colored(features, soft=False):
     # A pale translucent ghost cell can have enough tinted pixels to pass the solid-colour
     # fraction on a bright panel; the bright-ghost gate distinguishes it from a solid mino.
+    if _is_pale_background(features):
+        return False
     if _is_bright_ghost(features):
+        return False
+    # A diagonal particle streak or other saturated overlay crosses a cell without filling it
+    # solidly: it keeps strong border brightening and low brightness, unlike a drawn mino.
+    if (features["colored"] < 0.70 and features["edge_bright"] > 0.20
+            and features["center"] < 110.0 and features.get("grayish", 0.0) > 0.25):
         return False
     # A solid mino fills the cell with saturated colour.  Score popups leave dark gaps, so
     # their glyphs (even saturated ones) have a lower fill fraction and stay empty.  A
     # saturated score glyph drawn over a neutral grey garbage cell leaves most of the cell
-    # neutral, so it does not turn that cell into a coloured mino.
+    # neutral, so it does not turn that cell into a coloured mino.  A real mino partly covered
+    # by a bright score glyph or a bevel still keeps a saturated majority and a bright centre.
     soft_fill = (soft and features["fill"] > 0.82 and features["colored"] > 0.78
                  and features.get("strong", 0.0) > 0.78)
-    if (features["fill"] <= SOLID_FILL and not soft_fill) or features["colored"] <= SOLID_COLOR:
+    overlay_solid = (features["fill"] > 0.85 and features["colored"] > 0.60
+                     and features.get("strong", 0.0) > 0.65 and features["center"] > 110.0
+                     and features["edge_bright"] > 0.45)
+    if ((features["fill"] <= SOLID_FILL and not soft_fill and not overlay_solid)
+            or features["colored"] <= SOLID_COLOR):
         return False
     if features.get("neutral", 0.0) > NEUTRAL_GARBAGE and features["colored"] < 0.75:
         return False
@@ -1104,6 +1189,26 @@ def _is_partial_colored(features):
     """A coloured cell partly covered by a popup or overlay, not a solid mino."""
     return (features["colored"] > 0.35 and features["fill"] > 0.40
             and features["center"] > 40.0)
+
+
+def _is_dim_colored(features):
+    """A saturated mino cell darkened by a translucent header bar above the playfield."""
+    color = features["color"]
+    return (features["colored"] > 0.02 and features["fill"] > 0.90
+            and 22.0 < features["center"] < 60.0 and features["center_std"] < 8.0
+            and features.get("neutral", 0.0) < 0.12
+            and features.get("grayish", 0.0) < 0.20
+            and float(np.ptp(color)) >= 8.0 and float(np.max(color)) >= 31.0)
+
+
+def _is_translucent_ghost(features, background):
+    """A translucent neutral ghost cell at the landing, brighter than the board background."""
+    if background is None:
+        return False
+    return (features["fill"] > 0.90 and features.get("neutral", 0.0) > 0.60
+            and features["colored"] < 0.25 and features["center_std"] < 25.0
+            and background + 5.0 < features["center"] < min(background + 55.0, 100.0)
+            and features["center"] >= 40.0)
 
 
 def _is_bright_ghost(features):
@@ -1255,6 +1360,18 @@ def _find_active(kinds, features, preferred_piece=None):
     groups = _color_components(colored_cells, colors)
     group_of = {cell: index for index, group in enumerate(groups) for cell in group}
     other_colored = len(colored_cells)
+    # Saturated scenery above the playfield (for example a blue sky behind the board) can
+    # contain an isolated four-cell region once the active piece cuts it into pieces.  Estimate
+    # its dominant colour and reject a candidate that is made of that background colour.
+    above_colors = [colors[cell] for cell in colored_cells if cell[1] >= ROWS and cell in colors]
+    above_background = None
+    if len(above_colors) >= 8:
+        above_array = np.asarray(above_colors, dtype=np.float32)
+        median_above = np.median(above_array, axis=0)
+        support = sum(1 for color in above_colors
+                      if float(np.linalg.norm(color - median_above)) < 60.0)
+        if support >= 6:
+            above_background = median_above
     best = None
     top_zone = ROWS - 2
     for piece in SHAPES:
@@ -1272,27 +1389,58 @@ def _find_active(kinds, features, preferred_piece=None):
                         continue
                     strong_visible = [cell for cell in visible if kinds.get(cell) == "colored"]
                     partial = [cell for cell in visible if kinds.get(cell) != "colored"]
-                    if len(strong_visible) < 2 or len(partial) > 1:
+                    if len(strong_visible) < 2 or len(partial) > 2:
                         continue
                     if partial:
                         # One cell of an active piece can be partly covered by a score popup or
                         # other UI mark while its colour is still visible.  Complete the piece
                         # only for a brightly coloured partial cell that matches the piece's
-                        # palette.
-                        feature = features.get(partial[0])
-                        if feature is None or not _is_partial_colored(feature):
+                        # palette; a dim saturated cell behind a translucent top header bar is
+                        # also accepted, and up to two such dim cells can belong to one piece.
+                        partial_features = [features.get(cell) for cell in partial]
+                        if any(feature is None for feature in partial_features):
                             continue
-                        partial_color = feature["color"]
-                        if not any(float(np.dot(partial_color - features[cell]["color"],
-                                               partial_color - features[cell]["color"])) ** 0.5 < 48.0
-                                   for cell in strong_visible):
+                        dims = [_is_dim_colored(feature) for feature in partial_features]
+                        if len(partial) > 1 and not all(dims):
                             continue
+                        if not all(dims):
+                            ok = True
+                            for feature in partial_features:
+                                if not _is_partial_colored(feature):
+                                    ok = False
+                                    break
+                                partial_color = feature["color"]
+                                if not any(float(np.dot(partial_color - features[cell]["color"],
+                                                       partial_color - features[cell]["color"])) ** 0.5 < 48.0
+                                           for cell in strong_visible):
+                                    ok = False
+                                    break
+                            if not ok:
+                                continue
                     group_ids = {group_of.get(cell) for cell in strong_visible}
                     if None in group_ids:
                         continue
                     if any(len(groups[gid]) > 8 for gid in group_ids):
                         continue  # part of a large coloured background/UI region
                     whole = set().union(*(groups[gid] for gid in group_ids))
+                    # A candidate that uses part of a wider bright scenery region above the
+                    # playfield (for example a saturated sky) is background, not a piece.
+                    if above_background is not None:
+                        background_extension = False
+                        for gid in group_ids:
+                            for cell in groups[gid]:
+                                if cell[1] < ROWS or cell in candidate:
+                                    continue
+                                feature = features.get(cell)
+                                if feature is None or feature["center"] <= 100.0:
+                                    continue
+                                if (float(np.linalg.norm(feature["color"] - above_background)) < 60.0):
+                                    background_extension = True
+                                    break
+                            if background_extension:
+                                break
+                        if background_extension:
+                            continue
                     # All but at most one cell must share a colour: a piece is monochrome,
                     # except where a thin fault cross overlays a single cell.
                     palette = [features[cell]["color"] for cell in strong_visible]
@@ -1301,6 +1449,30 @@ def _find_active(kinds, features, preferred_piece=None):
                                for color in palette)
                     if same < len(strong_visible) - 1:
                         continue
+                    if above_background is not None and any(cell[1] >= ROWS for cell in strong_visible):
+                        # Only bright saturated cells are evidence of a lit scenery background.
+                        # Dark patterned backgrounds can share a hue with a dim active piece.
+                        above_bright = np.asarray(
+                            [features[cell]["color"] for cell in strong_visible
+                             if cell[1] >= ROWS and features[cell]["center"] > 100.0],
+                            dtype=np.float32)
+                        if (len(above_bright) >= 2
+                                and float(np.linalg.norm(above_bright.mean(0) - above_background)) < 30.0):
+                            continue
+                        dominant = max(palette, key=lambda color: sum(
+                            1 for other in palette
+                            if float(np.linalg.norm(color - other)) < 75.0))
+                        background_cell = False
+                        for cell in strong_visible:
+                            if cell[1] < ROWS or features[cell]["center"] <= 100.0:
+                                continue
+                            cell_color = features[cell]["color"]
+                            if (float(np.linalg.norm(cell_color - above_background))
+                                    < float(np.linalg.norm(cell_color - dominant))):
+                                background_cell = True
+                                break
+                        if background_cell:
+                            continue
                     solo = whole == set(strong_visible) and other_colored <= len(visible) + 1
                     highlighted = False
                     if not solo:
@@ -1360,11 +1532,14 @@ def _project_ghost(piece, active_cells, solid):
     return {(c, r - drop) for c, r in active_cells}
 
 
-def _ghost_evidence(ghost_cells, features):
+def _ghost_evidence(ghost_cells, features, background=None):
     count = 0
     for cell in ghost_cells:
         feature = features.get(cell)
         if feature is None:
+            continue
+        if _is_translucent_ghost(feature, background):
+            count += 1
             continue
         if _is_colored(feature) or _is_garbage(feature):
             continue
@@ -1440,7 +1615,9 @@ def _panel_grid(aspect):
 def _panel_piece(array, box, pitch):
     x0, y0, x1, y1 = box
     box_w, box_h = x1 - x0, y1 - y0
-    if max(box_w, box_h) < 0.55 * pitch or min(box_w, box_h) < 0.20 * pitch:
+    min_dim, max_dim = min(box_w, box_h), max(box_w, box_h)
+    if (max_dim < 0.55 * pitch or min_dim < 0.28 * pitch
+            or (min_dim < 0.42 * pitch and max_dim < 1.15 * pitch)):
         return None
     aspect = box_w / max(1.0, float(box_h))
     if aspect < 0.22 or aspect > 4.60:
@@ -1452,7 +1629,7 @@ def _panel_piece(array, box, pitch):
     mx = patch.max(2)
     mn = patch.min(2)
     sat = (mx - mn) / np.maximum(mx, 1.0)
-    mask = ((sat > COLOR_SAT) & (mx > PANEL_COLOR_VALUE)) | ((sat < 0.20) & (lum > PANEL_NEUTRAL_FLOOR) & (lum < 170.0))
+    mask = ((sat > COLOR_SAT) & (mx > PANEL_COLOR_VALUE)) | ((sat < 0.20) & (lum > PANEL_NEUTRAL_FLOOR) & (lum < PANEL_NEUTRAL_CEIL))
     # The page/panel fill can be saturated (for example a yellow theme).  Remove it before
     # splitting the piece bounding box into cells so the empty part of the box is not counted.
     border_color = np.asarray(_fill_color(array), dtype=np.float32)
@@ -1611,7 +1788,8 @@ def _panel_read(array, lattice, soft=False):
     mx = array.max(2)
     mn = array.min(2)
     sat = (mx - mn) / np.maximum(mx, 1.0)
-    mask = ((sat > 0.30) & (mx > PANEL_COLOR_VALUE)) | ((sat < 0.20) & (lum > PANEL_NEUTRAL_FLOOR) & (lum < 170.0))
+    base_ceiling = min(PANEL_NEUTRAL_CEIL, 170.0)
+    mask = ((sat > 0.30) & (mx > PANEL_COLOR_VALUE)) | ((sat < 0.20) & (lum > PANEL_NEUTRAL_FLOOR) & (lum < PANEL_NEUTRAL_CEIL))
     # Remove the page background colour (sampled from the image border) so a saturated
     # theme background cannot bridge panel icons into one large component.
     border_color = np.asarray(_fill_color(array), dtype=np.float32)
@@ -1621,6 +1799,23 @@ def _panel_read(array, lattice, soft=False):
     y0, y1 = int(max(0, np.floor(top - 0.02 * pitch))), int(min(height, np.ceil(oy)))
     outside[max(0, y0):max(0, y1), max(0, x0):max(0, x1)] = False
     mask = mask & outside
+    # A light panel background can bridge bright neutral queue icons into one large
+    # component when the neutral ceiling includes bright greys.  Keep a conservative
+    # neutral mask as a fallback so a merged component can recover its pieces.
+    base_mask = ((sat > 0.30) & (mx > PANEL_COLOR_VALUE)) | ((sat < 0.20) & (lum > PANEL_NEUTRAL_FLOOR) & (lum < base_ceiling))
+    base_mask &= np.linalg.norm(array - border_color, axis=2) > 28.0
+    base_mask &= outside
+    base_components = []
+    if PANEL_NEUTRAL_CEIL > base_ceiling:
+        for base_box in _run_components(base_mask):
+            bbw, bbh = base_box[2] - base_box[0], base_box[3] - base_box[1]
+            if bbw > 4.4 * pitch or bbh > 4.4 * pitch:
+                continue
+            if max(bbw, bbh) < 0.55 * pitch or min(bbw, bbh) < 0.25 * pitch:
+                continue
+            if not (base_box[0] >= right - 0.55 * pitch or base_box[2] <= left + 0.55 * pitch):
+                continue
+            base_components.append(base_box)
     whole = []
     cells = []
     y_bg0 = max(0, int(np.floor(top)))
@@ -1653,16 +1848,58 @@ def _panel_read(array, lattice, soft=False):
                 else:
                     extra_left.append((icon_box, piece))
             continue
+    recovered_boxes = set()
     for box in components:
         box_x0, box_y0, box_x1, box_y1 = box
         box_w, box_h = box_x1 - box_x0, box_y1 - box_y0
-        if box_w > 4.4 * pitch or box_h > 4.4 * pitch:
-            continue
         if box_x0 > left and box_x1 < right:
             continue  # falls across the playfield, not beside it
-        candidate = _panel_piece(array, box, pitch)
+        # Small neutral fragments are UI marks or light background pieces, not preview
+        # tetrominoes.  Full-size neutral previews (for example a grey hold ghost) and
+        # small coloured previews still pass.
+        if (max(box_w, box_h) < 1.4 * pitch or min(box_w, box_h) < 0.75 * pitch):
+            sub = mask[box_y0:box_y1, box_x0:box_x1]
+            if sub.any():
+                patch = array[box_y0:box_y1, box_x0:box_x1]
+                p_sat = ((patch.max(2) - patch.min(2)) / np.maximum(patch.max(2), 1.0))
+                p_col = (p_sat > 0.30) & (patch.max(2) > PANEL_COLOR_VALUE)
+                if float(p_col[sub].mean()) < 0.25:
+                    continue
+        candidate = None
+        if box_w <= 4.4 * pitch and box_h <= 4.4 * pitch:
+            candidate = _panel_piece(array, box, pitch)
         if candidate is not None:
             whole.append((box, candidate))
+            continue
+        recovered = False
+        if box_w <= 4.4 * pitch and box_h <= 4.4 * pitch:
+            for subbox in base_components:
+                if subbox == box:
+                    continue
+                if not (subbox[0] >= box_x0 and subbox[1] >= box_y0
+                        and subbox[2] <= box_x1 and subbox[3] <= box_y1):
+                    continue
+                subkey = tuple(subbox)
+                if subkey in recovered_boxes or any(subbox == wb for wb, _ in whole):
+                    continue
+                shared = ((abs(subbox[0] - box_x0) <= 1.5)
+                          + (abs(subbox[1] - box_y0) <= 1.5)
+                          + (abs(subbox[2] - box_x1) <= 1.5)
+                          + (abs(subbox[3] - box_y1) <= 1.5))
+                if shared < 3:
+                    continue
+                changed = max(abs(subbox[0] - box_x0), abs(subbox[1] - box_y0),
+                              abs(subbox[2] - box_x1), abs(subbox[3] - box_y1))
+                if changed < 0.12 * pitch:
+                    continue
+                subcandidate = _panel_piece(array, subbox, pitch)
+                if subcandidate is not None:
+                    whole.append((subbox, subcandidate))
+                    recovered_boxes.add(subkey)
+                    recovered = True
+        if recovered:
+            continue
+        if box_w > 4.4 * pitch or box_h > 4.4 * pitch:
             continue
         if box_x0 >= right - 0.55 * pitch and not right_bright:
             continue  # small-cell assembly is only for bright outlined panels
@@ -1968,6 +2205,64 @@ def _find_embedded_ghost(active_piece, active_full, solid, kinds, features):
             continue
         return candidate
     return set()
+
+
+def _board_background_level(features):
+    """Median centre brightness of the board's low-contrast neutral background cells.
+
+    A translucent playfield panel over decorative scenery has many low-contrast neutral cells
+    whose brightness is the panel background.  Returns None when no such background population
+    exists (for example pure-black or bright-panel clients), so their own rules stay unchanged.
+    """
+    samples = []
+    for (column, row), feature in features.items():
+        if not (0 <= row < ROWS) or feature is None:
+            continue
+        if (feature["strong"] < 0.12 and feature["colored"] < 0.10
+                and feature["fill"] > 0.40):
+            samples.append(feature["center"])
+    if len(samples) < 20:
+        return None
+    level = float(np.median(samples))
+    if not 8.0 <= level <= 80.0:
+        return None
+    return level
+
+
+def _find_translucent_ghost(active_piece, active_full, solid, features, background):
+    """Find a translucent neutral ghost drawn at the active piece's landing cells.
+
+    The landing is the active shape projected onto the opaque locked cells only: low-contrast
+    background and translucent ghost fill are not obstructions.  The projected cells must then
+    carry the brighter translucent fill on every cell.
+    """
+    if background is None or active_piece is None or not active_full:
+        return set()
+    opaque = set()
+    for cell in solid:
+        feature = features.get(cell)
+        if feature is None:
+            continue
+        if feature["center"] >= background + 65.0:
+            opaque.add(cell)
+    candidate = _project_ghost(active_piece, active_full, opaque - active_full)
+    if candidate == active_full:
+        return set()
+    if any(not 0 <= r < ROWS for _, r in candidate):
+        return set()
+    hits = 0
+    for cell in candidate:
+        feature = features.get(cell)
+        if feature is None:
+            continue
+        if _is_translucent_ghost(feature, background):
+            hits += 1
+        elif (feature["fill"] > 0.90 and feature["center_std"] < 40.0
+              and background + 5.0 < feature["center"] < min(background + 55.0, 100.0)
+              and feature["center"] >= 40.0 and feature.get("neutral", 0.0) > 0.20):
+            # A thin coloured attack/HUD ornament can cross one ghost cell.
+            hits += 1
+    return candidate if hits == len(candidate) else set()
 
 
 def _class_margin(feature):
@@ -2658,29 +2953,51 @@ def read_clean(image, _sharpen=True, _soft=False):
         kinds[cell] = "out"
         features.pop(cell, None)
         colors.pop(cell, None)
+    background = _board_background_level(features)
+    if background is not None:
+        # The board's dark translucent background and low-contrast scenery patches are not
+        # locked garbage or ghost cells; opaque garbage and real coloured minos are much brighter.
+        for cell, kind in list(kinds.items()):
+            if not (0 <= cell[1] < ROWS) or kind not in ("garbage", "ghost"):
+                continue
+            feature = features.get(cell)
+            if feature is None or feature["center"] >= background + 65.0:
+                continue
+            # A crisp neutral gray locked garbage cell is a real layer (for example a
+            # replay-rock board with gray rows); only weaker or darker background patches
+            # above the dark playfield tint are cleared here.
+            if (feature["center"] >= 68.0 and feature["strong"] >= 0.70
+                    and feature["fill"] >= 0.90):
+                continue
+            kinds[cell] = "empty"
     pixel_ghost_piece, pixel_ghost_cells = _find_ghost_pixels(kinds, features)
     active_piece, active_full, active_visible = _find_active(kinds, features, pixel_ghost_piece)
     if active_piece is None and pixel_ghost_piece is not None:
-        # The pixel ghost can be a different shape when part of the active piece is covered;
-        # retry without restricting the active shape to the pixel ghost's piece type.
+        # Retry without the ghost shape when no candidate matches it (for example a ghost
+        # pixel shape that is only a partial fragment of the real active piece).
         active_piece, active_full, active_visible = _find_active(kinds, features)
     solid = {cell for cell, kind in kinds.items()
              if kind in ("colored", "garbage") and 0 <= cell[1] < ROWS}
+    translucent_ghost = _find_translucent_ghost(active_piece, active_full, solid, features,
+                                                background)
     embedded_ghost = _find_embedded_ghost(active_piece, active_full, solid, kinds, features)
-    if embedded_ghost:
-        for cell in embedded_ghost:
+    found_ghost = translucent_ghost or embedded_ghost
+    if found_ghost:
+        for cell in found_ghost:
             kinds[cell] = "ghost"
-        solid = solid - embedded_ghost
+        solid = solid - found_ghost
+    solid = {cell for cell, kind in kinds.items()
+             if kind in ("colored", "garbage") and 0 <= cell[1] < ROWS}
     locked = solid - active_full
     ghost_piece, ghost_cells = None, set()
     projected = None
-    if embedded_ghost:
-        ghost_piece, ghost_cells = active_piece, embedded_ghost
+    if found_ghost:
+        ghost_piece, ghost_cells = active_piece, found_ghost
     elif active_piece is not None:
         projected = _project_ghost(active_piece, active_full, locked)
         # The ghost is reported only when the client actually draws it at the landing cells.  When
         # the piece is at rest its gravity projection overlaps the active cells and is reported.
-        if projected == active_full or _ghost_evidence(projected, features) >= 2:
+        if projected == active_full or _ghost_evidence(projected, features, background) >= 2:
             ghost_piece, ghost_cells = active_piece, projected
     if ghost_piece is None and active_piece is not None and projected is not None:
         # An overlay can cover the ghost pixels even though the landing position is geometric.

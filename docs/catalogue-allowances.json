@@ -1,10 +1,10 @@
 {
   "format": "tetris-vision-catalogue-allowance",
   "version": 1,
-  "live": "91e8ce7cf91d60ca8f2404fc7900d1bfa32a574f5dafb4a04689556ede3056b4",
+  "live": "eb53b053471591989cae16790f634c9f98f3f44550857e8788c7674e85b5a08d",
   "covers": [
     "EXP-022",
     "EXP-028"
   ],
-  "reason": "The 0.5.5 release moves the package version in src/tetris_vision/__init__.py and pyproject.toml from 0.5.4 to 0.5.5; no read or inference code changed since the clean degraded-envelope allowance (clean.py digest unchanged)."
+  "reason": "The video-match clean-read parser changes in src/tetris_vision/clean.py (border snapping with a square-pitch guard, translucent/embedded ghost and background clearing, active-piece selection, panel preview reading and pale bright-background rejection) move the source catalogue; the 0.5.6 release also moves the package version in src/tetris_vision/__init__.py and pyproject.toml from 0.5.5 to 0.5.6."
 }
