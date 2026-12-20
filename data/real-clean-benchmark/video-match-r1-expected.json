@@ -1405,13 +1405,13 @@
    "floating_cells": [],
    "garbage_cells": [],
    "queue": [
-    "Z",
-    "S",
     "I",
     "L",
-    "J"
+    "T",
+    "J",
+    "I"
    ],
-   "hold": "T",
+   "hold": "Z",
    "active": {
     "piece": null,
     "cells": []
@@ -1438,7 +1438,8 @@
      19
     ]
    ],
-   "reading_notes": "Right-player side crop. No falling active piece and no ghost are visible: the frame is at an ARE/line-clear moment (left HUD shows T-SPIN text, bottom row is full). Board rows from low_grid/board_grid and cell-centre colour samples: row0 all colored, row1 c5 empty, row2 c0-3 empty, row3 c0-4 empty, rows4-6 c8-c9 occupied (blue J c8 rows4-6? samples: c8 blue rows4-5 and orange row6; c9 orange rows4-6). Hold neutral gray T; NEXT top-to-bottom Z,S,I,L,J. REPLAY banner covers empty row19 c6-c9."
+   "reading_notes": "Right-player side crop. No falling active piece and no ghost are visible: the frame is at an ARE/line-clear moment (left HUD shows T-SPIN text, bottom row is full). Board rows from low_grid/board_grid and cell-centre colour samples: row0 all colored, row1 c5 empty, row2 c0-3 empty, row3 c0-4 empty, rows4-6 c8-c9 occupied (blue J c8 rows4-6? samples: c8 blue rows4-5 and orange row6; c9 orange rows4-6). Hold neutral gray Z; NEXT top-to-bottom I,L,T,J,I (corrected from the duplicated t160_R panel reading; verified on enlarged crops). REPLAY banner covers empty row19 c6-c9.",
+   "label_correction": "Agent t085_R hold/queue label was a transcription duplicate of t160_R. Corrected on 2026-12-20 after viewing enlarged hold and NEXT crops of t085_R.png: hold gray Z; NEXT top-to-bottom cyan I, orange L, purple T, blue J, cyan I. Board rows unchanged."
   },
   {
    "sample_id": "t160_L",
