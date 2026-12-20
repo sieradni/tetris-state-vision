@@ -396,7 +396,14 @@ def _row_pitch(array, xl, xr, yb, step, use_comb=False):
         if best_pitch is not None and best_score > max(2.0, 1.5 * median):
             comb_pitch = best_pitch
     if comb_pitch is not None:
-        if use_comb or not estimates or abs(comb_pitch - pitch) > max(0.03 * step, 0.60):
+        # Two agreeing side-frame runs that match the square column pitch are authoritative;
+        # a single or non-square frame run that disagrees strongly loses to the comb.
+        square_confirmed = (len(estimates) >= 2
+                            and max(abs(e - step) for e in estimates) <= 0.02 * step
+                            and max(estimates) - min(estimates) <= 0.02 * step)
+        if (use_comb or not estimates
+                or (not square_confirmed
+                    and abs(comb_pitch - pitch) > max(0.03 * step, 0.60))):
             pitch = comb_pitch
     return pitch
 
@@ -1147,7 +1154,8 @@ def _is_colored(features, soft=False):
         return False
     # A muted cell that is mostly neutral/grey pixels with no bright edge is a background or
     # ghost-shadow blend, not a solid coloured mino.
-    if (features["colored"] < 0.70 and features.get("edge_bright", 0.0) < 0.15
+    if (features["center"] < 160.0 and features["colored"] < 0.70
+            and features.get("edge_bright", 0.0) < 0.15
             and features.get("neutral", 0.0) + features.get("grayish", 0.0) > 0.45):
         return False
     # A diagonal particle streak or other saturated overlay crosses a cell without filling it
@@ -1202,7 +1210,7 @@ def _is_garbage(features):
         return True
     return (features["strong"] > GARBAGE_STRONG
             and features["fill"] > GARBAGE_STRONG_FILL
-            and features.get("top_fill", 1.0) > 0.25
+            and (features.get("top_fill", 1.0) > 0.25 or features["center"] > 95.0)
             and features["edge_bright"] < 0.25
             and features["center"] < 150.0)
 
@@ -1364,7 +1372,8 @@ def _repair_overlay_cells(kinds, features):
     A popup glyph or shadow over a locked mino keeps a complete saturated fill but breaks the
     solid-colour fraction; it is still a locked mino when at least two orthogonal neighbours
     are solid minos of the same colour.  An isolated particle streak over the empty board has
-    no such support and is dropped from the solid layer.
+    no such support and is dropped from the solid layer; textured gray garbage is never
+    dropped because real garbage cells carry ornaments and pixel texture.
     """
     def distance(a, b):
         delta = np.asarray(a, dtype=np.float32) - np.asarray(b, dtype=np.float32)
@@ -1391,13 +1400,10 @@ def _repair_overlay_cells(kinds, features):
             kinds[cell] = "colored"
     for cell, kind in list(kinds.items()):
         feature = features.get(cell)
-        if feature is None or kind not in ("colored", "garbage"):
+        if feature is None or kind != "colored":
             continue
-        if kind == "garbage" and feature["center_std"] <= 20.0:
-            continue
-        if kind == "colored" and (feature["center_std"] <= 10.0
-                                  or feature["colored"] > 0.90
-                                  or feature["edge_bright"] > 0.60):
+        if (feature["center_std"] <= 10.0 or feature["colored"] > 0.90
+                or feature["edge_bright"] > 0.60):
             continue
         c, r = cell
         support = 0
@@ -2402,7 +2408,7 @@ def _board_background_level(features):
         if (feature["strong"] < 0.12 and feature["colored"] < 0.10
                 and feature["fill"] > 0.40):
             samples.append(feature["center"])
-    if len(samples) < 8:
+    if len(samples) < 16:
         return None
     level = float(np.median(samples))
     if not 8.0 <= level <= 80.0:

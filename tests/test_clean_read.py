@@ -176,6 +176,19 @@ class CleanReadTests(unittest.TestCase):
                                             fill=1.0, strong=0.57, center=82.2,
                                             center_std=9.62, edge_bright=0.07,
                                             color=np.array([32.7, 93.2, 123.9]))), "empty")
+        # A bright textured coloured mino with mostly neutral pixels is not a muted dark cell.
+        self.assertEqual(_classify(_features(colored=0.33, neutral=0.28, grayish=0.46,
+                                            fill=0.99, strong=0.50, center=171.3,
+                                            center_std=85.6, edge_bright=0.14,
+                                            color=np.array([81.8, 58.2, 62.4]))), "colored")
+        # A dim garbage cell with a low top fill is garbage when its centre is bright enough,
+        # while a low-centre partial streak with the same top fill is empty.
+        self.assertEqual(_classify(_features(center=111.4, fill=0.59, strong=0.53,
+                                            neutral=0.34, grayish=0.59, top_fill=0.12,
+                                            edge_bright=0.14)), "garbage")
+        self.assertEqual(_classify(_features(center=68.8, fill=0.61, strong=0.43,
+                                            neutral=0.70, grayish=0.61, top_fill=0.25,
+                                            edge_bright=0.10)), "empty")
         dim_active = _features(colored=0.0, neutral=0.10, grayish=0.10, fill=0.95,
                                center=40.0, center_std=4.0, edge_bright=0.05,
                                color=np.array([90.0, 30.0, 30.0]))
@@ -210,9 +223,14 @@ class CleanReadTests(unittest.TestCase):
         features[(7, 8)] = _features(colored=0.63, fill=1.0, strong=0.57, center=82.0,
                                      center_std=19.0, edge_bright=0.05,
                                      color=np.array([160.0, 70.0, 190.0]))
+        # Textured gray garbage with no clean same-colour neighbour is a real stack cell.
+        kinds[(5, 5)] = "garbage"
+        features[(5, 5)] = _features(colored=0.0, fill=1.0, strong=1.0, center=127.0,
+                                     center_std=65.0)
         _repair_overlay_cells(kinds, features)
         self.assertEqual(kinds[(2, 3)], "colored")
         self.assertEqual(kinds[(7, 8)], "empty")
+        self.assertEqual(kinds[(5, 5)], "garbage")
     def test_a_large_coloured_background_is_not_an_active_piece(self):
         kinds = {(c, r): "colored" for c in range(4) for r in (20, 21, 22)}
         features = {cell: _features(colored=1.0, color=np.array([200.0, 60.0, 60.0]))
@@ -856,6 +874,20 @@ class CleanReadTests(unittest.TestCase):
         draw.line((340, 80, 340, 500), fill=(240, 240, 240), width=2)
         pitch = _row_pitch(_rgb(image), 100, 340, 500, 20.5)
         self.assertAlmostEqual(pitch, 22.0, delta=0.35)
+
+    def test_row_pitch_keeps_two_agreeing_square_side_frames(self):
+        image = Image.new("RGB", (420, 580), (0, 0, 0))
+        draw = ImageDraw.Draw(image)
+        # Both side frames measure 22 px per row, matching the square column pitch; the
+        # interior lines sit at 23 px, so a comb-only override would stretch the pitch.
+        for k in range(0, 21):
+            y = 500 - 23 * k
+            draw.line((100, y, 340, y), fill=(200, 200, 200), width=2)
+        draw.line((100, 60, 100, 500), fill=(240, 240, 240), width=2)
+        draw.line((340, 60, 340, 500), fill=(240, 240, 240), width=2)
+        pitch = _row_pitch(_rgb(image), 100, 340, 500, 22.0)
+        self.assertAlmostEqual(pitch, 22.0, delta=0.1)
+
     def test_overlay_projection_recovers_a_missing_ghost(self):
         from tetris_vision.clean import _overlay_present, _skew_search, _detect_work_lattice
         image, draw = empty_board_scene()
