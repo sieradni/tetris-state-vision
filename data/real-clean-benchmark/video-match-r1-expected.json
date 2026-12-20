@@ -1,0 +1,3900 @@
+{
+ "format": "real-clean-independent-3",
+ "image_root": "data/real-clean-benchmark/video-match-r1",
+ "frozen_parser": {
+  "head": "d5d97408d6ae2af2cd097589fb9bf09cbf8ee7ef",
+  "clean_py_sha256": "8173c7eb5d66578941059e7fb9fa08aab2fe15dc2da17d15adcf8e2e8c123613",
+  "checkpoint": "src/tetris_vision/example-checkpoint",
+  "note": "Parser frozen before the first run on these 20 side-cropped video frames; labels were read from the images and frozen before any parser prediction was seen for this fixture."
+ },
+ "provenance": {
+  "reader": "Four Freebuff coding agents with image viewing, each reading assigned cases from enlarged board-grid overlays (red cell boundaries, yellow column/row labels), ungridded 3x board crops, 4x hold and 3x next panel crops, and enlarged side crops; cell-centre colour checks were used only to confirm occluded/ghost cells.",
+  "source": "Frames extracted with ffmpeg from C:/Users/micha/Downloads/match.mp4 (1280x720, 30 fps, 439.68 s, sha256 19300c56...4e612c), a TETR.IO 1v1 replay with two playfields side by side. Times sampled: 5, 40, 60, 85, 160, 200, 225, 260, 360, 390 s. Left side is x 0..657 and right side x 657..1280 of the full frame; images are the unmodified PNG side crops of those frames.",
+  "reading_method": "Expected output was read by the agent from the image itself, not from the parser or a game log: board rows bottom-first, '#' locked coloured minos, 'G' opaque light-gray garbage, '.' empty; active piece cells include rows 20-22 above the playfield; ghost cells are the translucent dark-gray landing piece; queue is the five visible NEXT entries top to bottom; hold is the HOLD panel piece or 'empty'. Board rectangle used as the reading ruler: left crop x=305 y=96 w=235 h=467, right crop x=144 y=96 w=235 h=467. Cells behind the REPLAY banner or HUD digits are listed in occluded_cells; their rows record the agent's best reading.",
+  "independence": "These video frames are not in the 166-frame corpus manifest or any earlier held-out fixture. Labels were frozen before any parser run on the frozen side-crop images."
+ },
+ "frames": [
+  {
+   "sample_id": "t005_L",
+   "image": "t005_L.png",
+   "client_family": "tetr-io-replay-1v1",
+   "side": "L",
+   "source_video": "C:/Users/micha/Downloads/match.mp4",
+   "source_video_sha256": "19300c56769b1cb38549b6fcccb89c8fb53907985b0b50ea307c4107964e612c",
+   "source_time_seconds": 5,
+   "source_frame": "t=5s, full 1280x720 video frame, cropped to side 0..657",
+   "image_sha256": "3513c14dfe3deef03f76596b67fa383367eedbcd5c459dd69775ca35896676e7",
+   "image_shape": [
+    720,
+    657
+   ],
+   "board_rect": [
+    305,
+    96,
+    235,
+    467
+   ],
+   "board_rows_bottom_first": [
+    "###.######",
+    "##.#..####",
+    ".#....####",
+    ".#.....###",
+    ".........#",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [
+    [
+     3,
+     1
+    ]
+   ],
+   "garbage_cells": [],
+   "queue": [
+    "I",
+    "Z",
+    "J",
+    "O",
+    "T"
+   ],
+   "hold": "S",
+   "active": {
+    "piece": "L",
+    "cells": [
+     [
+      4,
+      19
+     ],
+     [
+      4,
+      20
+     ],
+     [
+      3,
+      21
+     ],
+     [
+      4,
+      21
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "L",
+    "cells": [
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      3
+     ]
+    ]
+   },
+   "occluded_cells": [
+    [
+     6,
+     18
+    ],
+    [
+     7,
+     18
+    ],
+    [
+     8,
+     18
+    ],
+    [
+     9,
+     18
+    ],
+    [
+     6,
+     19
+    ],
+    [
+     7,
+     19
+    ],
+    [
+     8,
+     19
+    ],
+    [
+     9,
+     19
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     3
+    ]
+   ],
+   "reading_notes": "Left board. Orange L active partly above playfield (rows 19-21); translucent gray L ghost at (4,1),(4,2),(4,3),(3,3). Single floor-gap orange cell at (3,1) is floating (row0 c3 empty). Cyan '1' HUD glyph crosses cells around c4/c5 rows2-3; REPLAY banner crosses empty top-right rows 18-19 cols 6-9. Hold panel shows neutral-gray S. NEXT top-to-bottom I,Z,J,O,T."
+  },
+  {
+   "sample_id": "t005_R",
+   "image": "t005_R.png",
+   "client_family": "tetr-io-replay-1v1",
+   "side": "R",
+   "source_video": "C:/Users/micha/Downloads/match.mp4",
+   "source_video_sha256": "19300c56769b1cb38549b6fcccb89c8fb53907985b0b50ea307c4107964e612c",
+   "source_time_seconds": 5,
+   "source_frame": "t=5s, full 1280x720 video frame, cropped to side 657..1280",
+   "image_sha256": "b90f07904bdadbc41cf315827c4815fe8404fecbc8c99d04424cfb2fff49f43f",
+   "image_shape": [
+    720,
+    623
+   ],
+   "board_rect": [
+    144,
+    96,
+    235,
+    467
+   ],
+   "board_rows_bottom_first": [
+    "##...#####",
+    "###..#####",
+    "###...####",
+    ".......###",
+    ".........#",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "I",
+    "Z",
+    "J",
+    "O",
+    "T"
+   ],
+   "hold": "L",
+   "active": {
+    "piece": "S",
+    "cells": [
+     [
+      3,
+      20
+     ],
+     [
+      4,
+      20
+     ],
+     [
+      4,
+      21
+     ],
+     [
+      5,
+      21
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "S",
+    "cells": [
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      5,
+      2
+     ]
+    ]
+   },
+   "occluded_cells": [
+    [
+     6,
+     18
+    ],
+    [
+     7,
+     18
+    ],
+    [
+     8,
+     18
+    ],
+    [
+     9,
+     18
+    ],
+    [
+     6,
+     19
+    ],
+    [
+     7,
+     19
+    ],
+    [
+     8,
+     19
+    ],
+    [
+     9,
+     19
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     5,
+     1
+    ]
+   ],
+   "reading_notes": "Right board. Green S active above playfield at (3,20),(4,20),(4,21),(5,21). Translucent gray S ghost at (3,1),(4,1),(4,2),(5,2); it stops one row above the floor because its top-right ghost cell (5,2) would collide if dropped further (purple locked block at (5,1)). Cell (5,0) is purple locked (verified by corner/median pixels) under the cyan '4' HUD glyph; (4,0) is empty. Hold panel shows orange L. NEXT top-to-bottom I,Z,J,O,T."
+  },
+  {
+   "sample_id": "t040_L",
+   "image": "t040_L.png",
+   "client_family": "tetr-io-replay-1v1",
+   "side": "L",
+   "source_video": "C:/Users/micha/Downloads/match.mp4",
+   "source_video_sha256": "19300c56769b1cb38549b6fcccb89c8fb53907985b0b50ea307c4107964e612c",
+   "source_time_seconds": 40,
+   "source_frame": "t=40s, full 1280x720 video frame, cropped to side 0..657",
+   "image_sha256": "b27938cfac79895d41b2bdac8aec418e1c1a939fc0ed6d3b5e53835bb4f55147",
+   "image_shape": [
+    720,
+    657
+   ],
+   "board_rect": [
+    305,
+    96,
+    235,
+    467
+   ],
+   "board_rows_bottom_first": [
+    "GGGG.GGGGG",
+    "GGGGGGG.GG",
+    "GGGGGGGG.G",
+    "GGGGGGGG.G",
+    "GGGGGGGG.G",
+    "GGGGGGGG.G",
+    "##.#######",
+    "##..###...",
+    "##..#.....",
+    "##........",
+    "##........",
+    "##........",
+    "##........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     9,
+     2
+    ],
+    [
+     9,
+     3
+    ],
+    [
+     9,
+     4
+    ],
+    [
+     9,
+     5
+    ]
+   ],
+   "queue": [
+    "S",
+    "I",
+    "Z",
+    "T",
+    "S"
+   ],
+   "hold": "J",
+   "active": {
+    "piece": "T",
+    "cells": [
+     [
+      2,
+      19
+     ],
+     [
+      2,
+      20
+     ],
+     [
+      3,
+      20
+     ],
+     [
+      2,
+      21
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "T",
+    "cells": [
+     [
+      2,
+      6
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      3,
+      7
+     ],
+     [
+      2,
+      8
+     ]
+    ]
+   },
+   "occluded_cells": [
+    [
+     6,
+     18
+    ],
+    [
+     7,
+     18
+    ],
+    [
+     8,
+     18
+    ],
+    [
+     9,
+     18
+    ],
+    [
+     6,
+     19
+    ],
+    [
+     7,
+     19
+    ],
+    [
+     8,
+     19
+    ],
+    [
+     9,
+     19
+    ]
+   ],
+   "reading_notes": "Left board. Opaque gray garbage rows 0-5 with holes at (4,0),(7,1),(8,2),(8,3),(8,4),(8,5). Locked colored cells: row6 c0,c1 yellow, c3,c4 green, c5,c6 yellow, c7-c9 purple; row7 c0,c1 yellow, c4-c6 blue; row8 c0,c1 yellow, c4 blue; rows9-12 c0,c1 orange (2x4 colored column); rows13-18 empty. Purple T active at rows19-21. Translucent gray T ghost at (2,6),(2,7),(2,8),(3,7) (rows6-8 cells c2/c3 are ghost/empty, NOT locked). Hold blue J. NEXT top-to-bottom S,I,Z,T,S. REPLAY banner over empty top-right rows 18-19."
+  },
+  {
+   "sample_id": "t040_R",
+   "image": "t040_R.png",
+   "client_family": "tetr-io-replay-1v1",
+   "side": "R",
+   "source_video": "C:/Users/micha/Downloads/match.mp4",
+   "source_video_sha256": "19300c56769b1cb38549b6fcccb89c8fb53907985b0b50ea307c4107964e612c",
+   "source_time_seconds": 40,
+   "source_frame": "t=40s, full 1280x720 video frame, cropped to side 657..1280",
+   "image_sha256": "b433731d7347b6b8a5357a8cdd2eb1136ccd0987c628ef298cda95da865d1efd",
+   "image_shape": [
+    720,
+    623
+   ],
+   "board_rect": [
+    144,
+    96,
+    235,
+    467
+   ],
+   "board_rows_bottom_first": [
+    "GGGGGG.GGG",
+    "GGGGGG.GGG",
+    "GGGGGG.GGG",
+    "GGGGG.GGGG",
+    "#####.####",
+    "#####..###",
+    "#####...##",
+    "###.....##",
+    "..#.....#.",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     9,
+     2
+    ],
+    [
+     9,
+     3
+    ]
+   ],
+   "queue": [
+    "I",
+    "Z",
+    "T",
+    "S",
+    "Z"
+   ],
+   "hold": "J",
+   "active": {
+    "piece": "S",
+    "cells": [
+     [
+      3,
+      21
+     ],
+     [
+      4,
+      21
+     ],
+     [
+      4,
+      22
+     ],
+     [
+      5,
+      22
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "S",
+    "cells": [
+     [
+      3,
+      7
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      5,
+      8
+     ]
+    ]
+   },
+   "occluded_cells": [
+    [
+     6,
+     18
+    ],
+    [
+     7,
+     18
+    ],
+    [
+     8,
+     18
+    ],
+    [
+     9,
+     18
+    ],
+    [
+     6,
+     19
+    ],
+    [
+     7,
+     19
+    ],
+    [
+     8,
+     19
+    ],
+    [
+     9,
+     19
+    ]
+   ],
+   "reading_notes": "Right board. Opaque gray garbage rows 0-3 with holes at (6,0),(6,1),(6,2),(5,3). Locked colored cells rows4-8: row4 cyan c0, orange c1-c3, green c4, empty c5, red c6, blue c7-c9; row5 blue c0,c1, orange c2-c4, empty c5,c6, purple c7-c9; row6 yellow c0,c1, orange c2-c4, empty c5-c7, purple c8, green c9; row7 yellow c0,c1, orange c2, ghost/empty c3,c4, empty c5-c7, green c8,c9; row8 empty c0,c1, orange c2, empty c3, ghost/empty c4,c5, empty c6,c7, green c8, empty c9. Rows9-19 empty. Green S active: bright bottom cells (3,21),(4,21) and top cells (4,22),(5,22) darkened by the semi-transparent top HUD bar (still visibly dark green). Translucent gray S ghost at (3,7),(4,7),(4,8),(5,8). Hold blue J. NEXT top-to-bottom I,Z,T,S,Z. REPLAY banner over empty top-right rows 18-19."
+  },
+  {
+   "sample_id": "t060_L",
+   "image": "t060_L.png",
+   "client_family": "tetr-io-replay-1v1",
+   "side": "L",
+   "source_video": "C:/Users/micha/Downloads/match.mp4",
+   "source_video_sha256": "19300c56769b1cb38549b6fcccb89c8fb53907985b0b50ea307c4107964e612c",
+   "source_time_seconds": 60,
+   "source_frame": "t=60s, full 1280x720 video frame, cropped to side 0..657",
+   "image_sha256": "69690282d4395ac7d70010116396fe81bcfb9bcd876f9141d38247ecfdb61e69",
+   "image_shape": [
+    720,
+    657
+   ],
+   "board_rect": [
+    305,
+    96,
+    235,
+    467
+   ],
+   "board_rows_bottom_first": [
+    "###.######",
+    "#####.####",
+    "####...###",
+    "##.#..####",
+    ".#....#..#",
+    ".#.......#",
+    ".........#",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "Z",
+    "O",
+    "I",
+    "J",
+    "S"
+   ],
+   "hold": "T",
+   "active": {
+    "piece": "O",
+    "cells": [
+     [
+      5,
+      21
+     ],
+     [
+      6,
+      21
+     ],
+     [
+      5,
+      22
+     ],
+     [
+      6,
+      22
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "O",
+    "cells": [
+     [
+      5,
+      5
+     ],
+     [
+      6,
+      5
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      6,
+      6
+     ]
+    ]
+   },
+   "occluded_cells": [
+    [
+     6,
+     18
+    ],
+    [
+     7,
+     18
+    ],
+    [
+     8,
+     18
+    ],
+    [
+     9,
+     18
+    ],
+    [
+     6,
+     19
+    ],
+    [
+     7,
+     19
+    ],
+    [
+     8,
+     19
+    ],
+    [
+     9,
+     19
+    ]
+   ],
+   "reading_notes": "Left board. Locked stack: row0 cyan c0, orange c1,c2, empty c3, red c4-c7, yellow c8,c9; row1 cyan c0, orange c1, blue c2, red c3,c4, empty c5, purple c6-c8, green c9; row2 cyan c0, orange c1-c3, empty c4-c6, green c7-c9; row3 blue c0,c1, empty c2, orange c3, empty c4,c5, green c6-c8, cyan c9; row4 empty c0, blue c1, empty c2-c5, green c6, empty c7,c8, cyan c9; row5 empty c0, blue c1, empty c2-c8, cyan c9; row6 cyan c9 only; rows7-19 empty. Yellow O active high above playfield at (5,21),(6,21),(5,22),(6,22) (top cells darkened by semi-transparent top HUD bar). Translucent gray O ghost at (5,5),(6,5),(5,6),(6,6). Hold purple T. NEXT top-to-bottom Z,O,I,J,S. REPLAY banner over empty top-right rows 18-19."
+  },
+  {
+   "sample_id": "t060_R",
+   "image": "t060_R.png",
+   "client_family": "tetr-io-replay-1v1",
+   "side": "R",
+   "source_video": "C:/Users/micha/Downloads/match.mp4",
+   "source_video_sha256": "19300c56769b1cb38549b6fcccb89c8fb53907985b0b50ea307c4107964e612c",
+   "source_time_seconds": 60,
+   "source_frame": "t=60s, full 1280x720 video frame, cropped to side 657..1280",
+   "image_sha256": "b56a0e6b86d2a56308b552da74133590cd1befcf9c4227b94f65e6c320a9d61e",
+   "image_shape": [
+    720,
+    623
+   ],
+   "board_rect": [
+    144,
+    96,
+    235,
+    467
+   ],
+   "board_rows_bottom_first": [
+    "GGGGGGGGG.",
+    "GGGGGGGGG.",
+    "####.#####",
+    "##...#####",
+    "###.....##",
+    "###.......",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     8,
+     1
+    ]
+   ],
+   "queue": [
+    "Z",
+    "I",
+    "L",
+    "J",
+    "T"
+   ],
+   "hold": "S",
+   "active": {
+    "piece": "T",
+    "cells": [
+     [
+      3,
+      21
+     ],
+     [
+      4,
+      21
+     ],
+     [
+      5,
+      21
+     ],
+     [
+      4,
+      22
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "T",
+    "cells": [
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      5,
+      4
+     ],
+     [
+      4,
+      5
+     ]
+    ]
+   },
+   "occluded_cells": [
+    [
+     6,
+     19
+    ],
+    [
+     7,
+     19
+    ],
+    [
+     8,
+     19
+    ],
+    [
+     9,
+     19
+    ]
+   ],
+   "reading_notes": "Right-player side crop. Board rows read from enlarged board_grid/low_grid and confirmed with cell-centre colour samples. Two bottom garbage rows have a hole at c9 (rows 0-1). Locked stack rows 2-5: cyan I c0-3 row2, yellow O c5-6 rows2-3, red Z c7-8 rows3-4, blue J c8-9 rows2-4, purple T c? actually orange L c0 row4-5, green S c1-2 row4 and c0-1 row3. Active purple T above board: bright row21 c3-c5 plus centre cell c4 row22 dimmed behind the dark header bar (clearly visible in zoom_top.png as dark magenta cell). Ghost T at landing (r4 c3-c5, r5 c4) is translucent dark gray. Hold panel shows neutral gray S. NEXT top-to-bottom Z,I,L,J,T. REPLAY banner covers row19 c6-c9 (empty behind)."
+  },
+  {
+   "sample_id": "t085_L",
+   "image": "t085_L.png",
+   "client_family": "tetr-io-replay-1v1",
+   "side": "L",
+   "source_video": "C:/Users/micha/Downloads/match.mp4",
+   "source_video_sha256": "19300c56769b1cb38549b6fcccb89c8fb53907985b0b50ea307c4107964e612c",
+   "source_time_seconds": 85,
+   "source_frame": "t=85s, full 1280x720 video frame, cropped to side 0..657",
+   "image_sha256": "59173f3b6a894523c85db3caae1fc2d7590dcfd6339a0d97b42f19a243c60eeb",
+   "image_shape": [
+    720,
+    657
+   ],
+   "board_rect": [
+    305,
+    96,
+    235,
+    467
+   ],
+   "board_rows_bottom_first": [
+    "###.######",
+    "##.#######",
+    "##..######",
+    "##.#######",
+    "##...#####",
+    "###..##.##",
+    "..#.......",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "T",
+    "J",
+    "I",
+    "S",
+    "Z"
+   ],
+   "hold": "T",
+   "active": {
+    "piece": "L",
+    "cells": [
+     [
+      7,
+      19
+     ],
+     [
+      7,
+      20
+     ],
+     [
+      8,
+      20
+     ],
+     [
+      9,
+      20
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "L",
+    "cells": [
+     [
+      7,
+      5
+     ],
+     [
+      7,
+      6
+     ],
+     [
+      8,
+      6
+     ],
+     [
+      9,
+      6
+     ]
+    ]
+   },
+   "occluded_cells": [
+    [
+     6,
+     19
+    ],
+    [
+     8,
+     19
+    ],
+    [
+     9,
+     19
+    ]
+   ],
+   "reading_notes": "Left-player side crop. Board rows read from enlarged low_grid/board_grid and confirmed by cell-centre colour samples. Row5 c7 and row6 c7-c9 are dark translucent gray ghost cells (not locked); ghost L projects active L (single cell c7 row19 under three cells c7-c9 row20) onto stack tops col7=row4, col8-9=row5. Active orange L is visible at rows19-20; its cell (7,19) is drawn over the REPLAY banner area (visible pure orange in the image). REPLAY banner covers row19 c6,c8,c9 (top row otherwise empty). No garbage. Hold purple T; NEXT top-to-bottom T,J,I,S,Z."
+  },
+  {
+   "sample_id": "t085_R",
+   "image": "t085_R.png",
+   "client_family": "tetr-io-replay-1v1",
+   "side": "R",
+   "source_video": "C:/Users/micha/Downloads/match.mp4",
+   "source_video_sha256": "19300c56769b1cb38549b6fcccb89c8fb53907985b0b50ea307c4107964e612c",
+   "source_time_seconds": 85,
+   "source_frame": "t=85s, full 1280x720 video frame, cropped to side 657..1280",
+   "image_sha256": "01773316c4daf6abe2de0ef7d72e648fa09cff417154837dfb7dd74a8a816fc8",
+   "image_shape": [
+    720,
+    623
+   ],
+   "board_rect": [
+    144,
+    96,
+    235,
+    467
+   ],
+   "board_rows_bottom_first": [
+    "##########",
+    "#####.####",
+    "....######",
+    ".....#####",
+    "........##",
+    "........##",
+    "........##",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "Z",
+    "S",
+    "I",
+    "L",
+    "J"
+   ],
+   "hold": "T",
+   "active": {
+    "piece": null,
+    "cells": []
+   },
+   "ghost": {
+    "piece": null,
+    "cells": []
+   },
+   "occluded_cells": [
+    [
+     6,
+     19
+    ],
+    [
+     7,
+     19
+    ],
+    [
+     8,
+     19
+    ],
+    [
+     9,
+     19
+    ]
+   ],
+   "reading_notes": "Right-player side crop. No falling active piece and no ghost are visible: the frame is at an ARE/line-clear moment (left HUD shows T-SPIN text, bottom row is full). Board rows from low_grid/board_grid and cell-centre colour samples: row0 all colored, row1 c5 empty, row2 c0-3 empty, row3 c0-4 empty, rows4-6 c8-c9 occupied (blue J c8 rows4-6? samples: c8 blue rows4-5 and orange row6; c9 orange rows4-6). Hold neutral gray T; NEXT top-to-bottom Z,S,I,L,J. REPLAY banner covers empty row19 c6-c9."
+  },
+  {
+   "sample_id": "t160_L",
+   "image": "t160_L.png",
+   "client_family": "tetr-io-replay-1v1",
+   "side": "L",
+   "source_video": "C:/Users/micha/Downloads/match.mp4",
+   "source_video_sha256": "19300c56769b1cb38549b6fcccb89c8fb53907985b0b50ea307c4107964e612c",
+   "source_time_seconds": 160,
+   "source_frame": "t=160s, full 1280x720 video frame, cropped to side 0..657",
+   "image_sha256": "6ed47ad0468bd2bcc36ffd5f7f605f9f153d513b2501527985c9d6acd751999e",
+   "image_shape": [
+    720,
+    657
+   ],
+   "board_rect": [
+    305,
+    96,
+    235,
+    467
+   ],
+   "board_rows_bottom_first": [
+    "GGGGGGGG.G",
+    "GGGGGGGGG.",
+    "G.GGGGGGGG",
+    "GGGGGGG.GG",
+    "GGGGGG.GGG",
+    "GGGGGG.GGG",
+    "G.GGGGGGGG",
+    "G.GGGGGGGG",
+    "###.######",
+    "#..#######",
+    "...#.#..##",
+    "...#......",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     8,
+     5
+    ],
+    [
+     8,
+     6
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     9,
+     2
+    ],
+    [
+     9,
+     3
+    ],
+    [
+     9,
+     4
+    ],
+    [
+     9,
+     5
+    ],
+    [
+     9,
+     6
+    ],
+    [
+     9,
+     7
+    ]
+   ],
+   "queue": [
+    "O",
+    "Z",
+    "T",
+    "L",
+    "S"
+   ],
+   "hold": "I",
+   "active": {
+    "piece": null,
+    "cells": []
+   },
+   "ghost": {
+    "piece": null,
+    "cells": []
+   },
+   "occluded_cells": [
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     3,
+     9
+    ],
+    [
+     6,
+     19
+    ],
+    [
+     7,
+     19
+    ],
+    [
+     8,
+     19
+    ],
+    [
+     9,
+     19
+    ]
+   ],
+   "reading_notes": "Left-player side crop. No active piece or ghost visible (line-clear/ARE frame; big UI digit glyphs over board). Garbage rows0-7 are light gray 133 with dark holes; colored stack rows8-11 above. Row8 c3 is EMPTY dark background with the blue '1' glyph over it (verified in zoom_tl.png), not a blue mino; row8 c4-c9 are yellow O c4-5, green S c6, red Z c7, blue J c8-9. Row9 has c0 green S, c1-c2 empty, c3-c4 orange L, c5-c6 green S, c7-c8 red Z, c9 blue J. Row10 c3 orange L, c5 green S, c8 red Z, c9 blue J. Row11 c3 orange L only. Hold cyan I; NEXT top-to-bottom O,Z,T,L,S. Occluded cells: UI glyph '1' over c3 rows8-9, glyph '2' over c2-c4 rows4-6, REPLAY banner over empty row19 c6-c9."
+  },
+  {
+   "sample_id": "t160_R",
+   "image": "t160_R.png",
+   "client_family": "tetr-io-replay-1v1",
+   "side": "R",
+   "source_video": "C:/Users/micha/Downloads/match.mp4",
+   "source_video_sha256": "19300c56769b1cb38549b6fcccb89c8fb53907985b0b50ea307c4107964e612c",
+   "source_time_seconds": 160,
+   "source_frame": "t=160s, full 1280x720 video frame, cropped to side 657..1280",
+   "image_sha256": "f39462a207fc4024ef6359b9d9c1a90070a8510c40a1a9c905838f022ef1d8b6",
+   "image_shape": [
+    720,
+    623
+   ],
+   "board_rect": [
+    144,
+    96,
+    235,
+    467
+   ],
+   "board_rows_bottom_first": [
+    ".GGGGGGGGG",
+    ".GGGGGGGGG",
+    ".GGGGGGGGG",
+    "GGGGGGGG.G",
+    "GGGGGGGG.G",
+    "GGGGGGGG.G",
+    "GG#GGGGGGG",
+    "GG#GGGGGGG",
+    "GG#GGGGGGG",
+    "###...##..",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     0,
+     8
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     8,
+     6
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     8,
+     8
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     9,
+     2
+    ],
+    [
+     9,
+     3
+    ],
+    [
+     9,
+     4
+    ],
+    [
+     9,
+     5
+    ],
+    [
+     9,
+     6
+    ],
+    [
+     9,
+     7
+    ],
+    [
+     9,
+     8
+    ]
+   ],
+   "queue": [
+    "Z",
+    "S",
+    "I",
+    "L",
+    "J"
+   ],
+   "hold": "T",
+   "active": {
+    "piece": null,
+    "cells": []
+   },
+   "ghost": {
+    "piece": null,
+    "cells": []
+   },
+   "occluded_cells": [
+    [
+     0,
+     9
+    ],
+    [
+     0,
+     10
+    ],
+    [
+     6,
+     19
+    ],
+    [
+     7,
+     19
+    ],
+    [
+     8,
+     19
+    ],
+    [
+     9,
+     19
+    ]
+   ],
+   "reading_notes": "Right-player side crop. No active piece or ghost visible (line-clear/ARE frame, left text T-SPIN SINGLE COMBO). Garbage rows0-8 light gray 133: rows0-2 hole at c0, rows3-5 hole at c8, rows6-8 have cyan locked I cells at c2 (c2 column rows6-9 is a locked vertical cyan I sitting in aligned garbage holes, not garbage). Row9 top stack: c0-c1 yellow O, c2 cyan I, c3-c5 empty, c6 cyan I? (cyan c6 locked), c7 blue J, c8-c9 empty. Cell c0 row9 is yellow under the white '7' UI glyph (verified zoom_tr.png); c0 row10 empty under glyph edge. Hold neutral gray T; NEXT top-to-bottom Z,S,I,L,J. REPLAY banner over empty row19 c6-c9."
+  },
+  {
+   "sample_id": "t200_L",
+   "image": "t200_L.png",
+   "client_family": "tetr-io-replay-1v1",
+   "side": "L",
+   "source_video": "C:/Users/micha/Downloads/match.mp4",
+   "source_video_sha256": "19300c56769b1cb38549b6fcccb89c8fb53907985b0b50ea307c4107964e612c",
+   "source_time_seconds": 200,
+   "source_frame": "t=200s, full 1280x720 video frame, cropped to side 0..657",
+   "image_sha256": "9ec05ad708c50f2d14af174d8cc927ac73f7df17bb2afa23c8fd4196b7cc63ef",
+   "image_shape": [
+    720,
+    657
+   ],
+   "board_rect": [
+    305,
+    96,
+    235,
+    467
+   ],
+   "board_rows_bottom_first": [
+    "#####.####",
+    "######.###",
+    "#####..###",
+    "..#.##.###",
+    "..#....###",
+    "......####",
+    "........##",
+    ".........#",
+    ".........#",
+    ".........#",
+    ".........#",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "O",
+    "I",
+    "S",
+    "J",
+    "L"
+   ],
+   "hold": "T",
+   "active": {
+    "piece": "L",
+    "cells": [
+     [
+      1,
+      20
+     ],
+     [
+      2,
+      20
+     ],
+     [
+      3,
+      20
+     ],
+     [
+      3,
+      21
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "L",
+    "cells": [
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      3,
+      6
+     ]
+    ]
+   },
+   "occluded_cells": [
+    [
+     6,
+     19
+    ],
+    [
+     7,
+     19
+    ],
+    [
+     8,
+     19
+    ],
+    [
+     9,
+     19
+    ]
+   ],
+   "reading_notes": "Read by vision from board_grid.png/board_raw.png/hold.png/next.png and checked with an independent pixel-cell median RGB table. Orange L active at cells (1,20),(2,20),(3,20),(3,21); translucent gray L ghost landing at (1,5),(2,5),(3,5),(3,6) (median RGB ~66,66,67 vs empty ~38). Hold purple T; NEXT top-to-bottom O,I,S,J,L. REPLAY banner overlays upper-right top row; covered cells listed in occluded_cells and are empty behind it."
+  },
+  {
+   "sample_id": "t200_R",
+   "image": "t200_R.png",
+   "client_family": "tetr-io-replay-1v1",
+   "side": "R",
+   "source_video": "C:/Users/micha/Downloads/match.mp4",
+   "source_video_sha256": "19300c56769b1cb38549b6fcccb89c8fb53907985b0b50ea307c4107964e612c",
+   "source_time_seconds": 200,
+   "source_frame": "t=200s, full 1280x720 video frame, cropped to side 657..1280",
+   "image_sha256": "b7c669e9fe74276fa8105c3399267d3ffac2dd9cdab13ff1bdaa2b130deec019",
+   "image_shape": [
+    720,
+    623
+   ],
+   "board_rect": [
+    144,
+    96,
+    235,
+    467
+   ],
+   "board_rows_bottom_first": [
+    "####.#####",
+    "###...####",
+    ".#...#####",
+    ".##..#####",
+    "..#####.#.",
+    "........#.",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "L",
+    "O",
+    "I",
+    "S",
+    "J"
+   ],
+   "hold": "T",
+   "active": {
+    "piece": null,
+    "cells": []
+   },
+   "ghost": {
+    "piece": null,
+    "cells": []
+   },
+   "occluded_cells": [
+    [
+     6,
+     19
+    ],
+    [
+     7,
+     19
+    ],
+    [
+     8,
+     19
+    ],
+    [
+     9,
+     19
+    ]
+   ],
+   "reading_notes": "Read by vision from board_grid.png/board_raw.png/hold.png/next.png and checked with an independent pixel-cell median RGB table. No active piece and no ghost are drawn in this frame: rows 18-22 show only sky/cloud background and the dark board, with no saturated tetromino and no translucent gray landing cells. Hold purple T; NEXT top-to-bottom L,O,I,S,J. REPLAY banner overlays upper-right top row; covered cells listed in occluded_cells and are empty."
+  },
+  {
+   "sample_id": "t225_L",
+   "image": "t225_L.png",
+   "client_family": "tetr-io-replay-1v1",
+   "side": "L",
+   "source_video": "C:/Users/micha/Downloads/match.mp4",
+   "source_video_sha256": "19300c56769b1cb38549b6fcccb89c8fb53907985b0b50ea307c4107964e612c",
+   "source_time_seconds": 225,
+   "source_frame": "t=225s, full 1280x720 video frame, cropped to side 0..657",
+   "image_sha256": "b3fb5c8f45d4b1b84ef1a7e508f27eb52eb1b57c1d92630c081c35e10e6659b8",
+   "image_shape": [
+    720,
+    657
+   ],
+   "board_rect": [
+    305,
+    96,
+    235,
+    467
+   ],
+   "board_rows_bottom_first": [
+    "#####.####",
+    "######.###",
+    "#####..###",
+    "######.###",
+    "####...###",
+    "####..##..",
+    "..##......",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "T",
+    "Z",
+    "S",
+    "I",
+    "L"
+   ],
+   "hold": "T",
+   "active": {
+    "piece": "O",
+    "cells": [
+     [
+      0,
+      20
+     ],
+     [
+      1,
+      20
+     ],
+     [
+      0,
+      21
+     ],
+     [
+      1,
+      21
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "O",
+    "cells": [
+     [
+      0,
+      6
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      0,
+      7
+     ],
+     [
+      1,
+      7
+     ]
+    ]
+   },
+   "occluded_cells": [
+    [
+     6,
+     19
+    ],
+    [
+     7,
+     19
+    ],
+    [
+     8,
+     19
+    ],
+    [
+     9,
+     19
+    ]
+   ],
+   "reading_notes": "Read by vision from board_grid.png/board_raw.png/hold.png/next.png and checked with an independent pixel-cell median RGB table. Yellow O active 2x2 at (0,20),(1,20),(0,21),(1,21); translucent gray O ghost at (0,6),(1,6),(0,7),(1,7) (median RGB 67,67,67 vs empty 38). Hold purple T; NEXT T,Z,S,I,L. REPLAY banner overlays upper-right top row; covered cells are empty."
+  },
+  {
+   "sample_id": "t225_R",
+   "image": "t225_R.png",
+   "client_family": "tetr-io-replay-1v1",
+   "side": "R",
+   "source_video": "C:/Users/micha/Downloads/match.mp4",
+   "source_video_sha256": "19300c56769b1cb38549b6fcccb89c8fb53907985b0b50ea307c4107964e612c",
+   "source_time_seconds": 225,
+   "source_frame": "t=225s, full 1280x720 video frame, cropped to side 657..1280",
+   "image_sha256": "30369c4008234e265dc7c2e3a51144bf67c7d7457cce41d011b2516b488b3b4b",
+   "image_shape": [
+    720,
+    623
+   ],
+   "board_rect": [
+    144,
+    96,
+    235,
+    467
+   ],
+   "board_rows_bottom_first": [
+    "####.#####",
+    "#.#.....##",
+    "#.......##",
+    "#.......##",
+    "##.....##.",
+    ".#.....##.",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "L",
+    "J",
+    "S",
+    "L",
+    "Z"
+   ],
+   "hold": "T",
+   "active": {
+    "piece": "I",
+    "cells": [
+     [
+      6,
+      18
+     ],
+     [
+      6,
+      19
+     ],
+     [
+      6,
+      20
+     ],
+     [
+      6,
+      21
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "I",
+    "cells": [
+     [
+      6,
+      1
+     ],
+     [
+      6,
+      2
+     ],
+     [
+      6,
+      3
+     ],
+     [
+      6,
+      4
+     ]
+    ]
+   },
+   "occluded_cells": [
+    [
+     7,
+     19
+    ],
+    [
+     8,
+     19
+    ],
+    [
+     9,
+     19
+    ]
+   ],
+   "reading_notes": "Read by vision from board_grid.png/board_raw.png/hold.png/next.png and checked with an independent pixel-cell median RGB table. Cyan I active vertical at column 6, rows 18-21 (rows 20-21 over sky, row 19 visible in front of the REPLAY banner). Translucent dark gray I ghost at (6,1),(6,2),(6,3),(6,4) resting above locked yellow at (6,0); median RGB ~42-46 vs background ~11-29. A thin horizontal pink/white glow line crosses near the row-2 boundary over cols 0-3; cell fills remain readable. Hold purple T; NEXT L,J,S,L,Z. Banner-covered cells at row 19 are empty."
+  },
+  {
+   "sample_id": "t260_L",
+   "image": "t260_L.png",
+   "client_family": "tetr-io-replay-1v1",
+   "side": "L",
+   "source_video": "C:/Users/micha/Downloads/match.mp4",
+   "source_video_sha256": "19300c56769b1cb38549b6fcccb89c8fb53907985b0b50ea307c4107964e612c",
+   "source_time_seconds": 260,
+   "source_frame": "t=260s, full 1280x720 video frame, cropped to side 0..657",
+   "image_sha256": "8037707f80e8fd2027f24c8aaaf8c946d0727254132da7fd3309a59a0308340d",
+   "image_shape": [
+    720,
+    657
+   ],
+   "board_rect": [
+    305,
+    96,
+    235,
+    467
+   ],
+   "board_rows_bottom_first": [
+    "##.#######",
+    "##.#######",
+    "##.##....#",
+    "#...#....#",
+    "#...#.....",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "T",
+    "O",
+    "Z",
+    "L",
+    "J"
+   ],
+   "hold": "Z",
+   "active": {
+    "piece": "S",
+    "cells": [
+     [
+      0,
+      20
+     ],
+     [
+      0,
+      19
+     ],
+     [
+      1,
+      19
+     ],
+     [
+      1,
+      18
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "S",
+    "cells": [
+     [
+      0,
+      6
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      1,
+      4
+     ]
+    ]
+   },
+   "occluded_cells": [
+    [
+     6,
+     19
+    ],
+    [
+     7,
+     19
+    ],
+    [
+     8,
+     19
+    ],
+    [
+     9,
+     19
+    ]
+   ],
+   "reading_notes": "Read by vision from board_grid.png/board_raw.png/hold.png/next.png and checked with an independent pixel-cell median RGB table and a 6x lower-left crop. Green S active vertical orientation at (0,20),(0,19),(1,19),(1,18): top cell above the board, two cells in rows 19-18. Translucent gray S ghost at (0,6),(0,5),(1,5),(1,4), landing on the column-0 stack with its lowest cell over a one-cell gap at column 1 (median RGB ~58-67 vs empty ~37). Hold red Z; NEXT T,O,Z,L,J. REPLAY banner overlays upper-right top row; covered cells empty."
+  },
+  {
+   "sample_id": "t260_R",
+   "image": "t260_R.png",
+   "client_family": "tetr-io-replay-1v1",
+   "side": "R",
+   "source_video": "C:/Users/micha/Downloads/match.mp4",
+   "source_video_sha256": "19300c56769b1cb38549b6fcccb89c8fb53907985b0b50ea307c4107964e612c",
+   "source_time_seconds": 260,
+   "source_frame": "t=260s, full 1280x720 video frame, cropped to side 657..1280",
+   "image_sha256": "fb6fd1e5427d2421674c71098f6baedc13ef134f1e4fba3bff2d796ff22a495f",
+   "image_shape": [
+    720,
+    623
+   ],
+   "board_rect": [
+    144,
+    96,
+    235,
+    467
+   ],
+   "board_rows_bottom_first": [
+    ".GGGGGGGGG",
+    ".GGGGGGGGG",
+    ".GGGGGGGGG",
+    ".GGGGGGGGG",
+    "GGG.GGGGGG",
+    "GGG.GGGGGG",
+    "GGG.GGGGGG",
+    "GGG.GGGGGG",
+    "GGG.GGGGGG",
+    "####.#####",
+    "###..#####",
+    "####.#####",
+    "#....##...",
+    "......#...",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     0,
+     8
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     8,
+     5
+    ],
+    [
+     8,
+     6
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     8,
+     8
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     9,
+     2
+    ],
+    [
+     9,
+     3
+    ],
+    [
+     9,
+     4
+    ],
+    [
+     9,
+     5
+    ],
+    [
+     9,
+     6
+    ],
+    [
+     9,
+     7
+    ],
+    [
+     9,
+     8
+    ]
+   ],
+   "queue": [
+    "O",
+    "J",
+    "Z",
+    "O",
+    "I"
+   ],
+   "hold": "I",
+   "active": {
+    "piece": "L",
+    "cells": [
+     [
+      7,
+      20
+     ],
+     [
+      8,
+      20
+     ],
+     [
+      9,
+      20
+     ],
+     [
+      9,
+      21
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "L",
+    "cells": [
+     [
+      7,
+      12
+     ],
+     [
+      8,
+      12
+     ],
+     [
+      9,
+      12
+     ],
+     [
+      9,
+      13
+     ]
+    ]
+   },
+   "occluded_cells": [
+    [
+     6,
+     19
+    ],
+    [
+     7,
+     19
+    ],
+    [
+     8,
+     19
+    ],
+    [
+     9,
+     19
+    ]
+   ],
+   "reading_notes": "Right board of TETR.IO replay frame t=260 s. Board read from board_grid.png/board_raw.png with pixel-colour checks. Lower stack is opaque light-gray garbage (rows 0-8, with an empty c0 at rows 0-3 and a dark gap at c3 rows 4-8); colored minos sit on top. Active orange L is above the board at rows 20-21; ghost is the translucent gray L at its landing (rows 12-13). REPLAY banner covers row 19 cols 6-9 (all empty). Hold panel is neutral gray I; NEXT reads O, J, Z, O, I top to bottom."
+  },
+  {
+   "sample_id": "t360_L",
+   "image": "t360_L.png",
+   "client_family": "tetr-io-replay-1v1",
+   "side": "L",
+   "source_video": "C:/Users/micha/Downloads/match.mp4",
+   "source_video_sha256": "19300c56769b1cb38549b6fcccb89c8fb53907985b0b50ea307c4107964e612c",
+   "source_time_seconds": 360,
+   "source_frame": "t=360s, full 1280x720 video frame, cropped to side 0..657",
+   "image_sha256": "3b3093656ca62bd32f3844b20d5b45e9895a76c2ff6fb6740a1ff542f4d87c0b",
+   "image_shape": [
+    720,
+    657
+   ],
+   "board_rect": [
+    305,
+    96,
+    235,
+    467
+   ],
+   "board_rows_bottom_first": [
+    "##.#######",
+    "##.#######",
+    "##.######.",
+    "#...#####.",
+    "#...#..##.",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "S",
+    "O",
+    "L",
+    "T",
+    "I"
+   ],
+   "hold": "Z",
+   "active": {
+    "piece": "I",
+    "cells": [
+     [
+      9,
+      18
+     ],
+     [
+      9,
+      19
+     ],
+     [
+      9,
+      20
+     ],
+     [
+      9,
+      21
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "I",
+    "cells": [
+     [
+      9,
+      2
+     ],
+     [
+      9,
+      3
+     ],
+     [
+      9,
+      4
+     ],
+     [
+      9,
+      5
+     ]
+    ]
+   },
+   "occluded_cells": [
+    [
+     6,
+     19
+    ],
+    [
+     7,
+     19
+    ],
+    [
+     8,
+     19
+    ],
+    [
+     9,
+     19
+    ]
+   ],
+   "reading_notes": "Left board of TETR.IO replay frame t=360 s. Low five-row stack; no garbage. Active cyan I is vertical in column 9, rows 18-21 (overlapping the top playfield rows, so rows 18-19 col 9 are active not locked). Translucent gray vertical I ghost occupies column 9 rows 2-5, landing on the locked cyan cells at rows 0-1. REPLAY banner covers row 19 cols 6-9 (empty). Hold is red Z; NEXT reads S, O, L, T, I."
+  },
+  {
+   "sample_id": "t360_R",
+   "image": "t360_R.png",
+   "client_family": "tetr-io-replay-1v1",
+   "side": "R",
+   "source_video": "C:/Users/micha/Downloads/match.mp4",
+   "source_video_sha256": "19300c56769b1cb38549b6fcccb89c8fb53907985b0b50ea307c4107964e612c",
+   "source_time_seconds": 360,
+   "source_frame": "t=360s, full 1280x720 video frame, cropped to side 657..1280",
+   "image_sha256": "229359b81fa951022f954b6b33bca608875637b19281057f8212f4cc573f711e",
+   "image_shape": [
+    720,
+    623
+   ],
+   "board_rect": [
+    144,
+    96,
+    235,
+    467
+   ],
+   "board_rows_bottom_first": [
+    "GGGG.GGGGG",
+    "GGGG.GGGGG",
+    "GGGG.GGGGG",
+    "GGGG.GGGGG",
+    "#####.####",
+    "#####...##",
+    "##......##",
+    ".##...####",
+    ".##....###",
+    "......##..",
+    "......#...",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     9,
+     2
+    ],
+    [
+     9,
+     3
+    ]
+   ],
+   "queue": [
+    "T",
+    "Z",
+    "I",
+    "I",
+    "Z"
+   ],
+   "hold": "L",
+   "active": {
+    "piece": "J",
+    "cells": [
+     [
+      4,
+      19
+     ],
+     [
+      4,
+      20
+     ],
+     [
+      4,
+      21
+     ],
+     [
+      5,
+      21
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "J",
+    "cells": [
+     [
+      4,
+      6
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      5,
+      8
+     ]
+    ]
+   },
+   "occluded_cells": [
+    [
+     6,
+     19
+    ],
+    [
+     7,
+     19
+    ],
+    [
+     8,
+     19
+    ],
+    [
+     9,
+     19
+    ]
+   ],
+   "reading_notes": "Right board of TETR.IO replay frame t=360 s. Garbage rows 0-3 with the empty hole at c4; colored stack above up to row 10. A diagonal purple attack/particle streak crosses cells around c0/c1 rows 10-12 at the board edge; it is not cell-aligned and is not a locked mino, so those cells are empty (verified on enlarged board_raw crop). Active blue J is at c4 rows 19-21 plus c5 row 21 (row 19 cell overlaps playfield). Ghost is translucent blue-tinted/gray J at c4 rows 6-8 and c5 row 8, landing above the locked c4 row-5 cell. REPLAY banner covers row 19 cols 6-9 (empty). Hold is orange L; NEXT reads T, Z, I, I, Z."
+  },
+  {
+   "sample_id": "t390_L",
+   "image": "t390_L.png",
+   "client_family": "tetr-io-replay-1v1",
+   "side": "L",
+   "source_video": "C:/Users/micha/Downloads/match.mp4",
+   "source_video_sha256": "19300c56769b1cb38549b6fcccb89c8fb53907985b0b50ea307c4107964e612c",
+   "source_time_seconds": 390,
+   "source_frame": "t=390s, full 1280x720 video frame, cropped to side 0..657",
+   "image_sha256": "e9b2e5617b93e3a3ac2e847c55cd0637d57d950da72b6742a3ffd780abf2c299",
+   "image_shape": [
+    720,
+    657
+   ],
+   "board_rect": [
+    305,
+    96,
+    235,
+    467
+   ],
+   "board_rows_bottom_first": [
+    "GGGGGGGGG.",
+    "##.#######",
+    "#...######",
+    "##....##.#",
+    "###...####",
+    "#.....#...",
+    "#.........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     8,
+     0
+    ]
+   ],
+   "queue": [
+    "S",
+    "O",
+    "I",
+    "L",
+    "T"
+   ],
+   "hold": "Z",
+   "active": {
+    "piece": "J",
+    "cells": [
+     [
+      4,
+      18
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      4,
+      20
+     ],
+     [
+      5,
+      20
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "J",
+    "cells": [
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      5,
+      5
+     ]
+    ]
+   },
+   "occluded_cells": [
+    [
+     6,
+     19
+    ],
+    [
+     7,
+     19
+    ],
+    [
+     8,
+     19
+    ],
+    [
+     9,
+     19
+    ]
+   ],
+   "reading_notes": "Left board of TETR.IO replay frame t=390 s. Bottom row 0 is gray garbage across c0-c8 with c9 empty; colored stack rows 1-6. Active blue J has visible cells c4 rows 18-20 and c5 row 20 (row 18-19 c4 are active not locked). Translucent gray J ghost sits at c4 rows 3-5 plus c5 row 5, landing on locked c4 row 2. REPLAY banner covers row 19 cols 6-9 (empty). Hold is red Z; NEXT reads S, O, I, L, T."
+  },
+  {
+   "sample_id": "t390_R",
+   "image": "t390_R.png",
+   "client_family": "tetr-io-replay-1v1",
+   "side": "R",
+   "source_video": "C:/Users/micha/Downloads/match.mp4",
+   "source_video_sha256": "19300c56769b1cb38549b6fcccb89c8fb53907985b0b50ea307c4107964e612c",
+   "source_time_seconds": 390,
+   "source_frame": "t=390s, full 1280x720 video frame, cropped to side 657..1280",
+   "image_sha256": "8c981c829487c38a738a732e78876bda4d65920b00c5929fb208c7931f729623",
+   "image_shape": [
+    720,
+    623
+   ],
+   "board_rect": [
+    144,
+    96,
+    235,
+    467
+   ],
+   "board_rows_bottom_first": [
+    "GGGGGG.GGG",
+    "#######.##",
+    "######...#",
+    "######..##",
+    "#####...##",
+    "####.....#",
+    ".###......",
+    "...#......",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     9,
+     0
+    ]
+   ],
+   "queue": [
+    "S",
+    "T",
+    "I",
+    "L",
+    "J"
+   ],
+   "hold": "O",
+   "active": {
+    "piece": "Z",
+    "cells": [
+     [
+      3,
+      22
+     ],
+     [
+      4,
+      22
+     ],
+     [
+      4,
+      21
+     ],
+     [
+      5,
+      21
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "Z",
+    "cells": [
+     [
+      3,
+      8
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      5,
+      7
+     ]
+    ]
+   },
+   "occluded_cells": [
+    [
+     6,
+     19
+    ],
+    [
+     7,
+     19
+    ],
+    [
+     8,
+     19
+    ],
+    [
+     9,
+     19
+    ]
+   ],
+   "reading_notes": "Right board of TETR.IO replay frame t=390 s. Bottom row 0 has gray garbage c0-c5 and c7-c9 with an empty hole at c6; colored stack rows 1-7. Active red Z is at the top: bright cells at c4,c5 row 21 and its upper two cells c3,c4 row 22 are dimly visible through the semi-transparent round-title header bar (pixel RGB confirms dark red at r22 c3,c4). The translucent gray Z ghost is at c3,c4 row 8 and c4,c5 row 7; it cannot land lower because the cyan column c3 reaches row 7. REPLAY banner covers row 19 cols 6-9 (empty). Hold is yellow O; NEXT reads S, T, I, L, J. Labels were read by the agent from the supplied images with enlarged crops and pixel-colour checks."
+  }
+ ]
+}
