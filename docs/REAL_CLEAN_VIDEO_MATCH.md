@@ -161,9 +161,12 @@ All adopted fixes are image-generic rules in the existing structural clean reade
   `read_clean` and checks locked board rows, queue, hold, active piece/cells and ghost
   piece/cells; the pale-background classifier cases cover the brightness guard. The full
   clean-read test file passed `43/43` before commit.
-- Clean cross-check: the 166-frame corpus at the committed parser head reads `166/166`
-  exact ([fixture166-check.json](evidence/video-match-r1/fixture166-check.json), receipt
-  [fixture166-check-job.json](evidence/video-match-r1/fixture166-check-job.json)).
+- Clean cross-check at release commit `5c5e56e`: the 166-frame corpus reads `166/166`
+  exact ([fixture166-check-r2.json](evidence/video-match-r1/fixture166-check-r2.json), receipt
+  [fixture166-check-r2-job.json](evidence/video-match-r1/fixture166-check-r2-job.json)), with
+  `git_dirty: false` in the report and receipt. The earlier run
+  ([fixture166-check.json](evidence/video-match-r1/fixture166-check.json)) is retained; its
+  report recorded a dirty tree because the changelog edit overlapped it.
   Earlier local pre-commit checks on the same parser read robust-r1 `30/30`, independent-r1
   `9/9`, independent-r3 `10/10` and independent-r2 `28/30` (the two recorded frozen-label
   residuals).
