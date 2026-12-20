@@ -1,0 +1,263 @@
+{"supervisor_pid": 22584, "command": ["C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe", "scripts/eval_independent_clean.py", "--fixture", "data/real-clean-benchmark/video-match-r2-expected.json", "--report", "docs/evidence/video-match-r2/baseline.json"], "git_head": "e81bbd9dfd72357a787472f09b528eec847711fe", "git_dirty": false, "git_worktree": "C:\\Users\\micha\\Code\\tetris-state-vision", "memory_bytes": 1887436800, "wall_seconds": 900.0, "work_items": 32, "cpu_library_threads": {"OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "OPENBLAS_DEFAULT_NUM_THREADS": "1", "GOTO_NUM_THREADS": "1"}, "thread_policy": {"threads": 1, "mode": "single"}, "accelerator": {"gpu_mib": null}, "launch_budget": {"verdict": "launch-budget-unpriced", "command": ["C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe", "scripts/eval_independent_clean.py", "--fixture", "data/real-clean-benchmark/video-match-r2-expected.json", "--report", "docs/evidence/video-match-r2/baseline.json"], "searched": "runs", "reason": "no measured record for this command: no runner receipt under runs/ carries the same argv, so the declaration could not be priced; the launch is admitted unpriced and this verdict is in the receipt"}, "child_executable": "C:\\Users\\micha\\Code\\tetris-state-vision\\.venv\\Scripts\\python.exe", "job_name": "Local\\TetrisStateVision-8d3aaace24624c1bbd7470de832d1f33", "guard": "readback-verified Windows aggregate Job commit + kill-on-close", "supervisor_script_sha256": "412ed16232b6a8b6dfd359fb835fba267b325f5bf57dd537ef150ac5cd40ddb5", "system_pressure_guard": "GetPerformanceInfo/0.2s", "system_at_admission": {"commit_bytes": 14826283008, "commit_limit_bytes": 35663319040, "physical_bytes": 33515835392, "available_physical_bytes": 23309688832, "counter_source": "GetPerformanceInfo"}, "system_pressure": {"reason": null, "stop_commit_bytes": 32096987136, "minimum_available_physical_bytes": 2147483648, "reserved_job_bytes": 1887436800}, "status": "admitted", "exit_code": null, "elapsed_seconds": 0.184}
+t015_L exact False board True queue True hold True active True ghost False failures ['ghost_identity', 'ghost_cells', 'frame_inexact']
+t015_R exact False board False queue True hold True active True ghost True failures ['board_false_positive', 'board_false_negative', 'frame_inexact']
+t025_L exact False board True queue True hold True active False ghost False failures ['active_identity', 'active_cells', 'ghost_identity', 'ghost_cells', 'frame_inexact']
+t025_R exact False board True queue True hold True active False ghost False failures ['active_identity', 'active_cells', 'ghost_identity', 'ghost_cells', 'frame_inexact']
+t050_L exact False board False queue True hold True active False ghost False failures ['board_false_positive', 'board_false_negative', 'board_occluded_cell_error', 'active_identity', 'active_cells', 'ghost_identity', 'ghost_cells', 'frame_inexact']
+t050_R exact False board False queue True hold True active True ghost True failures ['board_false_positive', 'frame_inexact']
+t075_L exact False board False queue True hold True active True ghost True failures ['board_false_positive', 'frame_inexact']
+t075_R exact True board True queue True hold True active True ghost True failures []
+t100_L exact True board True queue True hold True active True ghost True failures []
+t100_R exact True board True queue True hold True active True ghost True failures []
+t120_L exact False board False queue True hold True active True ghost False failures ['board_false_positive', 'board_occluded_cell_error', 'ghost_cells', 'frame_inexact']
+t120_R exact False board True queue False hold True active True ghost True failures ['queue_length', 'queue_piece', 'frame_inexact']
+t140_L exact True board True queue True hold True active True ghost True failures []
+t140_R exact False board False queue True hold True active True ghost True failures ['board_false_negative', 'frame_inexact']
+t185_L exact True board True queue True hold True active True ghost True failures []
+t185_R exact False board False queue True hold True active False ghost False failures ['board_false_negative', 'active_identity', 'active_cells', 'ghost_identity', 'ghost_cells', 'frame_inexact']
+t215_L exact False board False queue False hold True active True ghost True failures ['board_false_positive', 'board_false_negative', 'queue_length', 'queue_piece', 'frame_inexact']
+t215_R exact False board False queue True hold True active True ghost True failures ['board_false_positive', 'board_occluded_cell_error', 'frame_inexact']
+t245_L exact False board False queue True hold True active True ghost False failures ['board_false_positive', 'ghost_cells', 'frame_inexact']
+t245_R exact False board True queue True hold False active True ghost True failures ['hold_piece', 'frame_inexact']
+t280_L exact True board True queue True hold True active True ghost True failures []
+t280_R exact True board True queue True hold True active True ghost True failures []
+t300_L exact True board True queue True hold True active True ghost True failures []
+t300_R exact True board True queue True hold True active True ghost True failures []
+t330_L exact True board True queue True hold True active True ghost True failures []
+t330_R exact True board True queue True hold True active True ghost True failures []
+t375_L exact False board False queue True hold True active False ghost True failures ['board_false_positive', 'board_false_negative', 'board_occluded_cell_error', 'active_cells', 'frame_inexact']
+t375_R exact True board True queue True hold True active True ghost True failures []
+t410_L exact False board False queue True hold True active True ghost True failures ['board_false_positive', 'board_occluded_cell_error', 'frame_inexact']
+t410_R exact False board True queue True hold False active True ghost True failures ['hold_status', 'frame_inexact']
+t430_L exact False board False queue True hold True active False ghost True failures ['board_false_positive', 'board_false_negative', 'board_occluded_cell_error', 'active_cells', 'frame_inexact']
+t430_R exact False board True queue True hold False active True ghost True failures ['hold_piece', 'frame_inexact']
+{
+ "frames": 32,
+ "exact_frames": 12,
+ "exact_rate": 0.375,
+ "board": {
+  "tp": 2440,
+  "fp": 46,
+  "fn": 42,
+  "tn": 3872,
+  "precision": 0.9814963797264682,
+  "recall": 0.9830781627719581,
+  "f1": 0.9822866344605475,
+  "accuracy": 0.98625,
+  "exact_boards": 19,
+  "exact_rate": 0.59375,
+  "visible_accuracy": 0.9879358783672121,
+  "visible_exact_boards": 22,
+  "refused_cells": 0
+ },
+ "queue": {
+  "slot_accuracy": 0.96875,
+  "exact_boards": 30,
+  "exact_rate": 0.9375
+ },
+ "hold": {
+  "exact_boards": 29,
+  "exact_rate": 0.90625
+ },
+ "active": {
+  "scored_boards": 32,
+  "identity_rate": 0.875,
+  "cells_rate": 0.8125,
+  "exact_rate": 0.8125
+ },
+ "ghost": {
+  "scored_boards": 32,
+  "identity_rate": 0.84375,
+  "cells_rate": 0.78125,
+  "exact_rate": 0.78125
+ },
+ "frame": {
+  "mean_error_cells": 0.11088163117713067,
+  "registered": 32
+ },
+ "confidence": {
+  "frames": 32,
+  "verdicts": {
+   "refused": {
+    "frames": 32,
+    "exact": 12,
+    "sample_ids": [
+     "t015_L",
+     "t015_R",
+     "t025_L",
+     "t025_R",
+     "t050_L",
+     "t050_R",
+     "t075_L",
+     "t075_R",
+     "t100_L",
+     "t100_R",
+     "t120_L",
+     "t120_R",
+     "t140_L",
+     "t140_R",
+     "t185_L",
+     "t185_R",
+     "t215_L",
+     "t215_R",
+     "t245_L",
+     "t245_R",
+     "t280_L",
+     "t280_R",
+     "t300_L",
+     "t300_R",
+     "t330_L",
+     "t330_R",
+     "t375_L",
+     "t375_R",
+     "t410_L",
+     "t410_R",
+     "t430_L",
+     "t430_R"
+    ]
+   }
+  },
+  "in_envelope": 0,
+  "in_envelope_exact": 0,
+  "false_confident": [],
+  "uncertain": 0,
+  "refused": 32,
+  "mean_confidence_in_envelope": 0.0
+ }
+}
+{
+ "ghost_identity": {
+  "frames": 5,
+  "sample_ids": [
+   "t015_L",
+   "t025_L",
+   "t025_R",
+   "t050_L",
+   "t185_R"
+  ]
+ },
+ "ghost_cells": {
+  "frames": 7,
+  "sample_ids": [
+   "t015_L",
+   "t025_L",
+   "t025_R",
+   "t050_L",
+   "t120_L",
+   "t185_R",
+   "t245_L"
+  ]
+ },
+ "frame_inexact": {
+  "frames": 20,
+  "sample_ids": [
+   "t015_L",
+   "t015_R",
+   "t025_L",
+   "t025_R",
+   "t050_L",
+   "t050_R",
+   "t075_L",
+   "t120_L",
+   "t120_R",
+   "t140_R",
+   "t185_R",
+   "t215_L",
+   "t215_R",
+   "t245_L",
+   "t245_R",
+   "t375_L",
+   "t410_L",
+   "t410_R",
+   "t430_L",
+   "t430_R"
+  ]
+ },
+ "board_false_positive": {
+  "frames": 11,
+  "sample_ids": [
+   "t015_R",
+   "t050_L",
+   "t050_R",
+   "t075_L",
+   "t120_L",
+   "t215_L",
+   "t215_R",
+   "t245_L",
+   "t375_L",
+   "t410_L",
+   "t430_L"
+  ]
+ },
+ "board_false_negative": {
+  "frames": 7,
+  "sample_ids": [
+   "t015_R",
+   "t050_L",
+   "t140_R",
+   "t185_R",
+   "t215_L",
+   "t375_L",
+   "t430_L"
+  ]
+ },
+ "active_identity": {
+  "frames": 4,
+  "sample_ids": [
+   "t025_L",
+   "t025_R",
+   "t050_L",
+   "t185_R"
+  ]
+ },
+ "active_cells": {
+  "frames": 6,
+  "sample_ids": [
+   "t025_L",
+   "t025_R",
+   "t050_L",
+   "t185_R",
+   "t375_L",
+   "t430_L"
+  ]
+ },
+ "board_occluded_cell_error": {
+  "frames": 6,
+  "sample_ids": [
+   "t050_L",
+   "t120_L",
+   "t215_R",
+   "t375_L",
+   "t410_L",
+   "t430_L"
+  ]
+ },
+ "queue_length": {
+  "frames": 2,
+  "sample_ids": [
+   "t120_R",
+   "t215_L"
+  ]
+ },
+ "queue_piece": {
+  "frames": 2,
+  "sample_ids": [
+   "t120_R",
+   "t215_L"
+  ]
+ },
+ "hold_piece": {
+  "frames": 2,
+  "sample_ids": [
+   "t245_R",
+   "t430_R"
+  ]
+ },
+ "hold_status": {
+  "frames": 1,
+  "sample_ids": [
+   "t410_R"
+  ]
+ }
+}
+{"supervisor_pid": 22584, "command": ["C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe", "scripts/eval_independent_clean.py", "--fixture", "data/real-clean-benchmark/video-match-r2-expected.json", "--report", "docs/evidence/video-match-r2/baseline.json"], "git_head": "e81bbd9dfd72357a787472f09b528eec847711fe", "git_dirty": false, "git_worktree": "C:\\Users\\micha\\Code\\tetris-state-vision", "memory_bytes": 1887436800, "wall_seconds": 900.0, "work_items": 32, "cpu_library_threads": {"OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "OPENBLAS_DEFAULT_NUM_THREADS": "1", "GOTO_NUM_THREADS": "1"}, "thread_policy": {"threads": 1, "mode": "single"}, "accelerator": {"gpu_mib": null}, "launch_budget": {"verdict": "launch-budget-unpriced", "command": ["C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe", "scripts/eval_independent_clean.py", "--fixture", "data/real-clean-benchmark/video-match-r2-expected.json", "--report", "docs/evidence/video-match-r2/baseline.json"], "searched": "runs", "reason": "no measured record for this command: no runner receipt under runs/ carries the same argv, so the declaration could not be priced; the launch is admitted unpriced and this verdict is in the receipt"}, "child_executable": "C:\\Users\\micha\\Code\\tetris-state-vision\\.venv\\Scripts\\python.exe", "job_name": "Local\\TetrisStateVision-8d3aaace24624c1bbd7470de832d1f33", "guard": "readback-verified Windows aggregate Job commit + kill-on-close", "supervisor_script_sha256": "412ed16232b6a8b6dfd359fb835fba267b325f5bf57dd537ef150ac5cd40ddb5", "system_pressure_guard": "GetPerformanceInfo/0.2s", "system_at_admission": {"commit_bytes": 14826283008, "commit_limit_bytes": 35663319040, "physical_bytes": 33515835392, "available_physical_bytes": 23309688832, "counter_source": "GetPerformanceInfo"}, "system_pressure": {"reason": null, "stop_commit_bytes": 32096987136, "minimum_available_physical_bytes": 2147483648, "reserved_job_bytes": 0}, "status": "passed", "exit_code": 0, "elapsed_seconds": 37.049, "child_pid": 23708, "last_system_memory": {"commit_bytes": 15107837952, "commit_limit_bytes": 35663319040, "physical_bytes": 33515835392, "available_physical_bytes": 23074549760, "counter_source": "GetPerformanceInfo"}, "peak_job_commit_bytes": 338235392}

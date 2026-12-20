@@ -11,7 +11,44 @@
   "reader": "Buffys coding agent with image viewing, reading assigned frames from enlarged board-grid overlays with column and row labels extending four rows above the playfield (red cell boundaries), enlarged HOLD and NEXT panel crops, full side crops, and cell-centre colour checks to confirm occluded/ghost cells and distinguish particle streaks from cells.",
   "source": "Frames extracted with ffmpeg from C:/Users/micha/Downloads/match.mp4 (1280x720, 30 fps, 439.68 s, sha256 19300c56...4e612c), a TETR.IO 1v1 replay with two playfields side by side. New times sampled: 15, 25, 50, 75, 100, 120, 140, 185, 215, 245, 280, 300, 330, 375, 410, 430 s. Left side is x 0..657 and right side x 657..1280 of the full frame; images are the unmodified PNG side crops of those frames.",
   "reading_method": "Expected output was read by the agent from the image itself, not from the parser or a game log: board rows bottom-first, '#' locked coloured minos, 'G' opaque light-gray garbage, '.' empty; active piece cells include rows 18-22 above/in the top of the playfield; ghost cells are the translucent landing piece confirmed by elevated neutral-gray cell centres and projection; queue is the five visible NEXT entries top to bottom; hold is the HOLD panel piece (colour and shape; gray pieces by chirality) or 'empty'. Board rectangles: left crop x=305 y=96 w=235 h=467, right crop x=144 y=96 w=235 h=467, adjusted per frame for observed replay board shake: t015_L x=292, t100_R x=142, t280_L x=303, t330_R x=140, t430_L x=307 (all other frames use the base ruler). Cells behind the REPLAY banner, big HUD digits or particle streaks are listed in occluded_cells; their rows record the agent's best reading.",
-  "independence": "These 16 times are disjoint from the 10 times in video-match-r1 and from the 166-frame corpus manifest or any earlier held-out fixture. Labels were frozen before any parser run on the frozen side-crop images."
+  "independence": "These 16 times are disjoint from the 10 times in video-match-r1 and from the 166-frame corpus manifest or any earlier held-out fixture. Labels were frozen before any parser run on the frozen side-crop images.",
+  "label_corrections": [
+   {
+    "sample_id": "t050_R",
+    "field": "board_rows_bottom_first[7]",
+    "before": "#..#.#####",
+    "after": "#..#######",
+    "reason": "transcription typo: image and cell-centre RGB (18,98,180) show blue cell at (4,7) occupied"
+   },
+   {
+    "sample_id": "t075_L",
+    "field": "board_rows_bottom_first[13..14]",
+    "before": "..........",
+    "after": ".........#",
+    "reason": "missed cyan cells at c9 rows 13-14; cell-centre RGB (64-66,172,223) matches cyan I cells directly below"
+   },
+   {
+    "sample_id": "t215_L",
+    "field": "board_rows_bottom_first[10..11]",
+    "before": "GGGG.GGGGG",
+    "after": "GGG.GGGGGG",
+    "reason": "hole is at c3 (RGB 37-38 dark) and c4 is gray garbage (RGB 133); earlier probe transcription put the hole at c4"
+   },
+   {
+    "sample_id": "t015_R",
+    "field": "board_rows_bottom_first[8]",
+    "before": ".....#.###",
+    "after": "....#.#.##",
+    "reason": "colour-letter transcription error: image and cell-centre RGB show purple at c4, blue at c6, yellow at c8-9"
+   },
+   {
+    "sample_id": "t025_R",
+    "field": "active, ghost",
+    "before": "null, null",
+    "after": "J [[0,20],[1,20],[2,20],[0,21]], J [[0,8],[1,8],[2,8],[0,9]]",
+    "reason": "active blue J at row 20 c0-2 and row 21 c0 (RGB 0,113,228) and dim gray-blue ghost J at (0-8,8),(0,9) were missed in the first reading because they sit over bright clouds"
+   }
+  ]
  },
  "frames": [
   {
@@ -442,7 +479,7 @@
     "##...#####",
     "###..#####",
     "..#####.##",
-    ".....#.###",
+    "....#.#.##",
     "........##",
     "..........",
     "..........",
@@ -821,12 +858,46 @@
    ],
    "hold": "T",
    "active": {
-    "piece": null,
-    "cells": []
+    "piece": "J",
+    "cells": [
+     [
+      0,
+      20
+     ],
+     [
+      1,
+      20
+     ],
+     [
+      2,
+      20
+     ],
+     [
+      0,
+      21
+     ]
+    ]
    },
    "ghost": {
-    "piece": null,
-    "cells": []
+    "piece": "J",
+    "cells": [
+     [
+      0,
+      8
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      2,
+      8
+     ],
+     [
+      0,
+      9
+     ]
+    ]
    },
    "occluded_cells": [
     [
@@ -862,7 +933,7 @@
      19
     ]
    ],
-   "reading_notes": "No active piece or ghost (clouds above board). Stack rows 0-7; hold purple T; NEXT L,Z,O,S,L. Dark scenery silhouettes show through board near rows 8-9 (not ghost)."
+   "reading_notes": "Active blue J at row 20 c0-c2 and row 21 c0; dim gray-blue ghost J at (0,8),(1,8),(2,8),(0,9); clouds show above the board. Stack rows 0-7; hold purple T; NEXT L,Z,O,S,L."
   },
   {
    "sample_id": "t050_L",
@@ -1275,7 +1346,7 @@
     "GG.GGGGGGG",
     "GG.GGGGGGG",
     "#...######",
-    "#..#.#####",
+    "#..#######",
     "...#######",
     ".....#####",
     ".....#####",
@@ -1644,8 +1715,8 @@
     "##..##.###",
     "##...#.###",
     "........##",
-    "..........",
-    "..........",
+    ".........#",
+    ".........#",
     "..........",
     "..........",
     "..........",
@@ -1799,7 +1870,7 @@
      19
     ]
    ],
-   "reading_notes": "Active purple T at row 20 c4-6 and row 21 c5; ghost T at (4,12),(5,12),(6,12),(5,13). Garbage row 0 with hole at c3; stack rows 1-12. Hold gray L; NEXT L,I,T,O,J. Big white '5' glyph over c1-c2 rows 2-4."
+   "reading_notes": "Active purple T at row 20 c4-6 and row 21 c5; ghost T at (4,12),(5,12),(6,12),(5,13). Garbage row 0 with hole at c3; stack rows 1-12 with cyan cells at c9 rows 10-14. Hold gray L; NEXT L,I,T,O,J. Big white '5' glyph over c1-c2 rows 2-4."
   },
   {
    "sample_id": "t075_R",
@@ -3707,6 +3778,10 @@
    },
    "occluded_cells": [
     [
+     3,
+     10
+    ],
+    [
      4,
      9
     ],
@@ -4682,8 +4757,8 @@
     "GGGGGGGG.G",
     "GGGGGGGG.G",
     "GGGGGGGG.G",
-    "GGGG.GGGGG",
-    "GGGG.GGGGG",
+    "GGG.GGGGGG",
+    "GGG.GGGGGG",
     "GGG.GGGGGG",
     "GGG.GGGGGG",
     "GGGGGG.GGG",
@@ -5068,7 +5143,7 @@
      10
     ],
     [
-     3,
+     4,
      10
     ],
     [
@@ -5104,7 +5179,7 @@
      11
     ],
     [
-     3,
+     4,
      11
     ],
     [
@@ -7610,6 +7685,18 @@
     ],
     [
      5,
+     9
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     6,
      9
     ],
     [
