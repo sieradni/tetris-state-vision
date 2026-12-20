@@ -1,0 +1,58 @@
+{
+  "check": "feed",
+  "action": "install",
+  "feed": "C:/Users/micha/Code/tetris-state-vision/dist/feed",
+  "venv": "C:/tmp/feed-env-057",
+  "command": [
+    "uv",
+    "pip",
+    "install",
+    "--python",
+    "C:\\tmp\\feed-env-057\\Scripts\\python.exe",
+    "--find-links",
+    "C:\\Users\\micha\\Code\\tetris-state-vision\\dist\\feed",
+    "tetris-state-vision[train]"
+  ],
+  "expect_version": "0.5.7",
+  "installed": {
+    "metadata": "0.5.7",
+    "code": "0.5.7",
+    "module": "C:\\tmp\\feed-env-057\\Lib\\site-packages\\tetris_vision\\__init__.py",
+    "api": {
+      "tool": "tetris-state-vision",
+      "tool_version": "0.5.7",
+      "api_version": "1.0",
+      "document_schema": "1.4",
+      "state_schema": "1.1"
+    }
+  },
+  "wheel": {
+    "name": "tetris_state_vision-0.5.7-py3-none-any.whl",
+    "bytes": 3397427,
+    "sha256": "65a6b03aa900b3afe830b4770404d4882c7ceaa6686d02dfcf7968755937c253"
+  },
+  "read": {
+    "exit": 0,
+    "schema_version": "1.4",
+    "decision": "needs_review",
+    "reason": "needs-review",
+    "review_status": "required",
+    "review_rows": 1,
+    "settled_cells": 200,
+    "tool_version": "0.5.7",
+    "model_id": "4fbe9115b3b7db6d33fa07879ce9689dc985a4188c9419de93d2fa57b395740c"
+  },
+  "console": {
+    "url": "http://127.0.0.1:<port>",
+    "session": "d5135ba0fa0ea716",
+    "exit": 0,
+    "tool_version": "0.5.7",
+    "review_rows": 1,
+    "recorded_entries": 1,
+    "exported_read": "exported-read.json",
+    "exported_review": "exported-review.json",
+    "exported_read_matches_stored": true,
+    "validator_exit": 0,
+    "review_status": "valid"
+  }
+}

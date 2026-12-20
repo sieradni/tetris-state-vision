@@ -345,6 +345,28 @@ The wheel digest matches the one `dist/release.json` records. This is one build 
 of the synthetic example artifact: it establishes that the release installs and runs, not an
 accuracy claim and not a public release.
 
+### The 0.5.7 artifact, proven
+
+Receipt `runs/artifact-check-r30-job.json` (`passed`, exit `0`, `273.659` s, peak job commit
+`853,372,928` B under the declared `2,048` MiB, `git_dirty: false` at `4ea917e`) and report
+[artifact-check-r16.json](artifact-check-r16.json).
+
+| fact | value |
+|---|---|
+| wheel | `tetris_state_vision-0.5.7-py3-none-any.whl`, `3,397,427` B, `sha256 65a6b03aa900b3afe830b4770404d4882c7ceaa6686d02dfcf7968755937c253` |
+| package data | `example-checkpoint/{manifest.json,weights.pt}` and `example-checkpoint/panel-reader/{manifest.json,weights.pt}` |
+| versions | metadata, code, document and generator all `0.5.7`, under Python `3.14.7` |
+| quickstart `read` | exit `0`, schema `1.4`, `needs_review`, review `required` with 1 row, `model_id` the packaged digest |
+| console | 1 work row, one cell type recorded, the exported pair validates, `review_status: valid` |
+| library | the same document as the CLI in state, review, abstentions, reason, decision and versions |
+| exits | `2`, `3`, `4`, `5`, `6`, `9`, no traceback |
+| base install | `read` exits `8` `read-unavailable`; `generate` completes |
+| missing package data | `read` exits `6` `checkpoint-missing` |
+
+The wheel digest matches the one `dist/release.json` records. This is one build on one host
+of the synthetic example artifact: it establishes that the release installs and runs, not an
+accuracy claim and not a public release.
+
 ## 8. The local feed, verified
 
 `scripts/verify_feed.py` is the instrument that proves the two documented commands. It
@@ -417,6 +439,21 @@ Receipt `runs/feed-upgrade-r3-job.json` (`passed`, exit `0`, `44.394` s, peak jo
 [feed-upgrade-r3.json](feed-upgrade-r3.json): the same environment rolled back to `0.5.5`
 (`tetris-vision` imported as `0.5.5`), then `verify_feed.py --action upgrade` installed
 `0.5.6` from `dist/feed`, reported `0.5.6` and repeated the CLI read and console round trip.
+
+### The 0.5.7 feed, verified
+
+Receipt `runs/feed-install-r7-job.json` (`passed`, exit `0`, `66.640` s, peak job commit
+`826,462,208` B under the declared `2,048` MiB, `git_dirty: false` at `c0315d0`) and report
+[feed-install-r5.json](feed-install-r5.json): the wheel
+`tetris_state_vision-0.5.7-py3-none-any.whl` (`sha256 65a6b03a...5937c253`) installs from
+`dist/feed` into `C:/tmp/feed-env-057`, imports from `site-packages`, reports `0.5.7`, and
+completes the CLI read (`needs_review`) and the console review round trip (`valid`).
+
+Receipt `runs/feed-upgrade-r4-job.json` (`passed`, exit `0`, `44.068` s, peak job commit
+`840,335,360` B under the declared `2,048` MiB, `git_dirty: false` at `c0315d0`) and report
+[feed-upgrade-r4.json](feed-upgrade-r4.json): the same environment rolled back to `0.5.6`
+(`tetris-vision` imported as `0.5.6`), then `verify_feed.py --action upgrade` installed
+`0.5.7` from `dist/feed`, reported `0.5.7` and repeated the CLI read and console round trip.
 
 ### The install, upgrade and roll-back cycle, re-run 2026-12-12
 

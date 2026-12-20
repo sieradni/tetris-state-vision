@@ -9359,3 +9359,17 @@ fails if the rule cannot find it - the case the real frames alone would not dist
 - Instrument: same read-only analysis and clean-HEAD receipt as V-471 (`docs/evidence/clean-confidence-real-screenshots/analysis.json`).
 - Repair: not applied in this investigation. Needs an evidence-supported absence feature (unexplained coloured cells in the active/ghost zone), clean real frames with absent pieces in calibration, and a refit; keep `ghost-missing` until then.
 - Detection class: **clean confidence presence gate**. First occurrence; the analysis script, the video-match fixtures and the stored r5 reports are the standing instrument.
+
+## V-473 - piece-type fixture copied G from an occupancy guide over green S minos
+
+- Symptom: the first piece-type evaluation reported 4 `G->S` errors on `dev/t015_L`; row 7 columns 4-7 were labelled `G` from the source occupancy mask but their sampled cell colour was palette green `[81, 182, 76]` (S), and the board crop shows green S locked minos.
+- Root cause: the labelling guide asked agents to label `G` wherever the frozen occupancy guide had `G`; the source `video-match-r2` fixture had mislabelled those four green cells as garbage, and the piece-type pass inherited the error without checking the colour.
+- Repair: re-read the board crop and colour, corrected `typed_rows_bottom_first[7]` from `IJZ.GGGGOO` to `IJZ.SSSSOO` and the board guide row to `###.######`, recorded the correction in the fixture provenance and reading notes, and added `test_real_agent_labelled_piece_type_frames` as the regression test. Green run: `docs/evidence/piece-types-r1/report.json` (1,421/1,431 typed, 0 wrong, 783/783 garbage) and `corpus166-check.json` (166/166). A palette-colour consistency scan over all 783 G labels found this four-cell group as the only coloured exception.
+- Detection class: **agent fixture label transcription**. First occurrence; the frozen fixture with per-frame provenance plus palette-colour consistency check and the real-frame regression test are the standing instrument.
+
+## V-474 - palette prior and missing-cluster assignment lost readable tinted/minority clusters
+
+- Symptom: the first bounded parser pass left more typed cells unknown and mis-named a one-cell tinted J fragment as T on `test/t120_L` (1 wrong assertion, 17 dev / 11 test unknown before the fixes); the panel prototype colours for T/J also made the linear prior residual exceed the fit limit on `dev/t140_R` and `test/t025_R`.
+- Root cause: the prior was fitted to unrefined queue/hold samples (sometimes shifted by panel highlight or active tint) instead of the frame's matched board cluster colours; missing-cluster assignment maximised only the count and colour distance, so a one-cell overlay fragment could beat a real multi-cell cluster, and singleton clusters were excluded even when they were the only evidence for a missing type.
+- Repair: fit the prior to observed board-cluster medians where available, allow singleton unmatched clusters, and score assignments by `(types named, cells explained, -colour distance)`; keep ambiguous, tinted or collision cases unknown and removed the unused shape-vote fallback. Green run: `docs/evidence/piece-types-r1/report.json` (dev `99.14%`, test `99.51%`, 0 wrong, garbage `100%`), `corpus166-check.json` (166/166) and the three new tests in `tests/test_clean_read.py`.
+- Detection class: **clean parser piece-type assignment**. First occurrence; the frozen piece-type fixture report, confusion matrix and synthetic palette tests are the standing instrument.

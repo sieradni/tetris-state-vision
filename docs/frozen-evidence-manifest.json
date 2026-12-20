@@ -3,7 +3,7 @@
   "what_this_is": "Recorded state of every committed evidence directory under docs/evidence/: the full relative file listing and each file's sha256, keyed to the commit that last recorded that directory, plus the loose files at the evidence root. An evidence directory is an atomic record keyed by its name (the recorders refuse an existing evidence path), so its file set is part of the record: a file must never be planted in, moved out of, or edited inside a recorded directory (V-041). tools/check_frozen_evidence.py enforces this.",
   "digest": "sha256 over content with CRLF normalized to LF, so a checkout's line-ending policy is not drift while every content change still fails.",
   "derivation": {
-    "generated_at_commit": "d15cd954653c6d2918318f150610b2dab7b6f884",
+    "generated_at_commit": "c0315d09d09c7d30586c15c3862e95283f94514d",
     "method": "walk docs/evidence/<name>/; sha256 each file with CRLF->LF normalization; key the directory to `git log -1 --format=%H -- docs/evidence/<name>`; do the same for loose files at the evidence root",
     "regeneration": "Regenerate only as a reviewed commit that adds a new record or repairs the manifest; the checker never writes it, so re-baselining cannot happen silently."
   },
@@ -4977,6 +4977,17 @@
         "scope.json": "f7fb2cacf3492d0f5bdfb0d6b42829d7594c13c56c937bc34c99c295acd7b120"
       }
     },
+    "piece-types-r1": {
+      "record_commit": "4ea917e7c8df14fd573354e6a7028619bfb15412",
+      "files": {
+        "corpus166-check-job.json": "2316d0258e0c70df68ec621222cec54ee5db4dcf3d91b93899422e16a81e68dc",
+        "corpus166-check.json": "ac86d0aa5a19a8e97dcfdcb923c8bc3946f499fb163f9310ee12fc55d2546add",
+        "corpus166-check.log": "ef8e40363626ed8e2c9a2ec1f13c219900c9a15b6b0bd4b3a86bd20f7603ba85",
+        "job.json": "a3af2d98ad59c2852f251d5564d55d5452830f2caacd6ffa50f9fa02442176ee",
+        "report.json": "7491628c79f88200fb745222a852a021aa74d856f78bdb25914c90b1bd19e873",
+        "report.log": "07299215ae7090b7f2a8d72e11e897848701f8bd42ecdd09c9323ea9fed3890e"
+      }
+    },
     "pixel-replay-contract-r2": {
       "record_commit": "4c0f6b38b0e60cf4562f926a1c36f70947c3b9e3",
       "files": {
@@ -5724,7 +5735,7 @@
     }
   },
   "totals": {
-    "directories": 356,
-    "files": 3933
+    "directories": 357,
+    "files": 3939
   }
 }
