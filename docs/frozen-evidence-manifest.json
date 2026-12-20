@@ -3,7 +3,7 @@
   "what_this_is": "Recorded state of every committed evidence directory under docs/evidence/: the full relative file listing and each file's sha256, keyed to the commit that last recorded that directory, plus the loose files at the evidence root. An evidence directory is an atomic record keyed by its name (the recorders refuse an existing evidence path), so its file set is part of the record: a file must never be planted in, moved out of, or edited inside a recorded directory (V-041). tools/check_frozen_evidence.py enforces this.",
   "digest": "sha256 over content with CRLF normalized to LF, so a checkout's line-ending policy is not drift while every content change still fails.",
   "derivation": {
-    "generated_at_commit": "d3d37254f1bddfd6486dbb00c38e54cd3e10c326",
+    "generated_at_commit": "d15cd954653c6d2918318f150610b2dab7b6f884",
     "method": "walk docs/evidence/<name>/; sha256 each file with CRLF->LF normalization; key the directory to `git log -1 --format=%H -- docs/evidence/<name>`; do the same for loose files at the evidence root",
     "regeneration": "Regenerate only as a reviewed commit that adds a new record or repairs the manifest; the checker never writes it, so re-baselining cannot happen silently."
   },
@@ -455,6 +455,14 @@
         "calibration.json": "189a278ba953fe9b3c17d0c44678a272020b6c86d951cfe7478146c733bc79f9",
         "holdout-r2-clean-confidence-r5.json": "9217650bfb8cf91e6c941413c1d484db539358d8601b03ff1ef0a6dc59957c9e",
         "holdout-r2.json": "9217650bfb8cf91e6c941413c1d484db539358d8601b03ff1ef0a6dc59957c9e"
+      }
+    },
+    "clean-confidence-real-screenshots": {
+      "record_commit": "d15cd954653c6d2918318f150610b2dab7b6f884",
+      "files": {
+        "analysis-job.json": "b3ba6564731a4d7bb2b98cdc11e80378a604eb7993af2d82f0ad18e03c0823a8",
+        "analysis.json": "81e29aa9f1aaf11bb464a26026febfd4506603e0cdfad1a4d7007fca3c8cbbdd",
+        "analysis.log": "46ec029cd418d964a7542b1a3db8292cc5915872c80ea15c4d9087f97542cf31"
       }
     },
     "conditional-pixel-interleaved-r1": {
@@ -5716,7 +5724,7 @@
     }
   },
   "totals": {
-    "directories": 355,
-    "files": 3930
+    "directories": 356,
+    "files": 3933
   }
 }
