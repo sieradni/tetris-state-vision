@@ -1,0 +1,103 @@
+{"supervisor_pid": 7636, "command": ["C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe", "-X", "utf8", "scripts/eval_piece_types.py", "--report", "docs/evidence/piece-types-r1/report.json", "--quiet"], "git_head": "01ccee600d55940feeec6c45928b5d656c152a4c", "git_dirty": false, "git_worktree": "C:\\Users\\micha\\Code\\tetris-state-vision", "memory_bytes": 2147483648, "wall_seconds": 600.0, "work_items": 30, "cpu_library_threads": {"OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "OPENBLAS_DEFAULT_NUM_THREADS": "1", "GOTO_NUM_THREADS": "1"}, "thread_policy": {"threads": 1, "mode": "single"}, "accelerator": {"gpu_mib": null}, "launch_budget": {"verdict": "launch-budget-bypassed", "command": ["C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe", "-X", "utf8", "scripts/eval_piece_types.py", "--report", "docs/evidence/piece-types-r1/report.json", "--quiet"], "reason": "First bounded launch of new scripts/eval_piece_types.py command; no prior receipt carries this argv."}, "child_executable": "C:\\Users\\micha\\Code\\tetris-state-vision\\.venv\\Scripts\\python.exe", "job_name": "Local\\TetrisStateVision-9e4f60acfbae45feaed4b715fd38c1b0", "guard": "readback-verified Windows aggregate Job commit + kill-on-close", "supervisor_script_sha256": "412ed16232b6a8b6dfd359fb835fba267b325f5bf57dd537ef150ac5cd40ddb5", "system_pressure_guard": "GetPerformanceInfo/0.2s", "system_at_admission": {"commit_bytes": 21806129152, "commit_limit_bytes": 35663319040, "physical_bytes": 33515835392, "available_physical_bytes": 17360793600, "counter_source": "GetPerformanceInfo"}, "system_pressure": {"reason": null, "stop_commit_bytes": 32096987136, "minimum_available_physical_bytes": 2147483648, "reserved_job_bytes": 2147483648}, "status": "admitted", "exit_code": null, "elapsed_seconds": 0.184}
+{
+ "summary": {
+  "frames": 30,
+  "exact_frames": 24,
+  "occupancy_exact_frames": 28,
+  "typed_exact_frames": 24,
+  "garbage_exact_frames": 30,
+  "typed_truth": 1431,
+  "typed_correct": 1421,
+  "typed_wrong": 0,
+  "typed_unknown": 10,
+  "garbage_truth": 783,
+  "garbage_correct": 783,
+  "garbage_wrong": 0,
+  "garbage_unknown": 0,
+  "unlabelled_truth": 0,
+  "false_assertions": 0,
+  "typed_accuracy": 0.9930118798043326,
+  "typed_coverage": 0.9930118798043326,
+  "garbage_accuracy": 1.0,
+  "confusion": {
+   "G->G": 783,
+   "I->I": 150,
+   "J->J": 241,
+   "J->U": 6,
+   "L->L": 235,
+   "L->U": 2,
+   "O->O": 250,
+   "O->U": 2,
+   "S->S": 223,
+   "T->T": 111,
+   "Z->Z": 211
+  }
+ },
+ "by_split": {
+  "dev": {
+   "frames": 16,
+   "exact_frames": 12,
+   "occupancy_exact_frames": 14,
+   "typed_exact_frames": 12,
+   "garbage_exact_frames": 16,
+   "typed_truth": 815,
+   "typed_correct": 808,
+   "typed_wrong": 0,
+   "typed_unknown": 7,
+   "garbage_truth": 506,
+   "garbage_correct": 506,
+   "garbage_wrong": 0,
+   "garbage_unknown": 0,
+   "unlabelled_truth": 0,
+   "false_assertions": 0,
+   "typed_accuracy": 0.9914110429447853,
+   "typed_coverage": 0.9914110429447853,
+   "garbage_accuracy": 1.0,
+   "confusion": {
+    "G->G": 506,
+    "I->I": 84,
+    "J->J": 141,
+    "J->U": 5,
+    "L->L": 151,
+    "L->U": 2,
+    "O->O": 134,
+    "S->S": 109,
+    "T->T": 74,
+    "Z->Z": 115
+   }
+  },
+  "test": {
+   "frames": 14,
+   "exact_frames": 12,
+   "occupancy_exact_frames": 14,
+   "typed_exact_frames": 12,
+   "garbage_exact_frames": 14,
+   "typed_truth": 616,
+   "typed_correct": 613,
+   "typed_wrong": 0,
+   "typed_unknown": 3,
+   "garbage_truth": 277,
+   "garbage_correct": 277,
+   "garbage_wrong": 0,
+   "garbage_unknown": 0,
+   "unlabelled_truth": 0,
+   "false_assertions": 0,
+   "typed_accuracy": 0.9951298701298701,
+   "typed_coverage": 0.9951298701298701,
+   "garbage_accuracy": 1.0,
+   "confusion": {
+    "G->G": 277,
+    "I->I": 66,
+    "J->J": 100,
+    "J->U": 1,
+    "L->L": 84,
+    "O->O": 116,
+    "O->U": 2,
+    "S->S": 114,
+    "T->T": 37,
+    "Z->Z": 96
+   }
+  }
+ }
+}
+{"supervisor_pid": 7636, "command": ["C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe", "-X", "utf8", "scripts/eval_piece_types.py", "--report", "docs/evidence/piece-types-r1/report.json", "--quiet"], "git_head": "01ccee600d55940feeec6c45928b5d656c152a4c", "git_dirty": false, "git_worktree": "C:\\Users\\micha\\Code\\tetris-state-vision", "memory_bytes": 2147483648, "wall_seconds": 600.0, "work_items": 30, "cpu_library_threads": {"OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "OPENBLAS_DEFAULT_NUM_THREADS": "1", "GOTO_NUM_THREADS": "1"}, "thread_policy": {"threads": 1, "mode": "single"}, "accelerator": {"gpu_mib": null}, "launch_budget": {"verdict": "launch-budget-bypassed", "command": ["C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe", "-X", "utf8", "scripts/eval_piece_types.py", "--report", "docs/evidence/piece-types-r1/report.json", "--quiet"], "reason": "First bounded launch of new scripts/eval_piece_types.py command; no prior receipt carries this argv."}, "child_executable": "C:\\Users\\micha\\Code\\tetris-state-vision\\.venv\\Scripts\\python.exe", "job_name": "Local\\TetrisStateVision-9e4f60acfbae45feaed4b715fd38c1b0", "guard": "readback-verified Windows aggregate Job commit + kill-on-close", "supervisor_script_sha256": "412ed16232b6a8b6dfd359fb835fba267b325f5bf57dd537ef150ac5cd40ddb5", "system_pressure_guard": "GetPerformanceInfo/0.2s", "system_at_admission": {"commit_bytes": 21806129152, "commit_limit_bytes": 35663319040, "physical_bytes": 33515835392, "available_physical_bytes": 17360793600, "counter_source": "GetPerformanceInfo"}, "system_pressure": {"reason": null, "stop_commit_bytes": 32096987136, "minimum_available_physical_bytes": 2147483648, "reserved_job_bytes": 0}, "status": "passed", "exit_code": 0, "elapsed_seconds": 47.426, "child_pid": 4920, "last_system_memory": {"commit_bytes": 22099611648, "commit_limit_bytes": 35663319040, "physical_bytes": 33515835392, "available_physical_bytes": 17105330176, "counter_source": "GetPerformanceInfo"}, "peak_job_commit_bytes": 607961088}

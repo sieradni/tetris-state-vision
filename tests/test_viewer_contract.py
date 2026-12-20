@@ -39,7 +39,7 @@ def fixture_document():
     rows[0][0] = cell(True, "T", "visible")
     rows[0][1] = cell(False, None, "visible")
     document = {
-        "tool": "tetris-state-vision", "tool_version": "0.5.6", "schema_version": "1.4",
+        "tool": "tetris-state-vision", "tool_version": "0.5.7", "schema_version": "1.4",
         "model_id": MODEL_ID, "decision": "needs_review", "reason": "needs-review",
         "detail": None,
         "abstentions": {"board_cells": 200, "unknown_board_cells": 198,
@@ -128,7 +128,7 @@ class ReviewRecordTests(unittest.TestCase):
         self.expected = review_record.expectations(
             self.read_bytes, self.document, self.registry, expected_images=[IMAGE])
         self.record = review_record.skeleton(
-            tool_version="0.5.6", document_schema_version="1.4", model_id=MODEL_ID,
+            tool_version="0.5.7", document_schema_version="1.4", model_id=MODEL_ID,
             document_sha256=review_record.digest(self.read_bytes),
             read_decision="needs_review", images=[IMAGE])
         self.valid = json.loads(json.dumps(self.record))
@@ -241,7 +241,7 @@ class StoredReadTests(unittest.TestCase):
             meta = {"session_id": "0" * 16, "status": "ok", "images": [IMAGE],
                      "request": {"key": {}, "options": {"inputs": ["board.png"]}},
                      "checkpoint": {"model_id": MODEL_ID, "request": "example"},
-                     "tool_version": "0.5.6", "schema_version": "1.4",
+                     "tool_version": "0.5.7", "schema_version": "1.4",
                      "current_run": 1,
                      "runs": [{"run": 1, "read": "read-1.json", "exit": 0,
                                "reason": "needs-review", "detail": None, "seconds": 1.0,

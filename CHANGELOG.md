@@ -10,6 +10,20 @@ release does not promise a complete screenshot parser.
 
 ## [Unreleased]
 
+## [0.5.7] - 2026-12-20
+
+### Added
+
+- Locked board cells now carry a piece type (`I`, `O`, `T`, `S`, `Z`, `J`, `L`) read from the
+  frame's own queue/hold/active palette, with missing panel types named by a fitted palette
+  prior and tinted or ambiguous cells left `semantic=None`; opaque garbage cells are `G`.
+  Measured on a new frozen 30-frame agent-labelled real-screenshot fixture (`1,421/1,431`
+  typed cells correct, `0` wrong assertions, `783/783` garbage cells correct, `24/30`
+  typed-exact frames; dev `99.14%`, test `99.51%`) in
+  [docs/REAL_CLEAN_PIECE_TYPES.md](docs/REAL_CLEAN_PIECE_TYPES.md); the 166-frame corpus
+  cross-check stays `166/166` exact and every read remains a review request. No API or
+  schema change: `api 1.0`, document schema `1.4`, state schema `1.1`.
+
 ## [0.5.6] - 2026-12-20
 
 ### Changed

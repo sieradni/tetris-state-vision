@@ -1,10 +1,10 @@
 {
   "format": "tetris-vision-catalogue-allowance",
   "version": 1,
-  "live": "ab8ad64ca08f0ce394eaa491074e0a18cd1cf216c409178f155d4a81798ad10c",
+  "live": "e3957dd3a4211a58e122782b33171829523dcea99c20185fde6d656c693e9861",
   "covers": [
     "EXP-022",
     "EXP-028"
   ],
-  "reason": "The video-match-r2 clean-read parser changes in src/tetris_vision/clean.py (row-pitch comb override with a two-frame square-pitch guard, overlay cell repair limited to coloured streaks, muted/dim/translucent classifier refinements, garbage and active/ghost selection, panel preview reading and neutral hold-strip merging) move the source catalogue; the 0.5.6 release moved the package version in src/tetris_vision/__init__.py and pyproject.toml from 0.5.5 to 0.5.6."
+  "reason": "The locked board piece-type clean-read changes in src/tetris_vision/clean.py (per-frame panel/active palette, colour clustering, fitted missing-type prior and garbage G semantics) move the source catalogue; the 0.5.7 release moved the package version in src/tetris_vision/__init__.py and pyproject.toml from 0.5.6 to 0.5.7."
 }
