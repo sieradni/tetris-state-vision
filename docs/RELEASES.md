@@ -457,13 +457,16 @@ Receipt `runs/feed-upgrade-r4-job.json` (`passed`, exit `0`, `44.068` s, peak jo
 
 ### The 0.5.8 artifact, proven
 
-Receipt `runs/artifact-check-r31-job.json` (`passed`, exit `0`, `259.391` s, peak job commit
-`867,471,360` B under the declared `2,048` MiB, `git_dirty: false` at `899575e`) and report
-[artifact-check-r17.json](artifact-check-r17.json).
+Receipt `runs/artifact-check-r32-job.json` (`passed`, exit `0`, `295.377` s, peak job commit
+`854,450,176` B under the declared `2,048` MiB, `git_dirty: false` at `40c5999`) and report
+[artifact-check-r18.json](artifact-check-r18.json). This is the rebuilt wheel after the
+panel follow-up `5853e34`; the earlier build at `899575e` passed as
+`runs/artifact-check-r31-job.json` ([artifact-check-r17.json](artifact-check-r17.json),
+`3,399,436` B, `sha256 f7733d69...74a390`) and is retained as history.
 
 | fact | value |
 |---|---|
-| wheel | `tetris_state_vision-0.5.8-py3-none-any.whl`, `3,399,436` B, `sha256 f7733d69d39a69f5d9b40079954aa0ba6237efcbc7928ed9e4d185ffc374a390` |
+| wheel | `tetris_state_vision-0.5.8-py3-none-any.whl`, `3,399,610` B, `sha256 b4d52cb6e8bbe963cdc1ee14f3ef5a8468179190932b64b21e19527a411f8960` |
 | package data | `example-checkpoint/{manifest.json,weights.pt}` and `example-checkpoint/panel-reader/{manifest.json,weights.pt}` |
 | versions | metadata, code, document and generator all `0.5.8`, under Python `3.14.7` |
 | quickstart `read` | exit `0`, schema `1.4`, `needs_review`, review `required` with 1 row, `model_id` the packaged digest |
@@ -479,21 +482,24 @@ accuracy claim and not a public release.
 
 ### The 0.5.8 feed, verified
 
-Receipt `runs/feed-install-r8-job.json` (`passed`, exit `0`, `76.709` s, peak job commit
-`838,737,920` B under the declared `2,048` MiB, `git_dirty: false` at `6fda40d`) and report
-[feed-install-r6.json](feed-install-r6.json): the wheel
-`tetris_state_vision-0.5.8-py3-none-any.whl` (`sha256 f7733d69...74a390`) installs from
-`dist/feed` into `C:/tmp/feed-env-058`, imports from `site-packages`, reports `0.5.8`, and
+Receipt `runs/feed-install-r9-job.json` (`passed`, exit `0`, `85.834` s, peak job commit
+`824,455,168` B under the declared `2,048` MiB, `git_dirty: false` at `917ae16`) and report
+[feed-install-r7.json](feed-install-r7.json): the rebuilt wheel
+`tetris_state_vision-0.5.8-py3-none-any.whl` (`sha256 b4d52cb6...41f8960`) installs from
+`dist/feed` into `C:/tmp/feed-env-058b`, imports from `site-packages`, reports `0.5.8`, and
 completes the CLI read (`needs_review`) and the console review round trip (`valid`).
 
-Receipt `runs/feed-upgrade-r6-job.json` (`passed`, exit `0`, `47.488` s, peak job commit
-`839,258,112` B under the declared `2,048` MiB, `git_dirty: false` at `b6973a4`) and report
-[feed-upgrade-r6.json](feed-upgrade-r6.json): the same environment rolled back to `0.5.7`
+Receipt `runs/feed-upgrade-r7-job.json` (`passed`, exit `0`, `50.246` s, peak job commit
+`825,331,712` B under the declared `2,048` MiB, `git_dirty: false` at `e87a8c9`) and report
+[feed-upgrade-r7.json](feed-upgrade-r7.json): the same environment rolled back to `0.5.7`
 (`tetris-vision` reported `0.5.7`), then `verify_feed.py --action upgrade` installed
 `0.5.8` from `dist/feed`, reported `0.5.8` and repeated the CLI read and console round trip.
-The earlier `runs/feed-upgrade-r5-dirty-job.json` attempt passed functionally but recorded
-`git_dirty: true` because the install report was still untracked; it is retained as
-history, and the install report was committed before the clean `r6` run.
+The earlier build's feed proofs `runs/feed-install-r8-job.json`
+([feed-install-r6.json](feed-install-r6.json)) and `runs/feed-upgrade-r6-job.json`
+([feed-upgrade-r6.json](feed-upgrade-r6.json)) covered the superseded wheel
+`sha256 f7733d69...74a390` and are retained as history; the still earlier
+`runs/feed-upgrade-r5-dirty-job.json` attempt recorded `git_dirty: true` and is also
+retained.
 
 ### The install, upgrade and roll-back cycle, re-run 2026-12-12
 
