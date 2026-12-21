@@ -1,6 +1,6 @@
 # Real video evaluation data plan
 
-Status: **active plan, 2026-12-21.** This page fixes the goal, scope and first execution steps for the varied-video data campaign.
+Status: **first batch complete, 2026-12-21; plan continues for later waves.** This page fixes the goal, scope and first execution steps for the varied-video data campaign. The frozen 20-video / 40-frame batch and its clean baseline are reported in [REAL_VIDEO_VARIED_R1.md](REAL_VIDEO_VARIED_R1.md).
 
 ## Focused goal
 
