@@ -10,6 +10,8 @@ release does not promise a complete screenshot parser.
 
 ## [Unreleased]
 
+## [0.5.9] - 2026-12-21
+
 ### Changed
 
 - Improved the clean structural read on real event/scenery screenshots and frameless
