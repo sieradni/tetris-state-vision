@@ -265,7 +265,7 @@ def _inner_floor(horizontal, xl, xr, yb, step, height):
     gap and take the inner group.  A single line, or a floor at the image edge, stays unchanged.
     """
     span = xr - xl
-    low = max(0, yb - int(round(0.75 * step)))
+    low = max(0, yb - int(round(1.10 * step)))
     high = min(height - 1, yb + int(round(0.25 * step)))
     rows = np.arange(low, high + 1)
     support = (horizontal[rows, xr] - horizontal[rows, xl]) / span
@@ -288,11 +288,18 @@ def _inner_floor(horizontal, xl, xr, yb, step, height):
         if group[0] <= yb <= group[1]:
             lower = order
             break
-    if lower is not None and lower > 0:
-        previous = groups[lower - 1]
-        gap = groups[lower][0] - previous[1]
-        if gap >= max(3, int(round(0.12 * step))):
-            return (previous[0] + previous[1]) // 2
+    if lower is not None:
+        # Climb a chain of separated frame/ringing lines (compression creates several
+        # parallel bottom edges) to the innermost group above the chosen floor.
+        order = lower
+        while order > 0:
+            previous = groups[order - 1]
+            gap = groups[order][0] - previous[1]
+            if gap < max(3, int(round(0.12 * step))) or gap > int(round(0.50 * step)):
+                break
+            order -= 1
+        if order < lower:
+            return (groups[order][0] + groups[order][1]) // 2
     return yb
 
 
@@ -1286,7 +1293,7 @@ def _is_bright_ghost(features):
             and features["fill"] > 0.90
             and features["strong"] > 0.80
             and features.get("neutral", 0.0) < 0.15
-            and 0.05 < features["colored"] < 0.45
+            and 0.005 < features["colored"] < 0.45
             and features["edge_bright"] > 0.50
             and features["center_std"] < 18.0)
 
@@ -1743,7 +1750,9 @@ def _panel_piece(array, box, pitch):
     original_max_dim = max(box_w, box_h)
     edge_clipped = (x0 <= 2 or y0 <= 2 or x1 >= array.shape[1] - 2
                     or y1 >= array.shape[0] - 2)
-    size_limit = 4.8 * pitch if edge_clipped else 4.4 * pitch
+    long_preview = min_dim <= 1.6 * pitch
+    base_limit = (4.8 if edge_clipped else 4.4) * pitch
+    size_limit = max(base_limit, 5.25 if long_preview else 0.0) * pitch
     if box_w > size_limit or box_h > size_limit:
         return None
     patch = array[y0:y1, x0:x1]
@@ -1761,6 +1770,12 @@ def _panel_piece(array, box, pitch):
     border_sat = (border_peak - float(border_color.min())) / max(border_peak, 1.0)
     if border_sat > 0.30:
         mask &= np.linalg.norm(patch - border_color, axis=2) > 40.0
+    mask_colored_fraction = 0.0
+    if mask.any():
+        mask_pixels = patch[mask]
+        mask_sat = ((mask_pixels.max(1) - mask_pixels.min(1))
+                    / np.maximum(mask_pixels.max(1), 1.0))
+        mask_colored_fraction = float((mask_sat > 0.25).mean())
     # A thin particle streak or UI line can touch an icon and stretch its component box.
     # Trim edge rows/columns with only sparse coverage before measuring the grid.
     trimmed = False
@@ -1783,6 +1798,10 @@ def _panel_piece(array, box, pitch):
         mask = mask[top:bottom, left:right]
     box_w, box_h = mask.shape[1], mask.shape[0]
     if box_w <= 0 or box_h <= 0:
+        return None
+    # Long strips past the ordinary preview limit are real 4x1 I previews with large cells;
+    # a neutral header/panel bar of the same span is not a piece.
+    if max(box_w, box_h) > base_limit and mask_colored_fraction < 0.20:
         return None
     aspect = box_w / max(1.0, float(box_h))
     if aspect < 0.22 or aspect > 4.60:
@@ -1812,11 +1831,23 @@ def _panel_piece(array, box, pitch):
         cell_w = box_w / columns
         cell_h = box_h / max(1, rows)
         cell_aspect = cell_w / max(1.0, cell_h)
+        if (columns, rows) == (2, 2):
+            # A square O preview has near-square cells; a wider UI blob is not a 2x2 piece.
+            if cell_aspect < 0.72 or cell_aspect > 1.40:
+                continue
+        if trimmed and (columns, rows) in ((4, 1), (1, 4)):
+            # A trimmed 4x1 I preview has near-square cells; a slanted UI glyph trimmed to
+            # a strip has visibly shorter cells along the strip.  Untrimmed blurry previews
+            # can have shorter cells and are left to the general aspect guard.
+            if cell_aspect < 0.88 or cell_aspect > 1.14:
+                continue
         if cell_aspect < 0.60 or cell_aspect > 1.65:
             continue
+        if min(cell_w, cell_h) < 0.30 * pitch:
+            continue
         if (trimmed and original_max_dim >= 1.8 * pitch
-                and not (0.75 * pitch <= cell_w <= 1.25 * pitch
-                         and 0.75 * pitch <= cell_h <= 1.25 * pitch)):
+                and not (0.33 * pitch <= cell_w <= 1.30 * pitch
+                         and 0.33 * pitch <= cell_h <= 1.30 * pitch)):
             continue  # trimming only cleans a full-size preview, not a small UI sprite
         squareness = abs(cell_w - cell_h) / max(1.0, pitch)
         if best is None or squareness < best[0]:
@@ -2202,8 +2233,9 @@ def _panel_read(array, lattice, soft=False, return_palette=False):
     for box in components:
         bx0, by0, bx1, by1 = box
         bw, bh = bx1 - bx0, by1 - by0
-        if (bw > 4.4 * pitch and bw >= 2.2 * max(1, bh) and bh < 2.2 * pitch
-                and (bx0 >= right - 0.55 * pitch or bx1 <= left + 0.55 * pitch)):
+        if (bw > 2.8 * pitch and bw >= 2.2 * max(1, bh) and bh < 2.2 * pitch
+                and (bx0 >= right - 0.55 * pitch or bx1 <= left + 0.55 * pitch)
+                and _panel_piece(array, box, pitch) is None):
             icons = _highlight_icon(array, mask, box, pitch)
             if icons:
                 icons.sort(key=lambda item: item[1][0], reverse=True)
@@ -2236,7 +2268,9 @@ def _panel_read(array, lattice, soft=False, return_palette=False):
         candidate = None
         edge_clipped = (box_x0 <= 2 or box_y0 <= 2 or box_x1 >= width - 2
                         or box_y1 >= height - 2)
-        panel_limit = 4.8 * pitch if edge_clipped else 4.4 * pitch
+        long_preview = min(box_w, box_h) <= 1.6 * pitch
+        panel_limit = max(4.8 if edge_clipped else 4.4,
+                          5.25 if long_preview else 0.0) * pitch
         if box_w <= panel_limit and box_h <= panel_limit:
             candidate = _panel_piece(array, box, pitch)
         if candidate is not None:
@@ -2272,21 +2306,43 @@ def _panel_read(array, lattice, soft=False, return_palette=False):
             continue
         if box_w > panel_limit or box_h > panel_limit:
             continue
-        if box_x0 >= right - 0.55 * pitch and not right_bright:
-            continue  # small-cell assembly is only for bright outlined panels
-        if box_x1 <= left + 0.55 * pitch and not left_bright:
-            continue
         # Outlined panels draw each mino as a separate small component.  Collect those
-        # cells and assemble them into tetrominoes by colour and grid adjacency.
-        if (0.14 * pitch <= box_w <= 0.50 * pitch and 0.14 * pitch <= box_h <= 0.50 * pitch
-                and 0.75 <= box_w / max(1.0, float(box_h)) <= 1.33):
+        # cells and assemble them into tetrominoes by colour and grid adjacency.  On a
+        # dark panel only clearly coloured cells assemble; neutral UI glyphs stay out.
+        if (0.14 * pitch <= box_w <= 0.65 * pitch and 0.14 * pitch <= box_h <= 0.65 * pitch
+                and 0.65 <= box_w / max(1.0, float(box_h)) <= 1.50):
             sub = mask[box_y0:box_y1, box_x0:box_x1]
             cols = array[box_y0:box_y1, box_x0:box_x1][sub]
-            if len(cols) < 0.80 * box_w * box_h:
+            if len(cols) < 0.65 * box_w * box_h:
+                continue
+            cell_sat = ((cols.max(1) - cols.min(1))
+                        / np.maximum(cols.max(1), 1.0))
+            if (box_x0 >= right - 0.55 * pitch and not right_bright
+                    and float((cell_sat > 0.25).mean()) < 0.50):
+                continue
+            if (box_x1 <= left + 0.55 * pitch and not left_bright
+                    and float((cell_sat > 0.25).mean()) < 0.50):
                 continue
             cells.append({"box": box, "cx": (box_x0 + box_x1) / 2.0,
                           "cy": (box_y0 + box_y1) / 2.0, "color": cols.mean(0),
-                          "w": box_w, "h": box_h})
+                          "w": box_w, "h": box_h,
+                          "solidity": len(cols) / max(1.0, box_w * box_h)})
+    # Overlapping/nested same-colour fragments can appear when an outline splits a cell;
+    # keep the more solid box so one icon cell is not counted twice.
+    if len(cells) > 1:
+        cells.sort(key=lambda cell: cell.get("solidity", 0.0), reverse=True)
+        deduped_cells = []
+        for cell in cells:
+            duplicate = False
+            for kept in deduped_cells:
+                if (float(np.linalg.norm(cell["color"] - kept["color"])) <= 28.0
+                        and kept["box"][0] - 0.05 * pitch <= cell["cx"] <= kept["box"][2] + 0.05 * pitch
+                        and kept["box"][1] - 0.05 * pitch <= cell["cy"] <= kept["box"][3] + 0.05 * pitch):
+                    duplicate = True
+                    break
+            if not duplicate:
+                deduped_cells.append(cell)
+        cells = deduped_cells
     parent = list(range(len(cells)))
 
     def find_cell(index):
@@ -2386,7 +2442,7 @@ def _panel_read(array, lattice, soft=False, return_palette=False):
         if box[1] <= 0 or box[3] >= height:
             return False  # clipped by the image edge, not a complete preview piece
         center_y = (box[1] + box[3]) / 2.0
-        return top - 2.0 * pitch <= center_y <= oy + 0.75 * pitch
+        return top - 2.5 * pitch <= center_y <= oy + 0.75 * pitch
 
     whole = [(box, piece) for box, piece in whole if in_board_band(box)]
     assembled = [(box, piece) for box, piece in assembled if in_board_band(box)]
@@ -2444,6 +2500,10 @@ def _panel_read(array, lattice, soft=False, return_palette=False):
     extra_left = drop_contained_extras(extra_left, whole_left + assembled_left)
     right_pieces = main_right + extra_right
     left_pieces = area_filter(whole_left + assembled_left) + extra_left
+    # Some clients draw the queue on the left and the single hold slot on the right.
+    # Whichever side carries a multi-slot column is the queue panel.
+    if len(left_pieces) >= 2 and len(right_pieces) <= 1:
+        left_pieces, right_pieces = right_pieces, left_pieces
     hold = "empty"
     hold_box = None
     if left_pieces:
@@ -2513,6 +2573,22 @@ def _panel_read(array, lattice, soft=False, return_palette=False):
                     # lane) has full-size previews aligned with the main queue.
                     chosen.extend(cluster["items"])
         right_pieces = chosen
+    if len(right_pieces) >= 3:
+        # A detached UI icon above or below the queue column is not a queue slot; trim a
+        # leading/trailing piece whose centre gap far exceeds the spacing inside the queue.
+        ordered = sorted(right_pieces, key=lambda item: (item[0][1] + item[0][3]) / 2.0)
+        while len(ordered) >= 3:
+            centers = [(it[0][1] + it[0][3]) / 2.0 for it in ordered]
+            gaps = [centers[i + 1] - centers[i] for i in range(len(centers) - 1)]
+            largest_inner = max(gaps[1:-1]) if len(gaps) > 2 else 0.0
+            limit = max(3.5 * pitch, 1.2 * largest_inner)
+            if gaps[0] > limit:
+                ordered.pop(0)
+            elif gaps[-1] > limit:
+                ordered.pop()
+            else:
+                break
+        right_pieces = ordered
     if soft and len(right_pieces) >= 2:
         ordered = sorted(right_pieces, key=lambda item: (item[0][1] + item[0][3]) / 2.0)
         groups = []
@@ -3355,7 +3431,7 @@ def read_clean(image, _sharpen=True, _soft=False):
             # A crisp neutral gray locked garbage cell is a real layer (for example a
             # replay-rock board with gray rows); only weaker or darker background patches
             # above the dark playfield tint are cleared here.
-            if (feature["center"] >= 68.0 and feature["strong"] >= 0.70
+            if (feature["center"] >= max(66.0, background + 40.0) and feature["strong"] >= 0.70
                     and feature["fill"] >= 0.90):
                 continue
             kinds[cell] = "empty"

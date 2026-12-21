@@ -5,7 +5,8 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 from tetris_vision.clean import (_classify, _edge_support, _find_active, _find_embedded_ghost,
-                                 _ghost_evidence, _inner_floor, _is_dim_colored, _is_translucent_ghost,
+                                 _ghost_evidence, _inner_floor, _is_bright_ghost,
+                                 _is_dim_colored, _is_translucent_ghost, _panel_piece,
                                  _panel_read, _repair_overlay_cells, _rgb, _row_pitch,
                                  detect_lattice, read_clean, piece_from_cells)
 from tetris_vision.state import Lattice
@@ -1168,6 +1169,116 @@ class CleanReadTests(unittest.TestCase):
             self.assertEqual(state.ghost.piece, frame["ghost"]["piece"], sample_id)
             self.assertEqual(sorted(list(cell) for cell in state.ghost.cells),
                              sorted(frame["ghost"]["cells"]), sample_id)
+
+    def test_bottom_frame_ringing_chain_climbs_to_the_inner_floor(self):
+        image = Image.new("RGB", (500, 320), (0, 0, 0))
+        draw = ImageDraw.Draw(image)
+        for y in (180, 204, 220):
+            draw.line((100, y, 400, y), fill=(230, 120, 60), width=3)
+        _, horizontal = _edge_support(_rgb(image))
+        floor = _inner_floor(horizontal, 100, 400, 220, 48.0, 320)
+        self.assertLessEqual(abs(floor - 180), 1.5,
+                             "compression ring lines above the frame stay out of the floor")
+
+    def test_pale_bright_ghost_is_accepted_but_flat_empty_cream_is_not(self):
+        pale = _features(center=217.7, fill=1.0, strong=1.0, neutral=0.0,
+                         colored=0.021, edge_bright=0.9, center_std=0.0)
+        self.assertTrue(_is_bright_ghost(pale))
+        self.assertFalse(_is_bright_ghost(_features(center=230.0, fill=1.0, strong=1.0,
+                                                    neutral=0.0, colored=0.0,
+                                                    edge_bright=0.9, center_std=0.0)))
+        self.assertFalse(_is_bright_ghost(_features(center=241.0, fill=1.0, strong=1.0,
+                                                    neutral=0.0, colored=0.021,
+                                                    edge_bright=0.9, center_std=0.0)))
+
+    def test_long_preview_limit_reads_i_preview_and_rejects_neutral_header_bar(self):
+        image = Image.new("RGB", (300, 240), (0, 0, 0))
+        draw = ImageDraw.Draw(image)
+        draw.rectangle((40, 100, 148, 124), fill=COLORS["I"])
+        self.assertEqual(_panel_piece(_rgb(image), [40, 100, 149, 125], 24.0), "I")
+        bar = Image.new("RGB", (300, 240), (0, 0, 0))
+        ImageDraw.Draw(bar).rectangle((40, 100, 150, 124), fill=(130, 130, 130))
+        self.assertIsNone(_panel_piece(_rgb(bar), [40, 100, 151, 125], 24.0),
+                          "a neutral header bar as long as a preview is not an I piece")
+        slanted = Image.new("RGB", (300, 240), (0, 0, 0))
+        ImageDraw.Draw(slanted).rectangle((40, 104, 146, 135), fill=COLORS["I"])
+        self.assertIsNone(_panel_piece(_rgb(slanted), [40, 100, 147, 140], 38.3),
+                          "a trimmed strip with short cells is a UI glyph, not an I piece")
+
+    def test_queue_on_the_left_and_single_hold_on_the_right_are_assigned_by_side(self):
+        image = Image.new("RGB", (800, 640), (0, 0, 0))
+        draw = ImageDraw.Draw(image)
+        _piece(draw, 40, 160, "T", ((0, 0), (1, 0), (2, 0), (1, 1)))
+        _piece(draw, 48, 280, "I", ((0, 0), (1, 0), (2, 0), (3, 0)))
+        _piece(draw, 700, 160, "Z", ((0, 1), (1, 1), (1, 0), (2, 0)))
+        queue, hold = _panel_read(_rgb(image), Lattice((200, 600), (24, 0), (0, -24)))
+        self.assertEqual(hold, "Z")
+        self.assertEqual(queue, ["T", "I"])
+
+    def test_dark_panel_outlined_cells_assemble_into_hold_and_queue(self):
+        image = Image.new("RGB", (800, 640), (18, 18, 22))
+        draw = ImageDraw.Draw(image)
+
+        def small_cell(x, y, piece):
+            draw.rectangle((x, y, x + 7, y + 7), fill=COLORS[piece])
+
+        for x, y in ((60, 170), (70, 170), (60, 180), (70, 180)):
+            small_cell(x, y, "O")
+        for x, y in ((520, 160), (530, 160), (540, 160), (530, 170)):
+            small_cell(x, y, "T")
+        for x in (520, 530, 540, 550):
+            small_cell(x, 280, "I")
+        queue, hold = _panel_read(_rgb(image), Lattice((200, 600), (24, 0), (0, -24)))
+        self.assertEqual(hold, "O")
+        self.assertEqual(queue, ["T", "I"])
+
+    def test_a_detached_queue_icon_is_trimmed_from_the_queue_column(self):
+        image = Image.new("RGB", (800, 640), (0, 0, 0))
+        draw = ImageDraw.Draw(image)
+        shapes = {"T": ((0, 0), (1, 0), (2, 0), (1, 1)),
+                  "O": ((0, 0), (1, 0), (0, 1), (1, 1)),
+                  "I": ((0, 0), (1, 0), (2, 0), (3, 0)),
+                  "S": ((0, 0), (1, 0), (1, 1), (2, 1))}
+        _piece(draw, 520, 140, "O", shapes["O"])
+        for top, piece in ((280, "T"), (340, "I"), (400, "O"), (460, "S")):
+            _piece(draw, 520, top, piece, shapes[piece])
+        queue, hold = _panel_read(_rgb(image), Lattice((200, 600), (24, 0), (0, -24)))
+        self.assertEqual(queue, ["T", "I", "O", "S"])
+        self.assertEqual(hold, "empty")
+
+    def test_ringing_floor_pale_ghost_and_garbage_frames_stay_exact(self):
+        import json
+        from pathlib import Path
+        holdout_r1 = json.loads(Path("data/real-clean-benchmark/holdout-r1-expected.json").read_text())
+        root = Path(holdout_r1.get("image_root", "data/real-clean-benchmark/holdout-r1"))
+        frame = next(item for item in holdout_r1["frames"] if item["sample_id"] == "hold_rot_173951")
+        state, _ = read_clean(Image.open(root / frame["image"]))
+        self.assertEqual(state.ghost.piece, "T")
+        self.assertEqual(sorted(list(cell) for cell in state.ghost.cells),
+                         sorted(frame["ghost"]["cells"]))
+        frame = next(item for item in holdout_r1["frames"] if item["sample_id"] == "hold_per_050612")
+        state, _ = read_clean(Image.open(root / frame["image"]))
+        rows = ["".join("#" if cell.occupied else "." for cell in row)
+                for row in state.board.rows]
+        self.assertEqual(rows, [row.replace("G", "#") for row in frame["board_rows_bottom_first"]])
+        self.assertEqual([icon.piece for icon in state.queue.items], frame["queue"])
+        self.assertEqual((state.hold.status, state.hold.piece), ("observed", frame["hold"]))
+        frame = next(item for item in holdout_r1["frames"] if item["sample_id"] == "hold_rot_050646")
+        state, _ = read_clean(Image.open(root / frame["image"]))
+        self.assertEqual([icon.piece for icon in state.queue.items], frame["queue"])
+        self.assertEqual((state.hold.status, state.hold.piece), ("observed", frame["hold"]))
+        holdout_r2 = json.loads(Path("data/real-clean-benchmark/holdout-r2-expected.json").read_text())
+        root2 = Path(holdout_r2.get("image_root", "data/real-clean-benchmark/holdout-r2"))
+        for sample_id in ("h2_jpeg_2_09215858", "h2_jpeg_3_10172708", "h2_downscale_1_4d8bb385",
+                          "h2_perspective_2_26223710"):
+            frame = next(item for item in holdout_r2["frames"] if item["sample_id"] == sample_id)
+            state, _ = read_clean(Image.open(root2 / frame["image"]))
+            self.assertIsNotNone(state, sample_id)
+            self.assertEqual([icon.piece for icon in state.queue.items],
+                             frame["queue"], sample_id)
+            hold_expected = "empty" if frame["hold"] == "empty" else frame["hold"]
+            hold_read = "empty" if state.hold.status == "empty" else state.hold.piece
+            self.assertEqual(hold_read, hold_expected, sample_id)
 
 if __name__ == "__main__":
     unittest.main()
