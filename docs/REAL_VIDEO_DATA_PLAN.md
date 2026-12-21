@@ -1,6 +1,6 @@
 # Real video evaluation data plan
 
-Status: **first batch complete, 2026-12-21; plan continues for later waves.** This page fixes the goal, scope and first execution steps for the varied-video data campaign. The frozen 20-video / 40-frame batch and its clean baseline are reported in [REAL_VIDEO_VARIED_R1.md](REAL_VIDEO_VARIED_R1.md).
+Status: **first batch complete and label-audited, 2026-12-21; plan continues for later waves.** This page fixes the goal, scope and first execution steps for the varied-video data campaign. The frozen 20-video / 40-frame batch, its complete blind second-read audit, its eight adjudicated label corrections and its corrected clean baseline are reported in [REAL_VIDEO_VARIED_R1.md](REAL_VIDEO_VARIED_R1.md); the EXP-229 repo-local real-screenshot scorecard is reported in [REAL_SCREENSHOT_SCORECARD_R1.md](REAL_SCREENSHOT_SCORECARD_R1.md).
 
 ## Focused goal
 
