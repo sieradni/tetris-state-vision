@@ -902,7 +902,7 @@ class CleanReadTests(unittest.TestCase):
             draw.line((x, TOP + 2 * CELL, x, BOTTOM - 2 * CELL), fill=(230, 80, 220), width=3)
         array = _rgb(image)
         skew = _skew_search(array)["angle"]
-        work, lattice, _, _ = _detect_work_lattice(array, skew)
+        work, lattice, _, _, _ = _detect_work_lattice(array, skew)
         self.assertTrue(_overlay_present(work, lattice))
         state, info = read_clean(image)
         self.assertIsNotNone(state)
@@ -1353,6 +1353,78 @@ class CleanReadTests(unittest.TestCase):
             hold_expected = "empty" if frame["hold"] == "empty" else frame["hold"]
             hold_read = "empty" if state.hold.status == "empty" else state.hold.piece
             self.assertEqual(hold_read, hold_expected, sample_id)
+
+
+class EventR2CleanReadTests(unittest.TestCase):
+    def test_dark_flat_garbage_and_dark_scenery_are_separated(self):
+        from tetris_vision.clean import _classify, _is_colored
+        garbage = _features(center=30.0, fill=0.95, center_std=6.0, strong=0.04,
+                            colored=0.10, neutral=0.10, top_fill=0.90)
+        self.assertEqual(_classify(garbage), "garbage")
+        scenery = _features(center=35.0, fill=0.90, center_std=5.0, strong=0.10,
+                            colored=0.90, color=np.array([160.0, 70.0, 190.0]))
+        self.assertFalse(_is_colored(scenery))
+
+    def test_frosted_mino_colour_still_matches_panel_type(self):
+        from tetris_vision.clean import _frost_distance, _piece_type_from_color
+        base = np.array([160.0, 60.0, 220.0])
+        frosted = base * 0.75 + 255.0 * 0.25
+        prototypes = [("T", base), ("Z", np.array([210.0, 60.0, 60.0]))]
+        self.assertGreater(_frost_distance(base, frosted), 0.0)
+        self.assertEqual(_piece_type_from_color(frosted, prototypes, limit=36, margin=8), "T")
+
+    def _check_event_fixture(self, name):
+        import json
+        from pathlib import Path
+        fixture = json.loads(Path(f"data/real-clean-benchmark/{name}-expected.json").read_text())
+        for frame in fixture["frames"]:
+            state, info = read_clean(Image.open(frame["image"]))
+            occupied = ["".join("." if ch == "." else "#" for ch in row)
+                        for row in frame["board_rows_bottom_first"]]
+            board = ["".join("?" if cell.occupied is None else ("." if not cell.occupied else "#")
+                             for cell in row) for row in state.board.rows]
+            self.assertEqual(board, occupied, frame["sample_id"])
+            if name == "diagram-r1":
+                # A solver card has no panel palette: occupied coloured cells stay unknown
+                # (never empty or guessed) and gray garbage is still named G.
+                for r, row in enumerate(state.board.rows):
+                    for c, cell in enumerate(row):
+                        truth = frame["typed_rows_bottom_first"][r][c]
+                        if truth == "G":
+                            self.assertEqual(cell.semantic, "G", (r, c))
+                        elif truth != ".":
+                            self.assertTrue(cell.occupied, (r, c))
+                            self.assertIsNone(cell.semantic, (r, c))
+            else:
+                rows = ["".join("?" if cell.occupied is None else
+                                ("." if not cell.occupied else (cell.semantic or "U"))
+                                for cell in row) for row in state.board.rows]
+                self.assertEqual(rows, frame["typed_rows_bottom_first"], frame["sample_id"])
+            self.assertEqual([icon.piece for icon in state.queue.items], frame["queue"],
+                             frame["sample_id"])
+            hold_expected = frame["hold"]
+            if hold_expected == "empty":
+                self.assertEqual(state.hold.status, "empty", frame["sample_id"])
+            else:
+                self.assertEqual((state.hold.status, state.hold.piece),
+                                 ("observed", hold_expected), frame["sample_id"])
+            for key in ("active", "ghost"):
+                expected = frame[key]
+                actual = getattr(state, key)
+                if expected["piece"] is None:
+                    self.assertIsNone(actual.piece, (frame["sample_id"], key))
+                else:
+                    self.assertEqual(actual.piece, expected["piece"], (frame["sample_id"], key))
+                    self.assertEqual(sorted(tuple(cell) for cell in actual.cells),
+                                     sorted(tuple(cell) for cell in expected["cells"]),
+                                     (frame["sample_id"], key))
+
+    def test_event_r2_agent_read_screenshots_match_all_fields(self):
+        self._check_event_fixture("event-r2")
+
+    def test_solver_card_frameless_diagram_reads_board_without_panels(self):
+        self._check_event_fixture("diagram-r1")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -56,6 +56,11 @@ PIECE_CLUSTER_DISTANCE = 26.0
 PIECE_PANEL_LIMIT = 36.0
 PIECE_PANEL_MARGIN = 8.0
 PIECE_PRIOR_LIMIT = 150.0
+FROST_STEPS = (0.0, 0.08, 0.16, 0.24, 0.32, 0.40)
+# Clean panel icons are matched more conservatively than frosted board cells: a heavy
+# white blend turns a blue J icon into cyan I, so direct panel matching allows only a
+# small frost step; unmatched clusters still go to the fitted prior with the full range.
+PANEL_FROST_STEPS = (0.0, 0.08)
 # The generator zoo's default TETR.IO-like palette (`clients._BASE`).  It is only a prior:
 # per-image panel and active colours come first, and a missing type is predicted from this
 # prior through a colour map fitted to the frame's own observed pieces only when those
@@ -143,6 +148,7 @@ def _detect_work_lattice(array, skew):
     work_lattice, confidence = _detect_lattice_array(work, use_strength=abs(skew) > 0.15,
                                              deskewed=abs(skew) > 0.15)
     pitch = abs(work_lattice.u[0]) if work_lattice is not None else 0.0
+    frameless = False
     if work_lattice is None or pitch < 22.0:
         best = None
         for candidate_factor in (2.0, 3.0, 4.0, 6.0):
@@ -151,6 +157,18 @@ def _detect_work_lattice(array, skew):
             scaled = _upscale_array(base, candidate_factor)
             candidate, cconf = _detect_lattice_array(scaled, use_strength=True,
                                                         deskewed=abs(skew) > 0.15)
+            weak = candidate is None
+            if candidate is not None:
+                try:
+                    support = float(_grid_diagnostics(scaled, candidate).get("grid_support", 0.0))
+                except Exception:
+                    support = 0.0
+                weak = support < 0.75
+            if weak:
+                diagram = _frameless_grid(scaled)
+                if diagram is not None:
+                    dlat, dconf = diagram
+                    return scaled, dlat, dconf, candidate_factor, True
             if candidate is None:
                 continue
             cpit = abs(candidate.u[0])
@@ -160,7 +178,7 @@ def _detect_work_lattice(array, skew):
                 break
         if best is not None:
             _, work_lattice, confidence, work, factor = best
-    return work, work_lattice, confidence, factor
+    return work, work_lattice, confidence, factor, frameless
 
 
 def _skew_angle(array):
@@ -226,6 +244,116 @@ def _peaks(profile, count, separation=3):
     return sorted(chosen)
 
 
+def _frameless_grid(array):
+    """Recover a bare 10 x 20 cell grid with no game frame (solver/analysis card).
+
+    A board diagram draws all cell borders as thin grid lines, so the outer boundary is a
+    normal cell line and has no frame support.  Accept a short lattice only when all nine
+    internal column lines and all nineteen internal row lines carry edge support over the
+    full board span and the floor line is supported, then fit every line position by least
+    squares to remove peak quantisation.  Returns `(lattice, confidence)` or `None`.
+    """
+    height, width, _ = array.shape
+    vertical, horizontal = _edge_support(array)
+    vx, hy = _line_profiles(array)
+    xpeaks = _peaks(vx, 36)
+    ypeaks = _peaks(hy, 48)
+
+    def col_support(x, y0, y1):
+        best = 0.0
+        for xx in range(max(0, x - 2), min(width, x + 3)):
+            value = (vertical[y1, xx] - vertical[y0, xx]) / max(1, y1 - y0)
+            if value > best:
+                best = value
+        return best
+
+    def row_support(y, x0, x1):
+        best = 0.0
+        left, right = max(0, x0), min(width, x1)
+        if right <= left:
+            return 0.0
+        for yy in range(max(0, y - 1), min(height, y + 2)):
+            value = (horizontal[yy, right] - horizontal[yy, left]) / max(1, right - left)
+            if value > best:
+                best = value
+        return best
+
+    best = None
+    for ai in range(len(xpeaks)):
+        for bi in range(ai + 1, len(xpeaks)):
+            xl, xr = xpeaks[ai], xpeaks[bi]
+            span = xr - xl
+            if span < 120 or span > 0.95 * width:
+                continue
+            pitch = span / 10.0
+            height_ratio = 20 * pitch / height
+            if height_ratio < 0.42 or height_ratio > 0.68:
+                continue
+            for yb in ypeaks:
+                yt = yb - 2 * span
+                if yt < 0 or yb >= height:
+                    continue
+                bottom = (horizontal[yb, xr] - horizontal[yb, xl]) / span
+                if bottom < 0.5:
+                    continue
+                cols = [col_support(int(round(xl + k * span / 10.0)), yt, yb)
+                        for k in range(1, 10)]
+                if min(cols) < 0.25:
+                    continue
+                rows = [row_support(int(round(yb - k * span / 10.0)), xl, xr)
+                        for k in range(1, 20)]
+                if min(rows) < 0.25:
+                    continue
+                score = sum(cols) / 9.0 + sum(rows) / 19.0 + bottom
+                if best is None or score > best[0]:
+                    best = (score, xl, xr, yt, yb, span)
+    if best is None:
+        return None
+    score, xl, xr, yt, yb, span = best
+
+    def best_vertical(k):
+        expect = xl + k * span / 10.0
+        lo = max(1, int(round(expect)) - 2)
+        hi = min(width - 2, int(round(expect)) + 2)
+        best_x, best_value = expect, 0.0
+        for xx in range(lo, hi + 1):
+            value = (vertical[yb, xx] - vertical[yt, xx]) / max(1, yb - yt)
+            if value > best_value:
+                best_value, best_x = value, xx
+        return float(best_x)
+
+    def best_horizontal(k):
+        expect = yb - k * span / 10.0
+        lo = max(0, int(round(expect)) - 2)
+        hi = min(height - 1, int(round(expect)) + 2)
+        best_y, best_value = expect, 0.0
+        for yy in range(lo, hi + 1):
+            value = (horizontal[yy, xr] - horizontal[yy, xl]) / max(1, xr - xl)
+            if value > best_value:
+                best_value, best_y = value, yy
+        return float(best_y)
+
+    ks = np.arange(11, dtype=np.float64)
+    xs = np.array([best_vertical(k) for k in range(11)], dtype=np.float64)
+    step_x, origin_x = np.polyfit(ks, xs, 1)
+    kk = np.arange(21, dtype=np.float64)
+    ys = np.array([best_horizontal(k) for k in range(21)], dtype=np.float64)
+    slope_y, bottom_y = np.polyfit(kk, ys, 1)
+    step_y = -slope_y
+    if not all(np.isfinite([step_x, step_y, origin_x, bottom_y])):
+        return None
+    if step_x <= 0.0 or step_y <= 0.0:
+        return None
+    if abs(step_x - step_y) > 0.08 * max(step_x, step_y):
+        return None
+    if (float(np.max(np.abs(xs - (origin_x + ks * step_x)))) > 2.5
+            or float(np.max(np.abs(ys - (bottom_y + kk * slope_y)))) > 2.5):
+        return None
+    lattice = Lattice((float(origin_x), float(bottom_y)), (float(step_x), 0.0),
+                      (0.0, -float(step_y)))
+    return lattice, float(min(1.0, score / 3.0))
+
+
 EDGE_THRESHOLD = 10.0
 
 
@@ -266,24 +394,30 @@ def _inner_floor(horizontal, xl, xr, yb, step, height):
     gap and take the inner group.  A single line, or a floor at the image edge, stays unchanged.
     """
     span = xr - xl
-    low = max(0, yb - int(round(1.10 * step)))
+    low = max(0, yb - int(round(1.35 * step)))
     high = min(height - 1, yb + int(round(0.25 * step)))
     rows = np.arange(low, high + 1)
     support = (horizontal[rows, xr] - horizontal[rows, xl]) / span
     groups = []
     index = 0
     while index < len(rows):
-        if support[index] > 0.5:
-            start = index
-            end = index
-            while end + 1 < len(rows) and (support[end + 1] > 0.5
-                                           or (end + 2 < len(rows) and support[end + 2] > 0.5)):
-                end += 1
-            if end - start + 1 >= 3:
-                groups.append((int(rows[start]), int(rows[end])))
-            index = end + 1
-        else:
+        if support[index] <= 0.30:
             index += 1
+            continue
+        start = index
+        peak = float(support[index])
+        index += 1
+        # A thick frame can have a weak textured band between its inner floor line and its
+        # outer edge.  Split the run when support falls well below the strongest line seen,
+        # instead of letting that band merge two separate frame lines into one group.
+        while index < len(rows) and support[index] > 0.30:
+            if float(support[index]) < 0.70 * peak:
+                break
+            peak = max(peak, float(support[index]))
+            index += 1
+        end = index - 1
+        if end - start + 1 >= 2:
+            groups.append((int(rows[start]), int(rows[end]), peak))
     lower = None
     for order, group in enumerate(groups):
         if group[0] <= yb <= group[1]:
@@ -291,16 +425,28 @@ def _inner_floor(horizontal, xl, xr, yb, step, height):
             break
     if lower is not None:
         # Climb a chain of separated frame/ringing lines (compression creates several
-        # parallel bottom edges) to the innermost group above the chosen floor.
+        # parallel bottom edges) to the innermost group above the chosen floor.  A weak
+        # line that almost touches the current group is a ringing/snow edge, not a floor;
+        # skip it, while a well separated inner floor line (even a sparse one) is kept.
         order = lower
-        while order > 0:
-            previous = groups[order - 1]
-            gap = groups[order][0] - previous[1]
-            if gap < max(3, int(round(0.12 * step))) or gap > int(round(0.50 * step)):
+        current_start = groups[lower][0]
+        reach = int(round(0.50 * step))
+        sparse_reach = max(3, int(round(0.25 * step)))
+        candidate = lower - 1
+        while candidate >= 0:
+            previous = groups[candidate]
+            gap = current_start - previous[1]
+            if gap > reach:
                 break
-            order -= 1
+            if previous[2] < 0.60 and gap < sparse_reach:
+                candidate -= 1
+                continue
+            order = candidate
+            current_start = previous[0]
+            candidate -= 1
         if order < lower:
-            return (groups[order][0] + groups[order][1]) // 2
+            group = groups[order]
+            return (group[0] + group[1]) // 2
     return yb
 
 
@@ -449,7 +595,7 @@ def detect_lattice(image):
     """
     array = _rgb(image)
     skew = _skew_angle(array)
-    work, work_lattice, confidence, factor = _detect_work_lattice(array, skew)
+    work, work_lattice, confidence, factor, _frameless = _detect_work_lattice(array, skew)
     if work_lattice is None:
         return None, 0.0
     if factor != 1.0:
@@ -512,6 +658,24 @@ def _detect_lattice_array(array, use_strength=False, deskewed=False):
         raw_yt = yt_arr
         yt_arr = np.clip(yt_arr, 0, height - 1)
         yb_arr = np.clip(yb_arr, 0, height - 1)
+        # A thick bottom frame can be detected on its outer line while the cell grid is
+        # anchored on the inner line.  Use the inner line for the row comb when a supported
+        # horizontal line sits within three quarters of a cell above the candidate floor.
+        row_base_arr = yb_arr
+        if mode == "bottom":
+            step_guess = span / 10.0
+            reach = max(2, int(round(0.75 * step_guess)))
+            min_shift = max(2, int(round(0.15 * step_guess)))
+            best_line = np.zeros(len(yb_arr), dtype=np.float32)
+            best_shift = np.zeros(len(yb_arr), dtype=np.int32)
+            for shift in range(min_shift, reach + 1):
+                yy = np.clip(yb_arr - shift, 0, height - 1)
+                support = (horizontal[yy, xr] - horizontal[yy, xl]) / span
+                better = support > best_line
+                best_line = np.where(better, support, best_line)
+                best_shift = np.where(better, shift, best_shift)
+            use_inner = best_line >= 0.30
+            row_base_arr = yb_arr - np.where(use_inner, best_shift, 0)
         bottom = (horizontal[yb_arr, xr] - horizontal[yb_arr, xl]) / span
         top = (horizontal[yt_arr, xr] - horizontal[yt_arr, xl]) / span
         band = max(4, int(round(0.10 * span)))
@@ -539,7 +703,7 @@ def _detect_lattice_array(array, use_strength=False, deskewed=False):
             columns += (col_support(int(round(xl + k * span / 10.0)), yt_arr, yb_arr) > 0.25)
         rows = np.zeros(len(yt_arr), dtype=np.float32)
         for k in range(1, 20):
-            yy = np.clip(np.round(yb_arr - k * span / 10.0).astype(int), 0, height - 1)
+            yy = np.clip(np.round(row_base_arr - k * span / 10.0).astype(int), 0, height - 1)
             rows += ((horizontal[yy, xr] - horizontal[yy, xl]) / span > 0.25)
         present = (columns / 9.0 + rows / 19.0) / 2.0
         score = border + 0.25 * top + 0.8 * present + 0.06 * (yb_arr / height)
@@ -552,7 +716,7 @@ def _detect_lattice_array(array, use_strength=False, deskewed=False):
                 col_cont += col_support(int(round(xl + k * span / 10.0)), yt_arr, yb_arr)
             row_cont = np.zeros(len(yt_arr), dtype=np.float32)
             for k in range(1, 20):
-                yy = np.clip(np.round(yb_arr - k * span / 10.0).astype(int), 0, height - 1)
+                yy = np.clip(np.round(row_base_arr - k * span / 10.0).astype(int), 0, height - 1)
                 row_cont += ((horizontal[yy, xr] - horizontal[yy, xl]) / span).astype(np.float32)
             score = score + 0.40 * (row_cont / 19.0) + 0.10 * (col_cont / 9.0)
         if mode == "bottom":
@@ -1204,9 +1368,16 @@ def _is_colored(features, soft=False):
     # by a bright score glyph or a bevel still keeps a saturated majority and a bright centre.
     soft_fill = (soft and features["fill"] > 0.82 and features["colored"] > 0.78
                  and features.get("strong", 0.0) > 0.78)
-    overlay_solid = (features["fill"] > 0.85 and features["colored"] > 0.60
-                     and features.get("strong", 0.0) > 0.65 and features["center"] > 110.0
+    overlay_solid = (features["fill"] > 0.78 and features["colored"] > 0.60
+                     and features.get("strong", 0.0) > 0.70 and features["center"] > 110.0
                      and features["edge_bright"] > 0.45)
+    # A saturated diagonal beam/streak across empty cells leaves neutral board background in
+    # the uncovered part of the cell; a real mino covers the cell almost completely and has a
+    # bright border.
+    if (not overlay_solid and 0.55 < features["colored"] < 0.90
+            and (features.get("neutral", 0.0) + features.get("grayish", 0.0)) > 0.30
+            and features.get("edge_bright", 0.0) < 0.55):
+        return False
     if ((features["fill"] <= SOLID_FILL and not soft_fill and not overlay_solid)
             or features["colored"] <= SOLID_COLOR):
         return False
@@ -1216,6 +1387,15 @@ def _is_colored(features, soft=False):
 
 
 def _is_garbage(features):
+    # A full dark neutral/slate fill with a flat interior is a garbage block (for example a
+    # winter-theme garbage fill); empty dark panel/checkerboard background has a higher
+    # neutral fraction or a lower top fill and is removed by the background-clearing rule,
+    # while saturated dark scenery is not neutral.
+    if (18.0 < features["center"] <= 48.0 and features["fill"] > 0.80
+            and features["center_std"] < 20.0 and features.get("strong", 0.0) < 0.10
+            and features.get("colored", 0.0) < 0.60 and features.get("neutral", 0.0) < 0.30
+            and features.get("top_fill", 1.0) > 0.85):
+        return True
     if features["center"] <= GARBAGE_CENTRE:
         return False
     colored_glyph = (features.get("neutral", 0.0) > NEUTRAL_GARBAGE
@@ -1242,6 +1422,12 @@ def _is_garbage(features):
     if (features["fill"] > 0.88 and features.get("grayish", 0.0) > 0.80
             and features.get("neutral", 0.0) > 0.55 and features["center_std"] < 30.0
             and features.get("strong", 0.0) > 0.30):
+        return True
+    # A snow-capped neutral grey garbage cell keeps the same full grey fill and strong grey
+    # response, while the bright cap raises the interior variance and edge brightness.
+    if (features["fill"] > 0.88 and features.get("grayish", 0.0) > 0.85
+            and features.get("neutral", 0.0) > 0.55 and features["strong"] > 0.55
+            and features["center"] > 110.0):
         return True
     # A hollow gray UI glyph (for example a thin combo digit outline drawn over empty
     # cells) fills about half the cell with high variance but stays flat (low strong
@@ -1532,7 +1718,11 @@ def _find_active(kinds, features, preferred_piece=None):
                         continue
                     strong_visible = [cell for cell in visible if kinds.get(cell) == "colored"]
                     partial = [cell for cell in visible if kinds.get(cell) != "colored"]
-                    if len(strong_visible) < 2 or len(partial) > 2:
+                    top_visible = max(r for _, r in visible)
+                    clipped_top = top_visible >= ROWS - 1
+                    min_strong = 1 if clipped_top else 2
+                    max_partial = 3 if clipped_top else 2
+                    if len(strong_visible) < min_strong or len(partial) > max_partial:
                         continue
                     if partial:
                         # One cell of an active piece can be partly covered by a score popup or
@@ -1540,11 +1730,13 @@ def _find_active(kinds, features, preferred_piece=None):
                         # only for a brightly coloured partial cell that matches the piece's
                         # palette; a dim saturated cell behind a translucent top header bar is
                         # also accepted, and up to two such dim cells can belong to one piece.
+                        # A piece clipped by the top screenshot edge can keep only one solid
+                        # cell and three partial cells that still match its colour.
                         partial_features = [features.get(cell) for cell in partial]
                         if any(feature is None for feature in partial_features):
                             continue
                         dims = [_is_dim_colored(feature) for feature in partial_features]
-                        if len(partial) > 1 and not all(dims):
+                        if len(partial) > 1 and not all(dims) and not clipped_top:
                             continue
                         if not all(dims):
                             ok = True
@@ -2051,23 +2243,51 @@ def _color_distance(first, second):
     return float(np.linalg.norm(a - b)) * 255.0
 
 
-def _piece_distances(color, prototypes):
+def _frost_blend(color, amount):
+    """Blend a brightness-normalised colour toward white: a snow/frost or washed-out shade."""
+    value = np.asarray(color, dtype=np.float32)
+    value = value / max(float(value.max()), 1.0)
+    return value * (1.0 - amount) + amount
+
+
+def _frost_distance(first, second, steps=None):
+    """Chromaticity distance after allowing either colour to be frosted/washed toward white.
+
+    A snow cap or a frosted top surface lifts all channels of a mino; letting either side blend
+    toward white by up to 0.40 removes that shade shift while the hue difference between piece
+    types stays intact.
+    """
+    steps = FROST_STEPS if steps is None else steps
+    a = np.asarray(first, dtype=np.float32)
+    b = np.asarray(second, dtype=np.float32)
+    a = a / max(float(a.max()), 1.0)
+    b = b / max(float(b.max()), 1.0)
+    best = float(np.linalg.norm(a - b)) * 255.0
+    for amount in steps[1:]:
+        blended_a = a * (1.0 - amount) + amount
+        blended_b = b * (1.0 - amount) + amount
+        best = min(best, float(np.linalg.norm(blended_a - b)) * 255.0,
+                   float(np.linalg.norm(a - blended_b)) * 255.0)
+    return best
+
+
+def _piece_distances(color, prototypes, steps=None):
     """Sorted (distance, piece) over prototypes, keeping the closest colour per piece."""
     closest = {}
     for piece, value in prototypes:
-        distance = _color_distance(color, value)
+        distance = _frost_distance(color, value, steps)
         if piece not in closest or distance < closest[piece]:
             closest[piece] = distance
     return sorted((distance, piece) for piece, distance in closest.items())
 
 
-def _piece_type_from_color(color, prototypes, limit=None, margin=None):
+def _piece_type_from_color(color, prototypes, limit=None, margin=None, steps=None):
     """Name a locked mino from its colour, or None when no single palette colour fits."""
     if not prototypes or color is None:
         return None
     limit = PIECE_COLOR_LIMIT if limit is None else limit
     margin = PIECE_COLOR_MARGIN if margin is None else margin
-    distances = _piece_distances(color, prototypes)
+    distances = _piece_distances(color, prototypes, steps)
     best_distance, best_piece = distances[0]
     if best_distance > limit:
         return None
@@ -2277,6 +2497,12 @@ def _panel_read(array, lattice, soft=False, return_palette=False):
                 and (bx0 >= right - 0.55 * pitch or bx1 <= left + 0.55 * pitch)
                 and _panel_piece(array, box, pitch) is None):
             icons = _highlight_icon(array, mask, box, pitch)
+            if icons:
+                # A wide header/banner above or at the top of the panel can spell a glyph
+                # group that resembles a tetromino; highlighted slot icons sit below the
+                # header band, not against the top of the playfield.
+                icons = [item for item in icons
+                         if item[1][2] >= top + 1.5 * pitch]
             if icons:
                 icons.sort(key=lambda item: item[1][0], reverse=True)
                 piece = icons[0][0]
@@ -3408,7 +3634,7 @@ def read_clean(image, _sharpen=True, _soft=False):
     array = _rgb(image)
     skew_metrics = _skew_search(array)
     skew = skew_metrics["angle"]
-    work, work_lattice, confidence, factor = _detect_work_lattice(array, skew)
+    work, work_lattice, confidence, factor, frameless = _detect_work_lattice(array, skew)
     rect_to_work = None
     diag = _grid_diagnostics(work, work_lattice) if work_lattice is not None else None
     support = float(diag["grid_support"]) if diag is not None else -1.0
@@ -3437,11 +3663,12 @@ def read_clean(image, _sharpen=True, _soft=False):
             ImageFilter.UnsharpMask(radius=2, percent=250, threshold=0))).astype(np.float32)
         sharp_skew_metrics = _skew_search(sharpened)
         sharp_skew = sharp_skew_metrics["angle"]
-        swork, swl, sconf, sfactor = _detect_work_lattice(sharpened, sharp_skew)
+        swork, swl, sconf, sfactor, sframeless = _detect_work_lattice(sharpened, sharp_skew)
         if swl is not None:
             ssupport = float(_grid_diagnostics(swork, swl)["grid_support"])
             if work_lattice is None or ssupport > support + 0.08:
-                work, work_lattice, confidence, factor = swork, swl, sconf, sfactor
+                work, work_lattice, confidence, factor, frameless = (swork, swl, sconf, sfactor,
+                                                                   sframeless)
                 skew_metrics, skew = sharp_skew_metrics, sharp_skew
     if work_lattice is not None:
         rectified = _rectify_perspective(work, work_lattice)
@@ -3508,29 +3735,48 @@ def read_clean(image, _sharpen=True, _soft=False):
         # The board's dark translucent background and low-contrast scenery patches are not
         # locked garbage or ghost cells; opaque garbage and real coloured minos are much brighter.
         for cell, kind in list(kinds.items()):
-            if not (0 <= cell[1] < ROWS) or kind not in ("garbage", "ghost"):
+            if not (0 <= cell[1] < ROWS) or kind not in ("garbage", "ghost", "colored"):
                 continue
             feature = features.get(cell)
-            if feature is None or feature["center"] >= background + 65.0:
+            if feature is None:
+                continue
+            if kind == "colored":
+                # Dark saturated scenery seen through the translucent playfield can pass the
+                # chroma thresholds but has no bright fill and sits barely above the board
+                # background; clear it as background rather than a locked mino.
+                if (feature["center"] < background + 18.0
+                        and feature.get("strong", 0.0) <= 0.15):
+                    kinds[cell] = "empty"
+                continue
+            if feature["center"] >= background + 65.0:
                 continue
             # A crisp neutral gray locked garbage cell is a real layer (for example a
             # replay-rock board with gray rows); only weaker or darker background patches
             # above the dark playfield tint are cleared here.
-            if (feature["center"] >= max(66.0, background + 40.0) and feature["strong"] >= 0.70
+            if (feature["center"] >= background + 40.0 and feature["strong"] >= 0.70
                     and feature["fill"] >= 0.90):
                 continue
             kinds[cell] = "empty"
     pixel_ghost_piece, pixel_ghost_cells = _find_ghost_pixels(kinds, features)
-    active_piece, active_full, active_visible = _find_active(kinds, features, pixel_ghost_piece)
-    if active_piece is None and pixel_ghost_piece is not None:
-        # Retry without the ghost shape when no candidate matches it (for example a ghost
-        # pixel shape that is only a partial fragment of the real active piece).
-        active_piece, active_full, active_visible = _find_active(kinds, features)
+    if frameless:
+        # A solver/analysis card shows only a locked board grid: every coloured mino is a
+        # locked cell, not a falling piece or its projection, and there is no HUD panel.
+        pixel_ghost_piece, pixel_ghost_cells = None, set()
+        active_piece, active_full, active_visible = None, set(), set()
+    else:
+        active_piece, active_full, active_visible = _find_active(kinds, features,
+                                                                 pixel_ghost_piece)
+        if active_piece is None and pixel_ghost_piece is not None:
+            # Retry without the ghost shape when no candidate matches it (for example a ghost
+            # pixel shape that is only a partial fragment of the real active piece).
+            active_piece, active_full, active_visible = _find_active(kinds, features)
     solid = {cell for cell, kind in kinds.items()
              if kind in ("colored", "garbage") and 0 <= cell[1] < ROWS}
-    translucent_ghost = _find_translucent_ghost(active_piece, active_full, solid, features,
-                                                background)
-    embedded_ghost = _find_embedded_ghost(active_piece, active_full, solid, kinds, features)
+    translucent_ghost = (None if frameless else
+                         _find_translucent_ghost(active_piece, active_full, solid, features,
+                                                 background))
+    embedded_ghost = (None if frameless else
+                      _find_embedded_ghost(active_piece, active_full, solid, kinds, features))
     found_ghost = translucent_ghost or embedded_ghost
     if found_ghost:
         for cell in found_ghost:
@@ -3590,12 +3836,14 @@ def read_clean(image, _sharpen=True, _soft=False):
                                                        soft=soft_panel, return_palette=True)
         if (len(low_queue), low_hold != "empty") > (len(queue_pieces), hold_piece != "empty"):
             queue_pieces, hold_piece, panel_palette = low_queue, low_hold, low_palette
+    if frameless:
+        queue_pieces, hold_piece, panel_palette = [], "empty", []
     pitch = abs(work_lattice.u[0])
     right_margin = work.shape[1] - (work_lattice.origin[0] + COLUMNS * work_lattice.u[0])
     # A tightly cropped board-only frame has no room beside the playfield for a queue panel;
     # a board-only frame padded with a uniform border has room but no panel content.
-    board_only = right_margin < 1.2 * pitch
-    if not board_only and not queue_pieces:
+    board_only = True if frameless else right_margin < 1.2 * pitch
+    if not frameless and not board_only and not queue_pieces:
         xa = int(max(0, round(work_lattice.origin[0] + COLUMNS * work_lattice.u[0] + 0.5 * pitch)))
         xb = work.shape[1]
         ya = int(max(0, round(work_lattice.origin[1] + ROWS * work_lattice.v[1])))
@@ -3629,7 +3877,8 @@ def read_clean(image, _sharpen=True, _soft=False):
             continue
         median = np.median(colors, axis=0)
         name = _piece_type_from_color(median, panel_prototypes,
-                                      limit=PIECE_PANEL_LIMIT, margin=PIECE_PANEL_MARGIN)
+                                      limit=PIECE_PANEL_LIMIT, margin=PIECE_PANEL_MARGIN,
+                                      steps=PANEL_FROST_STEPS)
         if name is None:
             unmatched.append((cluster, median))
             continue
@@ -3637,10 +3886,16 @@ def read_clean(image, _sharpen=True, _soft=False):
         observed_board.setdefault(name, []).append(median)
         for cell in cluster:
             cluster_names[cell] = name
+    # Fit the missing-type prior on the observed board colours when they give a consistent
+    # palette fit (they are closest to the locked cells being named).  A frosted/shaded board
+    # can make that fit fail; then fall back to the clean panel/active palette, which shows
+    # each observed type's own colour without the board shade.
     observed_for_prior = dict(palette)
     for piece, values in observed_board.items():
         observed_for_prior[piece] = np.median(np.stack(values), axis=0)
     missing = _prior_missing_palette(observed_for_prior)
+    if not missing:
+        missing = _prior_missing_palette(palette)
     assignments = _assign_missing_clusters(missing, unmatched)
     for cluster_index, piece in assignments.items():
         cluster, median = unmatched[cluster_index]
@@ -3686,6 +3941,7 @@ def read_clean(image, _sharpen=True, _soft=False):
         "queue": queue_pieces,
         "hold": hold_piece,
         "board_only": bool(board_only),
+        "frameless_diagram": bool(frameless),
         "board_palette": {piece: [float(value) for value in color]
                           for piece, color in palette.items()},
         "features": confidence_features,
