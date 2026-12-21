@@ -2304,7 +2304,15 @@ def _panel_read(array, lattice, soft=False, return_palette=False):
                 p_sat = ((patch.max(2) - patch.min(2)) / np.maximum(patch.max(2), 1.0))
                 p_col = (p_sat > 0.30) & (patch.max(2) > PANEL_COLOR_VALUE)
                 if float(p_col[sub].mean()) < 0.25:
-                    continue
+                    ratio = box_w / max(1.0, float(box_h))
+                    bright_cell = (
+                        0.65 <= ratio <= 1.50
+                        and 0.14 * pitch <= min(box_w, box_h) <= 0.65 * pitch
+                        and float(sub.mean()) >= 0.65
+                        and 150.0 < float(patch[sub].mean(1).mean()) < PANEL_NEUTRAL_CEIL
+                    )
+                    if not bright_cell:
+                        continue
         candidate = None
         edge_clipped = (box_x0 <= 2 or box_y0 <= 2 or box_x1 >= width - 2
                         or box_y1 >= height - 2)
@@ -2358,10 +2366,12 @@ def _panel_read(array, lattice, soft=False, return_palette=False):
             cell_sat = ((cols.max(1) - cols.min(1))
                         / np.maximum(cols.max(1), 1.0))
             if (box_x0 >= right - 0.55 * pitch and not right_bright
-                    and float((cell_sat > 0.25).mean()) < 0.50):
-                continue
+                    and float((cell_sat > 0.25).mean()) < 0.50
+                    and float(cols.max(1).mean()) < 170.0):
+                continue  # dark neutral UI glyph on a dark panel, not a bright preview icon
             if (box_x1 <= left + 0.55 * pitch and not left_bright
-                    and float((cell_sat > 0.25).mean()) < 0.50):
+                    and float((cell_sat > 0.25).mean()) < 0.50
+                    and float(cols.max(1).mean()) < 170.0):
                 continue
             cells.append({"box": box, "cx": (box_x0 + box_x1) / 2.0,
                           "cy": (box_y0 + box_y1) / 2.0, "color": cols.mean(0),
@@ -2482,7 +2492,9 @@ def _panel_read(array, lattice, soft=False, return_palette=False):
         if box[1] <= 0 or box[3] >= height:
             return False  # clipped by the image edge, not a complete preview piece
         center_y = (box[1] + box[3]) / 2.0
-        return top - 2.5 * pitch <= center_y <= oy + 0.75 * pitch
+        # A tall queue strip can run past the board bottom; detached UI icons below it
+        # are trimmed by the spacing check after the column is assembled.
+        return top - 2.5 * pitch <= center_y <= height
 
     whole = [(box, piece) for box, piece in whole if in_board_band(box)]
     assembled = [(box, piece) for box, piece in assembled if in_board_band(box)]

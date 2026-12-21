@@ -1292,6 +1292,28 @@ class CleanReadTests(unittest.TestCase):
         self.assertEqual(queue, ["T", "I", "O", "S"])
         self.assertEqual(hold, "empty")
 
+    def test_tall_queue_strip_below_the_board_bottom_is_read_fully(self):
+        image = Image.new("RGB", (800, 760), (0, 0, 0))
+        draw = ImageDraw.Draw(image)
+        shapes = {"I": ((0, 0), (1, 0), (2, 0), (3, 0)),
+                  "O": ((0, 0), (1, 0), (0, 1), (1, 1))}
+        pieces = ["I", "O", "I", "O", "I", "O", "I", "O"]
+        for index, piece in enumerate(pieces):
+            _piece(draw, 520, 200 + index * 56, piece, shapes[piece])
+        queue, hold = _panel_read(_rgb(image), Lattice((200, 500), (24, 0), (0, -24)))
+        self.assertEqual(queue, pieces)
+        self.assertEqual(hold, "empty")
+
+    def test_neutral_outlined_preview_cells_on_a_dark_panel_assemble(self):
+        image = Image.new("RGB", (800, 640), (18, 18, 22))
+        draw = ImageDraw.Draw(image)
+        gray = (159, 169, 184)
+        for x, y in ((520, 160), (528, 160), (536, 160), (528, 168)):
+            draw.rectangle((x, y, x + 5, y + 5), fill=gray)
+        queue, hold = _panel_read(_rgb(image), Lattice((200, 600), (24, 0), (0, -24)))
+        self.assertEqual(queue, ["T"])
+        self.assertEqual(hold, "empty")
+
     def test_ringing_floor_pale_ghost_and_garbage_frames_stay_exact(self):
         import json
         from pathlib import Path
