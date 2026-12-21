@@ -23,7 +23,7 @@ Five vision readers read eight frames each from enlarged gridded board overlays,
 
 ### Independent second-read audit (2026-12-21)
 
-All five blind second reads are complete and stored under ignored `runs/video-intake/labels-verify-1.json` through `labels-verify-5.json` (8 frames each). The comparison covered all scored fields on all 40 frames; 28 frames had at least one difference, mostly occluded-cell reader conventions or clipped/above-top active cells. Image adjudication accepted eight frame corrections and kept the primary read on the other disagreements:
+All five blind second reads are complete and committed at `docs/evidence/video-varied-r1/audit/labels-verify-1.json` through `labels-verify-5.json` (8 frames each; copied from `runs/video-intake/`, hashes recorded in `label-audit-r2.json`). The comparison covered all scored fields on all 40 frames; 28 frames had at least one difference, mostly occluded-cell reader conventions or clipped/above-top active cells. Image adjudication accepted eight frame corrections and kept the primary read on the other disagreements:
 
 - `BPhzi-fWd5Q_t266.00_R`: rows 4 and 6 corrected under the S-spin flash to `G.##GG##G#` and `##########`; garbage is the verified 40-cell set.
 - `yuBlGORFLmo_t242.00_R`: row 5 corrected to `#######.##` (red cell at `(6,5)`).
@@ -34,7 +34,7 @@ All five blind second reads are complete and stored under ignored `runs/video-in
 - `YALbig68rpc_t259.00`: rows 4-5 corrected to `##....####` for the yellow 2x2 locked block; floating cells are 16.
 - `itiBl4O-Og8_t197.00`: row 7 restored to `GGGGGGGGGG`; rows 3-6 stay the unreadable empty best reading under the line-clear flash; garbage is 37 cells, floating cells are 47, and the occlusion list follows the second read.
 
-Kept primary: `jdEIQ17AS6Y_t1703.00_L` row 8 and ghost rows 9-10; group 2 hold `empty` on `Nzm3tagr68s_t067.00`, `Wi_vR69GveQ_t073.00` and `cgOp7-Mty34_t259.00` (the gray bar is the empty hold placeholder); `cat9TbAwRWU_t249.00` rows; `bkGng6XOUqU_t253.00` active S; and `itiBl4O-Og8_t193.00` rows 13-14, where active-vs-locked is ambiguous so the primary locked/no-active read is kept. Group 4 active cells keep full inferred tetrominoes for cells clipped above the top border (the verifier listed visible cells only). Reader-convention occlusion differences are recorded in `runs/video-intake/label-diff-summary.json`; the audit record is `docs/evidence/video-varied-r1/label-audit.json` and `runs/video-intake/adjudication-12.md` / `adjudication-35.md`.
+Kept primary: `jdEIQ17AS6Y_t1703.00_L` row 8 and ghost rows 9-10; group 2 hold `empty` on `Nzm3tagr68s_t067.00`, `Wi_vR69GveQ_t073.00` and `cgOp7-Mty34_t259.00` (the gray bar is the empty hold placeholder); `cat9TbAwRWU_t249.00` rows; `bkGng6XOUqU_t253.00` active S; and `itiBl4O-Og8_t193.00` rows 13-14, where active-vs-locked is ambiguous so the primary locked/no-active read is kept. Group 4 active cells keep full inferred tetrominoes for cells clipped above the top border (the verifier listed visible cells only). Reader-convention occlusion differences are recorded in `docs/evidence/video-varied-r1/audit/label-diff-summary.json`; the audit record is `docs/evidence/video-varied-r1/label-audit-r2.json` (before/after corrected field deltas against the fixture at `769c802`, plus committed source hashes) and `docs/evidence/video-varied-r1/audit/adjudication-12.md` / `adjudication-35.md`. The earlier `docs/evidence/video-varied-r1/label-audit.json` is retained unchanged as history.
 
 All ruler discrepancies reported by the first readers were adjudicated earlier against the images and the crops were rebuilt: `cgOp7-Mty34_t259`, `7hspS8lfuq8`, `fdQEzQVLaio`, `itiBl4O-Og8`, and the left tile of `XZktMFpcHtE`. Clipped active cells on the two `XZktMFpcHtE` frames were completed to four cells from piece shape and ghost orientation.
 
@@ -177,7 +177,7 @@ Failure taxonomy counts are per frame and sum to more than 40 when a frame has s
 - Frozen fixture: `data/real-clean-benchmark/video-varied-r1-expected.json`; manifest: `data/real-clean-benchmark/video-varied-r1-manifest.json`.
 - Corrected baseline report/receipt: `docs/evidence/video-varied-r1/baseline-r2.json`, `baseline-r2-job.json`.
 - Corrected derived summary and script: `docs/evidence/video-varied-r1/summary-r2.json`, `docs/evidence/video-varied-r1/derive_summary.py`.
-- Label audit: `docs/evidence/video-varied-r1/label-audit.json`; blind second reads and adjudication: `runs/video-intake/labels-verify-{1..5}.json`, `label-diff-summary.json`, `adjudication-12.md`, `adjudication-35.md`.
+- Label audit: `docs/evidence/video-varied-r1/label-audit.json` (retained history) and `docs/evidence/video-varied-r1/label-audit-r2.json` (committed source copies and before/after deltas); blind second reads and adjudication: `docs/evidence/video-varied-r1/audit/labels-verify-{1..5}.json`, `label-diff-summary.json`, `adjudication-12.md`, `adjudication-35.md`.
 - Initial baseline (pre-audit labels, history): `docs/evidence/video-varied-r1/baseline.json`, `baseline-job.json`, `summary.json`.
 - Retained refused baseline receipts: `runs/video-varied-baseline-r3-job.json`, `r4-job.json`, `r5-job.json`.
 - Retained dirty first baseline attempt: `runs/video-intake/dirty-baseline/` (not used).

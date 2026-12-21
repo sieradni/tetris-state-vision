@@ -20315,3 +20315,7 @@ Pre-registered 2026-12-21 before the run. The EXP-230 attempt at clean `3b90d47`
   `154` single-thread `read_image` calls.
 - Disk: report under `64` MiB retained under `runs/`; no model weights or other artifacts are written.
 - Cheapest instrument: `scripts/real_screenshot_scorecard.py` format 2 (one deterministic pass with image/fixture/checkpoint provenance checks, compact records and the resolution statement).
+
+### Result: EXP-231 - passed at clean `ba9d218`, no kill fired
+
+The bounded EXP-231 run (`runs/exp231-real-screenshot-scorecard-job.json`, copied `docs/evidence/real-screenshot-scorecard-r2/job.json`) passed at clean `ba9d218` in `315.1` s, peak commit `635,715,584` B under `2,048` MiB, `1,200` s cap, `1` thread, `200` work items, `git_dirty: false`, parser errors `0`, provenance errors `0`. All `154/154` image hashes, `9/9` fixture git-blob hashes and checkpoint manifest/weights/parser identity verified; report format `real-screenshot-scorecard-2` in `docs/evidence/real-screenshot-scorecard-r2/report.json` (compact records and resolution field). Every exact-frame count, tier/fixture summary and board TP/FP/FN/TN total equals the retained EXP-229 report with zero differences; no kill condition fired. The failed EXP-230 attempt and the earlier EXP-229 attempts are retained as history, and EXP-229/EXP-230 cards are unchanged.
