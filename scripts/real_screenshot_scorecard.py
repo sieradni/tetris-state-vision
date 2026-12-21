@@ -546,10 +546,14 @@ def main(argv=None):
             image_rel = relative_repo_path(image_path)
             actual_sha = sha256(image_path) if image_path.is_file() else None
             expected_sha = frame.get("image_sha256")
-            image_matches = actual_sha is not None and actual_sha == expected_sha
+            hash_field = "image_sha256"
+            if expected_sha is None and frame.get("source_image_sha256") is not None:
+                expected_sha = frame["source_image_sha256"]
+                hash_field = "source_image_sha256"
+            image_matches = actual_sha is not None and expected_sha is not None and actual_sha == expected_sha
             if not image_matches:
                 provenance_errors.append(
-                    f"image {image_rel} sha256 {actual_sha} != fixture {expected_sha}")
+                    f"image {image_rel} sha256 {actual_sha} != fixture {hash_field} {expected_sha}")
             else:
                 meta_entry["images_sha256_verified"] += 1
             try:
@@ -566,6 +570,8 @@ def main(argv=None):
             record["pooled_tier"] = pooled_tier(spec, frame)
             record["image"] = image_rel
             record["image_sha256"] = actual_sha
+            record["fixture_image_sha256_field"] = hash_field
+            record["fixture_image_sha256"] = expected_sha
             record["image_sha256_matches_fixture"] = image_matches
             records.append(record)
             fixture_sets.setdefault(fixture_summary_key(spec, frame), []).append(record)
