@@ -1,0 +1,246 @@
+{
+ "sUwl8IiMob0_t065.00_L": {
+  "group": 1,
+  "diffs": [
+   "occ:0/4"
+  ],
+  "vnote": "TETR.IO 1v1 left board. Hold magenta T. NEXT O,J(above-left foot),I,L,S. Red Z active above top border: upper row cols 3,4 at row 22, lower row cols 4,5 at row 21 (one-cell gap above the border row 20; plain/full crops used because the grid overlay above the border is shifted). Ghost dark-outline Z at (3,4),(4,4),(4,3),(5,3). Colored stack rows 0-4 connected to floor; no garbage; no floating cells. Tiny line-clear glints on the right stack do not obscure cell content; occluded empty.",
+  "enote": "Last-row garbage-free stack; cyan/purple/orange/red/green/yellow cells read from grid and plain crops. Hold purple T. NEXT top-to-bottom O,J,I,L,S. Active red Z sits above the playfield at rows 21-22: (3,22),(4,22),(4,21),(5,21). Translucent gray ghost Z lands at (3,4),(4,4),(4,3),(5,3). REPLAY gray banner crosses top-right row 19 cols 6-9 (empty behind). No garbage or floating cells."
+ },
+ "sUwl8IiMob0_t065.00_R": {
+  "group": 1,
+  "diffs": [
+   "occ:1/10"
+  ],
+  "vnote": "TETR.IO 1v1 right board (COLDLESS). Hold red Z. NEXT J,I,L,S,T. Yellow O active above top border: rows 21-22, cols 4-5 (one-cell gap above border). Ghost dark-outline O at cols 4-5, rows 2-3. Colored stack rows 0-2; all connected to floor, no garbage, no floating cells. Small white combo '5' glyph over the green cell at (1,0) is listed as occluded; T-spin particles cross nearby empty cells but do not obscure locked cells.",
+  "enote": "Bottom row: orange c0, green c1 under white combo '5' glyph, empty c2, red c3-4, cyan/purple/orange/purple c5-9. Row1 red c3-4 and colored c6-9; row2 cyan c6 only. Hold red Z. NEXT top-to-bottom J,I,L,S,T. Active yellow O is above the playfield at rows 21-22 cols 4-5. Translucent gray ghost O at rows 2-3 cols 4-5. Small particles cross empty lower-left cells; white '5' covers (1,0). No garbage or floating locked cells."
+ },
+ "BPhzi-fWd5Q_t266.00_L": {
+  "group": 1,
+  "diffs": [
+   "occ:13/16"
+  ],
+  "vnote": "TETR.IO 1v1 left board (MANOSABA). Hold red Z. NEXT S,Z,S,L,T. Indigo J active at top-left: vertical col 0 rows 19-21 plus top-right cell (1,21). Ghost dark-blue J at (0,4),(0,5),(0,6),(1,6). Gray garbage rows 0-3 with one-column gap at col 5; row 4 colored at cols 1 and 4-9 (ghost outline at col 0); row 5 colored cols 4-9; rows 6-7 colored cols 6-9; all connected to floor, no floating cells. REPLAY banner occludes top-right cells; large white '9' occludes bottom cells (4,0),(5,0),(4,1),(5,1), with row 0/1 col 5 inferred empty gap and col 4 inferred G. Combo '1' and thin red streak cross empty cells only.",
+  "enote": "Four gray garbage rows (rows 0-3) with vertical hole at c5; rest gray-filled. Row4: green c1, purple/red/blue cells c4-9. Row5 colored c4-9, rows6-7 yellow c6-9. Hold red Z. NEXT top-to-bottom S,Z,S,L,T. Active purple/blue J at (0,21),(1,21),(0,20),(0,19). Faint dark purple ghost J at (0,4),(0,5),(0,6),(1,6). Overlays: large outlined '9' over c4-5 rows0-2; cyan '1' glyph around c3 rows7-8; red comet streak across row8 c6-9; REPLAY banner across row19 c6-9. No floating cells."
+ },
+ "BPhzi-fWd5Q_t266.00_R": {
+  "group": 1,
+  "diffs": [
+   "rows:4,6",
+   "garbage:40/45",
+   "occ:14/21"
+  ],
+  "vnote": "TETR.IO 1v1 right board (TURTLE) during S-spin double flash. Hold is grayed-out (cooldown) J. NEXT S,T,O,I,I. Orange L active: bottom row cols 3-5 at row 20, top cell (5,21). Ghost L at (3,7),(4,7),(5,7),(5,8). Garbage rows 0-3 with col 1 empty gap; row 4 has gray garbage at (0,4),(4,4),(5,4),(8,4) and dim colored cells at cols 2,3,6,7,9; rows 5 and 6 are full colored locked rows (dim/bright flash from the line-clear animation; all ten cells visibly colored), well sealed; all stack connected, no floating cells. REPLAY banner occludes top-right cells; giant white '23' bubble occludes bottom row cols 5-9 and (8,1), with underlying row 0/1 cells inferred G (row 0 cols 6-8 under glyph; row 1 all G).",
+  "enote": "UNSAFE/uncertain line-clear frame: S-SPIN DOUBLE flash covers rows 5-6. Five gray garbage rows (0-4) with hole c1; row5 best read as a full colored/flashing row (c1 dim/uncertain); row6 best read colored c3-c9 under flash. Hold gray J. NEXT top-to-bottom S,T,O,I,I. Active orange L at (3,20),(4,20),(5,20),(5,21). Faint gray ghost L at (3,7),(4,7),(5,7),(5,8). Large white '23' covers bottom-right rows 0-2 c6-8. Bright flash/particles obscure rows 5-6 c3-9, so those readings are low-confidence; no floating cells."
+ },
+ "yuBlGORFLmo_t242.00_L": {
+  "group": 1,
+  "diffs": [
+   "occ:11/10"
+  ],
+  "vnote": "TETR.IO 1v1 left board. Hold dim gray horizontal I (cooldown). NEXT T,O,Z,L,O. Indigo J active: vertical col 3 rows 19-21 plus cell (4,21). Ghost dark-outline J at (3,5),(3,6),(3,7),(4,7). Gray garbage rows 0-2 with col 1 empty gap; colored rows 3-5; all locked cells connected to floor, no floating cells. REPLAY banner occludes top-right cells; blue '7' glyph occludes cells (1,2),(1,3) (underlying empty gap). Small comet/sparkle specks cross empty cells only.",
+  "enote": "Three gray garbage rows (0-2) with hole c1. Row3 red c3, purple c4, purple c6-7, green c8-9; row4 colored c3-4 and c7-9; row5 red c4 and green c8. Hold gray I (four horizontal gray cells). NEXT top-to-bottom T,O,Z,L,O. Active violet J above/at top: (3,21),(4,21),(3,20),(3,19). Dark ghost J at (3,5),(3,6),(3,7),(4,7). Cyan '7' glyph overlays lower-left cells c0-1 rows1-3; REPLAY banner crosses row19 c6-9; small triangle particle at c2 row5 and sparkle at c8 row4. No floating cells."
+ },
+ "yuBlGORFLmo_t242.00_R": {
+  "group": 1,
+  "diffs": [
+   "rows:5",
+   "occ:29/24"
+  ],
+  "vnote": "TETR.IO 1v1 right board. Hold magenta T. NEXT T,Z,I,J,S. Orange L active at top-left: vertical col 0 rows 19-21 plus bottom-right cell (1,19). Ghost dark-outline L at (0,9),(1,9),(0,10),(0,11). Garbage rows 0-3 have single-cell holes (row 0 col 5; row 1 col 4; row 2 col 4; row 3 col 6). Locked colored rows 4-9 as in rows; all connected to garbage/floor, no floating cells. REPLAY banner occludes top-right cells; large white '14' bubble occludes cells rows 0-2 cols 5-8 (garbage inferred there); blue T-spin beam crosses cells (1,9)-(6,9) and (4,8)-(6,8) (empty beneath); small '2' marker overlays the yellow cell (5,7).",
+  "enote": "Four gray garbage rows: row3 hole c6, rows1-2 hole c4, row0 hole c5 (best read under white '14' overlay; row0 mostly covered at c5-8). Rows4-6 colored with c6 empty and c9 empty on row6; row7 colored c0-1,c4-5,c9; row8 colored c0-1,c8-9; row9 green c8. Hold purple T. NEXT top-to-bottom T,Z,I,J,S. Active orange L: vertical stem c0 rows19-21 plus c1 at row19. Ghost dark L at (0,9),(1,9),(0,10),(0,11). White '14' overlays bottom-right rows0-2 c5-8; blue comet streak crosses (2,9)-(6,8); orange streak at (5,7); sparkles near (7,6),(8,6); REPLAY banner over row19 c6-9. No floating cells."
+ },
+ "jdEIQ17AS6Y_t1703.00_L": {
+  "group": 1,
+  "diffs": [
+   "rows:8",
+   "ghost:O[(4, 8), (4, 9), (5, 8), (5, 9)]/O[(4, 9), (4, 10), (5, 9), (5, 10)]",
+   "occ:15/15"
+  ],
+  "vnote": "TETR.IO broadcast left board (RIDERIS) during triple line-clear effects. Hold magenta T. NEXT Z,S,L,J,Z. Yellow O active above top border at cols 4-5 rows 20-21. Ghost dark-outline O at cols 4-5 rows 8-9. Gray garbage rows 0-6 with empty col 6; colored row 7 at cols 0,1,3,4,5,8; all connected, no floating cells. Large white-outlined black arrow occludes garbage cells around (1,5),(1,6),(2,6) (underlying G). Red/green comet streaks and cyan arrow cross top cells (4-9,8) and (4-9,9), including ghost cells, and are listed occluded; underlying cells empty/ghost. No REPLAY banner over the board.",
+  "enote": "Broadcast overlay dims board. Rows0-6 are gray garbage with hole column c6 (7 rows). Row7: yellow c0-1, orange c3-4, cyan c5, purple c8; row8 red c4-5. Hold purple T. NEXT top-to-bottom Z,S,L,J,Z (blue-purple J fourth, red Z fifth). Active yellow O at rows20-21 cols4-5. Dark ghost O at rows9-10 cols4-5. White outlined '7' covers garbage cells around c1-2 rows5-6. Red beam/eye and green arrow particles disturb row8-9 cells c0-3,c6-9. REPLAY banner at top-right row19 c6-9? (banner partly above/over top-right; top row 19 right cells clear otherwise). No floating cells."
+ },
+ "jdEIQ17AS6Y_t1703.00_R": {
+  "group": 1,
+  "diffs": [
+   "rows:0,2,3,5,6,7,8",
+   "garbage:28/37",
+   "active:I[(3, 20), (4, 20), (5, 20), (6, 20)]/I[(3, 21), (4, 21), (5, 21), (6, 21)]",
+   "ghost:I[(3, 7), (4, 7), (5, 7), (6, 7)]/I[(3, 8), (4, 8), (5, 8), (6, 8)]",
+   "occ:11/13"
+  ],
+  "vnote": "TETR.IO broadcast right board (SUDO) during T-spin double flash. IMPORTANT: fixture/grid board_rect y=271..870 is shifted down one row; labels here use the true playfield lattice (inner white border x 166..464, y 244..836; plain/full images verified). Hold cyan I. NEXT S,T,O,Z,J. Cyan I active above top border at cols 3-6 row 20. Ghost dark-outline I at cols 3-6 row 7 resting on col 3 stack. Gray garbage rows 0-2: cols 0-6 and 8-9 in rows 0-1, all ten cols in row 2; colored stack rows 3-7 (empty well at col 6 in rows 3-6); all connected, no floating cells. Large white '4' bubble occludes cells (6,1),(7,1),(6,2),(7,2) (garbage in (6,1),(6,2),(7,2), gap in (7,1)); green T-spin flash/glow crosses empty row 8 cols 0-6. White sparkles are cosmetic.",
+  "enote": "Broadcast overlay dims board. Gray garbage rows0-3: row0 best read full gray (no hole visible under bottom halo; low confidence), row1-2 hole c7, row3 hole c6. Rows4-5 colored c0-5 and c7-9 (c6 empty); row6 colored c0-5,c7-8 (c6,c9 empty); row7 colored c0-3,c8; row8 colored c0-2,c8. Hold cyan/green I (horizontal four). NEXT top-to-bottom S,T,O,Z,J. Active cyan I at row21 cols3-6. Teal ghost I at row8 cols3-6. White '4' overlay around c5-7 rows2-3; green orb/particles over (5,9),(6,9); blue '1' particle at (6,7); white sparkles at (7,5),(8,5),(7,6),(8,6). No floating cells."
+ },
+ "aT0fAYapGyU_t275.00": {
+  "group": 2,
+  "diffs": [
+   "occ:8/4"
+  ],
+  "vnote": "TETR.IO replay (SINGLE). No HOLD panel or hold piece shown in this replay layout; hold recorded empty. NEXT shows single Z. Active orange L at (0,17),(1,17),(2,17),(2,18); no ghost visible. REPLAY banner overlaps cells cols 6-9 rows 18-19. Locked garbage rows 0-4 with gaps at cols 8-9 rows 0-2 and cols 6-7 rows 3-4. The right-side locked component (garbage cells (8,3),(9,3),(8,4),(9,4) plus coloured cells cols 6-9 rows 5-10) is disconnected from the floor -> floating.",
+  "enote": "TETR.IO replay custom theme. Hold slot bottom-left is empty; one visible NEXT piece is red Z. Orange L active at row17 c0-2 plus c2 row18. No ghost outline/piece is visible. Gray garbage forms rows0-4 with the right gray pair at c8-9 rows3-4 and the colored right cluster c6-9 rows5-10/c7 row10 disconnected from the floor (all listed as floating). REPLAY banner covers top-right row19 cells c6-9; those cells read as empty."
+ },
+ "aT0fAYapGyU_t279.00": {
+  "group": 2,
+  "diffs": [
+   "occ:8/6"
+  ],
+  "vnote": "TETR.IO replay (SINGLE). No HOLD panel or hold piece shown in this replay layout; hold recorded empty. NEXT shows single J. Active green S at (0,16),(1,16),(1,17),(2,17); no ghost visible. REPLAY banner overlaps cells cols 6-9 rows 18-19. Garbage rows 0-4 with gaps at cols 8-9 rows 0-2 and cols 6-7 rows 3-4. The right-side locked component (garbage cells (8,3),(9,3),(8,4),(9,4) plus coloured cells cols 7-9 rows 5-8) is disconnected from the floor -> floating.",
+  "enote": "TETR.IO replay custom theme. Hold slot bottom-left is empty; one visible NEXT piece is indigo-blue J. Bright green S active at c1-2 row17 and c0-1 row16. No ghost is visible. White-outlined numeral 1 overlays gray garbage cells c3 rows2-3; both cells read as garbage G and are listed as occluded. REPLAY banner covers top-right row19 cells c6-9 (empty). Right colored/garbage cluster is disconnected from the floor (floating list)."
+ },
+ "Nzm3tagr68s_t067.00": {
+  "group": 2,
+  "diffs": [
+   "hold:I/empty"
+  ],
+  "vnote": "TETR.IO mobile. HOLD box shows a dimmed I silhouette (hold cooldown); read as I. NEXT top-to-bottom S,L,L,Z,S (two orange L shapes appear consecutively). Active lime S above the top border at (4,20),(5,20),(5,21),(6,21). Ghost S outline at (4,2),(5,2),(5,3),(6,3). All locked cells connect to the floor; no garbage or overlays on board cells.",
+  "enote": "TETR.IO mobile landscape layout. Hold panel shows empty gray placeholder bar. NEXT top-to-bottom: green S, orange L, orange L, red Z, green S. Bright green S active above the board at row21 c5-6 and row20 c4-5. Dark gray S ghost at row3 c5-6 and row2 c4-5. Locked stack is colored only (no gray garbage): row0 c0-6 and c8-9; row1 c0-3, c5-8; row2 c2. Board is clean, no occluded cells."
+ },
+ "Wi_vR69GveQ_t073.00": {
+  "group": 2,
+  "diffs": [
+   "hold:I/empty"
+  ],
+  "vnote": "TETR.IO browser mobile. HOLD box shows a dimmed I silhouette (hold cooldown); read as I. NEXT top-to-bottom L,O,Z,T,S. Active orange L at (3,19),(4,19),(5,19),(3,18). Ghost L outline at (3,2),(4,2),(5,2),(3,1). Locked cells are connected to the floor; no garbage or overlays on board cells.",
+  "enote": "TETR.IO browser/mobile custom theme. HOLD panel shows empty gray placeholder bar. NEXT top-to-bottom: orange L, yellow O, red Z, purple T, green S. Orange L active at row19 c3-5 and row18 c3. Dark orange/brown L ghost at row2 c3-5 and row1 c3. Locked colored stack row0 c0-2 and c5-9; row1 c0, c2, c5, c6. Board is clean, no occluded cells."
+ },
+ "cgOp7-Mty34_t255.00": {
+  "group": 2,
+  "diffs": [
+   "occ:4/5"
+  ],
+  "vnote": "TETR.IO winter event SINGLE. HOLD shows green S. NEXT top-to-bottom I,J,S,O,Z. Active orange L at (3,11),(4,11),(5,11),(5,12). Ghost L outline at (3,4),(4,4),(5,4),(5,5). Garbage rows 0-2 with gap at col 8; rows 3-4 have gaps at cols 6-7; coloured blocks at (3,3),(4,3); all locked cells connect to the floor. Large score text '2' and '+4.0' covers cells (3,0),(3,1),(4,0),(5,0). Snow caps and particles are decorative event effects.",
+  "enote": "TETR.IO event/custom theme. HOLD shows green S. NEXT top-to-bottom: cyan I, indigo J, green S, yellow O, red Z. Orange L active at row11 c3-5 and row12 c5. Dark brown L ghost at row4 c3-5 and row5 c5. Snow-capped gray garbage fills rows0-2 at c0-7 and c9, with a one-column gap at c8. Red snow-capped colored cells at row3 c3-4 (treated as locked colored #, not gray garbage) sit on the garbage. White popup text 2 and +4.0 disturbs cells c3-c5 lower rows; occluded list marks those cells, all read as gray garbage G except the red row3 cells."
+ },
+ "cgOp7-Mty34_t259.00": {
+  "group": 2,
+  "diffs": [
+   "hold:I/empty",
+   "occ:6/11"
+  ],
+  "vnote": "TETR.IO winter event DOUBLE. HOLD box shows a dimmed I silhouette (hold cooldown); read as I. NEXT top-to-bottom T,J,S,L,O. Active magenta T at (5,15),(6,15),(7,15),(6,14). Ghost T outline at (5,3),(6,3),(7,3),(6,2) (lower cell (6,2) lies in the garbage hole). Garbage rows 0-2 with holes at (2,0),(2,1),(6,2); coloured cells at row 3 cols 0-4,8-9, plus (4,4),(8,4),(9,4),(4,5). All locked cells connect to the floor. Large score text '+10.5' covers cells (3,0),(4,0),(5,0),(6,0),(4,1),(5,1) (plus sign overlaps right edge of col 3).",
+  "enote": "TETR.IO event/custom theme. HOLD panel shows empty gray placeholder bar. NEXT top-to-bottom: magenta T, indigo J, green S, orange L, yellow O. Magenta T active at row15 c5-7 and row14 c6. Dark purple T ghost at row3 c5-7 and row2 c6. Gray garbage with snow caps fills rows0-2: rows0-1 have an empty hole at c2; row2 has an empty hole at c6. Locked colored row3: c0-4 (salmon/orange/green/pink/red) and c8-9 (teal/purple); row4 c4 orange and c8-9 yellow; row5 c4 orange. Popup +10.5 disturbs lower-middle cells around c3-c6 rows0-1, and faint blue speed-line streaks cross c0-c1 rows12-13; all listed occluded, with gray/empty best readings as shown."
+ },
+ "WCD-a8Kr0vk_t311.00_P1": {
+  "group": 3,
+  "diffs": [
+   "floating:1/0",
+   "occ:5/5"
+  ],
+  "vnote": "TETR.IO replay (P1). HOLD teal I. NEXT top-to-bottom I,Z,S,O,J; the separate lower box with a magenta T glyph is static HUD, not NEXT. Active pink T above top border at (0,20),(1,20),(2,20),(1,21). Ghost T at (0,10),(1,10),(2,10),(1,11). Garbage rows0-4: hole col3 rows0-2, (0,3) empty, (1,4) empty; isolated gray garbage cell at (0,4) has no 4-neighbour path to the floor, so it is listed in floating_cells; colored stack rows5-10. Occlusions: white '3' logo over (0,0) (gray cell read under/around it), and orange warning starburst over the four empty cells around rows16-17 cols4-5; no other overlay covers cells.",
+  "enote": "Left-player tile. Hold I (cyan bar). NEXT top-to-bottom I,Z,S,O,J; the separate box below NEXT previews the active T and is excluded. Active pink T at (0,20),(1,20),(2,20),(1,21); ghost dark-outline T at (0,10),(1,10),(2,10),(1,11). Gray garbage occupies rows0-4 with holes at (3,0),(3,1),(3,2),(0,3),(1,4); all colored cells connect to garbage/floor, no floating cells. Orange warning icon disturbs rows15-16 cols4-5; lower-left swirl icon covers cell (0,0)."
+ },
+ "WCD-a8Kr0vk_t315.00_P1": {
+  "group": 3,
+  "diffs": [
+   "occ:6/5"
+  ],
+  "vnote": "TETR.IO replay (P1). HOLD dimmed gray S silhouette. NEXT top-to-bottom T,J,I,Z,L; the separate lower box with the magenta T glyph is static HUD, not NEXT. Active orange L at (7,18),(8,18),(9,18),(9,19). Ghost L at (7,8),(8,8),(9,8),(9,9). Garbage rows0-3 with hole col1; colored stack rows4-7; no floating cells. Occlusions: blue '2' popup over garbage cells (3,2),(3,3) (read G from surrounding fill), and orange warning starburst over the four empty cells around rows16-17 cols4-5.",
+  "enote": "Left-player tile. Hold S shown dim gray (shape bottom-left+bottom-middle+top-middle+top-right). NEXT top-to-bottom T,J,I,Z,L; separate bottom preview box excluded. Active orange L at (7,18),(8,18),(9,18),(9,19); ghost dark outline L at (7,8),(8,8),(9,8),(9,9). Garbage rows0-3 with empty column1; blue '2' glyph overlays garbage cell (3,3). Warning icon disturbs rows15-16 cols4-5. All locked colored cells connect to garbage/floor; no floating cells."
+ },
+ "JqxkocEfoVc_t036.00": {
+  "group": 3,
+  "diffs": [
+   "rows:7,8,9"
+  ],
+  "vnote": "Jstris desktop replay. HOLD cyan I. NEXT top-to-bottom O,L,S,J,Z. Active yellow O at (0,18),(1,18),(0,19),(1,19). Ghost dim-yellow O at (0,7),(1,7),(0,8),(1,8). Locked stack rows0-6 plus red Z cells (4,7),(4,8),(5,8),(5,9); no garbage and no floating cells. No overlay covers board cells.",
+  "enote": "Jstris desktop replay. Hold cyan I. NEXT top-to-bottom O,L,S,J,Z. Active yellow O at (0,19),(1,19),(0,18),(1,18); dark dim yellow O ghost at (0,8),(1,8),(0,7),(1,7). Locked stack rows0-6 is identical to the previous frame with gaps at (6,0) and empty cells (3,2),(3,3),(4,3),(3,4),(4,4),(5,4),(6,4),(2,5)..(9,5),(5,6)..(9,6). No garbage or floating cells; all cells clean."
+ },
+ "UtNpwYFV14g_t060.00": {
+  "group": 4,
+  "diffs": [
+   "active:Z[(1, 19), (2, 19)]/Z[(0, 20), (1, 19), (1, 20), (2, 19)]"
+  ],
+  "vnote": "Jstris Ultra replay. Hold green S. NEXT top-to-bottom O,Z,S,I,J. Active red Z at spawn: only bottom two cells (1,19),(2,19) visible in row 19; other cells above board clipped by top border (inferred (0,20),(1,20)). Translucent dark-red Z ghost at (0,5),(1,5),(1,4),(2,4). Stack connected to floor.",
+  "enote": "Hold green S. NEXT top-to-bottom O, Z, S, I, J. Active red Z: only its lower row (c1,c2 at row19) is drawn inside the 20-row view; upper cells c0,c1 at row20 are clipped above the top border, inferred from the Z shape and the matching dark-red ghost Z at (0,5),(1,5),(1,4),(2,4). Locked rows exclude ghost and active. No garbage, no floating cells, no overlays on the board."
+ },
+ "7hspS8lfuq8_t034.00": {
+  "group": 4,
+  "diffs": [
+   "active:Z[(5, 18), (5, 19), (6, 19)]/Z[(5, 18), (5, 19), (6, 19), (6, 20)]"
+  ],
+  "vnote": "Jstris mobile custom skin. HOLD slot visibly empty. NEXT top-to-bottom I,T,I,J,L. Active red Z: visible cells (5,19),(6,19),(5,18); fourth cell (6,20) clipped above top border. Gray outline ghost Z at (5,6),(5,7),(6,7),(6,8). No garbage or floating cells.",
+  "enote": "HOLD and ITEM panels are visibly empty. NEXT top-to-bottom I, T, I, J, L. Active red Z visible at (5,19),(6,19),(5,18); the fourth cell (6,20) is clipped above the visible top border and is inferred from the Z shape and the gray outlined ghost Z at (5,6),(5,7),(6,7),(6,8). Locked rows exclude active and ghost. No garbage, no floating cells, no overlays on the board. NOTE: the supplied board_rect [104,148,236,470] is shifted up one cell; labels use the true playfield grid with top about y=171 (true rect about [104,171,236,470])."
+ },
+ "7hspS8lfuq8_t038.00": {
+  "group": 4,
+  "diffs": [
+   "active:S[(4, 19), (5, 18), (5, 19)]/S[(4, 19), (4, 20), (5, 18), (5, 19)]"
+  ],
+  "vnote": "Jstris mobile custom skin. HOLD slot visibly empty. NEXT top-to-bottom O,Z,O,I,S. Active green S: visible cells (4,19),(5,19),(5,18); fourth cell (4,20) clipped above top border. Gray outline ghost S at (5,6),(4,7),(5,7),(4,8). No garbage or floating cells.",
+  "enote": "HOLD and ITEM panels are visibly empty. NEXT top-to-bottom O, Z, O, I, S. Active green S visible at (4,19),(5,19),(5,18); the fourth cell (4,20) is clipped above the visible top border and is inferred from the S shape and the gray outlined ghost S at (4,8),(4,7),(5,7),(5,6). Locked rows exclude active and ghost. No garbage, no floating cells, no overlays on the board. NOTE: the supplied board_rect [104,148,236,470] is shifted up one cell; labels use the true playfield grid with top about y=171 (true rect about [104,171,236,470])."
+ },
+ "fdQEzQVLaio_t097.00": {
+  "group": 4,
+  "diffs": [
+   "active:J[(8, 18), (9, 18), (9, 19)]/J[(8, 18), (9, 18), (9, 19), (9, 20)]"
+  ],
+  "vnote": "Jstris mobile pastel custom skin. Hold cyan I. NEXT top-to-bottom S,T,Z,T,L. Active blue J: visible cells (8,18),(9,18),(9,19); fourth cell (9,20) clipped above top border. Translucent dark-blue ghost J at (8,9),(9,9),(9,10),(9,11). Stack connected; no occlusions.",
+  "enote": "Hold cyan I. NEXT top-to-bottom S, T, Z, T, L. Active blue J visible at (8,18),(9,18),(9,19); the fourth cell (9,20) is clipped above the visible top border and is inferred from the J shape and the dark-blue ghost J at (8,9),(9,9),(9,10),(9,11). Locked rows exclude active and ghost. No garbage, no floating cells, no overlays on the board. NOTE: the supplied board_rect [155,277,287,574] is shifted up one cell; labels use the true playfield grid with top about y=304 (true rect about [156,304,286,572])."
+ },
+ "cat9TbAwRWU_t245.00": {
+  "group": 5,
+  "diffs": [
+   "occ:71/46"
+  ],
+  "vnote": "Tetris 99 wild capture. HOLD L. NEXT top-to-bottom I,Z,T,Z,L,I (bottom I partly cropped but clearly horizontal I). Locked stack rows2-5: left green S (0,2),(1,2),(1,3),(2,3) plus three visible red cells (2,2),(3,2),(3,3); red shape shows only three cells (fourth not visible; no line-clear flash seen, uncertain). Right cluster T/O/J pieces rows2-5. No active piece or ghost visible. Rows0-1 empty across left/visible cells; all 19 locked cells have no path to floor in the read occupancy, so listed as floating; white 8 glyph and orange K.O. blast obscure rows0-2 parts of cols4-9, and a dark vertical smear crosses cols4-5; targeting menu text overlays rows15-19. Bottom-right blast may hide cells; best reading treats covered cells empty and lists them occluded.",
+  "enote": "HOLD gray L (bottom row 3 + top right). NEXT top-to-bottom I,Z,T,Z,L,I. No active piece or ghost is visibly rendered; a translucent dark vertical band runs through cols 4-5 over the upper board (background/effect only). Locked stack rows 2-5 has no floor contact (rows 0-1 visibly empty), so all visible blocks are listed as floating; rows 0-2 lower right are covered by the yellow explosion and the white 8 counter/glow (rows 0-2 cols 5-9; white 8 around cols 4-5 rows 0-1) and read as empty underneath. Top rows 15-19 carry the targeting HUD text."
+ },
+ "cat9TbAwRWU_t249.00": {
+  "group": 5,
+  "diffs": [
+   "rows:0,1,2,3,4,5,6,7,8,9,10",
+   "occ:29/30"
+  ],
+  "vnote": "Tetris 99 clear capture. HOLD S (gray S shape). NEXT top-to-bottom J,J,T,S,O,L. Locked board: full cols1-9 rows0-6, cols2-9 rows7-8, row9 cols2 and5-8, row10 cols6-7; no holes/garbage. Active purple T at (5,15),(4,14),(5,14),(5,13); no translucent ghost visible (ghost absent/null). Targeting menu text overlays rows15-19; row15 text is behind/around the active T at (5,15) which remains visible. Board stack connected to floor; no floating cells.",
+  "enote": "HOLD gray S (top right pair over bottom left pair). NEXT top-to-bottom J,J,T,S,O,L. Active purple T at cols 4-5 rows 13-15: (5,15),(4,14),(5,14),(5,13); no ghost visible. Locked stack reaches the floor and is fully connected. Rows 15-19 are crossed by the targeting HUD text (listed); white skin sparkles sit on some locked blocks but do not hide occupancy."
+ },
+ "YALbig68rpc_t255.00": {
+  "group": 5,
+  "diffs": [
+   "ghost:S[(3, 2), (4, 2), (4, 3), (5, 3)]/None[]",
+   "occ:24/2"
+  ],
+  "vnote": "Tetris 99 capture. HOLD blue J. NEXT top-to-bottom O,Z,L,T,J,I. Locked stack rows0-3: left cols0-3 pieces and right cyan/orange/yellow stack cols6-9; clean, connected to floor. Active green S at top rows18-19 cells (4,19),(5,19),(3,18),(4,18). Green outline ghost S at (4,3),(5,3),(3,2),(4,2). No garbage/floating. Targeting UI text/buttons overlay rows15-19 (occluded cells listed; active pieces are foreground and not occluded); faint white curved particle loop over empty rows4-6.",
+  "enote": "HOLD blue J (bottom 3 + upper left). NEXT top-to-bottom O,Z,L,T,J,I. Active green S at top rows 18-19: (4,19),(5,19),(3,18),(4,18). No translucent ghost visible. Locked stack reaches the floor and is fully connected. Small golden/yellow overlay tinge at top row cells (3,19) and (6,19) is listed; sparse white sparkles on blocks do not hide occupancy."
+ },
+ "YALbig68rpc_t259.00": {
+  "group": 5,
+  "diffs": [
+   "rows:4,5",
+   "floating:16/12",
+   "occ:63/74"
+  ],
+  "vnote": "Tetris 99 wild capture. HOLD green S. NEXT top-to-bottom O,S,Z,I,J,T. Visible locked stack: right cols6-9 rows4-6 (orange/red/blue pieces: row4 c6-7 orange,c8-9 red; row5 c6 orange,c7-8 red,c9 blue; row6 c6 orange,c7-9 blue) and a 2x2 yellow block at cols0-1 rows4-5 visible through the left explosion. Rows0-3 empty/dark; all 16 visible locked cells have no path to floor so are listed floating. Left yellow explosion/particles cover rows4-9 left cols0-3; best reading marks only the readable 2x2 block occupied and lists the glow-covered cells occluded (may hide other cells). No active piece or ghost visible. White L-shaped UI marker at rows2-3 cols5-6, targeting menu rows15-19, and a white curved particle loop rows12-16 right side are occluded overlay.",
+  "enote": "HOLD green S. NEXT top-to-bottom O,S,Z,I,J,T. No active piece or ghost is visible; the top area carries targeting HUD text and a white ellipse outline, while a large yellow-orange explosion/flare covers the left half (rows 4-11 cols 0-3, varying) and a white 7-shaped marker sits around cols 4-5 rows 2-3. Locked stack is the 4 columns c6-9 at rows 4-6; rows 0-3 visibly read empty underneath the flare, so the 12 stack cells are listed as floating. The flare/marker and HUD cells are all listed in occluded_cells; cells behind the opaque flare are an uncertain best reading."
+ },
+ "itiBl4O-Og8_t193.00": {
+  "group": 5,
+  "diffs": [
+   "rows:13,14",
+   "active:S[(4, 13), (5, 13), (5, 14), (6, 14)]/None[]"
+  ],
+  "vnote": "Puyo Puyo Tetris 2 capture. HOLD cyan I. NEXT top-to-bottom L,S,L,Z,J. Garbage rows0-8 are opaque white skull-face blocks with dark hole cells: row0 hole (7,0); rows1-2 hole (0,r); rows3-7 hole (1,r); row8 hole (4,8). Colored stack rows9-14 sits on the garbage row8 (all occupied cells connected to floor; no floating). Top green S at rows13-14 cells (4,13),(5,13),(5,14),(6,14) is read as the active piece (resting on the stack; no separate ghost visible, ghost null); locked rows13-14 exclude those four cells. Other colored cells row9-14 include purple/red/yellow/orange/green/blue pieces. No overlay occluding cells.",
+  "enote": "Left Tetris field of the swap match. HOLD blue I (4 cells horizontal). NEXT top-to-bottom L,S,L,Z,J (two separate orange L icons; green S; red Z; blue J). No active piece or ghost is visible. White face blocks in rows 0-8 are opaque nuisance garbage (G) with holes at (7,0),(0,3),(0,4),(0,5),(0,6),(0,7),(1,7),(4,8); all white garbage cells are listed in garbage_cells. Coloured minos occupy rows 9-14 and connect to the floor through the left column of garbage. The large score text lies below the playfield, not over these cells; no occluded board cells."
+ },
+ "itiBl4O-Og8_t197.00": {
+  "group": 5,
+  "diffs": [
+   "rows:3,4,5,6,7",
+   "floating:0/37",
+   "garbage:77/27",
+   "occ:54/59"
+  ],
+  "vnote": "Puyo Puyo Tetris 2 capture during line-clear flash. HOLD blue J. NEXT top-to-bottom O,I,T,T,Z. Garbage rows0-2 white skull faces with holes row0 c7, row1 c0, row2 c0; row7 all ten white faces (c1 slightly brightened by vertical white beam, read as garbage). Rows3-6 are solid white blank cells (lines flashing/clearing): best reading marks them G and lists all 40 cells occluded; the stack above is suspended over the clearing rows, so no floating cells are listed. Colored locked cells rows8-13: row8 c0 purple, c3-6 red,c7-9 blue (c1 beam/c2 dark); row9 c2-6 red,c7 blue,c8-9 yellow; row10 c4-5 green,c6-7 red,c8-9 yellow; row11 c4 orange,c5-6 green,c7 red,c8 green,c9 orange; row12 c4-6 orange,c7-8 green,c9 orange; row13 c7 green,c8-9 orange. White vertical beam crosses col1 rows7-9; pink line-clear slash particles cross rows16-19 upper right (listed occluded). No active piece or ghost visible (line-clear pause).",
+  "enote": "Left Tetris field. HOLD blue J (bottom 3 + upper left). NEXT top-to-bottom O,I,T,T,Z. No active piece or ghost visible. White face garbage occupies rows 0-2 (holes at (7,0); rows 1-2 have col0 empty). A solid white 5-row line-clear flash completely covers rows 3-7 all columns; those rows are unreadable and recorded as empty best reading with every cell in occluded_cells. Coloured minos occupy rows 8-13 and therefore read as floating over the assumed cleared flash rows; the white flash/streak and the pink diagonal particle beam at upper right are listed in occluded_cells. Score text sits below the playfield."
+ },
+ "bkGng6XOUqU_t253.00": {
+  "group": 5,
+  "diffs": [
+   "active:Z[(0, 12), (0, 13), (1, 13), (1, 14)]/S[(0, 12), (0, 13), (1, 13), (1, 14)]",
+   "occ:0/2"
+  ],
+  "vnote": "Tetris Effect Connected Classic Score Attack capture. No hold panel and one visible NEXT piece (S), so hold empty and queue [S]; Classic mode has no ghost. Locked stack connected to floor: rows0-6 cols1-9; rows7-8 cols2-9; row9 cols2-8; row10 cols3-7; row11 cols3,5,6,7; row12 cols5-7. Active beige Z vertical at upper left: cells (1,14),(0,13),(1,13),(0,12); not included in board rows. No garbage (Classic mode), no floating, no occlusion.",
+  "enote": "Tetris Effect Classic Score Attack; no HOLD panel displayed, hold recorded as empty. NEXT shows one piece: S (top-right pair over bottom-left pair). Active tan S (vertical, rotated CCW) at left: (0,12),(0,13),(1,13),(1,14); excluded from locked rows. No landing ghost visible. Locked stack fills cols 1-9 through row 6, narrows upward with top cells c5-c7 at row 12; fully connected to floor. White particle dots over (8,9) and (5,12) listed as occluded; no garbage blocks."
+ }
+}

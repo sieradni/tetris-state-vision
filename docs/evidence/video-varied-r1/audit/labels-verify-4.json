@@ -1,0 +1,94 @@
+{
+ "reader": "verify-group-4",
+ "group": "4",
+ "frames": [
+  {
+   "sample_id": "UtNpwYFV14g_t060.00",
+   "client_family": "jstris-replay",
+   "board_rows_bottom_first": ["SSZZOOJ...", "ISSZOOJJ..", "I.IIIIZ...", "I..JJJZZ..", "I..JOOJZ..", "...LOOJ...", "...LLLJJ..", "..........", "..........", "..........", "..........", "..........", "..........", "..........", "..........", "..........", "..........", "..........", "..........", ".........."],
+   "floating_cells": [], "garbage_cells": [],
+   "queue": ["O", "Z", "S", "I", "J"], "hold": "S",
+   "active": {"piece": "Z", "cells": [[1, 19], [2, 19]]},
+   "ghost": {"piece": "Z", "cells": [[0, 5], [1, 5], [1, 4], [2, 4]]},
+   "occluded_cells": [],
+   "reading_notes": "Jstris Ultra replay. Hold green S. NEXT top-to-bottom O,Z,S,I,J. Active red Z at spawn: only bottom two cells (1,19),(2,19) visible in row 19; other cells above board clipped by top border (inferred (0,20),(1,20)). Translucent dark-red Z ghost at (0,5),(1,5),(1,4),(2,4). Stack connected to floor."
+  },
+  {
+   "sample_id": "UtNpwYFV14g_t064.00",
+   "client_family": "jstris-replay",
+   "board_rows_bottom_first": ["SSZZOOJ.JJ", "ZSLLOO...S", "ZZLZOO..SS", ".ZLZZ...S.", "....Z.....", "..........", "..........", "..........", "..........", "..........", "..........", "..........", "..........", "..........", "..........", "..........", "..........", "..........", "..........", ".........."],
+   "floating_cells": [], "garbage_cells": [],
+   "queue": ["O", "J", "J", "T", "I"], "hold": "I",
+   "active": {"piece": "L", "cells": [[8, 6], [9, 6], [9, 5], [9, 4]]},
+   "ghost": {"piece": "L", "cells": [[8, 5], [9, 5], [9, 4], [9, 3]]},
+   "occluded_cells": [],
+   "reading_notes": "Jstris Ultra replay. Hold cyan I. NEXT top-to-bottom O,J,J,T,I. Active orange L at (8,6),(9,6),(9,5),(9,4). Ghost L at (8,5),(9,5),(9,4),(9,3): brown ghost-only cells (8,5),(9,3); cells (9,5),(9,4) coincide with active cells. Stack connected."
+  },
+  {
+   "sample_id": "7hspS8lfuq8_t034.00",
+   "client_family": "jstris-mobile",
+   "board_rows_bottom_first": ["JZZTLL.ZOO", "IZZSSZZ.OO", "I.ZSJLLTJJ", "I.JJJLTTTJ", "...SSLOO.J", "..LLSSOO..", "..L.......", "..L.......", "..........", "..........", "..........", "..........", "..........", "..........", "..........", "..........", "..........", "..........", "..........", ".........."],
+   "floating_cells": [], "garbage_cells": [],
+   "queue": ["I", "T", "I", "J", "L"], "hold": "empty",
+   "active": {"piece": "Z", "cells": [[5, 19], [6, 19], [5, 18]]},
+   "ghost": {"piece": "Z", "cells": [[5, 6], [5, 7], [6, 7], [6, 8]]},
+   "occluded_cells": [],
+   "reading_notes": "Jstris mobile custom skin. HOLD slot visibly empty. NEXT top-to-bottom I,T,I,J,L. Active red Z: visible cells (5,19),(6,19),(5,18); fourth cell (6,20) clipped above top border. Gray outline ghost Z at (5,6),(5,7),(6,7),(6,8). No garbage or floating cells."
+  },
+  {
+   "sample_id": "7hspS8lfuq8_t038.00",
+   "client_family": "jstris-mobile",
+   "board_rows_bottom_first": ["JZZTLL.ZOO", "IZZSSZZ.OO", ".ILLSSOOZZ", ".ILIIIILLZ", ".ILJJJ.L..", "...JZZ.L..", "...ZZ.....", "..........", "..........", "..........", "..........", "..........", "..........", "..........", "..........", "..........", "..........", "..........", "..........", ".........."],
+   "floating_cells": [], "garbage_cells": [],
+   "queue": ["O", "Z", "O", "I", "S"], "hold": "empty",
+   "active": {"piece": "S", "cells": [[4, 19], [5, 19], [5, 18]]},
+   "ghost": {"piece": "S", "cells": [[5, 6], [4, 7], [5, 7], [4, 8]]},
+   "occluded_cells": [],
+   "reading_notes": "Jstris mobile custom skin. HOLD slot visibly empty. NEXT top-to-bottom O,Z,O,I,S. Active green S: visible cells (4,19),(5,19),(5,18); fourth cell (4,20) clipped above top border. Gray outline ghost S at (5,6),(4,7),(5,7),(4,8). No garbage or floating cells."
+  },
+  {
+   "sample_id": "fdQEzQVLaio_t093.00",
+   "client_family": "jstris-mobile",
+   "board_rows_bottom_first": ["OOIISZJJZ.", "JJZOOLS.ZJ", "ZZSIOOS.ZJ", "OOJLILS.ZJ", "IOOZZ...JJ", "ILLLZ....J", "ISSLI...ZJ", "OOSSI...ZZ", "OO..I....Z", "....I.....", "..........", "..........", "..........", "..........", "..........", "..........", "..........", "..........", "..........", ".........."],
+   "floating_cells": [], "garbage_cells": [],
+   "queue": ["J", "O", "I", "L", "J"], "hold": "I",
+   "active": {"piece": "L", "cells": [[5, 19], [5, 18], [5, 17], [6, 17]]},
+   "ghost": {"piece": "L", "cells": [[5, 6], [5, 5], [5, 4], [6, 4]]},
+   "occluded_cells": [],
+   "reading_notes": "Jstris mobile pastel custom skin. Hold cyan I. NEXT top-to-bottom J,O,I,L,J. Active orange L at (5,19),(5,18),(5,17),(6,17). Brown translucent ghost L at (5,6),(5,5),(5,4),(6,4). Stack connected to floor; no occlusions."
+  },
+  {
+   "sample_id": "fdQEzQVLaio_t097.00",
+   "client_family": "jstris-mobile",
+   "board_rows_bottom_first": ["OOIISZJJZ.", "JJZOOLS.ZJ", "ZZSIOOS.ZJ", "OOJLILS.ZJ", "IOOZZLL.JJ", "ILLLZL...J", "ISSLIL..ZJ", "OOSSI...ZZ", "OOOOI....Z", "JJOOI.....", "IJLLL.....", "IJ..L.....", "I.........", "I.........", "..........", "..........", "..........", "..........", "..........", ".........."],
+   "floating_cells": [], "garbage_cells": [],
+   "queue": ["S", "T", "Z", "T", "L"], "hold": "I",
+   "active": {"piece": "J", "cells": [[8, 18], [9, 18], [9, 19]]},
+   "ghost": {"piece": "J", "cells": [[8, 9], [9, 9], [9, 10], [9, 11]]},
+   "occluded_cells": [],
+   "reading_notes": "Jstris mobile pastel custom skin. Hold cyan I. NEXT top-to-bottom S,T,Z,T,L. Active blue J: visible cells (8,18),(9,18),(9,19); fourth cell (9,20) clipped above top border. Translucent dark-blue ghost J at (8,9),(9,9),(9,10),(9,11). Stack connected; no occlusions."
+  },
+  {
+   "sample_id": "_zyYasrOVUA_t215.00",
+   "client_family": "ea-tetris-mobile",
+   "board_rows_bottom_first": [".ZT..ZZJ.L", ".ZZ.ZZJJJL", "..Z.JJJ.LL", "..........", "..........", "..........", "..........", "..........", "..........", "..........", "..........", "..........", "..........", "..........", "..........", "..........", "..........", "..........", "..........", ".........."],
+   "floating_cells": [], "garbage_cells": [],
+   "queue": ["I"], "hold": "empty",
+   "active": {"piece": "T", "cells": [[0, 18], [0, 17], [1, 17], [0, 16]]},
+   "ghost": {"piece": "T", "cells": [[0, 3], [0, 2], [1, 2], [0, 1]]},
+   "occluded_cells": [],
+   "reading_notes": "EA Tetris mobile Move mode. No HOLD panel; hold recorded as empty. One NEXT piece visible: cyan I. Active purple T at (0,18),(0,17),(1,17),(0,16). Gray outline ghost T at (0,3),(0,2),(1,2),(0,1). Stack connected; no occlusions."
+  },
+  {
+   "sample_id": "_zyYasrOVUA_t219.00",
+   "client_family": "ea-tetris-mobile",
+   "board_rows_bottom_first": [".ZTI.ZZJ.L", "TTZIJJJ.LL", "T..I......", "..........", "..........", "..........", "..........", "..........", "..........", "..........", "..........", "..........", "..........", "..........", "..........", "..........", "..........", "..........", "..........", ".........."],
+   "floating_cells": [], "garbage_cells": [],
+   "queue": ["Z"], "hold": "empty",
+   "active": {"piece": "L", "cells": [[6, 19], [6, 18], [6, 17], [7, 17]]},
+   "ghost": {"piece": "L", "cells": [[6, 4], [6, 3], [6, 2], [7, 2]]},
+   "occluded_cells": [],
+   "reading_notes": "EA Tetris mobile Move mode. No HOLD panel; hold recorded as empty. One NEXT icon visible, read as red Z-shaped piece (small icon). Active orange L at (6,19),(6,18),(6,17),(7,17). Gray outline ghost L at (6,4),(6,3),(6,2),(7,2). Stack connected; no occlusions."
+  }
+ ]
+}

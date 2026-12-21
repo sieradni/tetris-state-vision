@@ -48,7 +48,7 @@ FIXTURES = (
     {"name": "event-r2", "file": "event-r2-expected.json", "tier": "event-diagram"},
     {"name": "diagram-r1", "file": "diagram-r1-expected.json", "tier": "event-diagram"},
 )
-TIER_ORDER = ("clean-png", "video-match", "video-clear", "video-wild", "event-diagram", "all")
+VARIED_TIER_POOL = {"clear-video": "video-clear", "wild-video": "video-wild"}
 
 
 def git_state():
@@ -59,6 +59,55 @@ def git_state():
 
 def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def relative_repo_path(path: Path) -> str:
+    try:
+        return path.resolve().relative_to(ROOT).as_posix()
+    except ValueError:
+        return path.as_posix()
+
+
+def git_blob_sha256(relative_path: str, head: str | None) -> str | None:
+    if not head:
+        return None
+    result = subprocess.run(["git", "show", f"{head}:{relative_path}"], cwd=ROOT, capture_output=True)
+    return hashlib.sha256(result.stdout).hexdigest() if result.returncode == 0 else None
+
+
+def checkpoint_identity(checkpoint: Path, read):
+    checkpoint_path = checkpoint.resolve()
+    manifest_path = checkpoint_path / "manifest.json"
+    weights_path = checkpoint_path / "weights.pt"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    config = manifest.get("config")
+    config_sha = (hashlib.sha256(json.dumps(config, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+                  if isinstance(config, dict) else None)
+    weights_sha = sha256(weights_path)
+    declared = manifest.get("weights_sha256")
+    parser_model_id = (read.record.get("weights_sha256")
+                       if isinstance(getattr(read, "record", None), dict) else None)
+    return {
+        "checkpoint": relative_repo_path(checkpoint_path),
+        "manifest_sha256": sha256(manifest_path),
+        "weights_sha256": weights_sha,
+        "declared_weights_sha256": declared,
+        "parser_model_id": parser_model_id,
+        "identity_verified": bool(weights_sha == declared == parser_model_id),
+        "architecture": manifest.get("architecture"),
+        "kind": manifest.get("kind"),
+        "parameters": manifest.get("parameters"),
+        "config_sha256": config_sha,
+    }
+
+
+def compact_confidence(document):
+    confidence = document.get("confidence")
+    if not isinstance(confidence, dict):
+        return confidence
+    keys = ("model", "threshold", "in_envelope", "calibrated", "verdict",
+            "failure_probability", "confidence", "reasons", "gate")
+    return {key: confidence[key] for key in keys if key in confidence}
 
 
 def truth_board(frame):
@@ -192,12 +241,12 @@ def score_piece_field(expected, document, key):
     expected_cells = cell_pieces(expected.get("cells", []))
     predicted_cells = cell_pieces(predicted.get("cells", [])) if piece else set()
     if expected_piece is None:
-        return {"scored": True, "expected": None, "predicted": piece,
+        return {"expected": None, "predicted": piece,
                 "identity": piece is None, "cells": piece is None,
                 "exact": piece is None, "expected_cells": [], "predicted_cells": sorted(predicted_cells)}
     identity = piece == expected_piece
     cells = predicted_cells == expected_cells
-    return {"scored": True, "expected": expected_piece, "predicted": piece,
+    return {"expected": expected_piece, "predicted": piece,
             "identity": identity, "cells": cells, "exact": bool(identity and cells),
             "expected_cells": sorted(expected_cells), "predicted_cells": sorted(predicted_cells)}
 
@@ -206,9 +255,8 @@ def failure_taxonomy(records):
     taxonomy = {}
     for record in records:
         for failure in record["failures"]:
-            entry = taxonomy.setdefault(failure, {"frames": 0, "sample_ids": []})
+            entry = taxonomy.setdefault(failure, {"frames": 0})
             entry["frames"] += 1
-            entry["sample_ids"].append(record["sample_id"])
     return taxonomy
 
 
@@ -229,7 +277,7 @@ def score_frame(frame, document):
     record = {
         "sample_id": frame["sample_id"],
         "client_family": frame["client_family"],
-        "confidence": document.get("confidence"),
+        "confidence": compact_confidence(document),
         "frame_error_cells": corner_error(document, frame.get("board_rect")),
         "board": board,
         "queue": {"expected": queue_expected, "predicted": queue_predicted,
@@ -293,10 +341,10 @@ def error_record(frame):
                   "slot_accuracy": 0.0, "exact": False, "status": "error"},
         "hold": {"expected": frame["hold"], "predicted": None, "status": "error",
                  "exact": False},
-        "active": {"scored": True, "expected": frame["active"].get("piece"),
+        "active": {"expected": frame["active"].get("piece"),
                    "predicted": None, "identity": False, "cells": False, "exact": False,
                    "expected_cells": frame["active"].get("cells", []), "predicted_cells": []},
-        "ghost": {"scored": True, "expected": frame["ghost"].get("piece"),
+        "ghost": {"expected": frame["ghost"].get("piece"),
                   "predicted": None, "identity": False, "cells": False, "exact": False,
                   "expected_cells": frame["ghost"].get("cells", []), "predicted_cells": []},
         "failures": ["parser_error"],
@@ -373,10 +421,9 @@ def aggregate(records):
         for record in conf_rows:
             confidence = record["confidence"]
             verdict = confidence.get("verdict")
-            entry = verdicts.setdefault(verdict, {"frames": 0, "exact": 0, "sample_ids": []})
+            entry = verdicts.setdefault(verdict, {"frames": 0, "exact": 0})
             entry["frames"] += 1
             entry["exact"] += int(bool(record["exact"]))
-            entry["sample_ids"].append(record["sample_id"])
         inside = [r for r in conf_rows if r["confidence"].get("in_envelope")]
         summary["confidence"] = {
             "frames": len(conf_rows),
@@ -400,19 +447,22 @@ def aggregate(records):
 
 def frame_tier(spec, frame):
     if spec["name"] == "video-varied-r1":
-        return frame.get("tier", "video-varied")
+        tier = frame.get("tier")
+        if tier not in VARIED_TIER_POOL:
+            raise ValueError(f"{frame.get('sample_id')}: unknown varied tier {tier!r}")
+        return tier
     return spec["tier"]
 
 
 def pooled_tier(spec, frame):
     if spec["name"] == "video-varied-r1":
-        return "video-clear" if frame.get("tier") == "clear-video" else "video-wild"
+        return VARIED_TIER_POOL[frame_tier(spec, frame)]
     return spec["tier"]
 
 
 def fixture_summary_key(spec, frame):
     if spec["name"] == "video-varied-r1":
-        return f"video-varied-r1:{frame.get('tier', 'unknown')}"
+        return f"video-varied-r1:{frame_tier(spec, frame)}"
     return spec["name"]
 
 
@@ -445,29 +495,66 @@ def main(argv=None):
     specs = [spec for spec in FIXTURES if selected is None or spec["name"] in selected]
 
     read = ImageParser.from_checkpoint(arguments.checkpoint)
+    model_identity = checkpoint_identity(arguments.checkpoint, read)
+    provenance_errors = []
+    if not model_identity["identity_verified"]:
+        provenance_errors.append(
+            f"checkpoint identity mismatch: weights {model_identity['weights_sha256']}, "
+            f"manifest {model_identity['declared_weights_sha256']}, parser {model_identity['parser_model_id']}")
+    head = git_state()["head"]
     started = time.perf_counter()
     records = []
     fixture_meta = []
     fixture_sets = {}
-    tier_sets = {tier: [] for tier in TIER_ORDER if tier != "all"}
+    tier_sets = {tier: [] for tier in ("clean-png", "video-match", "video-clear", "video-wild", "event-diagram")}
     parser_errors = 0
     for spec in specs:
         fixture_path = BENCHMARK_DIR / spec["file"]
+        fixture_rel = fixture_path.relative_to(ROOT).as_posix()
         fixture = json.loads(fixture_path.read_text(encoding="utf-8"))
+        fixture_sha = sha256(fixture_path)
+        committed_sha = git_blob_sha256(fixture_rel, head)
+        fixture_matches = committed_sha is not None and fixture_sha == committed_sha
+        if not fixture_matches:
+            provenance_errors.append(
+                f"fixture {fixture_rel} sha256 {fixture_sha} != committed blob at {head}: {committed_sha}")
+        if spec["name"] == "video-varied-r1":
+            for frame in fixture["frames"]:
+                frame_tier(spec, frame)
         image_root = Path(fixture["image_root"])
         if not image_root.is_absolute():
             image_root = ROOT / image_root
-        fixture_meta.append({
+        try:
+            image_root_rel = image_root.resolve().relative_to(ROOT.resolve()).as_posix()
+        except ValueError:
+            image_root_rel = image_root.as_posix()
+            provenance_errors.append(f"image root outside repository: {image_root_rel}")
+        meta_entry = {
             "name": spec["name"],
             "tier": spec["tier"],
-            "fixture": str(fixture_path.relative_to(ROOT)).replace("\\", "/"),
-            "fixture_sha256": sha256(fixture_path),
-            "image_root": str(image_root),
+            "fixture": fixture_rel,
+            "fixture_sha256": fixture_sha,
+            "committed_fixture_sha256": committed_sha,
+            "fixture_sha256_matches_committed": fixture_matches,
+            "image_root": image_root_rel,
             "frames": len(fixture["frames"]),
-        })
+            "images_sha256_verified": 0,
+        }
+        fixture_meta.append(meta_entry)
         for frame in fixture["frames"]:
-            image = Image.open(image_root / frame["image"]).convert("RGB")
+            image_path = image_root / frame["image"]
+            image_rel = relative_repo_path(image_path)
+            actual_sha = sha256(image_path) if image_path.is_file() else None
+            expected_sha = frame.get("image_sha256")
+            image_matches = actual_sha is not None and actual_sha == expected_sha
+            if not image_matches:
+                provenance_errors.append(
+                    f"image {image_rel} sha256 {actual_sha} != fixture {expected_sha}")
+            else:
+                meta_entry["images_sha256_verified"] += 1
             try:
+                with Image.open(image_path) as handle:
+                    image = handle.convert("RGB")
                 document = read_image(read, image, threads=1)
                 record = score_frame(frame, document)
             except Exception as error:  # record, never hide, a parser failure
@@ -477,6 +564,9 @@ def main(argv=None):
             record["fixture"] = spec["name"]
             record["tier"] = frame_tier(spec, frame)
             record["pooled_tier"] = pooled_tier(spec, frame)
+            record["image"] = image_rel
+            record["image_sha256"] = actual_sha
+            record["image_sha256_matches_fixture"] = image_matches
             records.append(record)
             fixture_sets.setdefault(fixture_summary_key(spec, frame), []).append(record)
             tier_sets.setdefault(record["pooled_tier"], []).append(record)
@@ -494,17 +584,28 @@ def main(argv=None):
     fixture_taxonomy = {key: failure_taxonomy(rows) for key, rows in fixture_sets.items()}
     tier_taxonomy = {key: failure_taxonomy(rows) for key, rows in tier_sets.items()}
     elapsed = round(time.perf_counter() - started, 3)
-    try:
-        checkpoint_label = str(arguments.checkpoint.relative_to(ROOT)).replace("\\", "/")
-    except ValueError:
-        checkpoint_label = str(arguments.checkpoint)
+    resolution = {
+        "kind": "fixed-enumeration",
+        "paired_effect_claimed": False,
+        "power_check": ("not applicable: the population is a fixed enumeration of frozen frames, "
+                        "not a sample of paired cases, and this scorecard makes no delta claim"),
+        "smallest_nonzero_exact_rate_step": {},
+    }
+    for key, rows in fixture_sets.items():
+        if rows:
+            resolution["smallest_nonzero_exact_rate_step"][f"fixture:{key}"] = round(1 / len(rows), 6)
+    for key, rows in tier_sets.items():
+        if rows:
+            resolution["smallest_nonzero_exact_rate_step"][f"tier:{key}"] = round(1 / len(rows), 6)
     report = {
-        "format": "real-screenshot-scorecard-1",
+        "format": "real-screenshot-scorecard-2",
         "git": git_state(),
-        "current_parser": {
+        "parser": {
             "clean_py_sha256": sha256(ROOT / "src" / "tetris_vision" / "clean.py"),
-            "checkpoint": checkpoint_label,
+            **model_identity,
         },
+        "provenance_errors": provenance_errors,
+        "resolution": resolution,
         "seconds": elapsed,
         "parser_errors": parser_errors,
         "population": {"fixtures": fixture_meta, "total_frames": len(records)},
@@ -513,7 +614,7 @@ def main(argv=None):
         "frames": records,
     }
     print(f"total: {line_summary('all', tier_summaries['all'])} ({elapsed} s, "
-          f"parser errors {parser_errors})")
+          f"parser errors {parser_errors}, provenance errors {len(provenance_errors)})")
     for key in ("clean-png", "video-match", "video-clear", "video-wild", "event-diagram"):
         if tier_summaries.get(key) and tier_summaries[key]["frames"]:
             print(line_summary(f"tier {key}", tier_summaries[key]))
@@ -524,7 +625,7 @@ def main(argv=None):
     arguments.report.write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8",
                                 newline="\n")
     print(f"report: {arguments.report}")
-    return 0 if parser_errors == 0 else 1
+    return 0 if parser_errors == 0 and not provenance_errors else 1
 
 
 if __name__ == "__main__":
