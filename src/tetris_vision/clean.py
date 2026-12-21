@@ -391,64 +391,74 @@ def _inner_floor(horizontal, xl, xr, yb, step, height):
     A thick bottom frame gives two horizontal lines: the inner line bounds the cells and the
     outer line bounds the frame.  The strongest line can be either one, so look up to three
     quarters of a cell above `yb` for two supported horizontal edge groups separated by a clear
-    gap and take the inner group.  A single line, or a floor at the image edge, stays unchanged.
+    gap and take the inner group.  A strong ringing chain climbs as before; a single weak inner
+    floor line (support above 0.30 but below 0.50) is kept when it sits a fraction of a cell
+    above the chosen floor, while close ringing and full-cell grid lines stay below it.
     """
     span = xr - xl
-    low = max(0, yb - int(round(1.35 * step)))
+    low = max(0, yb - int(round(1.10 * step)))
     high = min(height - 1, yb + int(round(0.25 * step)))
     rows = np.arange(low, high + 1)
     support = (horizontal[rows, xr] - horizontal[rows, xl]) / span
     groups = []
     index = 0
     while index < len(rows):
-        if support[index] <= 0.30:
+        if support[index] > 0.5:
+            start = index
+            end = index
+            while end + 1 < len(rows) and (support[end + 1] > 0.5
+                                           or (end + 2 < len(rows) and support[end + 2] > 0.5)):
+                end += 1
+            if end - start + 1 >= 3:
+                groups.append((int(rows[start]), int(rows[end])))
+            index = end + 1
+        else:
             index += 1
-            continue
-        start = index
-        peak = float(support[index])
-        index += 1
-        # A thick frame can have a weak textured band between its inner floor line and its
-        # outer edge.  Split the run when support falls well below the strongest line seen,
-        # instead of letting that band merge two separate frame lines into one group.
-        while index < len(rows) and support[index] > 0.30:
-            if float(support[index]) < 0.70 * peak:
-                break
-            peak = max(peak, float(support[index]))
-            index += 1
-        end = index - 1
-        if end - start + 1 >= 2:
-            groups.append((int(rows[start]), int(rows[end]), peak))
     lower = None
     for order, group in enumerate(groups):
         if group[0] <= yb <= group[1]:
             lower = order
             break
     if lower is not None:
-        # Climb a chain of separated frame/ringing lines (compression creates several
-        # parallel bottom edges) to the innermost group above the chosen floor.  A weak
-        # line that almost touches the current group is a ringing/snow edge, not a floor;
-        # skip it, while a well separated inner floor line (even a sparse one) is kept.
         order = lower
-        current_start = groups[lower][0]
-        reach = int(round(0.50 * step))
-        sparse_reach = max(3, int(round(0.25 * step)))
-        candidate = lower - 1
-        while candidate >= 0:
-            previous = groups[candidate]
-            gap = current_start - previous[1]
-            if gap > reach:
+        while order > 0:
+            previous = groups[order - 1]
+            gap = groups[order][0] - previous[1]
+            if gap < max(3, int(round(0.12 * step))) or gap > int(round(0.50 * step)):
                 break
-            if previous[2] < 0.60 and gap < sparse_reach:
-                candidate -= 1
-                continue
-            order = candidate
-            current_start = previous[0]
-            candidate -= 1
+            order -= 1
         if order < lower:
-            group = groups[order]
-            return (group[0] + group[1]) // 2
+            return (groups[order][0] + groups[order][1]) // 2
+        floor = groups[lower]
+        floor_center = (floor[0] + floor[1]) / 2.0
+        limit = max(0, int(round(floor[0] - 0.75 * step)))
+        weak = []
+        index = len(rows) - 1
+        while index >= 0 and rows[index] >= limit:
+            if rows[index] < floor[0] and support[index] > 0.30:
+                end = index
+                start_idx = index
+                while start_idx > 0 and rows[start_idx - 1] >= limit and support[start_idx - 1] > 0.30:
+                    start_idx -= 1
+                length = end - start_idx + 1
+                if length >= 2:
+                    weak.append((int(rows[start_idx]), int(rows[end]), start_idx, end))
+                index = start_idx - 1
+            else:
+                index -= 1
+        min_gap = max(3, int(round(0.15 * step)))
+        for start_row, end_row, start_idx, end_idx in weak:
+            center = (start_row + end_row) / 2.0
+            distance = floor_center - center
+            if floor[0] - end_row < min_gap:
+                continue
+            if 0.25 * step <= distance <= 0.60 * step:
+                values = support[start_idx:end_idx + 1].astype(np.float64)
+                if values.sum() > 0.0:
+                    positions = rows[start_idx:end_idx + 1].astype(np.float64)
+                    return int(round(float(np.dot(positions, values) / values.sum())))
+                return int(round(center))
     return yb
-
 
 def _compression_blockiness(array):
     """Ratio of 8-pixel block-boundary gradients to others (JPEG quantisation cue)."""
@@ -662,10 +672,10 @@ def _detect_lattice_array(array, use_strength=False, deskewed=False):
         # anchored on the inner line.  Use the inner line for the row comb when a supported
         # horizontal line sits within three quarters of a cell above the candidate floor.
         row_base_arr = yb_arr
-        if mode == "bottom":
+        if mode == "bottom" and not deskewed:
             step_guess = span / 10.0
             reach = max(2, int(round(0.75 * step_guess)))
-            min_shift = max(2, int(round(0.15 * step_guess)))
+            min_shift = max(2, int(round(0.30 * step_guess)))
             best_line = np.zeros(len(yb_arr), dtype=np.float32)
             best_shift = np.zeros(len(yb_arr), dtype=np.int32)
             for shift in range(min_shift, reach + 1):
@@ -674,7 +684,12 @@ def _detect_lattice_array(array, use_strength=False, deskewed=False):
                 better = support > best_line
                 best_line = np.where(better, support, best_line)
                 best_shift = np.where(better, shift, best_shift)
-            use_inner = best_line >= 0.30
+            floor_line = (horizontal[yb_arr, xr] - horizontal[yb_arr, xl]) / span
+            mid_y = np.clip(yb_arr - best_shift // 2, 0, height - 1)
+            mid_line = (horizontal[mid_y, xr] - horizontal[mid_y, xl]) / span
+            use_inner = ((floor_line >= 0.85) & (best_line >= 0.30)
+                         & (best_line <= 0.60) & (best_shift >= min_shift)
+                         & (mid_line < 0.30))
             row_base_arr = yb_arr - np.where(use_inner, best_shift, 0)
         bottom = (horizontal[yb_arr, xr] - horizontal[yb_arr, xl]) / span
         top = (horizontal[yt_arr, xr] - horizontal[yt_arr, xl]) / span
@@ -1371,13 +1386,6 @@ def _is_colored(features, soft=False):
     overlay_solid = (features["fill"] > 0.78 and features["colored"] > 0.60
                      and features.get("strong", 0.0) > 0.70 and features["center"] > 110.0
                      and features["edge_bright"] > 0.45)
-    # A saturated diagonal beam/streak across empty cells leaves neutral board background in
-    # the uncovered part of the cell; a real mino covers the cell almost completely and has a
-    # bright border.
-    if (not overlay_solid and 0.55 < features["colored"] < 0.90
-            and (features.get("neutral", 0.0) + features.get("grayish", 0.0)) > 0.30
-            and features.get("edge_bright", 0.0) < 0.55):
-        return False
     if ((features["fill"] <= SOLID_FILL and not soft_fill and not overlay_solid)
             or features["colored"] <= SOLID_COLOR):
         return False
