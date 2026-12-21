@@ -3,7 +3,7 @@
   "what_this_is": "Recorded state of every committed evidence directory under docs/evidence/: the full relative file listing and each file's sha256, keyed to the commit that last recorded that directory, plus the loose files at the evidence root. An evidence directory is an atomic record keyed by its name (the recorders refuse an existing evidence path), so its file set is part of the record: a file must never be planted in, moved out of, or edited inside a recorded directory (V-041). tools/check_frozen_evidence.py enforces this.",
   "digest": "sha256 over content with CRLF normalized to LF, so a checkout's line-ending policy is not drift while every content change still fails.",
   "derivation": {
-    "generated_at_commit": "fcec1cfc277d33399b0685f371805e787f534848",
+    "generated_at_commit": "2e2846d82ec3379853f9e0cea684a3829619311d",
     "method": "walk docs/evidence/<name>/; sha256 each file with CRLF->LF normalization; key the directory to `git log -1 --format=%H -- docs/evidence/<name>`; do the same for loose files at the evidence root",
     "regeneration": "Regenerate only as a reviewed commit that adds a new record or repairs the manifest; the checker never writes it, so re-baselining cannot happen silently."
   },
@@ -5810,6 +5810,36 @@
       "record_commit": "5988747c83166d9a7f1ee59adac36e730a3efbb4",
       "files": {
         "result.json": "10e65522ccd65d092667ca195236542cff64bdb1b37a1ff782971c9b56cfd375"
+      }
+    },
+    "event-r2-r1": {
+      "record_commit": "2e2846d82ec3379853f9e0cea684a3829619311d",
+      "files": {
+        "calibration-r2.json": "3fba3addef2a5124743760da3139ea3878da7147e31dbd2b736feee5a7e510ad",
+        "corpus.json": "2fa42ae14eccba3c3ac047e1f6305ce691d0b32c5bf11a90615102d5ba606d62",
+        "diagram-r1.json": "3106b1edbb358e46a68501a342ae516de453ddb2953c4f87e0d60ad59f643073",
+        "event-r2.json": "c4f910950f802894758123cd78f8a6ac25552e7d8007abd2a4703478864edeed",
+        "group-A-job.json": "c44eb45b4982992e6874652b93fac29ee2ddc729cdcf5396950153a85d908a01",
+        "group-A.log": "01f0632540ccf6bebec825f4e853c95410f24fd06804a8a6e8ff89a4448322e3",
+        "group-B-job.json": "5e895004ec0238f1208584b89d72c2cf14755532b2923a16e473dbb9621b9a5d",
+        "group-B.log": "0ec88005fd31eea24f2a45d449f2f0633b27e74dfc1d48f51a431c36df68c61d",
+        "group-C-job.json": "a9f81df9558c5d5c357b238b4d03e4d1ff498a77cbb8d6839b4b93321e27cea5",
+        "group-C.log": "f3de62df1de7bbb914f992758abb671a111df723394a9b0351527d0ed7d17cc0",
+        "holdout-r1.json": "07f657eec6e92e8fc5e1a2d7c8a134e453b2e27c9b96cadeb8cf2b3695dfb21a",
+        "holdout-r2.json": "039fc1544ab44a26e9ed7255272594b19abc804012f31fdce6d0960209667d99",
+        "independent-r2.json": "336b84ee81c9a10f9f624dacf70091a136017e6fd7469a74b1f736f59b20b192",
+        "independent-r3.json": "f715165691a3b7be576f44c1fd51fc88b06dac7f8bd35a54b2e8b15a83ef3ae6",
+        "independent.json": "2e3abe31cbc2a38bd1e16e79a787cfaabadd138a8739350d771c122b2f864e8f",
+        "piece-types-r1.json": "a2a84ec2f1bbdc00c954cd485d5a8d5f71045f5fb740b5202cc55d3eab315c12",
+        "robustness-r1.json": "c25565c4db8150a6cb0fb190485f615f4b845661a1fbd57854cf5974c44d8d68",
+        "summary-A.json": "4679dda2cb00eea9e4f298130f4cd7700ff5678569097d3e77729790df0e1994",
+        "summary-B.json": "90514b9ed7156335632e2a68effef054cc6e49ae0cc2b094cb4be20c77788b7c",
+        "summary-C.json": "66aaaa85360f61a0764d166f1401e412f8ce86de08dff4743b372108506e70cf",
+        "unit-job.json": "081b219f58f421d5d865ec2566f0d2d3ce3132e3f16e93fbe293154e1c919be8",
+        "unit.log": "375814896a723fbcb4a8e1d7a106e8d4aedd0097f994ade751b32b1cc71507aa",
+        "video-match-r1.json": "2d6c4800f692c0d75bb513af2009f3e895544e680baa3ddbb3160b0e35b4aef4",
+        "video-match-r2.json": "12af15b07bdc362d58e73b0403b5989ee5de0c7cc9f9d36c1e6d510a9f153b49",
+        "video-match-r3.json": "eed92cda7b8e1162f2c38cc7773bdfcc6ec76a85fd1a352b8f97fdc5b9f2cca2"
       }
     }
   },
