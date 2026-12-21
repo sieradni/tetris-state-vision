@@ -40,10 +40,26 @@
    }
   ],
   "verification": {
-   "group_4": "Independent second read agreed on occupancy, garbage, queue, hold, ghost and occluded cells for all 8 frames. Active cells differed only because the verifier listed visible cells while the fixture keeps full inferred tetrominoes for cells clipped above the top border.",
-   "group_2_partial": "Independent second read covered 7 of 8 frames before its tool limit. It agreed on rows, queue, hold, active, ghost and occlusions. For the two aT0f frames the verifier listed floating_cells as empty, but the first-read rows show a right-side component disconnected from the floor; the first read is kept.",
-   "other_groups": "Full second read was not completed before agent tool limits. All ruler discrepancies reported by readers were adjudicated against the images: cgOp7-Mty34_t259, 7hspS8lfuq8, fdQEzQVLaio, itiBl4O-Og8 and XZktMFpcHtE left tile were corrected and the crops rebuilt.",
-   "adjudication": "XZktMFpcHtE_t174.00_L and _R active cells clipped above the top border were completed to four cells from tetromino shape and ghost orientation. Other first-read labels are kept. Where a game or mode does not render a ghost, active piece or hold panel, the label records ghost/active null or hold empty as seen."
+   "second_read_inventory": "Complete independent blind second reads exist for all five groups (8 frames each; runs/video-intake/labels-verify-1.json..labels-verify-5.json). Group 4 was read in the first pass; groups 1, 2, 3 and 5 were read on 2026-12-21.",
+   "agreement_scope": "All scored fields (board rows, floating, garbage, queue, hold, active, ghost) were compared on all 40 frames. Occluded-cell lists differ by reader convention on many frames; scored-field disagreements were adjudicated against the images.",
+   "corrections": [
+    "BPhzi-fWd5Q_t266.00_R: rows 4 and 6 and garbage set corrected (S-spin double flash).",
+    "yuBlGORFLmo_t242.00_R: row 5 cell (6,5) corrected to a red locked cell.",
+    "jdEIQ17AS6Y_t1703.00_R: true lattice board_rect [166,244,298,592], rows 0-8, garbage, active row 20, ghost row 7 and true-lattice occlusion list corrected.",
+    "WCD-a8Kr0vk_t311.00_P1: floating_cells [[0,4]] added for the isolated gray garbage cell.",
+    "JqxkocEfoVc_t036.00: locked red Z cells added to rows 7-9.",
+    "YALbig68rpc_t255.00: ghost S restored at rows 2-3.",
+    "YALbig68rpc_t259.00: yellow 2x2 locked block in rows 4-5 added and floating cells are 16.",
+    "itiBl4O-Og8_t197.00: row 7 white-face garbage restored; rows 3-6 remain unreadable flash; floating cells are 47; occlusion list corrected."
+   ],
+   "kept_primary": "Group 1 jdEIQ17AS6Y_t1703.00_L row 8 and ghost rows 9-10; group 2 hold empty on Nzm3tagr68s_t067.00, Wi_vR69GveQ_t073.00 and cgOp7-Mty34_t259.00 (the gray bar is the empty placeholder); group 5 cat9TbAwRWU_t249.00 rows; bkGng6XOUqU_t253.00 active S; itiBl4O-Og8_t193.00 rows 13-14 active-vs-locked is ambiguous so the primary locked/no-active read is kept.",
+   "convention_notes": "Group 4 active cells keep full inferred tetrominoes for cells clipped above the top border (the verifier listed visible cells only). Occluded-cell list differences are recorded as reader convention unless corrected above. Where a game or mode renders no hold/active/ghost, the label records empty/null as seen.",
+   "adjudication_files": [
+    "runs/video-intake/adjudication-12.md",
+    "runs/video-intake/adjudication-35.md",
+    "runs/video-intake/label-audit.json",
+    "runs/video-intake/label-diff-summary.json"
+   ]
   },
   "ruler_corrections": {
    "cgOp7-Mty34_t259.00": [
@@ -76,7 +92,86 @@
     317.0,
     633.0
    ]
-  }
+  },
+  "label_corrections_2026_12_21": [
+   {
+    "sample_id": "BPhzi-fWd5Q_t266.00_R",
+    "fields": [
+     "board_rows_bottom_first[4]",
+     "board_rows_bottom_first[6]",
+     "garbage_cells",
+     "floating_cells",
+     "reading_notes"
+    ],
+    "evidence": "Adjudicator viewed plain/full crops: flash-covered cells at row4 c2,3,6,7,9 and row6 c0-9 are coloured, not garbage/empty."
+   },
+   {
+    "sample_id": "yuBlGORFLmo_t242.00_R",
+    "fields": [
+     "board_rows_bottom_first[5]",
+     "reading_notes"
+    ],
+    "evidence": "Cell (6,5) is coloured red in the plain crop; row5 string corrected."
+   },
+   {
+    "sample_id": "jdEIQ17AS6Y_t1703.00_R",
+    "fields": [
+     "board_rect",
+     "board_rows_bottom_first[0,2,3,5,6,7,8]",
+     "garbage_cells",
+     "active.cells",
+     "ghost.cells",
+     "occluded_cells",
+     "reading_notes"
+    ],
+    "evidence": "True lattice from inner white border x166..464 y244..836; plain/full crops show the board shifted one row up from the first read."
+   },
+   {
+    "sample_id": "WCD-a8Kr0vk_t311.00_P1",
+    "fields": [
+     "floating_cells",
+     "reading_notes"
+    ],
+    "evidence": "Image shows isolated gray cell at (0,4) with empty 4-neighbours to the floor; connectivity check confirms."
+   },
+   {
+    "sample_id": "JqxkocEfoVc_t036.00",
+    "fields": [
+     "board_rows_bottom_first[7,8,9]",
+     "floating_cells",
+     "reading_notes"
+    ],
+    "evidence": "Plain crop shows a bright pink/red locked Z at (4,7),(4,8),(5,8),(5,9) resting on the stack."
+   },
+   {
+    "sample_id": "YALbig68rpc_t255.00",
+    "fields": [
+     "ghost",
+     "reading_notes"
+    ],
+    "evidence": "Magnified plain crop shows four dark cells with green outlines in S shape at rows 2-3."
+   },
+   {
+    "sample_id": "YALbig68rpc_t259.00",
+    "fields": [
+     "board_rows_bottom_first[4,5]",
+     "floating_cells",
+     "reading_notes"
+    ],
+    "evidence": "Plain crop shows yellow 2x2 block at cols 0-1 rows 4-5; connectivity gives 16 floating cells."
+   },
+   {
+    "sample_id": "itiBl4O-Og8_t197.00",
+    "fields": [
+     "board_rows_bottom_first[7]",
+     "garbage_cells",
+     "floating_cells",
+     "occluded_cells",
+     "reading_notes"
+    ],
+    "evidence": "Plain crop shows a row of white-face garbage directly under the coloured stack (row7), with the blank white flash covering rows 3-6 below it."
+   }
+  ]
  },
  "frames": [
   {
@@ -801,9 +896,9 @@
     "G.GGGGGGGG",
     "G.GGGGGGGG",
     "G.GGGGGGGG",
-    "G.GGGGGGGG",
+    "G.##GG##G#",
     "##########",
-    "...#######",
+    "##########",
     "..........",
     "..........",
     "..........",
@@ -857,10 +952,6 @@
      3
     ],
     [
-     2,
-     4
-    ],
-    [
      3,
      0
     ],
@@ -875,10 +966,6 @@
     [
      3,
      3
-    ],
-    [
-     3,
-     4
     ],
     [
      4,
@@ -937,10 +1024,6 @@
      3
     ],
     [
-     6,
-     4
-    ],
-    [
      7,
      0
     ],
@@ -955,10 +1038,6 @@
     [
      7,
      3
-    ],
-    [
-     7,
-     4
     ],
     [
      8,
@@ -995,10 +1074,6 @@
     [
      9,
      3
-    ],
-    [
-     9,
-     4
     ]
    ],
    "queue": [
@@ -1137,7 +1212,7 @@
      6
     ]
    ],
-   "reading_notes": "UNSAFE/uncertain line-clear frame: S-SPIN DOUBLE flash covers rows 5-6. Five gray garbage rows (0-4) with hole c1; row5 best read as a full colored/flashing row (c1 dim/uncertain); row6 best read colored c3-c9 under flash. Hold gray J. NEXT top-to-bottom S,T,O,I,I. Active orange L at (3,20),(4,20),(5,20),(5,21). Faint gray ghost L at (3,7),(4,7),(5,7),(5,8). Large white '23' covers bottom-right rows 0-2 c6-8. Bright flash/particles obscure rows 5-6 c3-9, so those readings are low-confidence; no floating cells."
+   "reading_notes": "UNSAFE/uncertain line-clear frame: S-SPIN DOUBLE flash covers rows 5-6. Five gray garbage rows (0-4) with hole c1; row5 best read as a full colored/flashing row (c1 dim/uncertain); row6 best read colored c3-c9 under flash. Hold gray J. NEXT top-to-bottom S,T,O,I,I. Active orange L at (3,20),(4,20),(5,20),(5,21). Faint gray ghost L at (3,7),(4,7),(5,7),(5,8). Large white '23' covers bottom-right rows 0-2 c6-8. Bright flash/particles obscure rows 5-6 c3-9, so those readings are low-confidence; no floating cells. CORRECTED 2026-12-21 by independent second read and image adjudication: under the S-spin double flash rows 4 and 6 are row4=G.##GG##G# and row6=##########; garbage is 40 cells (rows 0-3 with hole c1 plus row4 cells c0,c4,c5,c8); round-4 top-left cell is garbage at c0 not c1; occlusion list kept from the first read (flash/overlay convention)."
   },
   {
    "sample_id": "aT0fAYapGyU_t275.00",
@@ -2212,7 +2287,7 @@
     "GGGG.GGGGG",
     "GGGGGG.GGG",
     "#######.##",
-    "######..##",
+    "#######.##",
     "#######.##",
     "##..##...#",
     "##......##",
@@ -2523,7 +2598,7 @@
      19
     ]
    ],
-   "reading_notes": "Four gray garbage rows: row3 hole c6, rows1-2 hole c4, row0 hole c5 (best read under white '14' overlay; row0 mostly covered at c5-8). Rows4-6 colored with c6 empty and c9 empty on row6; row7 colored c0-1,c4-5,c9; row8 colored c0-1,c8-9; row9 green c8. Hold purple T. NEXT top-to-bottom T,Z,I,J,S. Active orange L: vertical stem c0 rows19-21 plus c1 at row19. Ghost dark L at (0,9),(1,9),(0,10),(0,11). White '14' overlays bottom-right rows0-2 c5-8; blue comet streak crosses (2,9)-(6,8); orange streak at (5,7); sparkles near (7,6),(8,6); REPLAY banner over row19 c6-9. No floating cells."
+   "reading_notes": "Four gray garbage rows: row3 hole c6, rows1-2 hole c4, row0 hole c5 (best read under white '14' overlay; row0 mostly covered at c5-8). Rows4-6 colored with c6 empty and c9 empty on row6; row7 colored c0-1,c4-5,c9; row8 colored c0-1,c8-9; row9 green c8. Hold purple T. NEXT top-to-bottom T,Z,I,J,S. Active orange L: vertical stem c0 rows19-21 plus c1 at row19. Ghost dark L at (0,9),(1,9),(0,10),(0,11). White '14' overlays bottom-right rows0-2 c5-8; blue comet streak crosses (2,9)-(6,8); orange streak at (5,7); sparkles near (7,6),(8,6); REPLAY banner over row19 c6-9. No floating cells. CORRECTED 2026-12-21: row 5 is #######.##; cell (6,5) is a red locked cell (second read + image adjudication)."
   },
   {
    "sample_id": "WCD-a8Kr0vk_t311.00_P1",
@@ -2600,7 +2675,12 @@
     "..........",
     ".........."
    ],
-   "floating_cells": [],
+   "floating_cells": [
+    [
+     0,
+     4
+    ]
+   ],
    "garbage_cells": [
     [
      0,
@@ -2855,7 +2935,7 @@
      16
     ]
    ],
-   "reading_notes": "Left-player tile. Hold I (cyan bar). NEXT top-to-bottom I,Z,S,O,J; the separate box below NEXT previews the active T and is excluded. Active pink T at (0,20),(1,20),(2,20),(1,21); ghost dark-outline T at (0,10),(1,10),(2,10),(1,11). Gray garbage occupies rows0-4 with holes at (3,0),(3,1),(3,2),(0,3),(1,4); all colored cells connect to garbage/floor, no floating cells. Orange warning icon disturbs rows15-16 cols4-5; lower-left swirl icon covers cell (0,0)."
+   "reading_notes": "Left-player tile. Hold I (cyan bar). NEXT top-to-bottom I,Z,S,O,J; the separate box below NEXT previews the active T and is excluded. Active pink T at (0,20),(1,20),(2,20),(1,21); ghost dark-outline T at (0,10),(1,10),(2,10),(1,11). Gray garbage occupies rows0-4 with holes at (3,0),(3,1),(3,2),(0,3),(1,4); all colored cells connect to garbage/floor, no floating cells. Orange warning icon disturbs rows15-16 cols4-5; lower-left swirl icon covers cell (0,0). CORRECTED 2026-12-21: gray garbage cell (0,4) is isolated by holes (0,3) and (1,4), so floating_cells is [[0,4]] (second read + image adjudication)."
   },
   {
    "sample_id": "WCD-a8Kr0vk_t315.00_P1",
@@ -5426,20 +5506,20 @@
    ],
    "board_rect": [
     166.0,
-    271.02,
-    299.0,
-    598.98
+    244.0,
+    298.0,
+    592.0
    ],
    "board_rows_bottom_first": [
+    "GGGGGGG.GG",
+    "GGGGGGG.GG",
     "GGGGGGGGGG",
-    "GGGGGGG.GG",
-    "GGGGGGG.GG",
-    "GGGGGG.GGG",
     "######.###",
     "######.###",
     "######.##.",
     "####....#.",
     "###.....#.",
+    "..........",
     "..........",
     "..........",
     "..........",
@@ -5467,10 +5547,6 @@
      2
     ],
     [
-     0,
-     3
-    ],
-    [
      1,
      0
     ],
@@ -5481,10 +5557,6 @@
     [
      1,
      2
-    ],
-    [
-     1,
-     3
     ],
     [
      2,
@@ -5499,10 +5571,6 @@
      2
     ],
     [
-     2,
-     3
-    ],
-    [
      3,
      0
     ],
@@ -5513,10 +5581,6 @@
     [
      3,
      2
-    ],
-    [
-     3,
-     3
     ],
     [
      4,
@@ -5531,10 +5595,6 @@
      2
     ],
     [
-     4,
-     3
-    ],
-    [
      5,
      0
     ],
@@ -5545,10 +5605,6 @@
     [
      5,
      2
-    ],
-    [
-     5,
-     3
     ],
     [
      6,
@@ -5564,11 +5620,7 @@
     ],
     [
      7,
-     0
-    ],
-    [
-     7,
-     3
+     2
     ],
     [
      8,
@@ -5583,10 +5635,6 @@
      2
     ],
     [
-     8,
-     3
-    ],
-    [
      9,
      0
     ],
@@ -5597,10 +5645,6 @@
     [
      9,
      2
-    ],
-    [
-     9,
-     3
     ]
    ],
    "queue": [
@@ -5616,19 +5660,19 @@
     "cells": [
      [
       3,
-      21
+      20
      ],
      [
       4,
-      21
+      20
      ],
      [
       5,
-      21
+      20
      ],
      [
       6,
-      21
+      20
      ]
     ]
    },
@@ -5637,34 +5681,50 @@
     "cells": [
      [
       3,
-      8
+      7
      ],
      [
       4,
-      8
+      7
      ],
      [
       5,
-      8
+      7
      ],
      [
       6,
-      8
+      7
      ]
     ]
    },
    "occluded_cells": [
     [
-     5,
-     2
+     0,
+     8
+    ],
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     4,
+     8
     ],
     [
      5,
-     3
+     8
     ],
     [
-     5,
-     9
+     6,
+     1
     ],
     [
      6,
@@ -5672,42 +5732,18 @@
     ],
     [
      6,
-     3
+     8
     ],
     [
-     6,
-     7
-    ],
-    [
-     6,
-     9
+     7,
+     1
     ],
     [
      7,
      2
-    ],
-    [
-     7,
-     3
-    ],
-    [
-     7,
-     5
-    ],
-    [
-     7,
-     6
-    ],
-    [
-     8,
-     5
-    ],
-    [
-     8,
-     6
     ]
    ],
-   "reading_notes": "Broadcast overlay dims board. Gray garbage rows0-3: row0 best read full gray (no hole visible under bottom halo; low confidence), row1-2 hole c7, row3 hole c6. Rows4-5 colored c0-5 and c7-9 (c6 empty); row6 colored c0-5,c7-8 (c6,c9 empty); row7 colored c0-3,c8; row8 colored c0-2,c8. Hold cyan/green I (horizontal four). NEXT top-to-bottom S,T,O,Z,J. Active cyan I at row21 cols3-6. Teal ghost I at row8 cols3-6. White '4' overlay around c5-7 rows2-3; green orb/particles over (5,9),(6,9); blue '1' particle at (6,7); white sparkles at (7,5),(8,5),(7,6),(8,6). No floating cells."
+   "reading_notes": "TETR.IO broadcast right board (SUDO) during T-spin double flash. IMPORTANT: fixture/grid board_rect y=271..870 is shifted down one row; labels here use the true playfield lattice (inner white border x 166..464, y 244..836; plain/full images verified). Hold cyan I. NEXT S,T,O,Z,J. Cyan I active above top border at cols 3-6 row 20. Ghost dark-outline I at cols 3-6 row 7 resting on col 3 stack. Gray garbage rows 0-2: cols 0-6 and 8-9 in rows 0-1, all ten cols in row 2; colored stack rows 3-7 (empty well at col 6 in rows 3-6); all connected, no floating cells. Large white '4' bubble occludes cells (6,1),(7,1),(6,2),(7,2) (garbage in (6,1),(6,2),(7,2), gap in (7,1)); green T-spin flash/glow crosses empty row 8 cols 0-6. White sparkles are cosmetic. CORRECTED 2026-12-21 by independent second read and image adjudication: the first-read board_rect y=271..870 was one row low; this record uses the true inner white border [166,244,298,592], rows 0-8, garbage rows 0-2 (28 cells), active I row 20, ghost I row 7 and the true-lattice occlusion list; rows 0-1 have hole c7, row 2 is read all garbage under the white 4 overlay."
   },
   {
    "sample_id": "JqxkocEfoVc_t032.00",
@@ -5898,9 +5934,9 @@
     "###...####",
     "##........",
     "#####.....",
-    "..........",
-    "..........",
-    "..........",
+    "....#.....",
+    "....##....",
+    ".....#....",
     "..........",
     "..........",
     "..........",
@@ -5965,7 +6001,7 @@
     ]
    },
    "occluded_cells": [],
-   "reading_notes": "Jstris desktop replay. Hold cyan I. NEXT top-to-bottom O,L,S,J,Z. Active yellow O at (0,19),(1,19),(0,18),(1,18); dark dim yellow O ghost at (0,8),(1,8),(0,7),(1,7). Locked stack rows0-6 is identical to the previous frame with gaps at (6,0) and empty cells (3,2),(3,3),(4,3),(3,4),(4,4),(5,4),(6,4),(2,5)..(9,5),(5,6)..(9,6). No garbage or floating cells; all cells clean."
+   "reading_notes": "Jstris desktop replay. Hold cyan I. NEXT top-to-bottom O,L,S,J,Z. Active yellow O at (0,19),(1,19),(0,18),(1,18); dark dim yellow O ghost at (0,8),(1,8),(0,7),(1,7). Locked stack rows0-6 is identical to the previous frame with gaps at (6,0) and empty cells (3,2),(3,3),(4,3),(3,4),(4,4),(5,4),(6,4),(2,5)..(9,5),(5,6)..(9,6). No garbage or floating cells; all cells clean. CORRECTED 2026-12-21: locked red Z cells at (4,7),(4,8),(5,8),(5,9) belong in rows 7-9 (second read + image adjudication)."
   },
   {
    "sample_id": "UtNpwYFV14g_t060.00",
@@ -8004,8 +8040,25 @@
     ]
    },
    "ghost": {
-    "piece": null,
-    "cells": []
+    "piece": "S",
+    "cells": [
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      2
+     ]
+    ]
    },
    "occluded_cells": [
     [
@@ -8017,7 +8070,7 @@
      19
     ]
    ],
-   "reading_notes": "HOLD blue J (bottom 3 + upper left). NEXT top-to-bottom O,Z,L,T,J,I. Active green S at top rows 18-19: (4,19),(5,19),(3,18),(4,18). No translucent ghost visible. Locked stack reaches the floor and is fully connected. Small golden/yellow overlay tinge at top row cells (3,19) and (6,19) is listed; sparse white sparkles on blocks do not hide occupancy."
+   "reading_notes": "HOLD blue J (bottom 3 + upper left). NEXT top-to-bottom O,Z,L,T,J,I. Active green S at top rows 18-19: (4,19),(5,19),(3,18),(4,18). No translucent ghost visible. Locked stack reaches the floor and is fully connected. Small golden/yellow overlay tinge at top row cells (3,19) and (6,19) is listed; sparse white sparkles on blocks do not hide occupancy. CORRECTED 2026-12-21: a green-outline S ghost is visible at (3,2),(4,2),(4,3),(5,3); ghost is S, not absent (second read + image adjudication)."
   },
   {
    "sample_id": "YALbig68rpc_t259.00",
@@ -8076,8 +8129,8 @@
     "..........",
     "..........",
     "..........",
-    "......####",
-    "......####",
+    "##....####",
+    "##....####",
     "......####",
     "..........",
     "..........",
@@ -8094,6 +8147,22 @@
     ".........."
    ],
    "floating_cells": [
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     5
+    ],
     [
      6,
      4
@@ -8459,7 +8528,7 @@
      15
     ]
    ],
-   "reading_notes": "HOLD green S. NEXT top-to-bottom O,S,Z,I,J,T. No active piece or ghost is visible; the top area carries targeting HUD text and a white ellipse outline, while a large yellow-orange explosion/flare covers the left half (rows 4-11 cols 0-3, varying) and a white 7-shaped marker sits around cols 4-5 rows 2-3. Locked stack is the 4 columns c6-9 at rows 4-6; rows 0-3 visibly read empty underneath the flare, so the 12 stack cells are listed as floating. The flare/marker and HUD cells are all listed in occluded_cells; cells behind the opaque flare are an uncertain best reading."
+   "reading_notes": "HOLD green S. NEXT top-to-bottom O,S,Z,I,J,T. No active piece or ghost is visible; the top area carries targeting HUD text and a white ellipse outline, while a large yellow-orange explosion/flare covers the left half (rows 4-11 cols 0-3, varying) and a white 7-shaped marker sits around cols 4-5 rows 2-3. Locked stack is the 4 columns c6-9 at rows 4-6; rows 0-3 visibly read empty underneath the flare, so the 12 stack cells are listed as floating. The flare/marker and HUD cells are all listed in occluded_cells; cells behind the opaque flare are an uncertain best reading. CORRECTED 2026-12-21: rows 4-5 are ##....####; the yellow 2x2 locked block at cols 0-1 is visible through the left flare and adds four floating cells (16 total; second read + image adjudication)."
   },
   {
    "sample_id": "itiBl4O-Og8_t193.00",
@@ -8945,7 +9014,7 @@
     "..........",
     "..........",
     "..........",
-    "..........",
+    "GGGGGGGGGG",
     "#..#######",
     "..########",
     "....######",
@@ -8962,7 +9031,19 @@
    "floating_cells": [
     [
      0,
+     7
+    ],
+    [
+     0,
      8
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     7
     ],
     [
      2,
@@ -8970,6 +9051,10 @@
     ],
     [
      3,
+     7
+    ],
+    [
+     3,
      8
     ],
     [
@@ -8978,6 +9063,10 @@
     ],
     [
      4,
+     7
+    ],
+    [
+     4,
      8
     ],
     [
@@ -8998,6 +9087,10 @@
     ],
     [
      5,
+     7
+    ],
+    [
+     5,
      8
     ],
     [
@@ -9018,6 +9111,10 @@
     ],
     [
      6,
+     7
+    ],
+    [
+     6,
      8
     ],
     [
@@ -9035,6 +9132,10 @@
     [
      6,
      12
+    ],
+    [
+     7,
+     7
     ],
     [
      7,
@@ -9062,6 +9163,10 @@
     ],
     [
      8,
+     7
+    ],
+    [
+     8,
      8
     ],
     [
@@ -9083,6 +9188,10 @@
     [
      8,
      13
+    ],
+    [
+     9,
+     7
     ],
     [
      9,
@@ -9115,6 +9224,10 @@
      0
     ],
     [
+     0,
+     7
+    ],
+    [
      1,
      0
     ],
@@ -9125,6 +9238,10 @@
     [
      1,
      2
+    ],
+    [
+     1,
+     7
     ],
     [
      2,
@@ -9139,6 +9256,10 @@
      2
     ],
     [
+     2,
+     7
+    ],
+    [
      3,
      0
     ],
@@ -9149,6 +9270,10 @@
     [
      3,
      2
+    ],
+    [
+     3,
+     7
     ],
     [
      4,
@@ -9163,6 +9288,10 @@
      2
     ],
     [
+     4,
+     7
+    ],
+    [
      5,
      0
     ],
@@ -9175,6 +9304,10 @@
      2
     ],
     [
+     5,
+     7
+    ],
+    [
      6,
      0
     ],
@@ -9185,6 +9318,10 @@
     [
      6,
      2
+    ],
+    [
+     6,
+     7
     ],
     [
      7,
@@ -9195,6 +9332,10 @@
      2
     ],
     [
+     7,
+     7
+    ],
+    [
      8,
      0
     ],
@@ -9207,6 +9348,10 @@
      2
     ],
     [
+     8,
+     7
+    ],
+    [
      9,
      0
     ],
@@ -9217,6 +9362,10 @@
     [
      9,
      2
+    ],
+    [
+     9,
+     7
     ]
    ],
    "queue": [
@@ -9253,10 +9402,6 @@
      6
     ],
     [
-     0,
-     7
-    ],
-    [
      1,
      3
     ],
@@ -9281,6 +9426,10 @@
      8
     ],
     [
+     1,
+     9
+    ],
+    [
      2,
      3
     ],
@@ -9297,10 +9446,6 @@
      6
     ],
     [
-     2,
-     7
-    ],
-    [
      3,
      3
     ],
@@ -9317,10 +9462,6 @@
      6
     ],
     [
-     3,
-     7
-    ],
-    [
      4,
      3
     ],
@@ -9335,10 +9476,6 @@
     [
      4,
      6
-    ],
-    [
-     4,
-     7
     ],
     [
      5,
@@ -9358,7 +9495,7 @@
     ],
     [
      5,
-     7
+     18
     ],
     [
      5,
@@ -9379,10 +9516,6 @@
     [
      6,
      6
-    ],
-    [
-     6,
-     7
     ],
     [
      6,
@@ -9410,10 +9543,6 @@
     ],
     [
      7,
-     7
-    ],
-    [
-     7,
      17
     ],
     [
@@ -9438,11 +9567,15 @@
     ],
     [
      8,
-     7
+     16
     ],
     [
      8,
      17
+    ],
+    [
+     8,
+     18
     ],
     [
      9,
@@ -9459,10 +9592,6 @@
     [
      9,
      6
-    ],
-    [
-     9,
-     7
     ],
     [
      9,
@@ -9473,7 +9602,7 @@
      17
     ]
    ],
-   "reading_notes": "Left Tetris field. HOLD blue J (bottom 3 + upper left). NEXT top-to-bottom O,I,T,T,Z. No active piece or ghost visible. White face garbage occupies rows 0-2 (holes at (7,0); rows 1-2 have col0 empty). A solid white 5-row line-clear flash completely covers rows 3-7 all columns; those rows are unreadable and recorded as empty best reading with every cell in occluded_cells. Coloured minos occupy rows 8-13 and therefore read as floating over the assumed cleared flash rows; the white flash/streak and the pink diagonal particle beam at upper right are listed in occluded_cells. Score text sits below the playfield."
+   "reading_notes": "Left Tetris field. HOLD blue J (bottom 3 + upper left). NEXT top-to-bottom O,I,T,T,Z. No active piece or ghost visible. White face garbage occupies rows 0-2 (holes at (7,0); rows 1-2 have col0 empty). A solid white 5-row line-clear flash completely covers rows 3-7 all columns; those rows are unreadable and recorded as empty best reading with every cell in occluded_cells. Coloured minos occupy rows 8-13 and therefore read as floating over the assumed cleared flash rows; the white flash/streak and the pink diagonal particle beam at upper right are listed in occluded_cells. Score text sits below the playfield. CORRECTED 2026-12-21: row 7 is a visible white-face garbage row GGGGGGGGGG, not part of the line-clear flash; rows 3-6 stay the unreadable empty best reading with every cell occluded. The disconnected locked component above the flash (row 7 garbage plus rows 8-13 coloured cells) is 47 floating cells. Occlusion list follows the second read (flash rows 3-6, beam at col 1 rows 7-9, particles)."
   },
   {
    "sample_id": "bkGng6XOUqU_t249.00",

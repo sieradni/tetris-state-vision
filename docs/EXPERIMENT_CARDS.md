@@ -20235,3 +20235,55 @@ deciding population.
 - Kill: no kill clause fires because every seed clears both the clean `0.975000` bar and the truth `0.980000` bar.
 - Diagnosis is recorded in `docs/exp227-sparse-diagonal-mixture.json` under `diagnosis`: halving the diagonal exposure to one sixteenth puts the clean read near the EXP-224 no-diagonal level (`0.982489`/`0.982260`/`0.983599` against EXP-224's `0.980776`/`0.982154`/`0.986272`) and clears the truth bar in every seed, but leaves too few diagonal updates (about 1.5 epochs) to hold the diagonal stress gain, so seed `1`'s `offset_xy_1.0` falls back to the EXP-224-level shortfall (`0.643923` here against `0.645638` in EXP-224 and `0.658488` in EXP-226).
 - Next direction: EXP-227 is the leading pipeline for the clean and truth bars, not for the full claim `2`; bracket the diagonal exposure between EXP-226 (one eighth) and EXP-227 (one sixteenth) with EXP-228 at three thirty-seconds (`0.09375`) on the same wider reader, aiming to clear claim `1` and claim `2` together in every seed before adoption.
+
+## EXP-229 - score the shipped six-field clean read on repo-local agent-read real screenshots (scorecard r1)
+
+Pre-registered 2026-12-21 before the run. The owner's top priority is accuracy on clean real
+screenshots, and the next card must report the locked board (including floating cells and
+garbage), queue, hold, active piece and ghost separately, then name the measured errors as the
+next cards' targets. The continuation page also names EXP-227's wider-context reader. That
+reader is the synthetic occupancy leader, but it has no saved weights and no queue, hold,
+active or ghost heads, so it cannot be scored on these six fields
+([REAL_CLEAN_ACCURACY.md](REAL_CLEAN_ACCURACY.md)). The shipped full read path
+`tetris_vision.tool.read_image` with `ImageParser.from_checkpoint('src/tetris_vision/example-checkpoint')`
+is the leading pipeline that emits all six fields. This card scores that shipped pipeline; it
+does not reopen EXP-227 and makes no parser, threshold or weight change. The number `EXP-229` is used for this top-priority real-screenshot scorecard; the earlier
+unregistered diagonal-bracket plan keeps its reserved number `EXP-228`.
+
+- Population: `154` repo-local, frozen, agent-read real-screenshot frames across `9` fixtures
+  in fixed order: clean PNG tier: `independent-expected.json` (`9`), `independent-r2-expected.json`
+  (`30`), `independent-r3-expected.json` (`10`); video-match tier: `video-match-r1-expected.json`
+  (`20`), `video-match-r2-expected.json` (`32`), `video-match-r3-expected.json` (`9`); video-varied
+  tier: `video-varied-r1-expected.json` (`40`, split by its `tier` field into `clear-video` `24`
+  and `wild-video` `16`); event/diagram tier: `event-r2-expected.json` (`3`) and
+  `diagram-r1-expected.json` (`1`). Images are the committed files under
+  `data/real-clean-benchmark/`. Excluded: fixtures whose images live outside the repository
+  (`expected`, `heldout`, `corpus`, `cluster`), derived/degraded fixtures (`calibration`,
+  `holdout`, `robustness`) and the typed `piece-types-r1` evaluation. Tiers are reported
+  separately; the `video-varied-r1` fixture is reported both overall and split into
+  `clear-video`/`wild-video`.
+- Admission: all fixture files parse and every fixture/image SHA-256 is recorded; the run uses
+  the shipped read path only, with no threshold, weight or per-frame override; every one of the
+  `154` frames is scored and the bounded receipt is `passed` with `git_dirty: false` at the
+  registration HEAD. Per-fixture and pooled-tier outputs report exact frames, board
+  TP/FP/FN/TN, precision/recall/F1/accuracy, exact and visible boards, floating-cell and
+  garbage-cell recall, queue slot accuracy and exact boards, hold exact boards, active and ghost
+  identity/cells/exact rates, mean corner error (when `board_rect` exists), confidence-envelope
+  verdict counts and false-confident frames, the deterministic failure taxonomy, and per-frame
+  failure lists with `sample_id` and `client_family`.
+- Kill: the scorecard on the `154`-frame population is **void and records a defect** if any
+  frame raises a parser error, if the run exceeds the `1,200` s wall cap, if any fixture SHA-256
+  differs from the frozen file at the registration head, or if any clean-PNG/video-match fixture
+  exact score falls below its recorded clean-head score: `independent < 9/9`,
+  `independent-r2 < 28/30`, `independent-r3 < 10/10`, `video-match-r1 < 20/20`,
+  `video-match-r2 < 32/32`, `video-match-r3 < 9/9`, pooled clean-PNG exact `< 47/49`, or pooled
+  video-match exact `< 61/61`. If no kill condition fires, the scorecard names the measured
+  residual errors as targets for later cards.
+- Cost: one bounded run in `scripts/run_bounded.py` at `2,048` MiB ceiling, `1,200` s wall cap,
+  `1` thread and `200` work items:
+  `.venv/Scripts/python.exe -X utf8 scripts/run_bounded.py --memory-mib 2048 --wall-seconds 1200 --work-items 200 --threads 1 --receipt runs/exp229-real-screenshot-scorecard-job.json -- "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe" -X utf8 scripts/real_screenshot_scorecard.py --report runs/exp229-real-screenshot-scorecard.json`.
+  `154` single-thread `read_image` calls (smoke measured `22.729` s for `9` independent frames).
+- Disk: report under `64` MiB retained under `runs/`; no model weights or other artifacts are
+  written.
+- Cheapest instrument: `scripts/real_screenshot_scorecard.py` (one deterministic pass over the
+  frozen fixtures; the same shipped read path as the cited clean-head reports).

@@ -1,6 +1,7 @@
 """Derive the tier/video/frame summary from the frozen baseline report and fixture."""
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -55,8 +56,14 @@ def aggregate(rows):
 
 
 def main() -> int:
-    fixture = json.loads(FIXTURE.read_text(encoding="utf-8"))
-    report = json.loads(REPORT.read_text(encoding="utf-8"))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--fixture", type=Path, default=FIXTURE)
+    parser.add_argument("--report", type=Path, default=REPORT)
+    parser.add_argument("--out", type=Path, default=OUT)
+    args = parser.parse_args()
+    fixture_path, report_path, out_path = args.fixture, args.report, args.out
+    fixture = json.loads(fixture_path.read_text(encoding="utf-8"))
+    report = json.loads(report_path.read_text(encoding="utf-8"))
     tier_by = {f["sample_id"]: f["tier"] for f in fixture["frames"]}
     family_by = {f["sample_id"]: f["client_family"] for f in fixture["frames"]}
     group_by = {f["sample_id"]: f["group_id"] for f in fixture["frames"]}
@@ -90,17 +97,22 @@ def main() -> int:
             "active_exact": r["active"]["exact"], "ghost_exact": r["ghost"]["exact"],
             "occluded_errors": len(r["board"].get("occluded_errors", [])),
         })
+    try:
+        source_report = str(report_path.resolve().relative_to(ROOT)).replace("\\", "/")
+    except ValueError:
+        source_report = str(report_path)
     summary = {
-        "source_report": "docs/evidence/video-varied-r1/baseline.json",
-        "source_report_sha256": sha(REPORT),
-        "fixture_sha256": sha(FIXTURE),
+        "source_report": source_report,
+        "source_report_sha256": sha(report_path),
+        "fixture_sha256": sha(fixture_path),
         "overall": aggregate(records),
         "tiers": tiers,
         "videos": videos,
         "per_frame": per_frame,
     }
-    OUT.write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8", newline="\n")
-    print(f"WROTE {OUT} sha256={sha(OUT)}")
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8", newline="\n")
+    print(f"WROTE {out_path} sha256={sha(out_path)}")
     return 0
 
 

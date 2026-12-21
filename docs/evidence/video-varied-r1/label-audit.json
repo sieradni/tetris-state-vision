@@ -1,0 +1,131 @@
+{
+ "format": "video-varied-r1-label-audit-1",
+ "date": "2026-12-21",
+ "fixture": "data/real-clean-benchmark/video-varied-r1-expected.json",
+ "fixture_sha256_before": "c241d080a82d40e918e36f5f3018c6108669aeaff375ac406aa39de732d33906",
+ "fixture_sha256_after": "ed605a21c3136825cb52bb9182d6dd2c48f8e7f245e2b407dc0e86d2b425fa5d",
+ "second_reads": [
+  "runs/video-intake/labels-verify-1.json",
+  "runs/video-intake/labels-verify-2.json",
+  "runs/video-intake/labels-verify-3.json",
+  "runs/video-intake/labels-verify-4.json",
+  "runs/video-intake/labels-verify-5.json"
+ ],
+ "adjudication": [
+  "runs/video-intake/adjudication-12.md",
+  "runs/video-intake/adjudication-35.md"
+ ],
+ "frames_total": 40,
+ "frames_with_any_difference": 28,
+ "corrected_frames": [
+  "BPhzi-fWd5Q_t266.00_R",
+  "yuBlGORFLmo_t242.00_R",
+  "jdEIQ17AS6Y_t1703.00_R",
+  "WCD-a8Kr0vk_t311.00_P1",
+  "JqxkocEfoVc_t036.00",
+  "YALbig68rpc_t255.00",
+  "YALbig68rpc_t259.00",
+  "itiBl4O-Og8_t197.00"
+ ],
+ "corrections": [
+  {
+   "sample_id": "BPhzi-fWd5Q_t266.00_R",
+   "fields": [
+    "board_rows_bottom_first[4]",
+    "board_rows_bottom_first[6]",
+    "garbage_cells",
+    "floating_cells",
+    "reading_notes"
+   ],
+   "evidence": "Adjudicator viewed plain/full crops: flash-covered cells at row4 c2,3,6,7,9 and row6 c0-9 are coloured, not garbage/empty."
+  },
+  {
+   "sample_id": "yuBlGORFLmo_t242.00_R",
+   "fields": [
+    "board_rows_bottom_first[5]",
+    "reading_notes"
+   ],
+   "evidence": "Cell (6,5) is coloured red in the plain crop; row5 string corrected."
+  },
+  {
+   "sample_id": "jdEIQ17AS6Y_t1703.00_R",
+   "fields": [
+    "board_rect",
+    "board_rows_bottom_first[0,2,3,5,6,7,8]",
+    "garbage_cells",
+    "active.cells",
+    "ghost.cells",
+    "occluded_cells",
+    "reading_notes"
+   ],
+   "evidence": "True lattice from inner white border x166..464 y244..836; plain/full crops show the board shifted one row up from the first read."
+  },
+  {
+   "sample_id": "WCD-a8Kr0vk_t311.00_P1",
+   "fields": [
+    "floating_cells",
+    "reading_notes"
+   ],
+   "evidence": "Image shows isolated gray cell at (0,4) with empty 4-neighbours to the floor; connectivity check confirms."
+  },
+  {
+   "sample_id": "JqxkocEfoVc_t036.00",
+   "fields": [
+    "board_rows_bottom_first[7,8,9]",
+    "floating_cells",
+    "reading_notes"
+   ],
+   "evidence": "Plain crop shows a bright pink/red locked Z at (4,7),(4,8),(5,8),(5,9) resting on the stack."
+  },
+  {
+   "sample_id": "YALbig68rpc_t255.00",
+   "fields": [
+    "ghost",
+    "reading_notes"
+   ],
+   "evidence": "Magnified plain crop shows four dark cells with green outlines in S shape at rows 2-3."
+  },
+  {
+   "sample_id": "YALbig68rpc_t259.00",
+   "fields": [
+    "board_rows_bottom_first[4,5]",
+    "floating_cells",
+    "reading_notes"
+   ],
+   "evidence": "Plain crop shows yellow 2x2 block at cols 0-1 rows 4-5; connectivity gives 16 floating cells."
+  },
+  {
+   "sample_id": "itiBl4O-Og8_t197.00",
+   "fields": [
+    "board_rows_bottom_first[7]",
+    "garbage_cells",
+    "floating_cells",
+    "occluded_cells",
+    "reading_notes"
+   ],
+   "evidence": "Plain crop shows a row of white-face garbage directly under the coloured stack (row7), with the blank white flash covering rows 3-6 below it."
+  }
+ ],
+ "provenance_verification": {
+  "second_read_inventory": "Complete independent blind second reads exist for all five groups (8 frames each; runs/video-intake/labels-verify-1.json..labels-verify-5.json). Group 4 was read in the first pass; groups 1, 2, 3 and 5 were read on 2026-12-21.",
+  "agreement_scope": "All scored fields (board rows, floating, garbage, queue, hold, active, ghost) were compared on all 40 frames. Occluded-cell lists differ by reader convention on many frames; scored-field disagreements were adjudicated against the images.",
+  "corrections": [
+   "BPhzi-fWd5Q_t266.00_R: rows 4 and 6 and garbage set corrected (S-spin double flash).",
+   "yuBlGORFLmo_t242.00_R: row 5 cell (6,5) corrected to a red locked cell.",
+   "jdEIQ17AS6Y_t1703.00_R: true lattice board_rect [166,244,298,592], rows 0-8, garbage, active row 20, ghost row 7 and true-lattice occlusion list corrected.",
+   "WCD-a8Kr0vk_t311.00_P1: floating_cells [[0,4]] added for the isolated gray garbage cell.",
+   "JqxkocEfoVc_t036.00: locked red Z cells added to rows 7-9.",
+   "YALbig68rpc_t255.00: ghost S restored at rows 2-3.",
+   "YALbig68rpc_t259.00: yellow 2x2 locked block in rows 4-5 added and floating cells are 16.",
+   "itiBl4O-Og8_t197.00: row 7 white-face garbage restored; rows 3-6 remain unreadable flash; floating cells are 47; occlusion list corrected."
+  ],
+  "kept_primary": "Group 1 jdEIQ17AS6Y_t1703.00_L row 8 and ghost rows 9-10; group 2 hold empty on Nzm3tagr68s_t067.00, Wi_vR69GveQ_t073.00 and cgOp7-Mty34_t259.00 (the gray bar is the empty placeholder); group 5 cat9TbAwRWU_t249.00 rows; bkGng6XOUqU_t253.00 active S; itiBl4O-Og8_t193.00 rows 13-14 active-vs-locked is ambiguous so the primary locked/no-active read is kept.",
+  "convention_notes": "Group 4 active cells keep full inferred tetrominoes for cells clipped above the top border (the verifier listed visible cells only). Occluded-cell list differences are recorded as reader convention unless corrected above. Where a game or mode renders no hold/active/ghost, the label records empty/null as seen.",
+  "adjudication_files": [
+   "runs/video-intake/adjudication-12.md",
+   "runs/video-intake/adjudication-35.md",
+   "runs/video-intake/label-audit.json",
+   "runs/video-intake/label-diff-summary.json"
+  ]
+ }
+}
