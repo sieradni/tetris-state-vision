@@ -1,0 +1,9964 @@
+{
+ "format": "real-clean-independent-3",
+ "dataset": "video-varied-r1",
+ "image_root": "data/real-clean-benchmark/video-varied-r1",
+ "frozen_parser": {
+  "head": "e3f255ba5a2a310afc4f24ae6c9cb16bde2ddb24",
+  "clean_py_sha256": "24fce5a42ec2903867c3bc4a53581c9503f28a5bc684006b1adba0908935e857",
+  "checkpoint": "src/tetris_vision/example-checkpoint",
+  "note": "Parser frozen before any parser run on these 40 varied video frames. Labels were read from images and frozen before baseline scoring."
+ },
+ "provenance": {
+  "source": "20 public YouTube gameplay videos. Each video contributes exactly two frames. Raw clips were downloaded into C:/tmp/tetris-video/clips and are not committed; only selected frame PNGs and metadata enter the benchmark.",
+  "frame_selection": "Two active-play frames per video chosen from 10-second clipped sections after contact-sheet review. No parser prediction influenced frame selection.",
+  "reader": "Five Freebuff vision agents read eight frames each from enlarged board-grid overlays, ungridded enlarged board crops, surrounding hold/next context crops, and full-frame previews. Labels came only from image reading, never from parser output or replay logs. Cell-centre checks were used only to confirm colours/occlusions.",
+  "first_read_sources": [
+   {
+    "file": "runs\\video-intake\\labels-part-1.json",
+    "reader": "vision-reader-group-1",
+    "group": "1"
+   },
+   {
+    "file": "runs\\video-intake\\labels-part-2.json",
+    "reader": "vision-reader-group-2",
+    "group": "2"
+   },
+   {
+    "file": "runs\\video-intake\\labels-part-3.json",
+    "reader": "group-3 vision reader",
+    "group": "3"
+   },
+   {
+    "file": "runs\\video-intake\\labels-part-4.json",
+    "reader": "vision-reader-group-4",
+    "group": "4"
+   },
+   {
+    "file": "runs\\video-intake\\labels-part-5.json",
+    "reader": "freebuff-subagent group-5 vision reader",
+    "group": "5"
+   }
+  ],
+  "verification": {
+   "group_4": "Independent second read agreed on occupancy, garbage, queue, hold, ghost and occluded cells for all 8 frames. Active cells differed only because the verifier listed visible cells while the fixture keeps full inferred tetrominoes for cells clipped above the top border.",
+   "group_2_partial": "Independent second read covered 7 of 8 frames before its tool limit. It agreed on rows, queue, hold, active, ghost and occlusions. For the two aT0f frames the verifier listed floating_cells as empty, but the first-read rows show a right-side component disconnected from the floor; the first read is kept.",
+   "other_groups": "Full second read was not completed before agent tool limits. All ruler discrepancies reported by readers were adjudicated against the images: cgOp7-Mty34_t259, 7hspS8lfuq8, fdQEzQVLaio, itiBl4O-Og8 and XZktMFpcHtE left tile were corrected and the crops rebuilt.",
+   "adjudication": "XZktMFpcHtE_t174.00_L and _R active cells clipped above the top border were completed to four cells from tetromino shape and ghost orientation. Other first-read labels are kept. Where a game or mode does not render a ghost, active piece or hold panel, the label records ghost/active null or hold empty as seen."
+  },
+  "ruler_corrections": {
+   "cgOp7-Mty34_t259.00": [
+    369.0,
+    129.0,
+    228.0,
+    458.0
+   ],
+   "7hspS8lfuq8": [
+    104.0,
+    171.0,
+    236.0,
+    470.0
+   ],
+   "fdQEzQVLaio": [
+    156.0,
+    304.0,
+    286.0,
+    572.0
+   ],
+   "itiBl4O-Og8": [
+    306.0,
+    163.0,
+    358.0,
+    715.0
+   ],
+   "XZktMFpcHtE_t174.00_L": [
+    183.0,
+    45.0,
+    317.0,
+    633.0
+   ]
+  }
+ },
+ "frames": [
+  {
+   "sample_id": "sUwl8IiMob0_t065.00_L",
+   "image": "sUwl8IiMob0_t065.00_L.png",
+   "client_family": "tetr-io-1v1",
+   "side": "L",
+   "group_id": "sUwl8IiMob0",
+   "split": "test",
+   "stratum": "tetr-io-replay-1v1",
+   "tier": "wild-video",
+   "source_url": "https://www.youtube.com/watch?v=sUwl8IiMob0",
+   "source_video_id": "sUwl8IiMob0",
+   "source_title": "TETR.IO - Master101 vs. Coldless - Apple Orchard Cup - Losers Top 8",
+   "source_channel": "TETR.IO: High Level Gameplay",
+   "source_channel_id": "UCra7v_RowX3UlKQxAIqIx0w",
+   "source_upload_date": "20241120",
+   "source_license": null,
+   "source_duration_seconds": 671,
+   "source_width": 1920,
+   "source_height": 1080,
+   "source_fps": 60,
+   "source_format_heights": [
+    144,
+    360,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    30.0,
+    60.0
+   ],
+   "clip_sha256": "ced918110ac1bba4106ae1a6e00e7183a3d07a36fcd2c532f66c8febe420ba5f",
+   "clip_bytes": 3727695,
+   "section_start_seconds": 60.0,
+   "relative_time_in_clip_seconds": 5.0,
+   "source_time_seconds": 65.0,
+   "source_frame_note": "split-half side crop",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    960,
+    1080
+   ],
+   "image_sha256": "e0caf0639420c89eabba04a6493612a051c3490672a816c54334c66f6e2cceec",
+   "image_shape": [
+    1080,
+    960
+   ],
+   "board_rect": [
+    359.0,
+    154.0,
+    383.0,
+    770.0
+   ],
+   "board_rows_bottom_first": [
+    "####.#####",
+    "###.######",
+    "##...#####",
+    "###....###",
+    "#.........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "O",
+    "J",
+    "I",
+    "L",
+    "S"
+   ],
+   "hold": "T",
+   "active": {
+    "piece": "Z",
+    "cells": [
+     [
+      3,
+      22
+     ],
+     [
+      4,
+      21
+     ],
+     [
+      4,
+      22
+     ],
+     [
+      5,
+      21
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "Z",
+    "cells": [
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      5,
+      3
+     ]
+    ]
+   },
+   "occluded_cells": [
+    [
+     6,
+     19
+    ],
+    [
+     7,
+     19
+    ],
+    [
+     8,
+     19
+    ],
+    [
+     9,
+     19
+    ]
+   ],
+   "reading_notes": "Last-row garbage-free stack; cyan/purple/orange/red/green/yellow cells read from grid and plain crops. Hold purple T. NEXT top-to-bottom O,J,I,L,S. Active red Z sits above the playfield at rows 21-22: (3,22),(4,22),(4,21),(5,21). Translucent gray ghost Z lands at (3,4),(4,4),(4,3),(5,3). REPLAY gray banner crosses top-right row 19 cols 6-9 (empty behind). No garbage or floating cells."
+  },
+  {
+   "sample_id": "sUwl8IiMob0_t065.00_R",
+   "image": "sUwl8IiMob0_t065.00_R.png",
+   "client_family": "tetr-io-1v1",
+   "side": "R",
+   "group_id": "sUwl8IiMob0",
+   "split": "test",
+   "stratum": "tetr-io-replay-1v1",
+   "tier": "wild-video",
+   "source_url": "https://www.youtube.com/watch?v=sUwl8IiMob0",
+   "source_video_id": "sUwl8IiMob0",
+   "source_title": "TETR.IO - Master101 vs. Coldless - Apple Orchard Cup - Losers Top 8",
+   "source_channel": "TETR.IO: High Level Gameplay",
+   "source_channel_id": "UCra7v_RowX3UlKQxAIqIx0w",
+   "source_upload_date": "20241120",
+   "source_license": null,
+   "source_duration_seconds": 671,
+   "source_width": 1920,
+   "source_height": 1080,
+   "source_fps": 60,
+   "source_format_heights": [
+    144,
+    360,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    30.0,
+    60.0
+   ],
+   "clip_sha256": "ced918110ac1bba4106ae1a6e00e7183a3d07a36fcd2c532f66c8febe420ba5f",
+   "clip_bytes": 3727695,
+   "section_start_seconds": 60.0,
+   "relative_time_in_clip_seconds": 5.0,
+   "source_time_seconds": 65.0,
+   "source_frame_note": "split-half side crop",
+   "crop_rectangle_in_full_frame": [
+    960,
+    0,
+    960,
+    1080
+   ],
+   "image_sha256": "4c2b35f03def99d45aeba92b55df8c95e9446f65f8f8291d6ac850206ba5ed0e",
+   "image_shape": [
+    1080,
+    960
+   ],
+   "board_rect": [
+    216.0,
+    156.0,
+    385.0,
+    770.0
+   ],
+   "board_rows_bottom_first": [
+    "##.#######",
+    "...##.####",
+    "......#...",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "J",
+    "I",
+    "L",
+    "S",
+    "T"
+   ],
+   "hold": "Z",
+   "active": {
+    "piece": "O",
+    "cells": [
+     [
+      4,
+      21
+     ],
+     [
+      4,
+      22
+     ],
+     [
+      5,
+      21
+     ],
+     [
+      5,
+      22
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "O",
+    "cells": [
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      3
+     ]
+    ]
+   },
+   "occluded_cells": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     6,
+     1
+    ]
+   ],
+   "reading_notes": "Bottom row: orange c0, green c1 under white combo '5' glyph, empty c2, red c3-4, cyan/purple/orange/purple c5-9. Row1 red c3-4 and colored c6-9; row2 cyan c6 only. Hold red Z. NEXT top-to-bottom J,I,L,S,T. Active yellow O is above the playfield at rows 21-22 cols 4-5. Translucent gray ghost O at rows 2-3 cols 4-5. Small particles cross empty lower-left cells; white '5' covers (1,0). No garbage or floating locked cells."
+  },
+  {
+   "sample_id": "BPhzi-fWd5Q_t266.00_L",
+   "image": "BPhzi-fWd5Q_t266.00_L.png",
+   "client_family": "tetr-io-1v1",
+   "side": "L",
+   "group_id": "BPhzi-fWd5Q",
+   "split": "test",
+   "stratum": "tetr-io-replay-1v1",
+   "tier": "wild-video",
+   "source_url": "https://www.youtube.com/watch?v=BPhzi-fWd5Q",
+   "source_video_id": "BPhzi-fWd5Q",
+   "source_title": "5han (Rank #1) vs. Turtle  (Rank #2) - TETR.IO High Level Replays",
+   "source_channel": "TETR.IO: High Level Gameplay",
+   "source_channel_id": "UCra7v_RowX3UlKQxAIqIx0w",
+   "source_upload_date": "20260321",
+   "source_license": null,
+   "source_duration_seconds": 589,
+   "source_width": 1920,
+   "source_height": 1080,
+   "source_fps": 60,
+   "source_format_heights": [
+    144,
+    240,
+    360,
+    480,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    15.0,
+    30.0,
+    60.0
+   ],
+   "clip_sha256": "5e7e56c1aed73e13c9eecd79087b7a80d4705e1c2f074619e033fd2945238aaa",
+   "clip_bytes": 4945852,
+   "section_start_seconds": 265.0,
+   "relative_time_in_clip_seconds": 1.0,
+   "source_time_seconds": 266.0,
+   "source_frame_note": "split-half side crop",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    960,
+    1080
+   ],
+   "image_sha256": "57984f4f05dde0229a776dccd64cef0d996e419d034738f8dcb58b8ec555708b",
+   "image_shape": [
+    1080,
+    960
+   ],
+   "board_rect": [
+    495.0,
+    167.0,
+    323.0,
+    655.0
+   ],
+   "board_rows_bottom_first": [
+    "GGGGG.GGGG",
+    "GGGGG.GGGG",
+    "GGGGG.GGGG",
+    "GGGGG.GGGG",
+    ".#..######",
+    "....######",
+    "......####",
+    "......####",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     9,
+     2
+    ],
+    [
+     9,
+     3
+    ]
+   ],
+   "queue": [
+    "S",
+    "Z",
+    "S",
+    "L",
+    "T"
+   ],
+   "hold": "Z",
+   "active": {
+    "piece": "J",
+    "cells": [
+     [
+      0,
+      19
+     ],
+     [
+      0,
+      20
+     ],
+     [
+      0,
+      21
+     ],
+     [
+      1,
+      21
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "J",
+    "cells": [
+     [
+      0,
+      4
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      0,
+      6
+     ],
+     [
+      1,
+      6
+     ]
+    ]
+   },
+   "occluded_cells": [
+    [
+     3,
+     7
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     6,
+     19
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     7,
+     19
+    ],
+    [
+     8,
+     8
+    ],
+    [
+     8,
+     19
+    ],
+    [
+     9,
+     8
+    ],
+    [
+     9,
+     19
+    ]
+   ],
+   "reading_notes": "Four gray garbage rows (rows 0-3) with vertical hole at c5; rest gray-filled. Row4: green c1, purple/red/blue cells c4-9. Row5 colored c4-9, rows6-7 yellow c6-9. Hold red Z. NEXT top-to-bottom S,Z,S,L,T. Active purple/blue J at (0,21),(1,21),(0,20),(0,19). Faint dark purple ghost J at (0,4),(0,5),(0,6),(1,6). Overlays: large outlined '9' over c4-5 rows0-2; cyan '1' glyph around c3 rows7-8; red comet streak across row8 c6-9; REPLAY banner across row19 c6-9. No floating cells."
+  },
+  {
+   "sample_id": "BPhzi-fWd5Q_t266.00_R",
+   "image": "BPhzi-fWd5Q_t266.00_R.png",
+   "client_family": "tetr-io-1v1",
+   "side": "R",
+   "group_id": "BPhzi-fWd5Q",
+   "split": "test",
+   "stratum": "tetr-io-replay-1v1",
+   "tier": "wild-video",
+   "source_url": "https://www.youtube.com/watch?v=BPhzi-fWd5Q",
+   "source_video_id": "BPhzi-fWd5Q",
+   "source_title": "5han (Rank #1) vs. Turtle  (Rank #2) - TETR.IO High Level Replays",
+   "source_channel": "TETR.IO: High Level Gameplay",
+   "source_channel_id": "UCra7v_RowX3UlKQxAIqIx0w",
+   "source_upload_date": "20260321",
+   "source_license": null,
+   "source_duration_seconds": 589,
+   "source_width": 1920,
+   "source_height": 1080,
+   "source_fps": 60,
+   "source_format_heights": [
+    144,
+    240,
+    360,
+    480,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    15.0,
+    30.0,
+    60.0
+   ],
+   "clip_sha256": "5e7e56c1aed73e13c9eecd79087b7a80d4705e1c2f074619e033fd2945238aaa",
+   "clip_bytes": 4945852,
+   "section_start_seconds": 265.0,
+   "relative_time_in_clip_seconds": 1.0,
+   "source_time_seconds": 266.0,
+   "source_frame_note": "split-half side crop",
+   "crop_rectangle_in_full_frame": [
+    960,
+    0,
+    960,
+    1080
+   ],
+   "image_sha256": "112c8730a99edc1cc97e4c09935f0c33654008e76115b121b48d89a11e0aa50e",
+   "image_shape": [
+    1080,
+    960
+   ],
+   "board_rect": [
+    227.0,
+    167.0,
+    324.0,
+    652.0
+   ],
+   "board_rows_bottom_first": [
+    "G.GGGGGGGG",
+    "G.GGGGGGGG",
+    "G.GGGGGGGG",
+    "G.GGGGGGGG",
+    "G.GGGGGGGG",
+    "##########",
+    "...#######",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     9,
+     2
+    ],
+    [
+     9,
+     3
+    ],
+    [
+     9,
+     4
+    ]
+   ],
+   "queue": [
+    "S",
+    "T",
+    "O",
+    "I",
+    "I"
+   ],
+   "hold": "J",
+   "active": {
+    "piece": "L",
+    "cells": [
+     [
+      3,
+      20
+     ],
+     [
+      4,
+      20
+     ],
+     [
+      5,
+      20
+     ],
+     [
+      5,
+      21
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "L",
+    "cells": [
+     [
+      3,
+      7
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      5,
+      7
+     ],
+     [
+      5,
+      8
+     ]
+    ]
+   },
+   "occluded_cells": [
+    [
+     1,
+     5
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     8,
+     5
+    ],
+    [
+     8,
+     6
+    ],
+    [
+     9,
+     5
+    ],
+    [
+     9,
+     6
+    ]
+   ],
+   "reading_notes": "UNSAFE/uncertain line-clear frame: S-SPIN DOUBLE flash covers rows 5-6. Five gray garbage rows (0-4) with hole c1; row5 best read as a full colored/flashing row (c1 dim/uncertain); row6 best read colored c3-c9 under flash. Hold gray J. NEXT top-to-bottom S,T,O,I,I. Active orange L at (3,20),(4,20),(5,20),(5,21). Faint gray ghost L at (3,7),(4,7),(5,7),(5,8). Large white '23' covers bottom-right rows 0-2 c6-8. Bright flash/particles obscure rows 5-6 c3-9, so those readings are low-confidence; no floating cells."
+  },
+  {
+   "sample_id": "aT0fAYapGyU_t275.00",
+   "image": "aT0fAYapGyU_t275.00.png",
+   "client_family": "tetr-io-desktop",
+   "side": null,
+   "group_id": "aT0fAYapGyU",
+   "split": "test",
+   "stratum": "tetr-io-desktop",
+   "tier": "clear-video",
+   "source_url": "https://www.youtube.com/watch?v=aT0fAYapGyU",
+   "source_video_id": "aT0fAYapGyU",
+   "source_title": "[QP] Asceticism, 1,755.6m by VinceHD - TETR.IO High Level Replays",
+   "source_channel": "TETR.IO: High Level Gameplay",
+   "source_channel_id": "UCra7v_RowX3UlKQxAIqIx0w",
+   "source_upload_date": "20260702",
+   "source_license": null,
+   "source_duration_seconds": 599,
+   "source_width": 1920,
+   "source_height": 1080,
+   "source_fps": 60,
+   "source_format_heights": [
+    144,
+    240,
+    360,
+    480,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    15.0,
+    30.0,
+    60.0
+   ],
+   "clip_sha256": "83b5223a1a4df9bd03e4012e8d32169f92b188485dccb491f7dadb7a36dca44c",
+   "clip_bytes": 1660955,
+   "section_start_seconds": 270.0,
+   "relative_time_in_clip_seconds": 5.0,
+   "source_time_seconds": 275.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    1920,
+    1080
+   ],
+   "image_sha256": "d1a6e63528fede5f2596dfdad720ae1219fd878579ce860989eeb6858887a438",
+   "image_shape": [
+    1080,
+    1920
+   ],
+   "board_rect": [
+    798.0,
+    173.0,
+    323.0,
+    647.0
+   ],
+   "board_rows_bottom_first": [
+    "GGGGGGGG..",
+    "GGGGGGGG..",
+    "GGGGGGGG..",
+    "GGGGGG..GG",
+    "GGGGGG..GG",
+    "####..####",
+    "#####.####",
+    "#####..###",
+    "#####..###",
+    "####...###",
+    "####...#..",
+    "###.......",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     7,
+     9
+    ],
+    [
+     7,
+     10
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     8,
+     5
+    ],
+    [
+     8,
+     6
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     8,
+     8
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     9,
+     3
+    ],
+    [
+     9,
+     4
+    ],
+    [
+     9,
+     5
+    ],
+    [
+     9,
+     6
+    ],
+    [
+     9,
+     7
+    ],
+    [
+     9,
+     8
+    ],
+    [
+     9,
+     9
+    ]
+   ],
+   "garbage_cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     9,
+     3
+    ],
+    [
+     9,
+     4
+    ]
+   ],
+   "queue": [
+    "Z"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "L",
+    "cells": [
+     [
+      0,
+      17
+     ],
+     [
+      1,
+      17
+     ],
+     [
+      2,
+      17
+     ],
+     [
+      2,
+      18
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": null,
+    "cells": []
+   },
+   "occluded_cells": [
+    [
+     6,
+     19
+    ],
+    [
+     7,
+     19
+    ],
+    [
+     8,
+     19
+    ],
+    [
+     9,
+     19
+    ]
+   ],
+   "reading_notes": "TETR.IO replay custom theme. Hold slot bottom-left is empty; one visible NEXT piece is red Z. Orange L active at row17 c0-2 plus c2 row18. No ghost outline/piece is visible. Gray garbage forms rows0-4 with the right gray pair at c8-9 rows3-4 and the colored right cluster c6-9 rows5-10/c7 row10 disconnected from the floor (all listed as floating). REPLAY banner covers top-right row19 cells c6-9; those cells read as empty."
+  },
+  {
+   "sample_id": "aT0fAYapGyU_t279.00",
+   "image": "aT0fAYapGyU_t279.00.png",
+   "client_family": "tetr-io-desktop",
+   "side": null,
+   "group_id": "aT0fAYapGyU",
+   "split": "test",
+   "stratum": "tetr-io-desktop",
+   "tier": "clear-video",
+   "source_url": "https://www.youtube.com/watch?v=aT0fAYapGyU",
+   "source_video_id": "aT0fAYapGyU",
+   "source_title": "[QP] Asceticism, 1,755.6m by VinceHD - TETR.IO High Level Replays",
+   "source_channel": "TETR.IO: High Level Gameplay",
+   "source_channel_id": "UCra7v_RowX3UlKQxAIqIx0w",
+   "source_upload_date": "20260702",
+   "source_license": null,
+   "source_duration_seconds": 599,
+   "source_width": 1920,
+   "source_height": 1080,
+   "source_fps": 60,
+   "source_format_heights": [
+    144,
+    240,
+    360,
+    480,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    15.0,
+    30.0,
+    60.0
+   ],
+   "clip_sha256": "83b5223a1a4df9bd03e4012e8d32169f92b188485dccb491f7dadb7a36dca44c",
+   "clip_bytes": 1660955,
+   "section_start_seconds": 270.0,
+   "relative_time_in_clip_seconds": 9.0,
+   "source_time_seconds": 279.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    1920,
+    1080
+   ],
+   "image_sha256": "4284ec313bcaaba953f37d4b18c8dd7275b0220a3b6a03bd887c2d9667a6fd3c",
+   "image_shape": [
+    1080,
+    1920
+   ],
+   "board_rect": [
+    797.0,
+    169.0,
+    323.0,
+    650.0
+   ],
+   "board_rows_bottom_first": [
+    "GGGGGGGG..",
+    "GGGGGGGG..",
+    "GGGGGGGG..",
+    "GGGGGG..GG",
+    "GGGGGG..GG",
+    "######.###",
+    "######..##",
+    "..##...###",
+    "........##",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [
+    [
+     7,
+     5
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     8,
+     5
+    ],
+    [
+     8,
+     6
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     8,
+     8
+    ],
+    [
+     9,
+     3
+    ],
+    [
+     9,
+     4
+    ],
+    [
+     9,
+     5
+    ],
+    [
+     9,
+     6
+    ],
+    [
+     9,
+     7
+    ],
+    [
+     9,
+     8
+    ]
+   ],
+   "garbage_cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     9,
+     3
+    ],
+    [
+     9,
+     4
+    ]
+   ],
+   "queue": [
+    "J"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "S",
+    "cells": [
+     [
+      0,
+      16
+     ],
+     [
+      1,
+      16
+     ],
+     [
+      1,
+      17
+     ],
+     [
+      2,
+      17
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": null,
+    "cells": []
+   },
+   "occluded_cells": [
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     6,
+     19
+    ],
+    [
+     7,
+     19
+    ],
+    [
+     8,
+     19
+    ],
+    [
+     9,
+     19
+    ]
+   ],
+   "reading_notes": "TETR.IO replay custom theme. Hold slot bottom-left is empty; one visible NEXT piece is indigo-blue J. Bright green S active at c1-2 row17 and c0-1 row16. No ghost is visible. White-outlined numeral 1 overlays gray garbage cells c3 rows2-3; both cells read as garbage G and are listed as occluded. REPLAY banner covers top-right row19 cells c6-9 (empty). Right colored/garbage cluster is disconnected from the floor (floating list)."
+  },
+  {
+   "sample_id": "yuBlGORFLmo_t242.00_L",
+   "image": "yuBlGORFLmo_t242.00_L.png",
+   "client_family": "tetr-io-1v1",
+   "side": "L",
+   "group_id": "yuBlGORFLmo",
+   "split": "test",
+   "stratum": "tetr-io-replay-1v1",
+   "tier": "wild-video",
+   "source_url": "https://www.youtube.com/watch?v=yuBlGORFLmo",
+   "source_video_id": "yuBlGORFLmo",
+   "source_title": "TETR.IO Tetra League (Season 2) VINCEHD vs 5HAN",
+   "source_channel": "TETRIO REPLAYS",
+   "source_channel_id": "UCpnkfYQbx5qOWGcrJ8r9wrg",
+   "source_upload_date": "20250116",
+   "source_license": null,
+   "source_duration_seconds": 526,
+   "source_width": 1920,
+   "source_height": 1080,
+   "source_fps": 60,
+   "source_format_heights": [
+    144,
+    360,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    30.0,
+    60.0
+   ],
+   "clip_sha256": "a02438bd581c56b0d6cba029bab2c33a4c8bd5639dfe5345338dfe9a7aa7a73a",
+   "clip_bytes": 4162160,
+   "section_start_seconds": 237.0,
+   "relative_time_in_clip_seconds": 5.0,
+   "source_time_seconds": 242.0,
+   "source_frame_note": "split-half side crop",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    960,
+    1080
+   ],
+   "image_sha256": "eefe0928c89e1a6ae4bb21f26e7582c6f5783dd8ec0b548fc24d6d7ebf620d61",
+   "image_shape": [
+    1080,
+    960
+   ],
+   "board_rect": [
+    371.0,
+    101.0,
+    392.0,
+    779.0
+   ],
+   "board_rows_bottom_first": [
+    "G.GGGGGGGG",
+    "G.GGGGGGGG",
+    "G.GGGGGGGG",
+    "...##.####",
+    "...##..###",
+    "....#...#.",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     9,
+     2
+    ]
+   ],
+   "queue": [
+    "T",
+    "O",
+    "Z",
+    "L",
+    "O"
+   ],
+   "hold": "I",
+   "active": {
+    "piece": "J",
+    "cells": [
+     [
+      3,
+      19
+     ],
+     [
+      3,
+      20
+     ],
+     [
+      3,
+      21
+     ],
+     [
+      4,
+      21
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "J",
+    "cells": [
+     [
+      3,
+      5
+     ],
+     [
+      3,
+      6
+     ],
+     [
+      3,
+      7
+     ],
+     [
+      4,
+      7
+     ]
+    ]
+   },
+   "occluded_cells": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     6,
+     19
+    ],
+    [
+     7,
+     19
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     8,
+     19
+    ],
+    [
+     9,
+     19
+    ]
+   ],
+   "reading_notes": "Three gray garbage rows (0-2) with hole c1. Row3 red c3, purple c4, purple c6-7, green c8-9; row4 colored c3-4 and c7-9; row5 red c4 and green c8. Hold gray I (four horizontal gray cells). NEXT top-to-bottom T,O,Z,L,O. Active violet J above/at top: (3,21),(4,21),(3,20),(3,19). Dark ghost J at (3,5),(3,6),(3,7),(4,7). Cyan '7' glyph overlays lower-left cells c0-1 rows1-3; REPLAY banner crosses row19 c6-9; small triangle particle at c2 row5 and sparkle at c8 row4. No floating cells."
+  },
+  {
+   "sample_id": "yuBlGORFLmo_t242.00_R",
+   "image": "yuBlGORFLmo_t242.00_R.png",
+   "client_family": "tetr-io-1v1",
+   "side": "R",
+   "group_id": "yuBlGORFLmo",
+   "split": "test",
+   "stratum": "tetr-io-replay-1v1",
+   "tier": "wild-video",
+   "source_url": "https://www.youtube.com/watch?v=yuBlGORFLmo",
+   "source_video_id": "yuBlGORFLmo",
+   "source_title": "TETR.IO Tetra League (Season 2) VINCEHD vs 5HAN",
+   "source_channel": "TETRIO REPLAYS",
+   "source_channel_id": "UCpnkfYQbx5qOWGcrJ8r9wrg",
+   "source_upload_date": "20250116",
+   "source_license": null,
+   "source_duration_seconds": 526,
+   "source_width": 1920,
+   "source_height": 1080,
+   "source_fps": 60,
+   "source_format_heights": [
+    144,
+    360,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    30.0,
+    60.0
+   ],
+   "clip_sha256": "a02438bd581c56b0d6cba029bab2c33a4c8bd5639dfe5345338dfe9a7aa7a73a",
+   "clip_bytes": 4162160,
+   "section_start_seconds": 237.0,
+   "relative_time_in_clip_seconds": 5.0,
+   "source_time_seconds": 242.0,
+   "source_frame_note": "split-half side crop",
+   "crop_rectangle_in_full_frame": [
+    960,
+    0,
+    960,
+    1080
+   ],
+   "image_sha256": "93cfb99561ffd3a301286abec2588bccc34b38020c94856a2a0516db308cc70b",
+   "image_shape": [
+    1080,
+    960
+   ],
+   "board_rect": [
+    235.0,
+    95.0,
+    389.0,
+    782.0
+   ],
+   "board_rows_bottom_first": [
+    "GGGGG.GGGG",
+    "GGGG.GGGGG",
+    "GGGG.GGGGG",
+    "GGGGGG.GGG",
+    "#######.##",
+    "######..##",
+    "#######.##",
+    "##..##...#",
+    "##......##",
+    "........#.",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     9,
+     2
+    ],
+    [
+     9,
+     3
+    ]
+   ],
+   "queue": [
+    "T",
+    "Z",
+    "I",
+    "J",
+    "S"
+   ],
+   "hold": "T",
+   "active": {
+    "piece": "L",
+    "cells": [
+     [
+      0,
+      19
+     ],
+     [
+      0,
+      20
+     ],
+     [
+      0,
+      21
+     ],
+     [
+      1,
+      19
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "L",
+    "cells": [
+     [
+      0,
+      9
+     ],
+     [
+      0,
+      10
+     ],
+     [
+      0,
+      11
+     ],
+     [
+      1,
+      9
+     ]
+    ]
+   },
+   "occluded_cells": [
+    [
+     2,
+     9
+    ],
+    [
+     3,
+     9
+    ],
+    [
+     4,
+     9
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     6,
+     19
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     7,
+     19
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     8,
+     6
+    ],
+    [
+     8,
+     19
+    ],
+    [
+     9,
+     19
+    ]
+   ],
+   "reading_notes": "Four gray garbage rows: row3 hole c6, rows1-2 hole c4, row0 hole c5 (best read under white '14' overlay; row0 mostly covered at c5-8). Rows4-6 colored with c6 empty and c9 empty on row6; row7 colored c0-1,c4-5,c9; row8 colored c0-1,c8-9; row9 green c8. Hold purple T. NEXT top-to-bottom T,Z,I,J,S. Active orange L: vertical stem c0 rows19-21 plus c1 at row19. Ghost dark L at (0,9),(1,9),(0,10),(0,11). White '14' overlays bottom-right rows0-2 c5-8; blue comet streak crosses (2,9)-(6,8); orange streak at (5,7); sparkles near (7,6),(8,6); REPLAY banner over row19 c6-9. No floating cells."
+  },
+  {
+   "sample_id": "WCD-a8Kr0vk_t311.00_P1",
+   "image": "WCD-a8Kr0vk_t311.00_P1.png",
+   "client_family": "tetr-io-duo",
+   "side": "P1",
+   "group_id": "WCD-a8Kr0vk",
+   "split": "test",
+   "stratum": "tetr-io-desktop",
+   "tier": "clear-video",
+   "source_url": "https://www.youtube.com/watch?v=WCD-a8Kr0vk",
+   "source_video_id": "WCD-a8Kr0vk",
+   "source_title": "[TETR.IO] DUO QUICKPLAY WORLD RECORD + FIRST 8K ALTITUDE w/@CaboozledPie",
+   "source_channel": "Promooooooo",
+   "source_channel_id": "UCYq_WVnFiQpt0_rmJ-JmRpw",
+   "source_upload_date": "20250404",
+   "source_license": null,
+   "source_duration_seconds": 688,
+   "source_width": 1920,
+   "source_height": 1080,
+   "source_fps": 60,
+   "source_format_heights": [
+    144,
+    360,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    30.0,
+    60.0
+   ],
+   "clip_sha256": "1a8b34c63a174185307184de51c294800caaa14ecf96e39b76b72f9d041389d3",
+   "clip_bytes": 5005918,
+   "section_start_seconds": 310.0,
+   "relative_time_in_clip_seconds": 1.0,
+   "source_time_seconds": 311.0,
+   "source_frame_note": "left-player tile from full duo frame; box x=140 y=40 w=900 h=940",
+   "crop_rectangle_in_full_frame": [
+    140,
+    40,
+    900,
+    940
+   ],
+   "image_sha256": "d3ebcc6794518d33c1e74f61e35c1eee3ca3a32b85b2cc715ea58a2ba6ac5908",
+   "image_shape": [
+    940,
+    900
+   ],
+   "board_rect": [
+    347.0,
+    148.0,
+    350.0,
+    698.0
+   ],
+   "board_rows_bottom_first": [
+    "GGG.GGGGGG",
+    "GGG.GGGGGG",
+    "GGG.GGGGGG",
+    ".GGGGGGGGG",
+    "G.GGGGGGGG",
+    "...#######",
+    "..########",
+    "..########",
+    "..########",
+    "..####.###",
+    "...#.....#",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     9,
+     2
+    ],
+    [
+     9,
+     3
+    ],
+    [
+     9,
+     4
+    ]
+   ],
+   "queue": [
+    "I",
+    "Z",
+    "S",
+    "O",
+    "J"
+   ],
+   "hold": "I",
+   "active": {
+    "piece": "T",
+    "cells": [
+     [
+      0,
+      20
+     ],
+     [
+      1,
+      20
+     ],
+     [
+      1,
+      21
+     ],
+     [
+      2,
+      20
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "T",
+    "cells": [
+     [
+      0,
+      10
+     ],
+     [
+      1,
+      10
+     ],
+     [
+      1,
+      11
+     ],
+     [
+      2,
+      10
+     ]
+    ]
+   },
+   "occluded_cells": [
+    [
+     0,
+     0
+    ],
+    [
+     4,
+     15
+    ],
+    [
+     4,
+     16
+    ],
+    [
+     5,
+     15
+    ],
+    [
+     5,
+     16
+    ]
+   ],
+   "reading_notes": "Left-player tile. Hold I (cyan bar). NEXT top-to-bottom I,Z,S,O,J; the separate box below NEXT previews the active T and is excluded. Active pink T at (0,20),(1,20),(2,20),(1,21); ghost dark-outline T at (0,10),(1,10),(2,10),(1,11). Gray garbage occupies rows0-4 with holes at (3,0),(3,1),(3,2),(0,3),(1,4); all colored cells connect to garbage/floor, no floating cells. Orange warning icon disturbs rows15-16 cols4-5; lower-left swirl icon covers cell (0,0)."
+  },
+  {
+   "sample_id": "WCD-a8Kr0vk_t315.00_P1",
+   "image": "WCD-a8Kr0vk_t315.00_P1.png",
+   "client_family": "tetr-io-duo",
+   "side": "P1",
+   "group_id": "WCD-a8Kr0vk",
+   "split": "test",
+   "stratum": "tetr-io-desktop",
+   "tier": "clear-video",
+   "source_url": "https://www.youtube.com/watch?v=WCD-a8Kr0vk",
+   "source_video_id": "WCD-a8Kr0vk",
+   "source_title": "[TETR.IO] DUO QUICKPLAY WORLD RECORD + FIRST 8K ALTITUDE w/@CaboozledPie",
+   "source_channel": "Promooooooo",
+   "source_channel_id": "UCYq_WVnFiQpt0_rmJ-JmRpw",
+   "source_upload_date": "20250404",
+   "source_license": null,
+   "source_duration_seconds": 688,
+   "source_width": 1920,
+   "source_height": 1080,
+   "source_fps": 60,
+   "source_format_heights": [
+    144,
+    360,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    30.0,
+    60.0
+   ],
+   "clip_sha256": "1a8b34c63a174185307184de51c294800caaa14ecf96e39b76b72f9d041389d3",
+   "clip_bytes": 5005918,
+   "section_start_seconds": 310.0,
+   "relative_time_in_clip_seconds": 5.0,
+   "source_time_seconds": 315.0,
+   "source_frame_note": "left-player tile from full duo frame; box x=140 y=40 w=900 h=940",
+   "crop_rectangle_in_full_frame": [
+    140,
+    40,
+    900,
+    940
+   ],
+   "image_sha256": "60e71a87176290ecf07cf308ac59db8818c7dc194422918c564b77d98fbd194e",
+   "image_shape": [
+    940,
+    900
+   ],
+   "board_rect": [
+    347.0,
+    148.0,
+    350.0,
+    698.0
+   ],
+   "board_rows_bottom_first": [
+    "G.GGGGGGGG",
+    "G.GGGGGGGG",
+    "G.GGGGGGGG",
+    "G.GGGGGGGG",
+    "####.#####",
+    "###...####",
+    "..##...###",
+    "...#...###",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     9,
+     2
+    ],
+    [
+     9,
+     3
+    ]
+   ],
+   "queue": [
+    "T",
+    "J",
+    "I",
+    "Z",
+    "L"
+   ],
+   "hold": "S",
+   "active": {
+    "piece": "L",
+    "cells": [
+     [
+      7,
+      18
+     ],
+     [
+      8,
+      18
+     ],
+     [
+      9,
+      18
+     ],
+     [
+      9,
+      19
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "L",
+    "cells": [
+     [
+      7,
+      8
+     ],
+     [
+      8,
+      8
+     ],
+     [
+      9,
+      8
+     ],
+     [
+      9,
+      9
+     ]
+    ]
+   },
+   "occluded_cells": [
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     15
+    ],
+    [
+     4,
+     16
+    ],
+    [
+     5,
+     15
+    ],
+    [
+     5,
+     16
+    ]
+   ],
+   "reading_notes": "Left-player tile. Hold S shown dim gray (shape bottom-left+bottom-middle+top-middle+top-right). NEXT top-to-bottom T,J,I,Z,L; separate bottom preview box excluded. Active orange L at (7,18),(8,18),(9,18),(9,19); ghost dark outline L at (7,8),(8,8),(9,8),(9,9). Garbage rows0-3 with empty column1; blue '2' glyph overlays garbage cell (3,3). Warning icon disturbs rows15-16 cols4-5. All locked colored cells connect to garbage/floor; no floating cells."
+  },
+  {
+   "sample_id": "Nzm3tagr68s_t067.00",
+   "image": "Nzm3tagr68s_t067.00.png",
+   "client_family": "tetr-io-mobile",
+   "side": null,
+   "group_id": "Nzm3tagr68s",
+   "split": "test",
+   "stratum": "unusual-capture",
+   "tier": "clear-video",
+   "source_url": "https://www.youtube.com/watch?v=Nzm3tagr68s",
+   "source_video_id": "Nzm3tagr68s",
+   "source_title": "tetrio mobile",
+   "source_channel": "szymonn",
+   "source_channel_id": "UCmWekVi4k5dMrTmiTaeVYPQ",
+   "source_upload_date": "20200229",
+   "source_license": null,
+   "source_duration_seconds": 139,
+   "source_width": 1280,
+   "source_height": 640,
+   "source_fps": 24,
+   "source_format_heights": [
+    128,
+    320,
+    640
+   ],
+   "source_format_fps": [
+    24.0
+   ],
+   "clip_sha256": "5961a26c420aea8be9e036384621e7d46bdf64ddf0761a17eff4032ae36e9f0a",
+   "clip_bytes": 257289,
+   "section_start_seconds": 62.0,
+   "relative_time_in_clip_seconds": 5.0,
+   "source_time_seconds": 67.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    1280,
+    640
+   ],
+   "image_sha256": "98c834020e6e289fd22d15c0c0316ef5801372e81a686b2cb7bcc7402206c288",
+   "image_shape": [
+    640,
+    1280
+   ],
+   "board_rect": [
+    542.0,
+    145.5,
+    195.5,
+    390.5
+   ],
+   "board_rows_bottom_first": [
+    "#######.##",
+    "####.####.",
+    "..#.......",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "S",
+    "L",
+    "L",
+    "Z",
+    "S"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "S",
+    "cells": [
+     [
+      4,
+      20
+     ],
+     [
+      5,
+      20
+     ],
+     [
+      5,
+      21
+     ],
+     [
+      6,
+      21
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "S",
+    "cells": [
+     [
+      4,
+      2
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      6,
+      3
+     ]
+    ]
+   },
+   "occluded_cells": [],
+   "reading_notes": "TETR.IO mobile landscape layout. Hold panel shows empty gray placeholder bar. NEXT top-to-bottom: green S, orange L, orange L, red Z, green S. Bright green S active above the board at row21 c5-6 and row20 c4-5. Dark gray S ghost at row3 c5-6 and row2 c4-5. Locked stack is colored only (no gray garbage): row0 c0-6 and c8-9; row1 c0-3, c5-8; row2 c2. Board is clean, no occluded cells."
+  },
+  {
+   "sample_id": "Nzm3tagr68s_t071.00",
+   "image": "Nzm3tagr68s_t071.00.png",
+   "client_family": "tetr-io-mobile",
+   "side": null,
+   "group_id": "Nzm3tagr68s",
+   "split": "test",
+   "stratum": "unusual-capture",
+   "tier": "clear-video",
+   "source_url": "https://www.youtube.com/watch?v=Nzm3tagr68s",
+   "source_video_id": "Nzm3tagr68s",
+   "source_title": "tetrio mobile",
+   "source_channel": "szymonn",
+   "source_channel_id": "UCmWekVi4k5dMrTmiTaeVYPQ",
+   "source_upload_date": "20200229",
+   "source_license": null,
+   "source_duration_seconds": 139,
+   "source_width": 1280,
+   "source_height": 640,
+   "source_fps": 24,
+   "source_format_heights": [
+    128,
+    320,
+    640
+   ],
+   "source_format_fps": [
+    24.0
+   ],
+   "clip_sha256": "5961a26c420aea8be9e036384621e7d46bdf64ddf0761a17eff4032ae36e9f0a",
+   "clip_bytes": 257289,
+   "section_start_seconds": 62.0,
+   "relative_time_in_clip_seconds": 9.0,
+   "source_time_seconds": 71.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    1280,
+    640
+   ],
+   "image_sha256": "eb37ca7dc9cb91ebc3737128a1253c357f09e0922013fde274e3ebc5e49557ec",
+   "image_shape": [
+    640,
+    1280
+   ],
+   "board_rect": [
+    542.0,
+    145.0,
+    195.0,
+    391.5
+   ],
+   "board_rows_bottom_first": [
+    "..########",
+    "...#.#.##.",
+    ".....#.#..",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "S",
+    "J",
+    "I",
+    "O",
+    "T"
+   ],
+   "hold": "L",
+   "active": {
+    "piece": "Z",
+    "cells": [
+     [
+      3,
+      21
+     ],
+     [
+      4,
+      20
+     ],
+     [
+      4,
+      21
+     ],
+     [
+      5,
+      20
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "Z",
+    "cells": [
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      5,
+      3
+     ]
+    ]
+   },
+   "occluded_cells": [],
+   "reading_notes": "TETR.IO mobile landscape layout. HOLD shows orange L. NEXT top-to-bottom: green S, indigo J, cyan I, yellow O, purple T. Red Z active above the board at row21 c3-4 and row20 c4-5. Dark gray Z ghost at row4 c3-4 and row3 c4-5. Locked stack colored only: row0 c2-9; row1 c3, c5, c7, c8; row2 c5, c7. Board is clean, no occluded cells."
+  },
+  {
+   "sample_id": "Wi_vR69GveQ_t073.00",
+   "image": "Wi_vR69GveQ_t073.00.png",
+   "client_family": "tetr-io-browser-mobile",
+   "side": null,
+   "group_id": "Wi_vR69GveQ",
+   "split": "test",
+   "stratum": "unusual-capture",
+   "tier": "clear-video",
+   "source_url": "https://www.youtube.com/watch?v=Wi_vR69GveQ",
+   "source_video_id": "Wi_vR69GveQ",
+   "source_title": "Tetrio but on mobile gameplay 1",
+   "source_channel": "The5thmilkiway",
+   "source_channel_id": "UCmtsWcqNMb9zZyk8_z-BVxw",
+   "source_upload_date": "20220721",
+   "source_license": null,
+   "source_duration_seconds": 151,
+   "source_width": 1920,
+   "source_height": 1440,
+   "source_fps": 60,
+   "source_format_heights": [
+    144,
+    240,
+    360,
+    480,
+    720,
+    1080,
+    1440
+   ],
+   "source_format_fps": [
+    15.0,
+    30.0,
+    60.0
+   ],
+   "clip_sha256": "90147695f2802bf921065dc3f948e69388cba967aa07a4c3af7bb7005f597249",
+   "clip_bytes": 934093,
+   "section_start_seconds": 68.0,
+   "relative_time_in_clip_seconds": 5.0,
+   "source_time_seconds": 73.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    1440,
+    1080
+   ],
+   "image_sha256": "0478aea51f78479b12e851cbcc1738e427fce9d7eb316c305a5649f8d53630ce",
+   "image_shape": [
+    1080,
+    1440
+   ],
+   "board_rect": [
+    590.0,
+    356.0,
+    256.0,
+    512.0
+   ],
+   "board_rows_bottom_first": [
+    "###..#####",
+    "#.#..##...",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "L",
+    "O",
+    "Z",
+    "T",
+    "S"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "L",
+    "cells": [
+     [
+      3,
+      18
+     ],
+     [
+      3,
+      19
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      19
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "L",
+    "cells": [
+     [
+      3,
+      1
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      5,
+      2
+     ]
+    ]
+   },
+   "occluded_cells": [],
+   "reading_notes": "TETR.IO browser/mobile custom theme. HOLD panel shows empty gray placeholder bar. NEXT top-to-bottom: orange L, yellow O, red Z, purple T, green S. Orange L active at row19 c3-5 and row18 c3. Dark orange/brown L ghost at row2 c3-5 and row1 c3. Locked colored stack row0 c0-2 and c5-9; row1 c0, c2, c5, c6. Board is clean, no occluded cells."
+  },
+  {
+   "sample_id": "Wi_vR69GveQ_t077.00",
+   "image": "Wi_vR69GveQ_t077.00.png",
+   "client_family": "tetr-io-browser-mobile",
+   "side": null,
+   "group_id": "Wi_vR69GveQ",
+   "split": "test",
+   "stratum": "unusual-capture",
+   "tier": "clear-video",
+   "source_url": "https://www.youtube.com/watch?v=Wi_vR69GveQ",
+   "source_video_id": "Wi_vR69GveQ",
+   "source_title": "Tetrio but on mobile gameplay 1",
+   "source_channel": "The5thmilkiway",
+   "source_channel_id": "UCmtsWcqNMb9zZyk8_z-BVxw",
+   "source_upload_date": "20220721",
+   "source_license": null,
+   "source_duration_seconds": 151,
+   "source_width": 1920,
+   "source_height": 1440,
+   "source_fps": 60,
+   "source_format_heights": [
+    144,
+    240,
+    360,
+    480,
+    720,
+    1080,
+    1440
+   ],
+   "source_format_fps": [
+    15.0,
+    30.0,
+    60.0
+   ],
+   "clip_sha256": "90147695f2802bf921065dc3f948e69388cba967aa07a4c3af7bb7005f597249",
+   "clip_bytes": 934093,
+   "section_start_seconds": 68.0,
+   "relative_time_in_clip_seconds": 9.0,
+   "source_time_seconds": 77.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    1440,
+    1080
+   ],
+   "image_sha256": "1b303705fcc3d9a13838b3065e0dbb59f7ce04bdad35ac4d71399ccc4a91f42f",
+   "image_shape": [
+    1080,
+    1440
+   ],
+   "board_rect": [
+    592.0,
+    355.0,
+    256.0,
+    513.0
+   ],
+   "board_rows_bottom_first": [
+    "GGG.GGGGGG",
+    "GGG.GGGGGG",
+    "####.#####",
+    "####.#####",
+    "####.##.##",
+    ".#...##.##",
+    ".........#",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     9,
+     1
+    ]
+   ],
+   "queue": [
+    "J",
+    "J",
+    "S",
+    "Z",
+    "O"
+   ],
+   "hold": "I",
+   "active": {
+    "piece": "S",
+    "cells": [
+     [
+      4,
+      19
+     ],
+     [
+      4,
+      20
+     ],
+     [
+      5,
+      18
+     ],
+     [
+      5,
+      19
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "S",
+    "cells": [
+     [
+      4,
+      7
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      5,
+      7
+     ]
+    ]
+   },
+   "occluded_cells": [],
+   "reading_notes": "TETR.IO browser/mobile custom theme. HOLD shows cyan I. NEXT top-to-bottom: indigo J, indigo J, green S, red Z, yellow O. Lime green S active at c4 row20, c4-5 row19, c5 row18 (top cell above the board). Dark green S ghost at c4 rows8-7 and c5 rows7-6. Opaque gray garbage fills rows0-1 as c0-2 and c4-9 (c3 is a 1-column empty gap in both rows). Colored stack rows2-6 sits above the garbage and connects to the floor. Board is clean, no occluded cells."
+  },
+  {
+   "sample_id": "cgOp7-Mty34_t255.00",
+   "image": "cgOp7-Mty34_t255.00.png",
+   "client_family": "tetr-io-event",
+   "side": null,
+   "group_id": "cgOp7-Mty34",
+   "split": "test",
+   "stratum": "tetr-io-desktop",
+   "tier": "clear-video",
+   "source_url": "https://www.youtube.com/watch?v=cgOp7-Mty34",
+   "source_video_id": "cgOp7-Mty34",
+   "source_title": "The Craftsman 5500.4m - TETR.IO Christmas Event, 2nd Day",
+   "source_channel": "Riviclia",
+   "source_channel_id": "UCwdROznVEKD1r1fGwIIkWGA",
+   "source_upload_date": "20261220",
+   "source_license": null,
+   "source_duration_seconds": 554,
+   "source_width": 1280,
+   "source_height": 720,
+   "source_fps": 60,
+   "source_format_heights": [
+    144,
+    240,
+    360,
+    480,
+    720
+   ],
+   "source_format_fps": [
+    15.0,
+    30.0,
+    60.0
+   ],
+   "clip_sha256": "721cf29babfb504cdc8aa9c4b6d391f1f775a4763a55a7b95beaa1606946d041",
+   "clip_bytes": 1589094,
+   "section_start_seconds": 250.0,
+   "relative_time_in_clip_seconds": 5.0,
+   "source_time_seconds": 255.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "image_sha256": "692b61d91f760f52b5aac91a203086089856a66c3cca88d63a0ea1cb9b8a79d8",
+   "image_shape": [
+    720,
+    1280
+   ],
+   "board_rect": [
+    369.0,
+    129.0,
+    228.0,
+    458.0
+   ],
+   "board_rows_bottom_first": [
+    "GGGGGGGG.G",
+    "GGGGGGGG.G",
+    "GGGGGGGG.G",
+    "...##.....",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     9,
+     2
+    ]
+   ],
+   "queue": [
+    "I",
+    "J",
+    "S",
+    "O",
+    "Z"
+   ],
+   "hold": "S",
+   "active": {
+    "piece": "L",
+    "cells": [
+     [
+      3,
+      11
+     ],
+     [
+      4,
+      11
+     ],
+     [
+      5,
+      11
+     ],
+     [
+      5,
+      12
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "L",
+    "cells": [
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      5,
+      4
+     ],
+     [
+      5,
+      5
+     ]
+    ]
+   },
+   "occluded_cells": [
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     5,
+     0
+    ]
+   ],
+   "reading_notes": "TETR.IO event/custom theme. HOLD shows green S. NEXT top-to-bottom: cyan I, indigo J, green S, yellow O, red Z. Orange L active at row11 c3-5 and row12 c5. Dark brown L ghost at row4 c3-5 and row5 c5. Snow-capped gray garbage fills rows0-2 at c0-7 and c9, with a one-column gap at c8. Red snow-capped colored cells at row3 c3-4 (treated as locked colored #, not gray garbage) sit on the garbage. White popup text 2 and +4.0 disturbs cells c3-c5 lower rows; occluded list marks those cells, all read as gray garbage G except the red row3 cells."
+  },
+  {
+   "sample_id": "cgOp7-Mty34_t259.00",
+   "image": "cgOp7-Mty34_t259.00.png",
+   "client_family": "tetr-io-event",
+   "side": null,
+   "group_id": "cgOp7-Mty34",
+   "split": "test",
+   "stratum": "tetr-io-desktop",
+   "tier": "clear-video",
+   "source_url": "https://www.youtube.com/watch?v=cgOp7-Mty34",
+   "source_video_id": "cgOp7-Mty34",
+   "source_title": "The Craftsman 5500.4m - TETR.IO Christmas Event, 2nd Day",
+   "source_channel": "Riviclia",
+   "source_channel_id": "UCwdROznVEKD1r1fGwIIkWGA",
+   "source_upload_date": "20261220",
+   "source_license": null,
+   "source_duration_seconds": 554,
+   "source_width": 1280,
+   "source_height": 720,
+   "source_fps": 60,
+   "source_format_heights": [
+    144,
+    240,
+    360,
+    480,
+    720
+   ],
+   "source_format_fps": [
+    15.0,
+    30.0,
+    60.0
+   ],
+   "clip_sha256": "721cf29babfb504cdc8aa9c4b6d391f1f775a4763a55a7b95beaa1606946d041",
+   "clip_bytes": 1589094,
+   "section_start_seconds": 250.0,
+   "relative_time_in_clip_seconds": 9.0,
+   "source_time_seconds": 259.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "image_sha256": "d249e7efb2b1666fdb9fc1e35aefe92245caaae4b02c327a6d476f9a79a63f91",
+   "image_shape": [
+    720,
+    1280
+   ],
+   "board_rect": [
+    369.0,
+    129.0,
+    228.0,
+    458.0
+   ],
+   "board_rows_bottom_first": [
+    "GG.GGGGGGG",
+    "GG.GGGGGGG",
+    "GGGGGG.GGG",
+    "#####...##",
+    "....#...##",
+    "....#.....",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     9,
+     2
+    ]
+   ],
+   "queue": [
+    "T",
+    "J",
+    "S",
+    "L",
+    "O"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "T",
+    "cells": [
+     [
+      5,
+      15
+     ],
+     [
+      6,
+      14
+     ],
+     [
+      6,
+      15
+     ],
+     [
+      7,
+      15
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "T",
+    "cells": [
+     [
+      5,
+      3
+     ],
+     [
+      6,
+      2
+     ],
+     [
+      6,
+      3
+     ],
+     [
+      7,
+      3
+     ]
+    ]
+   },
+   "occluded_cells": [
+    [
+     0,
+     12
+    ],
+    [
+     0,
+     13
+    ],
+    [
+     1,
+     12
+    ],
+    [
+     1,
+     13
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     1
+    ]
+   ],
+   "reading_notes": "TETR.IO event/custom theme. HOLD panel shows empty gray placeholder bar. NEXT top-to-bottom: magenta T, indigo J, green S, orange L, yellow O. Magenta T active at row15 c5-7 and row14 c6. Dark purple T ghost at row3 c5-7 and row2 c6. Gray garbage with snow caps fills rows0-2: rows0-1 have an empty hole at c2; row2 has an empty hole at c6. Locked colored row3: c0-4 (salmon/orange/green/pink/red) and c8-9 (teal/purple); row4 c4 orange and c8-9 yellow; row5 c4 orange. Popup +10.5 disturbs lower-middle cells around c3-c6 rows0-1, and faint blue speed-line streaks cross c0-c1 rows12-13; all listed occluded, with gray/empty best readings as shown."
+  },
+  {
+   "sample_id": "5Rt5dSm1mN0_t065.00",
+   "image": "5Rt5dSm1mN0_t065.00.png",
+   "client_family": "tetr-io-desktop",
+   "side": null,
+   "group_id": "5Rt5dSm1mN0",
+   "split": "test",
+   "stratum": "tetr-io-desktop",
+   "tier": "clear-video",
+   "source_url": "https://www.youtube.com/watch?v=5Rt5dSm1mN0",
+   "source_video_id": "5Rt5dSm1mN0",
+   "source_title": "TETR.IO Expert Lobby - 1v1 vs Doremy",
+   "source_channel": "Wumbotize",
+   "source_channel_id": "UCVx7kmzyY3z5T_jAgbDW-Fw",
+   "source_upload_date": "20200213",
+   "source_license": null,
+   "source_duration_seconds": 141,
+   "source_width": 1920,
+   "source_height": 1080,
+   "source_fps": 30,
+   "source_format_heights": [
+    144,
+    360,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    30.0
+   ],
+   "clip_sha256": "72daa78998743640e9ec162107f62bc1f9e4214d20c3fd453ef929bd5c33aa97",
+   "clip_bytes": 1045654,
+   "section_start_seconds": 64.0,
+   "relative_time_in_clip_seconds": 1.0,
+   "source_time_seconds": 65.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    1920,
+    1080
+   ],
+   "image_sha256": "f364eb0d9570d5b583db6b8a6a00ad2d0125970fdcf03bf429751167bacc0e43",
+   "image_shape": [
+    1080,
+    1920
+   ],
+   "board_rect": [
+    798.0,
+    184.0,
+    316.0,
+    637.0
+   ],
+   "board_rows_bottom_first": [
+    "GGGGG.GGGG",
+    "GGGGG.GGGG",
+    "GGGGG.GGGG",
+    "GGGGG.GGGG",
+    "GGGGG.GGGG",
+    "GGGGG.GGGG",
+    "GGGGG.GGGG",
+    "#####.####",
+    "#####.####",
+    "#####..###",
+    "#.###..###",
+    "........##",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     8,
+     5
+    ],
+    [
+     8,
+     6
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     9,
+     2
+    ],
+    [
+     9,
+     3
+    ],
+    [
+     9,
+     4
+    ],
+    [
+     9,
+     5
+    ],
+    [
+     9,
+     6
+    ]
+   ],
+   "queue": [
+    "I",
+    "L",
+    "J",
+    "S",
+    "O"
+   ],
+   "hold": "I",
+   "active": {
+    "piece": "T",
+    "cells": [
+     [
+      0,
+      20
+     ],
+     [
+      1,
+      19
+     ],
+     [
+      1,
+      20
+     ],
+     [
+      1,
+      21
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "T",
+    "cells": [
+     [
+      0,
+      11
+     ],
+     [
+      1,
+      10
+     ],
+     [
+      1,
+      11
+     ],
+     [
+      1,
+      12
+     ]
+    ]
+   },
+   "occluded_cells": [],
+   "reading_notes": "Single 10-wide board with a permanent empty column 5 separating left (cols0-4) and right (cols6-9) stacks. Hold I (cyan bar). NEXT top-to-bottom I,L,J,S,O. Active pink T at (0,20),(1,20),(1,19),(1,21) with its lower cell already inside row19; ghost dark outline T at (0,11),(1,11),(1,10),(1,12). Gray garbage rows0-6 on both sides. The red KO bar at the left is outside the board border and does not cover any cell. All locked colored cells connect to the garbage/floor; no floating cells."
+  },
+  {
+   "sample_id": "5Rt5dSm1mN0_t069.00",
+   "image": "5Rt5dSm1mN0_t069.00.png",
+   "client_family": "tetr-io-desktop",
+   "side": null,
+   "group_id": "5Rt5dSm1mN0",
+   "split": "test",
+   "stratum": "tetr-io-desktop",
+   "tier": "clear-video",
+   "source_url": "https://www.youtube.com/watch?v=5Rt5dSm1mN0",
+   "source_video_id": "5Rt5dSm1mN0",
+   "source_title": "TETR.IO Expert Lobby - 1v1 vs Doremy",
+   "source_channel": "Wumbotize",
+   "source_channel_id": "UCVx7kmzyY3z5T_jAgbDW-Fw",
+   "source_upload_date": "20200213",
+   "source_license": null,
+   "source_duration_seconds": 141,
+   "source_width": 1920,
+   "source_height": 1080,
+   "source_fps": 30,
+   "source_format_heights": [
+    144,
+    360,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    30.0
+   ],
+   "clip_sha256": "72daa78998743640e9ec162107f62bc1f9e4214d20c3fd453ef929bd5c33aa97",
+   "clip_bytes": 1045654,
+   "section_start_seconds": 64.0,
+   "relative_time_in_clip_seconds": 5.0,
+   "source_time_seconds": 69.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    1920,
+    1080
+   ],
+   "image_sha256": "035ac8e41ce076beee950e3bdbb53f0528f7dc78fa89f0ea9dde59cc6cb924c4",
+   "image_shape": [
+    1080,
+    1920
+   ],
+   "board_rect": [
+    798.0,
+    184.0,
+    316.0,
+    637.0
+   ],
+   "board_rows_bottom_first": [
+    "GGGGG.GGGG",
+    "GGGGG.GGGG",
+    "GGGGG.GGGG",
+    "#####.####",
+    "#####.####",
+    "#####.####",
+    "#####.####",
+    "#####.####",
+    "#####..###",
+    "#..##..###",
+    "...#...###",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     9,
+     2
+    ]
+   ],
+   "queue": [
+    "T",
+    "L",
+    "O",
+    "J",
+    "Z"
+   ],
+   "hold": "I",
+   "active": {
+    "piece": "I",
+    "cells": [
+     [
+      6,
+      17
+     ],
+     [
+      6,
+      18
+     ],
+     [
+      6,
+      19
+     ],
+     [
+      6,
+      20
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "I",
+    "cells": [
+     [
+      6,
+      8
+     ],
+     [
+      6,
+      9
+     ],
+     [
+      6,
+      10
+     ],
+     [
+      6,
+      11
+     ]
+    ]
+   },
+   "occluded_cells": [
+    [
+     5,
+     9
+    ],
+    [
+     5,
+     10
+    ]
+   ],
+   "reading_notes": "Single 10-wide board with permanent empty column 5 separating left and right stacks. Hold I (cyan bar). NEXT top-to-bottom T,L,O,J,Z. Active cyan I vertical at (6,17),(6,18),(6,19),(6,20) with top cell at row20 above the top border; ghost dark outline I vertical at (6,8),(6,9),(6,10),(6,11). Gray garbage rows0-2 on both sides. Yellow '5' popup is over the empty gap cells (5,9),(5,10). Red KO bar lies outside the board. All locked colored cells connect to garbage/floor; no floating cells."
+  },
+  {
+   "sample_id": "jdEIQ17AS6Y_t1703.00_L",
+   "image": "jdEIQ17AS6Y_t1703.00_L.png",
+   "client_family": "tetr-io-broadcast",
+   "side": "L",
+   "group_id": "jdEIQ17AS6Y",
+   "split": "test",
+   "stratum": "tetr-io-replay-1v1",
+   "tier": "wild-video",
+   "source_url": "https://www.youtube.com/watch?v=jdEIQ17AS6Y",
+   "source_video_id": "jdEIQ17AS6Y",
+   "source_title": "Week 1 Group G: Japan (#2) vs. Germany (#19)",
+   "source_channel": "TETR.​IO World Series",
+   "source_channel_id": "UCgVTYtkHH9hEFhF6l_ZDL4A",
+   "source_upload_date": "20261025",
+   "source_license": null,
+   "source_duration_seconds": 3773,
+   "source_width": 1920,
+   "source_height": 1080,
+   "source_fps": 60,
+   "source_format_heights": [
+    144,
+    240,
+    360,
+    480,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    15.0,
+    30.0,
+    60.0
+   ],
+   "clip_sha256": "bf1ceb73470363a741ea9e0ce1a35668bb9325b26600ac158a12382d9cc2c3ef",
+   "clip_bytes": 2575848,
+   "section_start_seconds": 1698.0,
+   "relative_time_in_clip_seconds": 5.0,
+   "source_time_seconds": 1703.0,
+   "source_frame_note": "split-half side crop",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    960,
+    1080
+   ],
+   "image_sha256": "b4bc6f18839cf9a78af6d05a22947fcd800ba1f74a122b8f52edd700e5c00669",
+   "image_shape": [
+    1080,
+    960
+   ],
+   "board_rect": [
+    496.0,
+    247.0,
+    296.0,
+    591.0
+   ],
+   "board_rows_bottom_first": [
+    "GGGGGG.GGG",
+    "GGGGGG.GGG",
+    "GGGGGG.GGG",
+    "GGGGGG.GGG",
+    "GGGGGG.GGG",
+    "GGGGGG.GGG",
+    "GGGGGG.GGG",
+    "##.###..#.",
+    "....##....",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     8,
+     5
+    ],
+    [
+     8,
+     6
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     9,
+     2
+    ],
+    [
+     9,
+     3
+    ],
+    [
+     9,
+     4
+    ],
+    [
+     9,
+     5
+    ],
+    [
+     9,
+     6
+    ]
+   ],
+   "queue": [
+    "Z",
+    "S",
+    "L",
+    "J",
+    "Z"
+   ],
+   "hold": "T",
+   "active": {
+    "piece": "O",
+    "cells": [
+     [
+      4,
+      20
+     ],
+     [
+      4,
+      21
+     ],
+     [
+      5,
+      20
+     ],
+     [
+      5,
+      21
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "O",
+    "cells": [
+     [
+      4,
+      9
+     ],
+     [
+      4,
+      10
+     ],
+     [
+      5,
+      9
+     ],
+     [
+      5,
+      10
+     ]
+    ]
+   },
+   "occluded_cells": [
+    [
+     0,
+     8
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     7,
+     9
+    ],
+    [
+     8,
+     8
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     9,
+     8
+    ],
+    [
+     9,
+     9
+    ]
+   ],
+   "reading_notes": "Broadcast overlay dims board. Rows0-6 are gray garbage with hole column c6 (7 rows). Row7: yellow c0-1, orange c3-4, cyan c5, purple c8; row8 red c4-5. Hold purple T. NEXT top-to-bottom Z,S,L,J,Z (blue-purple J fourth, red Z fifth). Active yellow O at rows20-21 cols4-5. Dark ghost O at rows9-10 cols4-5. White outlined '7' covers garbage cells around c1-2 rows5-6. Red beam/eye and green arrow particles disturb row8-9 cells c0-3,c6-9. REPLAY banner at top-right row19 c6-9? (banner partly above/over top-right; top row 19 right cells clear otherwise). No floating cells."
+  },
+  {
+   "sample_id": "jdEIQ17AS6Y_t1703.00_R",
+   "image": "jdEIQ17AS6Y_t1703.00_R.png",
+   "client_family": "tetr-io-broadcast",
+   "side": "R",
+   "group_id": "jdEIQ17AS6Y",
+   "split": "test",
+   "stratum": "tetr-io-replay-1v1",
+   "tier": "wild-video",
+   "source_url": "https://www.youtube.com/watch?v=jdEIQ17AS6Y",
+   "source_video_id": "jdEIQ17AS6Y",
+   "source_title": "Week 1 Group G: Japan (#2) vs. Germany (#19)",
+   "source_channel": "TETR.​IO World Series",
+   "source_channel_id": "UCgVTYtkHH9hEFhF6l_ZDL4A",
+   "source_upload_date": "20261025",
+   "source_license": null,
+   "source_duration_seconds": 3773,
+   "source_width": 1920,
+   "source_height": 1080,
+   "source_fps": 60,
+   "source_format_heights": [
+    144,
+    240,
+    360,
+    480,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    15.0,
+    30.0,
+    60.0
+   ],
+   "clip_sha256": "bf1ceb73470363a741ea9e0ce1a35668bb9325b26600ac158a12382d9cc2c3ef",
+   "clip_bytes": 2575848,
+   "section_start_seconds": 1698.0,
+   "relative_time_in_clip_seconds": 5.0,
+   "source_time_seconds": 1703.0,
+   "source_frame_note": "split-half side crop",
+   "crop_rectangle_in_full_frame": [
+    960,
+    0,
+    960,
+    1080
+   ],
+   "image_sha256": "95d40262c3626e0bbbb7c1abeb180520397739f17c2aa7b3de481cdfa2b3a84a",
+   "image_shape": [
+    1080,
+    960
+   ],
+   "board_rect": [
+    166.0,
+    271.02,
+    299.0,
+    598.98
+   ],
+   "board_rows_bottom_first": [
+    "GGGGGGGGGG",
+    "GGGGGGG.GG",
+    "GGGGGGG.GG",
+    "GGGGGG.GGG",
+    "######.###",
+    "######.###",
+    "######.##.",
+    "####....#.",
+    "###.....#.",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     9,
+     2
+    ],
+    [
+     9,
+     3
+    ]
+   ],
+   "queue": [
+    "S",
+    "T",
+    "O",
+    "Z",
+    "J"
+   ],
+   "hold": "I",
+   "active": {
+    "piece": "I",
+    "cells": [
+     [
+      3,
+      21
+     ],
+     [
+      4,
+      21
+     ],
+     [
+      5,
+      21
+     ],
+     [
+      6,
+      21
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "I",
+    "cells": [
+     [
+      3,
+      8
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      5,
+      8
+     ],
+     [
+      6,
+      8
+     ]
+    ]
+   },
+   "occluded_cells": [
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     9
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     6,
+     9
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     8,
+     5
+    ],
+    [
+     8,
+     6
+    ]
+   ],
+   "reading_notes": "Broadcast overlay dims board. Gray garbage rows0-3: row0 best read full gray (no hole visible under bottom halo; low confidence), row1-2 hole c7, row3 hole c6. Rows4-5 colored c0-5 and c7-9 (c6 empty); row6 colored c0-5,c7-8 (c6,c9 empty); row7 colored c0-3,c8; row8 colored c0-2,c8. Hold cyan/green I (horizontal four). NEXT top-to-bottom S,T,O,Z,J. Active cyan I at row21 cols3-6. Teal ghost I at row8 cols3-6. White '4' overlay around c5-7 rows2-3; green orb/particles over (5,9),(6,9); blue '1' particle at (6,7); white sparkles at (7,5),(8,5),(7,6),(8,6). No floating cells."
+  },
+  {
+   "sample_id": "JqxkocEfoVc_t032.00",
+   "image": "JqxkocEfoVc_t032.00.png",
+   "client_family": "jstris-desktop",
+   "side": null,
+   "group_id": "JqxkocEfoVc",
+   "split": "test",
+   "stratum": "jstris",
+   "tier": "clear-video",
+   "source_url": "https://www.youtube.com/watch?v=JqxkocEfoVc",
+   "source_video_id": "JqxkocEfoVc",
+   "source_title": "[Jstris] Polymers in Practice (With Thought Process)",
+   "source_channel": "Maosense",
+   "source_channel_id": "UClO6PPKeO4t8PSsXNDplr3w",
+   "source_upload_date": "20230218",
+   "source_license": null,
+   "source_duration_seconds": 61,
+   "source_width": 1920,
+   "source_height": 1080,
+   "source_fps": 30,
+   "source_format_heights": [
+    144,
+    360,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    30.0
+   ],
+   "clip_sha256": "8da592f7108b41dd003bdc9622fddcf07e8ff4d70a9dbdac57c24c1766681036",
+   "clip_bytes": 213270,
+   "section_start_seconds": 27.0,
+   "relative_time_in_clip_seconds": 5.0,
+   "source_time_seconds": 32.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    1920,
+    1080
+   ],
+   "image_sha256": "419ea41a33aad4a8bea0a5effbc9af0469e48685d13172ae6c34f6f399e7bf78",
+   "image_shape": [
+    1080,
+    1920
+   ],
+   "board_rect": [
+    737.0,
+    185.0,
+    331.0,
+    659.0
+   ],
+   "board_rows_bottom_first": [
+    "######.###",
+    "######..##",
+    "###.######",
+    "###..#####",
+    "###...####",
+    "##........",
+    "#####.....",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "I",
+    "O",
+    "L",
+    "S",
+    "J"
+   ],
+   "hold": "O",
+   "active": {
+    "piece": "Z",
+    "cells": [
+     [
+      3,
+      19
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      18
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "Z",
+    "cells": [
+     [
+      3,
+      8
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      5,
+      7
+     ]
+    ]
+   },
+   "occluded_cells": [],
+   "reading_notes": "Jstris desktop replay. Hold yellow O. NEXT top-to-bottom I,O,L,S,J. Active red/pink Z at (3,19),(4,19),(4,18),(5,18); dark translucent red Z ghost at (3,8),(4,8),(4,7),(5,7). Locked stack occupies rows0-6 only, with a vertical gap at (6,0) and empty cells (3,2),(3,3),(4,3),(3,4),(4,4),(5,4),(6,4),(2,5)..(9,5),(5,6)..(9,6). No garbage or floating locked cells; all board cells clean."
+  },
+  {
+   "sample_id": "JqxkocEfoVc_t036.00",
+   "image": "JqxkocEfoVc_t036.00.png",
+   "client_family": "jstris-desktop",
+   "side": null,
+   "group_id": "JqxkocEfoVc",
+   "split": "test",
+   "stratum": "jstris",
+   "tier": "clear-video",
+   "source_url": "https://www.youtube.com/watch?v=JqxkocEfoVc",
+   "source_video_id": "JqxkocEfoVc",
+   "source_title": "[Jstris] Polymers in Practice (With Thought Process)",
+   "source_channel": "Maosense",
+   "source_channel_id": "UClO6PPKeO4t8PSsXNDplr3w",
+   "source_upload_date": "20230218",
+   "source_license": null,
+   "source_duration_seconds": 61,
+   "source_width": 1920,
+   "source_height": 1080,
+   "source_fps": 30,
+   "source_format_heights": [
+    144,
+    360,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    30.0
+   ],
+   "clip_sha256": "8da592f7108b41dd003bdc9622fddcf07e8ff4d70a9dbdac57c24c1766681036",
+   "clip_bytes": 213270,
+   "section_start_seconds": 27.0,
+   "relative_time_in_clip_seconds": 9.0,
+   "source_time_seconds": 36.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    1920,
+    1080
+   ],
+   "image_sha256": "4ddd5cb683f83899ec5cc6ad5b1c7d79dad0c326ecd10e1148a2460c7fc54480",
+   "image_shape": [
+    1080,
+    1920
+   ],
+   "board_rect": [
+    737.0,
+    185.0,
+    331.0,
+    659.0
+   ],
+   "board_rows_bottom_first": [
+    "######.###",
+    "######..##",
+    "###.######",
+    "###..#####",
+    "###...####",
+    "##........",
+    "#####.....",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "O",
+    "L",
+    "S",
+    "J",
+    "Z"
+   ],
+   "hold": "I",
+   "active": {
+    "piece": "O",
+    "cells": [
+     [
+      0,
+      18
+     ],
+     [
+      0,
+      19
+     ],
+     [
+      1,
+      18
+     ],
+     [
+      1,
+      19
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "O",
+    "cells": [
+     [
+      0,
+      7
+     ],
+     [
+      0,
+      8
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      1,
+      8
+     ]
+    ]
+   },
+   "occluded_cells": [],
+   "reading_notes": "Jstris desktop replay. Hold cyan I. NEXT top-to-bottom O,L,S,J,Z. Active yellow O at (0,19),(1,19),(0,18),(1,18); dark dim yellow O ghost at (0,8),(1,8),(0,7),(1,7). Locked stack rows0-6 is identical to the previous frame with gaps at (6,0) and empty cells (3,2),(3,3),(4,3),(3,4),(4,4),(5,4),(6,4),(2,5)..(9,5),(5,6)..(9,6). No garbage or floating cells; all cells clean."
+  },
+  {
+   "sample_id": "UtNpwYFV14g_t060.00",
+   "image": "UtNpwYFV14g_t060.00.png",
+   "client_family": "jstris-replay",
+   "side": null,
+   "group_id": "UtNpwYFV14g",
+   "split": "test",
+   "stratum": "jstris",
+   "tier": "clear-video",
+   "source_url": "https://www.youtube.com/watch?v=UtNpwYFV14g",
+   "source_video_id": "UtNpwYFV14g",
+   "source_title": "Jstris Ultra 115140 - Infinite TST",
+   "source_channel": "TSTdoll",
+   "source_channel_id": "UCxakLnL5UbsBXwQPq0oQd2Q",
+   "source_upload_date": "20190518",
+   "source_license": "Creative Commons Attribution license (reuse allowed)",
+   "source_duration_seconds": 123,
+   "source_width": 786,
+   "source_height": 480,
+   "source_fps": 30,
+   "source_format_heights": [
+    144,
+    360,
+    480
+   ],
+   "source_format_fps": [
+    30.0
+   ],
+   "clip_sha256": "9991f7ac1d8508ec9196488d671304cd481c1a867a15079a5964609336464801",
+   "clip_bytes": 278085,
+   "section_start_seconds": 55.0,
+   "relative_time_in_clip_seconds": 5.0,
+   "source_time_seconds": 60.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    786,
+    480
+   ],
+   "image_sha256": "8c586a586e9110f4faae23583b6975c15bcba29203e28eba29f3f7fd0d389b5d",
+   "image_shape": [
+    480,
+    786
+   ],
+   "board_rect": [
+    100.0,
+    29.0,
+    226.0,
+    448.0
+   ],
+   "board_rows_bottom_first": [
+    "#######...",
+    "########..",
+    "#.#####...",
+    "#..#####..",
+    "#..#####..",
+    "...####...",
+    "...#####..",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "O",
+    "Z",
+    "S",
+    "I",
+    "J"
+   ],
+   "hold": "S",
+   "active": {
+    "piece": "Z",
+    "cells": [
+     [
+      0,
+      20
+     ],
+     [
+      1,
+      19
+     ],
+     [
+      1,
+      20
+     ],
+     [
+      2,
+      19
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "Z",
+    "cells": [
+     [
+      0,
+      5
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      4
+     ]
+    ]
+   },
+   "occluded_cells": [],
+   "reading_notes": "Hold green S. NEXT top-to-bottom O, Z, S, I, J. Active red Z: only its lower row (c1,c2 at row19) is drawn inside the 20-row view; upper cells c0,c1 at row20 are clipped above the top border, inferred from the Z shape and the matching dark-red ghost Z at (0,5),(1,5),(1,4),(2,4). Locked rows exclude ghost and active. No garbage, no floating cells, no overlays on the board."
+  },
+  {
+   "sample_id": "UtNpwYFV14g_t064.00",
+   "image": "UtNpwYFV14g_t064.00.png",
+   "client_family": "jstris-replay",
+   "side": null,
+   "group_id": "UtNpwYFV14g",
+   "split": "test",
+   "stratum": "jstris",
+   "tier": "clear-video",
+   "source_url": "https://www.youtube.com/watch?v=UtNpwYFV14g",
+   "source_video_id": "UtNpwYFV14g",
+   "source_title": "Jstris Ultra 115140 - Infinite TST",
+   "source_channel": "TSTdoll",
+   "source_channel_id": "UCxakLnL5UbsBXwQPq0oQd2Q",
+   "source_upload_date": "20190518",
+   "source_license": "Creative Commons Attribution license (reuse allowed)",
+   "source_duration_seconds": 123,
+   "source_width": 786,
+   "source_height": 480,
+   "source_fps": 30,
+   "source_format_heights": [
+    144,
+    360,
+    480
+   ],
+   "source_format_fps": [
+    30.0
+   ],
+   "clip_sha256": "9991f7ac1d8508ec9196488d671304cd481c1a867a15079a5964609336464801",
+   "clip_bytes": 278085,
+   "section_start_seconds": 55.0,
+   "relative_time_in_clip_seconds": 9.0,
+   "source_time_seconds": 64.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    786,
+    480
+   ],
+   "image_sha256": "82428f9d94a10f6592d7e3a61d6459f99fac2b62cf9c8633e630a63f8ecfb9a6",
+   "image_shape": [
+    480,
+    786
+   ],
+   "board_rect": [
+    100.0,
+    29.0,
+    226.0,
+    448.0
+   ],
+   "board_rows_bottom_first": [
+    "#######.##",
+    "######...#",
+    "######..##",
+    ".####...#.",
+    "....#.....",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "O",
+    "J",
+    "J",
+    "T",
+    "I"
+   ],
+   "hold": "I",
+   "active": {
+    "piece": "L",
+    "cells": [
+     [
+      8,
+      6
+     ],
+     [
+      9,
+      4
+     ],
+     [
+      9,
+      5
+     ],
+     [
+      9,
+      6
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "L",
+    "cells": [
+     [
+      8,
+      5
+     ],
+     [
+      9,
+      3
+     ],
+     [
+      9,
+      4
+     ],
+     [
+      9,
+      5
+     ]
+    ]
+   },
+   "occluded_cells": [],
+   "reading_notes": "Hold cyan I. NEXT top-to-bottom O, J, J, T, I. Active bright-orange L is mid-air at right: (8,6),(9,6),(9,5),(9,4); it is not locked. Ghost L landing cells are (8,5),(9,5),(9,4),(9,3); only (8,5) and (9,3) show as dark-brown cells because the other two ghost cells coincide with the active L cells at (9,5),(9,4). Locked rows exclude active and ghost. No garbage, no floating cells, no overlays on the board."
+  },
+  {
+   "sample_id": "7hspS8lfuq8_t034.00",
+   "image": "7hspS8lfuq8_t034.00.png",
+   "client_family": "jstris-mobile",
+   "side": null,
+   "group_id": "7hspS8lfuq8",
+   "split": "test",
+   "stratum": "jstris",
+   "tier": "clear-video",
+   "source_url": "https://www.youtube.com/watch?v=7hspS8lfuq8",
+   "source_video_id": "7hspS8lfuq8",
+   "source_title": "Jstris Mobile custom Skin And Sound",
+   "source_channel": "ore 100",
+   "source_channel_id": "UCwBwMtX9Q2dymp3RIglMy5w",
+   "source_upload_date": "20200112",
+   "source_license": null,
+   "source_duration_seconds": 74,
+   "source_width": 720,
+   "source_height": 1280,
+   "source_fps": 14,
+   "source_format_heights": [
+    256,
+    426,
+    640,
+    854,
+    1280
+   ],
+   "source_format_fps": [
+    14.0
+   ],
+   "clip_sha256": "601eab7c7ad57acb9e51ef311d129fc10381109530aed18fe0f67a9497c363c9",
+   "clip_bytes": 223280,
+   "section_start_seconds": 33.0,
+   "relative_time_in_clip_seconds": 1.0,
+   "source_time_seconds": 34.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    480,
+    854
+   ],
+   "image_sha256": "4d3380bacca0d27f9aae68a95a39499e48ee9109ea3e16f61ea0bd39f1634818",
+   "image_shape": [
+    854,
+    480
+   ],
+   "board_rect": [
+    104.0,
+    171.0,
+    236.0,
+    470.0
+   ],
+   "board_rows_bottom_first": [
+    "######.###",
+    "#######.##",
+    "#.########",
+    "#.########",
+    "...#####.#",
+    "..######..",
+    "..#.......",
+    "..#.......",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "I",
+    "T",
+    "I",
+    "J",
+    "L"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "Z",
+    "cells": [
+     [
+      5,
+      18
+     ],
+     [
+      5,
+      19
+     ],
+     [
+      6,
+      19
+     ],
+     [
+      6,
+      20
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "Z",
+    "cells": [
+     [
+      5,
+      6
+     ],
+     [
+      5,
+      7
+     ],
+     [
+      6,
+      7
+     ],
+     [
+      6,
+      8
+     ]
+    ]
+   },
+   "occluded_cells": [],
+   "reading_notes": "HOLD and ITEM panels are visibly empty. NEXT top-to-bottom I, T, I, J, L. Active red Z visible at (5,19),(6,19),(5,18); the fourth cell (6,20) is clipped above the visible top border and is inferred from the Z shape and the gray outlined ghost Z at (5,6),(5,7),(6,7),(6,8). Locked rows exclude active and ghost. No garbage, no floating cells, no overlays on the board. NOTE: the supplied board_rect [104,148,236,470] is shifted up one cell; labels use the true playfield grid with top about y=171 (true rect about [104,171,236,470])."
+  },
+  {
+   "sample_id": "7hspS8lfuq8_t038.00",
+   "image": "7hspS8lfuq8_t038.00.png",
+   "client_family": "jstris-mobile",
+   "side": null,
+   "group_id": "7hspS8lfuq8",
+   "split": "test",
+   "stratum": "jstris",
+   "tier": "clear-video",
+   "source_url": "https://www.youtube.com/watch?v=7hspS8lfuq8",
+   "source_video_id": "7hspS8lfuq8",
+   "source_title": "Jstris Mobile custom Skin And Sound",
+   "source_channel": "ore 100",
+   "source_channel_id": "UCwBwMtX9Q2dymp3RIglMy5w",
+   "source_upload_date": "20200112",
+   "source_license": null,
+   "source_duration_seconds": 74,
+   "source_width": 720,
+   "source_height": 1280,
+   "source_fps": 14,
+   "source_format_heights": [
+    256,
+    426,
+    640,
+    854,
+    1280
+   ],
+   "source_format_fps": [
+    14.0
+   ],
+   "clip_sha256": "601eab7c7ad57acb9e51ef311d129fc10381109530aed18fe0f67a9497c363c9",
+   "clip_bytes": 223280,
+   "section_start_seconds": 33.0,
+   "relative_time_in_clip_seconds": 5.0,
+   "source_time_seconds": 38.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    480,
+    854
+   ],
+   "image_sha256": "303d2d97c01b36c6295a39f9e0069d90dfd3001faa93905dac693202884ecd05",
+   "image_shape": [
+    854,
+    480
+   ],
+   "board_rect": [
+    104.0,
+    171.0,
+    236.0,
+    470.0
+   ],
+   "board_rows_bottom_first": [
+    "######.###",
+    "#######.##",
+    ".#########",
+    ".#########",
+    ".#####.#..",
+    "...###.#..",
+    "...##.....",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "O",
+    "Z",
+    "O",
+    "I",
+    "S"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "S",
+    "cells": [
+     [
+      4,
+      19
+     ],
+     [
+      4,
+      20
+     ],
+     [
+      5,
+      18
+     ],
+     [
+      5,
+      19
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "S",
+    "cells": [
+     [
+      4,
+      7
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      5,
+      7
+     ]
+    ]
+   },
+   "occluded_cells": [],
+   "reading_notes": "HOLD and ITEM panels are visibly empty. NEXT top-to-bottom O, Z, O, I, S. Active green S visible at (4,19),(5,19),(5,18); the fourth cell (4,20) is clipped above the visible top border and is inferred from the S shape and the gray outlined ghost S at (4,8),(4,7),(5,7),(5,6). Locked rows exclude active and ghost. No garbage, no floating cells, no overlays on the board. NOTE: the supplied board_rect [104,148,236,470] is shifted up one cell; labels use the true playfield grid with top about y=171 (true rect about [104,171,236,470])."
+  },
+  {
+   "sample_id": "fdQEzQVLaio_t093.00",
+   "image": "fdQEzQVLaio_t093.00.png",
+   "client_family": "jstris-mobile",
+   "side": null,
+   "group_id": "fdQEzQVLaio",
+   "split": "test",
+   "stratum": "unusual-capture",
+   "tier": "clear-video",
+   "source_url": "https://www.youtube.com/watch?v=fdQEzQVLaio",
+   "source_video_id": "fdQEzQVLaio",
+   "source_title": "Mobile  20TSD  show buttons [Jstris]",
+   "source_channel": "ore 100",
+   "source_channel_id": "UCwBwMtX9Q2dymp3RIglMy5w",
+   "source_upload_date": "20210818",
+   "source_license": null,
+   "source_duration_seconds": 195,
+   "source_width": 960,
+   "source_height": 1728,
+   "source_fps": 30,
+   "source_format_heights": [
+    144,
+    240,
+    360,
+    480,
+    720,
+    1080,
+    1440,
+    1728
+   ],
+   "source_format_fps": [
+    15.0,
+    30.0
+   ],
+   "clip_sha256": "bbf8d5eafa1c9574bc542b167dec60b58ac70ae9e3e3dcabdaeb7b82ae6ee406",
+   "clip_bytes": 188477,
+   "section_start_seconds": 88.0,
+   "relative_time_in_clip_seconds": 5.0,
+   "source_time_seconds": 93.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    600,
+    1080
+   ],
+   "image_sha256": "c25688db12523693c654e43c3d82ff811486de09d1fb1f1eadccd4a1d713c2d4",
+   "image_shape": [
+    1080,
+    600
+   ],
+   "board_rect": [
+    156.0,
+    304.0,
+    286.0,
+    572.0
+   ],
+   "board_rows_bottom_first": [
+    "#########.",
+    "#######.##",
+    "#######.##",
+    "#######.##",
+    "#####...##",
+    "#####....#",
+    "#####...##",
+    "#####...##",
+    "##..#....#",
+    "....#.....",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "J",
+    "O",
+    "I",
+    "L",
+    "J"
+   ],
+   "hold": "I",
+   "active": {
+    "piece": "L",
+    "cells": [
+     [
+      5,
+      17
+     ],
+     [
+      5,
+      18
+     ],
+     [
+      5,
+      19
+     ],
+     [
+      6,
+      17
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "L",
+    "cells": [
+     [
+      5,
+      4
+     ],
+     [
+      5,
+      5
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      6,
+      4
+     ]
+    ]
+   },
+   "occluded_cells": [],
+   "reading_notes": "Hold cyan I. NEXT top-to-bottom J, O, I, L, J. Active orange L is at (5,19),(5,18),(5,17),(6,17). Ghost L is the dark-brown L at (5,6),(5,5),(5,4),(6,4). Locked rows exclude active and ghost. No garbage, no floating cells, no overlays on the board. NOTE: the supplied board_rect [155,277,287,574] is shifted up one cell; labels use the true playfield grid with top about y=304 (true rect about [156,304,286,572])."
+  },
+  {
+   "sample_id": "fdQEzQVLaio_t097.00",
+   "image": "fdQEzQVLaio_t097.00.png",
+   "client_family": "jstris-mobile",
+   "side": null,
+   "group_id": "fdQEzQVLaio",
+   "split": "test",
+   "stratum": "unusual-capture",
+   "tier": "clear-video",
+   "source_url": "https://www.youtube.com/watch?v=fdQEzQVLaio",
+   "source_video_id": "fdQEzQVLaio",
+   "source_title": "Mobile  20TSD  show buttons [Jstris]",
+   "source_channel": "ore 100",
+   "source_channel_id": "UCwBwMtX9Q2dymp3RIglMy5w",
+   "source_upload_date": "20210818",
+   "source_license": null,
+   "source_duration_seconds": 195,
+   "source_width": 960,
+   "source_height": 1728,
+   "source_fps": 30,
+   "source_format_heights": [
+    144,
+    240,
+    360,
+    480,
+    720,
+    1080,
+    1440,
+    1728
+   ],
+   "source_format_fps": [
+    15.0,
+    30.0
+   ],
+   "clip_sha256": "bbf8d5eafa1c9574bc542b167dec60b58ac70ae9e3e3dcabdaeb7b82ae6ee406",
+   "clip_bytes": 188477,
+   "section_start_seconds": 88.0,
+   "relative_time_in_clip_seconds": 9.0,
+   "source_time_seconds": 97.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    600,
+    1080
+   ],
+   "image_sha256": "5b250903bc7927d527e8b0f7718ad2c2ba01b23ea6837870cc42f2c4c2ab3698",
+   "image_shape": [
+    1080,
+    600
+   ],
+   "board_rect": [
+    156.0,
+    304.0,
+    286.0,
+    572.0
+   ],
+   "board_rows_bottom_first": [
+    "#########.",
+    "#######.##",
+    "#######.##",
+    "#######.##",
+    "#######.##",
+    "######...#",
+    "######..##",
+    "#####...##",
+    "#####....#",
+    "#####.....",
+    "#####.....",
+    "##..#.....",
+    "#.........",
+    "#.........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "S",
+    "T",
+    "Z",
+    "T",
+    "L"
+   ],
+   "hold": "I",
+   "active": {
+    "piece": "J",
+    "cells": [
+     [
+      8,
+      18
+     ],
+     [
+      9,
+      18
+     ],
+     [
+      9,
+      19
+     ],
+     [
+      9,
+      20
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "J",
+    "cells": [
+     [
+      8,
+      9
+     ],
+     [
+      9,
+      9
+     ],
+     [
+      9,
+      10
+     ],
+     [
+      9,
+      11
+     ]
+    ]
+   },
+   "occluded_cells": [],
+   "reading_notes": "Hold cyan I. NEXT top-to-bottom S, T, Z, T, L. Active blue J visible at (8,18),(9,18),(9,19); the fourth cell (9,20) is clipped above the visible top border and is inferred from the J shape and the dark-blue ghost J at (8,9),(9,9),(9,10),(9,11). Locked rows exclude active and ghost. No garbage, no floating cells, no overlays on the board. NOTE: the supplied board_rect [155,277,287,574] is shifted up one cell; labels use the true playfield grid with top about y=304 (true rect about [156,304,286,572])."
+  },
+  {
+   "sample_id": "XZktMFpcHtE_t174.00_L",
+   "image": "XZktMFpcHtE_t174.00_L.png",
+   "client_family": "jstris-1v1-bots",
+   "side": "L",
+   "group_id": "XZktMFpcHtE",
+   "split": "test",
+   "stratum": "jstris",
+   "tier": "wild-video",
+   "source_url": "https://www.youtube.com/watch?v=XZktMFpcHtE",
+   "source_video_id": "XZktMFpcHtE",
+   "source_title": "JSTRIS FINALLY ADDED BOTS 1v1",
+   "source_channel": "Marshmel",
+   "source_channel_id": "UCgdCSo7Cdt55FuP4RvpgzlA",
+   "source_upload_date": "20220115",
+   "source_license": null,
+   "source_duration_seconds": 384,
+   "source_width": 1920,
+   "source_height": 1080,
+   "source_fps": 30,
+   "source_format_heights": [
+    144,
+    360,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    30.0
+   ],
+   "clip_sha256": "b533a9e8591d589ef442c74caf176b774a1cf41cef7b227a59193ea794c0a4a0",
+   "clip_bytes": 496753,
+   "section_start_seconds": 173.0,
+   "relative_time_in_clip_seconds": 1.0,
+   "source_time_seconds": 174.0,
+   "source_frame_note": "left-bot tile from full 1v1 frame; box x=290 y=90 w=700 h=730",
+   "crop_rectangle_in_full_frame": [
+    290,
+    90,
+    700,
+    730
+   ],
+   "image_sha256": "a1a2347ad2459930a528e06c04446a75ab16bbbe97efe6c15c7b3ab546adb3a7",
+   "image_shape": [
+    730,
+    700
+   ],
+   "board_rect": [
+    183.0,
+    45.0,
+    317.0,
+    633.0
+   ],
+   "board_rows_bottom_first": [
+    "GGG.GGGGGG",
+    "GGG.GGGGGG",
+    "GGG.GGGGGG",
+    "GGG.GGGGGG",
+    "G.GGGGGGGG",
+    ".....#####",
+    "......####",
+    "........##",
+    "........#.",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     9,
+     2
+    ],
+    [
+     9,
+     3
+    ],
+    [
+     9,
+     4
+    ]
+   ],
+   "queue": [
+    "T",
+    "T",
+    "J",
+    "S",
+    "L"
+   ],
+   "hold": "L",
+   "active": {
+    "piece": "J",
+    "cells": [
+     [
+      3,
+      19
+     ],
+     [
+      3,
+      20
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      19
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "J",
+    "cells": [
+     [
+      3,
+      6
+     ],
+     [
+      3,
+      7
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      5,
+      6
+     ]
+    ]
+   },
+   "occluded_cells": [],
+   "reading_notes": "CORRECTED RULER WARNING: the supplied L crop/grid was shifted up by two rows and clipped the lower board; labels here use the real board rectangle [473,135,317,633] read from the full frame. Left bot white 'YEP BOT'. Hold orange L. NEXT top-to-bottom T,T,J,S,L. Active blue J at top row has only three visible cells (3,19),(4,19),(5,19); its fourth cell is clipped above the top border/outside the visible playfield (ghost orientation suggests it is above column 3, not visible). Ghost dark outline J at (3,7),(3,6),(4,6),(5,6). Gray garbage rows0-4 with gaps (3,0..3) and (1,4); colored cells rows5-8. All locked colored cells connect to garbage/floor; no floating cells. No overlay covers a board cell (YEP BOT label is above the board). Adjudication: the fourth cell(s) above the top border are inferred from the tetromino shape and ghost orientation and included in active.cells."
+  },
+  {
+   "sample_id": "XZktMFpcHtE_t174.00_R",
+   "image": "XZktMFpcHtE_t174.00_R.png",
+   "client_family": "jstris-1v1-bots",
+   "side": "R",
+   "group_id": "XZktMFpcHtE",
+   "split": "test",
+   "stratum": "jstris",
+   "tier": "wild-video",
+   "source_url": "https://www.youtube.com/watch?v=XZktMFpcHtE",
+   "source_video_id": "XZktMFpcHtE",
+   "source_title": "JSTRIS FINALLY ADDED BOTS 1v1",
+   "source_channel": "Marshmel",
+   "source_channel_id": "UCgdCSo7Cdt55FuP4RvpgzlA",
+   "source_upload_date": "20220115",
+   "source_license": null,
+   "source_duration_seconds": 384,
+   "source_width": 1920,
+   "source_height": 1080,
+   "source_fps": 30,
+   "source_format_heights": [
+    144,
+    360,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    30.0
+   ],
+   "clip_sha256": "b533a9e8591d589ef442c74caf176b774a1cf41cef7b227a59193ea794c0a4a0",
+   "clip_bytes": 496753,
+   "section_start_seconds": 173.0,
+   "relative_time_in_clip_seconds": 1.0,
+   "source_time_seconds": 174.0,
+   "source_frame_note": "right-bot tile from full 1v1 frame; box x=1000 y=30 w=680 h=720",
+   "crop_rectangle_in_full_frame": [
+    1000,
+    30,
+    680,
+    720
+   ],
+   "image_sha256": "66f07acec2fdd2355fd046293f20d22a6008ef8e390c244921e2ef901ee26ed2",
+   "image_shape": [
+    720,
+    680
+   ],
+   "board_rect": [
+    141.0,
+    110.0,
+    291.0,
+    581.0
+   ],
+   "board_rows_bottom_first": [
+    ".GGGGGGGGG",
+    "GG.GGGGGGG",
+    "GG.GGGGGGG",
+    "##.#######",
+    "##.#######",
+    "#..#.#####",
+    "#..#.#...#",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     9,
+     2
+    ]
+   ],
+   "queue": [
+    "Z",
+    "L",
+    "O",
+    "S",
+    "I"
+   ],
+   "hold": "I",
+   "active": {
+    "piece": "O",
+    "cells": [
+     [
+      4,
+      19
+     ],
+     [
+      4,
+      20
+     ],
+     [
+      5,
+      19
+     ],
+     [
+      5,
+      20
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "O",
+    "cells": [
+     [
+      4,
+      7
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      5,
+      7
+     ],
+     [
+      5,
+      8
+     ]
+    ]
+   },
+   "occluded_cells": [],
+   "reading_notes": "Right bot board. Hold cyan I. NEXT top-to-bottom Z,L,O,S,I. Active yellow-orange O at top has only two visible cells (4,19),(5,19); its upper two cells are clipped above the top border/outside the visible playfield. Ghost dim brown O at (4,7),(5,7),(4,8),(5,8). Gray garbage rows0-2: row0 has c1..c9 gray (c0 empty); rows1-2 have c0,c1,c3..c9 gray (c2 empty). Colored stack rows3-6. All locked colored cells connect to garbage/floor; no floating cells. No overlay on board cells; red vertical bar at right is outside the board. Adjudication: the fourth cell(s) above the top border are inferred from the tetromino shape and ghost orientation and included in active.cells."
+  },
+  {
+   "sample_id": "cat9TbAwRWU_t245.00",
+   "image": "cat9TbAwRWU_t245.00.png",
+   "client_family": "tetris-99",
+   "side": null,
+   "group_id": "cat9TbAwRWU",
+   "split": "test",
+   "stratum": "other-guideline",
+   "tier": "wild-video",
+   "source_url": "https://www.youtube.com/watch?v=cat9TbAwRWU",
+   "source_video_id": "cat9TbAwRWU",
+   "source_title": "[Tetris 99] 51 KO game",
+   "source_channel": "Doremy",
+   "source_channel_id": "UCtN63NgulXsTAc-tPsJOAyA",
+   "source_upload_date": "20190506",
+   "source_license": null,
+   "source_duration_seconds": 535,
+   "source_width": 1916,
+   "source_height": 1080,
+   "source_fps": 30,
+   "source_format_heights": [
+    144,
+    240,
+    360,
+    480,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    15.0,
+    30.0
+   ],
+   "clip_sha256": "51b29db313ddd1151b0cba1442fc5642f2cb7e1e21563450db5a2bae67ec2514",
+   "clip_bytes": 2981075,
+   "section_start_seconds": 240.0,
+   "relative_time_in_clip_seconds": 5.0,
+   "source_time_seconds": 245.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    1916,
+    1080
+   ],
+   "image_sha256": "54b3dca58c0a19f2f360b61fc82ead5a8c2fdfd0c502a8313d3e5e8d5624d8f0",
+   "image_shape": [
+    1080,
+    1916
+   ],
+   "board_rect": [
+    717.0,
+    57.0,
+    480.0,
+    962.0
+   ],
+   "board_rows_bottom_first": [
+    "..........",
+    "..........",
+    "####..#...",
+    ".###..####",
+    "......####",
+    ".......###",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     8,
+     5
+    ],
+    [
+     9,
+     3
+    ],
+    [
+     9,
+     4
+    ],
+    [
+     9,
+     5
+    ]
+   ],
+   "garbage_cells": [],
+   "queue": [
+    "I",
+    "Z",
+    "T",
+    "Z",
+    "L",
+    "I"
+   ],
+   "hold": "L",
+   "active": {
+    "piece": null,
+    "cells": []
+   },
+   "ghost": {
+    "piece": null,
+    "cells": []
+   },
+   "occluded_cells": [
+    [
+     1,
+     17
+    ],
+    [
+     1,
+     18
+    ],
+    [
+     2,
+     15
+    ],
+    [
+     2,
+     17
+    ],
+    [
+     2,
+     18
+    ],
+    [
+     3,
+     15
+    ],
+    [
+     3,
+     16
+    ],
+    [
+     3,
+     17
+    ],
+    [
+     3,
+     18
+    ],
+    [
+     3,
+     19
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     15
+    ],
+    [
+     4,
+     16
+    ],
+    [
+     4,
+     17
+    ],
+    [
+     4,
+     18
+    ],
+    [
+     4,
+     19
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     15
+    ],
+    [
+     5,
+     16
+    ],
+    [
+     5,
+     17
+    ],
+    [
+     5,
+     18
+    ],
+    [
+     5,
+     19
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     15
+    ],
+    [
+     6,
+     16
+    ],
+    [
+     6,
+     17
+    ],
+    [
+     6,
+     18
+    ],
+    [
+     6,
+     19
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     7,
+     15
+    ],
+    [
+     7,
+     17
+    ],
+    [
+     7,
+     18
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     8,
+     17
+    ],
+    [
+     8,
+     18
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     9,
+     2
+    ]
+   ],
+   "reading_notes": "HOLD gray L (bottom row 3 + top right). NEXT top-to-bottom I,Z,T,Z,L,I. No active piece or ghost is visibly rendered; a translucent dark vertical band runs through cols 4-5 over the upper board (background/effect only). Locked stack rows 2-5 has no floor contact (rows 0-1 visibly empty), so all visible blocks are listed as floating; rows 0-2 lower right are covered by the yellow explosion and the white 8 counter/glow (rows 0-2 cols 5-9; white 8 around cols 4-5 rows 0-1) and read as empty underneath. Top rows 15-19 carry the targeting HUD text."
+  },
+  {
+   "sample_id": "cat9TbAwRWU_t249.00",
+   "image": "cat9TbAwRWU_t249.00.png",
+   "client_family": "tetris-99",
+   "side": null,
+   "group_id": "cat9TbAwRWU",
+   "split": "test",
+   "stratum": "other-guideline",
+   "tier": "wild-video",
+   "source_url": "https://www.youtube.com/watch?v=cat9TbAwRWU",
+   "source_video_id": "cat9TbAwRWU",
+   "source_title": "[Tetris 99] 51 KO game",
+   "source_channel": "Doremy",
+   "source_channel_id": "UCtN63NgulXsTAc-tPsJOAyA",
+   "source_upload_date": "20190506",
+   "source_license": null,
+   "source_duration_seconds": 535,
+   "source_width": 1916,
+   "source_height": 1080,
+   "source_fps": 30,
+   "source_format_heights": [
+    144,
+    240,
+    360,
+    480,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    15.0,
+    30.0
+   ],
+   "clip_sha256": "51b29db313ddd1151b0cba1442fc5642f2cb7e1e21563450db5a2bae67ec2514",
+   "clip_bytes": 2981075,
+   "section_start_seconds": 240.0,
+   "relative_time_in_clip_seconds": 9.0,
+   "source_time_seconds": 249.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    1916,
+    1080
+   ],
+   "image_sha256": "29d28855689f806d08f9201c11280ac92e5bbd848031fc70a866a8262173aafa",
+   "image_shape": [
+    1080,
+    1916
+   ],
+   "board_rect": [
+    717.0,
+    55.0,
+    479.0,
+    963.0
+   ],
+   "board_rows_bottom_first": [
+    "####..####",
+    "####..####",
+    "##########",
+    "######.###",
+    "###..#####",
+    "..##...###",
+    "...#.....#",
+    ".........#",
+    ".........#",
+    ".........#",
+    ".........#",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "J",
+    "J",
+    "T",
+    "S",
+    "O",
+    "L"
+   ],
+   "hold": "S",
+   "active": {
+    "piece": "T",
+    "cells": [
+     [
+      4,
+      14
+     ],
+     [
+      5,
+      13
+     ],
+     [
+      5,
+      14
+     ],
+     [
+      5,
+      15
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": null,
+    "cells": []
+   },
+   "occluded_cells": [
+    [
+     1,
+     17
+    ],
+    [
+     1,
+     18
+    ],
+    [
+     2,
+     15
+    ],
+    [
+     2,
+     17
+    ],
+    [
+     2,
+     18
+    ],
+    [
+     3,
+     15
+    ],
+    [
+     3,
+     16
+    ],
+    [
+     3,
+     17
+    ],
+    [
+     3,
+     18
+    ],
+    [
+     3,
+     19
+    ],
+    [
+     4,
+     15
+    ],
+    [
+     4,
+     16
+    ],
+    [
+     4,
+     17
+    ],
+    [
+     4,
+     18
+    ],
+    [
+     4,
+     19
+    ],
+    [
+     5,
+     15
+    ],
+    [
+     5,
+     16
+    ],
+    [
+     5,
+     17
+    ],
+    [
+     5,
+     18
+    ],
+    [
+     5,
+     19
+    ],
+    [
+     6,
+     15
+    ],
+    [
+     6,
+     16
+    ],
+    [
+     6,
+     17
+    ],
+    [
+     6,
+     18
+    ],
+    [
+     6,
+     19
+    ],
+    [
+     7,
+     15
+    ],
+    [
+     7,
+     17
+    ],
+    [
+     7,
+     18
+    ],
+    [
+     8,
+     17
+    ],
+    [
+     8,
+     18
+    ]
+   ],
+   "reading_notes": "HOLD gray S (top right pair over bottom left pair). NEXT top-to-bottom J,J,T,S,O,L. Active purple T at cols 4-5 rows 13-15: (5,15),(4,14),(5,14),(5,13); no ghost visible. Locked stack reaches the floor and is fully connected. Rows 15-19 are crossed by the targeting HUD text (listed); white skin sparkles sit on some locked blocks but do not hide occupancy."
+  },
+  {
+   "sample_id": "YALbig68rpc_t255.00",
+   "image": "YALbig68rpc_t255.00.png",
+   "client_family": "tetris-99",
+   "side": null,
+   "group_id": "YALbig68rpc",
+   "split": "test",
+   "stratum": "other-guideline",
+   "tier": "wild-video",
+   "source_url": "https://www.youtube.com/watch?v=YALbig68rpc",
+   "source_video_id": "YALbig68rpc",
+   "source_title": "Tetris 99 - Insane 3 Minute 1v1 - Intense #1 Victory Royale",
+   "source_channel": "Wumbotize",
+   "source_channel_id": "UCVx7kmzyY3z5T_jAgbDW-Fw",
+   "source_upload_date": "20190629",
+   "source_license": null,
+   "source_duration_seconds": 560,
+   "source_width": 1920,
+   "source_height": 1080,
+   "source_fps": 30,
+   "source_format_heights": [
+    144,
+    360,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    30.0
+   ],
+   "clip_sha256": "59000958a1dc558c626bf0106a9148e1dd8d31cc446292ad7f4eeb07a6a1a6f6",
+   "clip_bytes": 3339089,
+   "section_start_seconds": 250.0,
+   "relative_time_in_clip_seconds": 5.0,
+   "source_time_seconds": 255.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    1920,
+    1080
+   ],
+   "image_sha256": "208e7b2237f140cbd9045e751becb911b9f6e78818573fc7c91f1b10c168a3d4",
+   "image_shape": [
+    1080,
+    1920
+   ],
+   "board_rect": [
+    689.0,
+    96.0,
+    463.0,
+    928.0
+   ],
+   "board_rows_bottom_first": [
+    "###...####",
+    "####..####",
+    "###...####",
+    "##....####",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "O",
+    "Z",
+    "L",
+    "T",
+    "J",
+    "I"
+   ],
+   "hold": "J",
+   "active": {
+    "piece": "S",
+    "cells": [
+     [
+      3,
+      18
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      19
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": null,
+    "cells": []
+   },
+   "occluded_cells": [
+    [
+     3,
+     19
+    ],
+    [
+     6,
+     19
+    ]
+   ],
+   "reading_notes": "HOLD blue J (bottom 3 + upper left). NEXT top-to-bottom O,Z,L,T,J,I. Active green S at top rows 18-19: (4,19),(5,19),(3,18),(4,18). No translucent ghost visible. Locked stack reaches the floor and is fully connected. Small golden/yellow overlay tinge at top row cells (3,19) and (6,19) is listed; sparse white sparkles on blocks do not hide occupancy."
+  },
+  {
+   "sample_id": "YALbig68rpc_t259.00",
+   "image": "YALbig68rpc_t259.00.png",
+   "client_family": "tetris-99",
+   "side": null,
+   "group_id": "YALbig68rpc",
+   "split": "test",
+   "stratum": "other-guideline",
+   "tier": "wild-video",
+   "source_url": "https://www.youtube.com/watch?v=YALbig68rpc",
+   "source_video_id": "YALbig68rpc",
+   "source_title": "Tetris 99 - Insane 3 Minute 1v1 - Intense #1 Victory Royale",
+   "source_channel": "Wumbotize",
+   "source_channel_id": "UCVx7kmzyY3z5T_jAgbDW-Fw",
+   "source_upload_date": "20190629",
+   "source_license": null,
+   "source_duration_seconds": 560,
+   "source_width": 1920,
+   "source_height": 1080,
+   "source_fps": 30,
+   "source_format_heights": [
+    144,
+    360,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    30.0
+   ],
+   "clip_sha256": "59000958a1dc558c626bf0106a9148e1dd8d31cc446292ad7f4eeb07a6a1a6f6",
+   "clip_bytes": 3339089,
+   "section_start_seconds": 250.0,
+   "relative_time_in_clip_seconds": 9.0,
+   "source_time_seconds": 259.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    1920,
+    1080
+   ],
+   "image_sha256": "7f9061604bfaba788497d29658ba0eb61e8eb5ffa6e1d28fb482c4dad6523db4",
+   "image_shape": [
+    1080,
+    1920
+   ],
+   "board_rect": [
+    689.0,
+    97.0,
+    463.0,
+    927.0
+   ],
+   "board_rows_bottom_first": [
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "......####",
+    "......####",
+    "......####",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     8,
+     5
+    ],
+    [
+     8,
+     6
+    ],
+    [
+     9,
+     4
+    ],
+    [
+     9,
+     5
+    ],
+    [
+     9,
+     6
+    ]
+   ],
+   "garbage_cells": [],
+   "queue": [
+    "O",
+    "S",
+    "Z",
+    "I",
+    "J",
+    "T"
+   ],
+   "hold": "S",
+   "active": {
+    "piece": null,
+    "cells": []
+   },
+   "ghost": {
+    "piece": null,
+    "cells": []
+   },
+   "occluded_cells": [
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     0,
+     8
+    ],
+    [
+     0,
+     9
+    ],
+    [
+     0,
+     10
+    ],
+    [
+     0,
+     11
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     1,
+     8
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     1,
+     10
+    ],
+    [
+     1,
+     17
+    ],
+    [
+     1,
+     18
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     2,
+     15
+    ],
+    [
+     2,
+     16
+    ],
+    [
+     2,
+     17
+    ],
+    [
+     2,
+     18
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     3,
+     15
+    ],
+    [
+     3,
+     16
+    ],
+    [
+     3,
+     17
+    ],
+    [
+     3,
+     18
+    ],
+    [
+     3,
+     19
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     15
+    ],
+    [
+     4,
+     16
+    ],
+    [
+     4,
+     17
+    ],
+    [
+     4,
+     18
+    ],
+    [
+     4,
+     19
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     15
+    ],
+    [
+     5,
+     16
+    ],
+    [
+     5,
+     17
+    ],
+    [
+     5,
+     18
+    ],
+    [
+     5,
+     19
+    ],
+    [
+     6,
+     15
+    ],
+    [
+     6,
+     16
+    ],
+    [
+     6,
+     17
+    ],
+    [
+     6,
+     18
+    ],
+    [
+     6,
+     19
+    ],
+    [
+     7,
+     15
+    ],
+    [
+     7,
+     16
+    ],
+    [
+     7,
+     17
+    ],
+    [
+     7,
+     18
+    ],
+    [
+     8,
+     11
+    ],
+    [
+     8,
+     12
+    ],
+    [
+     8,
+     13
+    ],
+    [
+     8,
+     14
+    ],
+    [
+     8,
+     15
+    ],
+    [
+     8,
+     17
+    ],
+    [
+     8,
+     18
+    ],
+    [
+     9,
+     11
+    ],
+    [
+     9,
+     12
+    ],
+    [
+     9,
+     13
+    ],
+    [
+     9,
+     14
+    ],
+    [
+     9,
+     15
+    ]
+   ],
+   "reading_notes": "HOLD green S. NEXT top-to-bottom O,S,Z,I,J,T. No active piece or ghost is visible; the top area carries targeting HUD text and a white ellipse outline, while a large yellow-orange explosion/flare covers the left half (rows 4-11 cols 0-3, varying) and a white 7-shaped marker sits around cols 4-5 rows 2-3. Locked stack is the 4 columns c6-9 at rows 4-6; rows 0-3 visibly read empty underneath the flare, so the 12 stack cells are listed as floating. The flare/marker and HUD cells are all listed in occluded_cells; cells behind the opaque flare are an uncertain best reading."
+  },
+  {
+   "sample_id": "itiBl4O-Og8_t193.00",
+   "image": "itiBl4O-Og8_t193.00.png",
+   "client_family": "puyo-puyo-tetris-2",
+   "side": null,
+   "group_id": "itiBl4O-Og8",
+   "split": "test",
+   "stratum": "other-guideline",
+   "tier": "clear-video",
+   "source_url": "https://www.youtube.com/watch?v=itiBl4O-Og8",
+   "source_video_id": "itiBl4O-Og8",
+   "source_title": "Puyo Puyo Tetris 2 - Slight Disadvantage? Fighting for My Life",
+   "source_channel": "Wumbotize",
+   "source_channel_id": "UCVx7kmzyY3z5T_jAgbDW-Fw",
+   "source_upload_date": "20201223",
+   "source_license": null,
+   "source_duration_seconds": 418,
+   "source_width": 1920,
+   "source_height": 1080,
+   "source_fps": 30,
+   "source_format_heights": [
+    144,
+    240,
+    360,
+    480,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    30.0
+   ],
+   "clip_sha256": "951cb5164ceaf27472c0be896bd0a0da5fa255c66bc6b23718a8bec0e7a167dd",
+   "clip_bytes": 3773922,
+   "section_start_seconds": 188.0,
+   "relative_time_in_clip_seconds": 5.0,
+   "source_time_seconds": 193.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    1920,
+    1080
+   ],
+   "image_sha256": "15c7b77ac93cad10e339bdf315a7108645fe618ca7f721c45c985c64aca54496",
+   "image_shape": [
+    1080,
+    1920
+   ],
+   "board_rect": [
+    306.0,
+    163.0,
+    358.0,
+    715.0
+   ],
+   "board_rows_bottom_first": [
+    "GGGGGGG.GG",
+    ".GGGGGGGGG",
+    ".GGGGGGGGG",
+    "G.GGGGGGGG",
+    "G.GGGGGGGG",
+    "G.GGGGGGGG",
+    "G.GGGGGGGG",
+    "G.GGGGGGGG",
+    "GGGG.GGGGG",
+    "###..#####",
+    "####.#####",
+    "#.########",
+    "...#######",
+    "....######",
+    ".....###..",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     0,
+     8
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     8,
+     5
+    ],
+    [
+     8,
+     6
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     8,
+     8
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     9,
+     2
+    ],
+    [
+     9,
+     3
+    ],
+    [
+     9,
+     4
+    ],
+    [
+     9,
+     5
+    ],
+    [
+     9,
+     6
+    ],
+    [
+     9,
+     7
+    ],
+    [
+     9,
+     8
+    ]
+   ],
+   "queue": [
+    "L",
+    "S",
+    "L",
+    "Z",
+    "J"
+   ],
+   "hold": "I",
+   "active": {
+    "piece": null,
+    "cells": []
+   },
+   "ghost": {
+    "piece": null,
+    "cells": []
+   },
+   "occluded_cells": [],
+   "reading_notes": "Left Tetris field of the swap match. HOLD blue I (4 cells horizontal). NEXT top-to-bottom L,S,L,Z,J (two separate orange L icons; green S; red Z; blue J). No active piece or ghost is visible. White face blocks in rows 0-8 are opaque nuisance garbage (G) with holes at (7,0),(0,3),(0,4),(0,5),(0,6),(0,7),(1,7),(4,8); all white garbage cells are listed in garbage_cells. Coloured minos occupy rows 9-14 and connect to the floor through the left column of garbage. The large score text lies below the playfield, not over these cells; no occluded board cells."
+  },
+  {
+   "sample_id": "itiBl4O-Og8_t197.00",
+   "image": "itiBl4O-Og8_t197.00.png",
+   "client_family": "puyo-puyo-tetris-2",
+   "side": null,
+   "group_id": "itiBl4O-Og8",
+   "split": "test",
+   "stratum": "other-guideline",
+   "tier": "clear-video",
+   "source_url": "https://www.youtube.com/watch?v=itiBl4O-Og8",
+   "source_video_id": "itiBl4O-Og8",
+   "source_title": "Puyo Puyo Tetris 2 - Slight Disadvantage? Fighting for My Life",
+   "source_channel": "Wumbotize",
+   "source_channel_id": "UCVx7kmzyY3z5T_jAgbDW-Fw",
+   "source_upload_date": "20201223",
+   "source_license": null,
+   "source_duration_seconds": 418,
+   "source_width": 1920,
+   "source_height": 1080,
+   "source_fps": 30,
+   "source_format_heights": [
+    144,
+    240,
+    360,
+    480,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    30.0
+   ],
+   "clip_sha256": "951cb5164ceaf27472c0be896bd0a0da5fa255c66bc6b23718a8bec0e7a167dd",
+   "clip_bytes": 3773922,
+   "section_start_seconds": 188.0,
+   "relative_time_in_clip_seconds": 9.0,
+   "source_time_seconds": 197.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    1920,
+    1080
+   ],
+   "image_sha256": "99011ca012f15297605bdc09f2596ecdf843459718c510a217ab68227d43dbca",
+   "image_shape": [
+    1080,
+    1920
+   ],
+   "board_rect": [
+    306.0,
+    163.0,
+    358.0,
+    715.0
+   ],
+   "board_rows_bottom_first": [
+    "GGGGGGG.GG",
+    ".GGGGGGGGG",
+    ".GGGGGGGGG",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "#..#######",
+    "..########",
+    "....######",
+    "....######",
+    "....######",
+    ".......###",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [
+    [
+     0,
+     8
+    ],
+    [
+     2,
+     9
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     3,
+     9
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     4,
+     9
+    ],
+    [
+     4,
+     10
+    ],
+    [
+     4,
+     11
+    ],
+    [
+     4,
+     12
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     5,
+     9
+    ],
+    [
+     5,
+     10
+    ],
+    [
+     5,
+     11
+    ],
+    [
+     5,
+     12
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     6,
+     9
+    ],
+    [
+     6,
+     10
+    ],
+    [
+     6,
+     11
+    ],
+    [
+     6,
+     12
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     7,
+     9
+    ],
+    [
+     7,
+     10
+    ],
+    [
+     7,
+     11
+    ],
+    [
+     7,
+     12
+    ],
+    [
+     7,
+     13
+    ],
+    [
+     8,
+     8
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     8,
+     11
+    ],
+    [
+     8,
+     12
+    ],
+    [
+     8,
+     13
+    ],
+    [
+     9,
+     8
+    ],
+    [
+     9,
+     9
+    ],
+    [
+     9,
+     10
+    ],
+    [
+     9,
+     11
+    ],
+    [
+     9,
+     12
+    ],
+    [
+     9,
+     13
+    ]
+   ],
+   "garbage_cells": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     9,
+     2
+    ]
+   ],
+   "queue": [
+    "O",
+    "I",
+    "T",
+    "T",
+    "Z"
+   ],
+   "hold": "J",
+   "active": {
+    "piece": null,
+    "cells": []
+   },
+   "ghost": {
+    "piece": null,
+    "cells": []
+   },
+   "occluded_cells": [
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     5,
+     19
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     6,
+     18
+    ],
+    [
+     6,
+     19
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     7,
+     17
+    ],
+    [
+     7,
+     18
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     8,
+     5
+    ],
+    [
+     8,
+     6
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     8,
+     17
+    ],
+    [
+     9,
+     3
+    ],
+    [
+     9,
+     4
+    ],
+    [
+     9,
+     5
+    ],
+    [
+     9,
+     6
+    ],
+    [
+     9,
+     7
+    ],
+    [
+     9,
+     16
+    ],
+    [
+     9,
+     17
+    ]
+   ],
+   "reading_notes": "Left Tetris field. HOLD blue J (bottom 3 + upper left). NEXT top-to-bottom O,I,T,T,Z. No active piece or ghost visible. White face garbage occupies rows 0-2 (holes at (7,0); rows 1-2 have col0 empty). A solid white 5-row line-clear flash completely covers rows 3-7 all columns; those rows are unreadable and recorded as empty best reading with every cell in occluded_cells. Coloured minos occupy rows 8-13 and therefore read as floating over the assumed cleared flash rows; the white flash/streak and the pink diagonal particle beam at upper right are listed in occluded_cells. Score text sits below the playfield."
+  },
+  {
+   "sample_id": "bkGng6XOUqU_t249.00",
+   "image": "bkGng6XOUqU_t249.00.png",
+   "client_family": "tetris-effect-connected",
+   "side": null,
+   "group_id": "bkGng6XOUqU",
+   "split": "test",
+   "stratum": "other-guideline",
+   "tier": "wild-video",
+   "source_url": "https://www.youtube.com/watch?v=bkGng6XOUqU",
+   "source_video_id": "bkGng6XOUqU",
+   "source_title": "Tetris Effect: Connected - Classic Score Attack (Singleplayer ver.)",
+   "source_channel": "RalphJeremy65",
+   "source_channel_id": "UCiNprO_4fz9wf_cIF1T8TYw",
+   "source_upload_date": "20230222",
+   "source_license": null,
+   "source_duration_seconds": 542,
+   "source_width": 1920,
+   "source_height": 1080,
+   "source_fps": 60,
+   "source_format_heights": [
+    144,
+    360,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    30.0,
+    60.0
+   ],
+   "clip_sha256": "b9db7d6f6fd9d4ca3c6e588840ae0ef0520a6cf4db542cebcd0715e8d60f02f0",
+   "clip_bytes": 9015301,
+   "section_start_seconds": 244.0,
+   "relative_time_in_clip_seconds": 5.0,
+   "source_time_seconds": 249.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    1920,
+    1080
+   ],
+   "image_sha256": "f99b49ad638cadb3d10d134811fc07589352c9f89ebb7ee751bfbc0a0ee6ce2f",
+   "image_shape": [
+    1080,
+    1920
+   ],
+   "board_rect": [
+    839.0,
+    279.0,
+    241.0,
+    478.0
+   ],
+   "board_rows_bottom_first": [
+    ".#########",
+    ".#########",
+    ".#########",
+    ".#########",
+    ".#########",
+    ".#########",
+    ".#########",
+    "..########",
+    "..########",
+    "..#..####.",
+    "......##..",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "J"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "L",
+    "cells": [
+     [
+      3,
+      17
+     ],
+     [
+      3,
+      18
+     ],
+     [
+      4,
+      18
+     ],
+     [
+      5,
+      18
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": null,
+    "cells": []
+   },
+   "occluded_cells": [],
+   "reading_notes": "Tetris Effect Classic Score Attack; no HOLD panel is displayed in this mode, so hold is recorded as empty. NEXT shows one piece: J (top row of 3 with bottom cell under the right end). Active tan L (rotated 180: top row c3-c5 at row 18, bottom-left cell (3,17)); not included in locked rows. No landing ghost is visibly rendered. Locked stack fills columns 1-9 through row 6, widens/narrows at rows 7-10, and is fully connected to the floor. No garbage blocks; sparse white particle sparkles do not obscure occupancy."
+  },
+  {
+   "sample_id": "bkGng6XOUqU_t253.00",
+   "image": "bkGng6XOUqU_t253.00.png",
+   "client_family": "tetris-effect-connected",
+   "side": null,
+   "group_id": "bkGng6XOUqU",
+   "split": "test",
+   "stratum": "other-guideline",
+   "tier": "wild-video",
+   "source_url": "https://www.youtube.com/watch?v=bkGng6XOUqU",
+   "source_video_id": "bkGng6XOUqU",
+   "source_title": "Tetris Effect: Connected - Classic Score Attack (Singleplayer ver.)",
+   "source_channel": "RalphJeremy65",
+   "source_channel_id": "UCiNprO_4fz9wf_cIF1T8TYw",
+   "source_upload_date": "20230222",
+   "source_license": null,
+   "source_duration_seconds": 542,
+   "source_width": 1920,
+   "source_height": 1080,
+   "source_fps": 60,
+   "source_format_heights": [
+    144,
+    360,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    30.0,
+    60.0
+   ],
+   "clip_sha256": "b9db7d6f6fd9d4ca3c6e588840ae0ef0520a6cf4db542cebcd0715e8d60f02f0",
+   "clip_bytes": 9015301,
+   "section_start_seconds": 244.0,
+   "relative_time_in_clip_seconds": 9.0,
+   "source_time_seconds": 253.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    1920,
+    1080
+   ],
+   "image_sha256": "91945a1a1e5d27d73a99907e5690cfa1726279299aaae3da120a36c776f4f312",
+   "image_shape": [
+    1080,
+    1920
+   ],
+   "board_rect": [
+    839.0,
+    279.0,
+    241.0,
+    478.0
+   ],
+   "board_rows_bottom_first": [
+    ".#########",
+    ".#########",
+    ".#########",
+    ".#########",
+    ".#########",
+    ".#########",
+    ".#########",
+    "..########",
+    "..########",
+    "..#######.",
+    "...#####..",
+    "...#.###..",
+    ".....###..",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "S"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "S",
+    "cells": [
+     [
+      0,
+      12
+     ],
+     [
+      0,
+      13
+     ],
+     [
+      1,
+      13
+     ],
+     [
+      1,
+      14
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": null,
+    "cells": []
+   },
+   "occluded_cells": [
+    [
+     5,
+     12
+    ],
+    [
+     8,
+     9
+    ]
+   ],
+   "reading_notes": "Tetris Effect Classic Score Attack; no HOLD panel displayed, hold recorded as empty. NEXT shows one piece: S (top-right pair over bottom-left pair). Active tan S (vertical, rotated CCW) at left: (0,12),(0,13),(1,13),(1,14); excluded from locked rows. No landing ghost visible. Locked stack fills cols 1-9 through row 6, narrows upward with top cells c5-c7 at row 12; fully connected to floor. White particle dots over (8,9) and (5,12) listed as occluded; no garbage blocks."
+  },
+  {
+   "sample_id": "_zyYasrOVUA_t215.00",
+   "image": "_zyYasrOVUA_t215.00.png",
+   "client_family": "ea-tetris-mobile",
+   "side": null,
+   "group_id": "_zyYasrOVUA",
+   "split": "test",
+   "stratum": "unusual-capture",
+   "tier": "clear-video",
+   "source_url": "https://www.youtube.com/watch?v=_zyYasrOVUA",
+   "source_video_id": "_zyYasrOVUA",
+   "source_title": "Tetris - Gameplay (iOS, Android)",
+   "source_channel": "TapGameplay",
+   "source_channel_id": "UCRu4Stv2mLoUaLw2kWsowSA",
+   "source_upload_date": "20251213",
+   "source_license": null,
+   "source_duration_seconds": 466,
+   "source_width": 1920,
+   "source_height": 1080,
+   "source_fps": 60,
+   "source_format_heights": [
+    144,
+    240,
+    360,
+    480,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    15.0,
+    30.0,
+    60.0
+   ],
+   "clip_sha256": "e247dc90bb6d344b440fef02ec0bee796e0a4672443d81fe24b64b0ca3c696ce",
+   "clip_bytes": 206918,
+   "section_start_seconds": 210.0,
+   "relative_time_in_clip_seconds": 5.0,
+   "source_time_seconds": 215.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    1920,
+    1080
+   ],
+   "image_sha256": "a3f7ff2e71830c1bec8ba86c1aeb41c5cf58196f173288256c1d9d8ccaf907ac",
+   "image_shape": [
+    1080,
+    1920
+   ],
+   "board_rect": [
+    745.0,
+    180.0,
+    434.0,
+    869.0
+   ],
+   "board_rows_bottom_first": [
+    ".##..###.#",
+    ".##.######",
+    "..#.###.##",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "I"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "T",
+    "cells": [
+     [
+      0,
+      16
+     ],
+     [
+      0,
+      17
+     ],
+     [
+      0,
+      18
+     ],
+     [
+      1,
+      17
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "T",
+    "cells": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      1,
+      2
+     ]
+    ]
+   },
+   "occluded_cells": [],
+   "reading_notes": "This EA mobile layout shows MOVES, TARGET and NEXT only; there is no HOLD panel, so hold is recorded as empty. NEXT shows one cyan I piece. Active magenta T is at top-left: (0,18),(0,17),(1,17),(0,16). Ghost T is the faint gray T at lower-left: (0,3),(0,2),(1,2),(0,1). Only locked rows 0-2 are occupied. No garbage, no floating cells, no overlays on the board."
+  },
+  {
+   "sample_id": "_zyYasrOVUA_t219.00",
+   "image": "_zyYasrOVUA_t219.00.png",
+   "client_family": "ea-tetris-mobile",
+   "side": null,
+   "group_id": "_zyYasrOVUA",
+   "split": "test",
+   "stratum": "unusual-capture",
+   "tier": "clear-video",
+   "source_url": "https://www.youtube.com/watch?v=_zyYasrOVUA",
+   "source_video_id": "_zyYasrOVUA",
+   "source_title": "Tetris - Gameplay (iOS, Android)",
+   "source_channel": "TapGameplay",
+   "source_channel_id": "UCRu4Stv2mLoUaLw2kWsowSA",
+   "source_upload_date": "20251213",
+   "source_license": null,
+   "source_duration_seconds": 466,
+   "source_width": 1920,
+   "source_height": 1080,
+   "source_fps": 60,
+   "source_format_heights": [
+    144,
+    240,
+    360,
+    480,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    15.0,
+    30.0,
+    60.0
+   ],
+   "clip_sha256": "e247dc90bb6d344b440fef02ec0bee796e0a4672443d81fe24b64b0ca3c696ce",
+   "clip_bytes": 206918,
+   "section_start_seconds": 210.0,
+   "relative_time_in_clip_seconds": 9.0,
+   "source_time_seconds": 219.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    1920,
+    1080
+   ],
+   "image_sha256": "1aa681a256354b82ce0934c268a760494ef956d2fa24f77e625d7b169951c02e",
+   "image_shape": [
+    1080,
+    1920
+   ],
+   "board_rect": [
+    742.0,
+    175.0,
+    433.0,
+    872.0
+   ],
+   "board_rows_bottom_first": [
+    ".###.###.#",
+    "#######.##",
+    "#..#......",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "Z"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "L",
+    "cells": [
+     [
+      6,
+      17
+     ],
+     [
+      6,
+      18
+     ],
+     [
+      6,
+      19
+     ],
+     [
+      7,
+      17
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "L",
+    "cells": [
+     [
+      6,
+      2
+     ],
+     [
+      6,
+      3
+     ],
+     [
+      6,
+      4
+     ],
+     [
+      7,
+      2
+     ]
+    ]
+   },
+   "occluded_cells": [],
+   "reading_notes": "This EA mobile layout shows MOVES, TARGET and NEXT only; there is no HOLD panel, so hold is recorded as empty. NEXT shows one red Z piece. Active orange L is at (6,19),(6,18),(6,17),(7,17). Ghost L is the faint gray L at (6,4),(6,3),(6,2),(7,2). Only locked rows 0-2 are occupied. No garbage, no floating cells, no overlays on the board."
+  }
+ ]
+}

@@ -1,0 +1,3144 @@
+{
+ "format": "real-video-varied-manifest-1",
+ "split": "test",
+ "status": "frames-frozen-before-labels",
+ "notes": "Labels are read from images by vision agents and frozen before any parser scoring. Board rectangles are reading rulers only. Rows bottom-first; unknown is not empty.",
+ "videos": [
+  {
+   "vid": "sUwl8IiMob0",
+   "family": "tetr-io-1v1",
+   "stratum": "tetr-io-replay-1v1",
+   "tier": "wild-video",
+   "video_id": "sUwl8IiMob0"
+  },
+  {
+   "vid": "BPhzi-fWd5Q",
+   "family": "tetr-io-1v1",
+   "stratum": "tetr-io-replay-1v1",
+   "tier": "wild-video",
+   "video_id": "BPhzi-fWd5Q"
+  },
+  {
+   "vid": "aT0fAYapGyU",
+   "family": "tetr-io-desktop",
+   "stratum": "tetr-io-desktop",
+   "tier": "clear-video",
+   "video_id": "aT0fAYapGyU"
+  },
+  {
+   "vid": "yuBlGORFLmo",
+   "family": "tetr-io-1v1",
+   "stratum": "tetr-io-replay-1v1",
+   "tier": "wild-video",
+   "video_id": "yuBlGORFLmo"
+  },
+  {
+   "vid": "WCD-a8Kr0vk",
+   "family": "tetr-io-duo",
+   "stratum": "tetr-io-desktop",
+   "tier": "clear-video",
+   "video_id": "WCD-a8Kr0vk"
+  },
+  {
+   "vid": "Nzm3tagr68s",
+   "family": "tetr-io-mobile",
+   "stratum": "unusual-capture",
+   "tier": "clear-video",
+   "video_id": "Nzm3tagr68s"
+  },
+  {
+   "vid": "Wi_vR69GveQ",
+   "family": "tetr-io-browser-mobile",
+   "stratum": "unusual-capture",
+   "tier": "clear-video",
+   "video_id": "Wi_vR69GveQ"
+  },
+  {
+   "vid": "cgOp7-Mty34",
+   "family": "tetr-io-event",
+   "stratum": "tetr-io-desktop",
+   "tier": "clear-video",
+   "video_id": "cgOp7-Mty34"
+  },
+  {
+   "vid": "5Rt5dSm1mN0",
+   "family": "tetr-io-desktop",
+   "stratum": "tetr-io-desktop",
+   "tier": "clear-video",
+   "video_id": "5Rt5dSm1mN0"
+  },
+  {
+   "vid": "jdEIQ17AS6Y",
+   "family": "tetr-io-broadcast",
+   "stratum": "tetr-io-replay-1v1",
+   "tier": "wild-video",
+   "video_id": "jdEIQ17AS6Y"
+  },
+  {
+   "vid": "JqxkocEfoVc",
+   "family": "jstris-desktop",
+   "stratum": "jstris",
+   "tier": "clear-video",
+   "video_id": "JqxkocEfoVc"
+  },
+  {
+   "vid": "UtNpwYFV14g",
+   "family": "jstris-replay",
+   "stratum": "jstris",
+   "tier": "clear-video",
+   "video_id": "UtNpwYFV14g"
+  },
+  {
+   "vid": "7hspS8lfuq8",
+   "family": "jstris-mobile",
+   "stratum": "jstris",
+   "tier": "clear-video",
+   "video_id": "7hspS8lfuq8"
+  },
+  {
+   "vid": "fdQEzQVLaio",
+   "family": "jstris-mobile",
+   "stratum": "unusual-capture",
+   "tier": "clear-video",
+   "video_id": "fdQEzQVLaio"
+  },
+  {
+   "vid": "XZktMFpcHtE",
+   "family": "jstris-1v1-bots",
+   "stratum": "jstris",
+   "tier": "wild-video",
+   "video_id": "XZktMFpcHtE"
+  },
+  {
+   "vid": "cat9TbAwRWU",
+   "family": "tetris-99",
+   "stratum": "other-guideline",
+   "tier": "wild-video",
+   "video_id": "cat9TbAwRWU"
+  },
+  {
+   "vid": "YALbig68rpc",
+   "family": "tetris-99",
+   "stratum": "other-guideline",
+   "tier": "wild-video",
+   "video_id": "YALbig68rpc"
+  },
+  {
+   "vid": "itiBl4O-Og8",
+   "family": "puyo-puyo-tetris-2",
+   "stratum": "other-guideline",
+   "tier": "clear-video",
+   "video_id": "itiBl4O-Og8"
+  },
+  {
+   "vid": "bkGng6XOUqU",
+   "family": "tetris-effect-connected",
+   "stratum": "other-guideline",
+   "tier": "wild-video",
+   "video_id": "bkGng6XOUqU"
+  },
+  {
+   "vid": "_zyYasrOVUA",
+   "family": "ea-tetris-mobile",
+   "stratum": "unusual-capture",
+   "tier": "clear-video",
+   "video_id": "_zyYasrOVUA"
+  }
+ ],
+ "frames": [
+  {
+   "sample_id": "sUwl8IiMob0_t065.00_L",
+   "image": "sUwl8IiMob0_t065.00_L.png",
+   "client_family": "tetr-io-1v1",
+   "side": "L",
+   "group_id": "sUwl8IiMob0",
+   "split": "test",
+   "stratum": "tetr-io-replay-1v1",
+   "tier": "wild-video",
+   "source_url": "https://www.youtube.com/watch?v=sUwl8IiMob0",
+   "source_video_id": "sUwl8IiMob0",
+   "source_title": "TETR.IO - Master101 vs. Coldless - Apple Orchard Cup - Losers Top 8",
+   "source_channel": "TETR.IO: High Level Gameplay",
+   "source_channel_id": "UCra7v_RowX3UlKQxAIqIx0w",
+   "source_upload_date": "20241120",
+   "source_license": null,
+   "source_duration_seconds": 671,
+   "source_width": 1920,
+   "source_height": 1080,
+   "source_fps": 60,
+   "source_format_heights": [
+    144,
+    360,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    30.0,
+    60.0
+   ],
+   "clip_path": "C:\\tmp\\tetris-video\\clips\\sUwl8IiMob0.mp4",
+   "clip_sha256": "ced918110ac1bba4106ae1a6e00e7183a3d07a36fcd2c532f66c8febe420ba5f",
+   "clip_bytes": 3727695,
+   "section_start_seconds": 60.0,
+   "relative_time_in_clip_seconds": 5.0,
+   "source_time_seconds": 65.0,
+   "source_frame_note": "split-half side crop",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    960,
+    1080
+   ],
+   "image_sha256": "e0caf0639420c89eabba04a6493612a051c3490672a816c54334c66f6e2cceec",
+   "image_shape": [
+    1080,
+    960
+   ],
+   "image_bytes": 406347,
+   "board_rect": [
+    359.0,
+    154.0,
+    383.0,
+    770.0
+   ],
+   "label_crops": {
+    "full": "C:\\tmp\\tetris-video\\label-crops\\sUwl8IiMob0_t065.00_L_full.jpg",
+    "grid": "C:\\tmp\\tetris-video\\label-crops\\sUwl8IiMob0_t065.00_L_grid.jpg",
+    "plain": "C:\\tmp\\tetris-video\\label-crops\\sUwl8IiMob0_t065.00_L_plain.jpg",
+    "context": "C:\\tmp\\tetris-video\\label-crops\\sUwl8IiMob0_t065.00_L_context.jpg",
+    "crop_bounds_in_image": [
+     321,
+     65,
+     780,
+     951
+    ],
+    "board_rect_in_grid": [
+     61.51,
+     144.07,
+     620.0,
+     1246.48
+    ]
+   }
+  },
+  {
+   "sample_id": "sUwl8IiMob0_t065.00_R",
+   "image": "sUwl8IiMob0_t065.00_R.png",
+   "client_family": "tetr-io-1v1",
+   "side": "R",
+   "group_id": "sUwl8IiMob0",
+   "split": "test",
+   "stratum": "tetr-io-replay-1v1",
+   "tier": "wild-video",
+   "source_url": "https://www.youtube.com/watch?v=sUwl8IiMob0",
+   "source_video_id": "sUwl8IiMob0",
+   "source_title": "TETR.IO - Master101 vs. Coldless - Apple Orchard Cup - Losers Top 8",
+   "source_channel": "TETR.IO: High Level Gameplay",
+   "source_channel_id": "UCra7v_RowX3UlKQxAIqIx0w",
+   "source_upload_date": "20241120",
+   "source_license": null,
+   "source_duration_seconds": 671,
+   "source_width": 1920,
+   "source_height": 1080,
+   "source_fps": 60,
+   "source_format_heights": [
+    144,
+    360,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    30.0,
+    60.0
+   ],
+   "clip_path": "C:\\tmp\\tetris-video\\clips\\sUwl8IiMob0.mp4",
+   "clip_sha256": "ced918110ac1bba4106ae1a6e00e7183a3d07a36fcd2c532f66c8febe420ba5f",
+   "clip_bytes": 3727695,
+   "section_start_seconds": 60.0,
+   "relative_time_in_clip_seconds": 5.0,
+   "source_time_seconds": 65.0,
+   "source_frame_note": "split-half side crop",
+   "crop_rectangle_in_full_frame": [
+    960,
+    0,
+    960,
+    1080
+   ],
+   "image_sha256": "4c2b35f03def99d45aeba92b55df8c95e9446f65f8f8291d6ac850206ba5ed0e",
+   "image_shape": [
+    1080,
+    960
+   ],
+   "image_bytes": 391688,
+   "board_rect": [
+    216.0,
+    156.0,
+    385.0,
+    770.0
+   ],
+   "label_crops": {
+    "full": "C:\\tmp\\tetris-video\\label-crops\\sUwl8IiMob0_t065.00_R_full.jpg",
+    "grid": "C:\\tmp\\tetris-video\\label-crops\\sUwl8IiMob0_t065.00_R_grid.jpg",
+    "plain": "C:\\tmp\\tetris-video\\label-crops\\sUwl8IiMob0_t065.00_R_plain.jpg",
+    "context": "C:\\tmp\\tetris-video\\label-crops\\sUwl8IiMob0_t065.00_R_context.jpg",
+    "crop_bounds_in_image": [
+     178,
+     67,
+     640,
+     953
+    ],
+    "board_rect_in_grid": [
+     61.19,
+     143.32,
+     620.0,
+     1240.0
+    ]
+   }
+  },
+  {
+   "sample_id": "BPhzi-fWd5Q_t266.00_L",
+   "image": "BPhzi-fWd5Q_t266.00_L.png",
+   "client_family": "tetr-io-1v1",
+   "side": "L",
+   "group_id": "BPhzi-fWd5Q",
+   "split": "test",
+   "stratum": "tetr-io-replay-1v1",
+   "tier": "wild-video",
+   "source_url": "https://www.youtube.com/watch?v=BPhzi-fWd5Q",
+   "source_video_id": "BPhzi-fWd5Q",
+   "source_title": "5han (Rank #1) vs. Turtle  (Rank #2) - TETR.IO High Level Replays",
+   "source_channel": "TETR.IO: High Level Gameplay",
+   "source_channel_id": "UCra7v_RowX3UlKQxAIqIx0w",
+   "source_upload_date": "20260321",
+   "source_license": null,
+   "source_duration_seconds": 589,
+   "source_width": 1920,
+   "source_height": 1080,
+   "source_fps": 60,
+   "source_format_heights": [
+    144,
+    240,
+    360,
+    480,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    15.0,
+    30.0,
+    60.0
+   ],
+   "clip_path": "C:\\tmp\\tetris-video\\clips\\BPhzi-fWd5Q.mp4",
+   "clip_sha256": "5e7e56c1aed73e13c9eecd79087b7a80d4705e1c2f074619e033fd2945238aaa",
+   "clip_bytes": 4945852,
+   "section_start_seconds": 265.0,
+   "relative_time_in_clip_seconds": 1.0,
+   "source_time_seconds": 266.0,
+   "source_frame_note": "split-half side crop",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    960,
+    1080
+   ],
+   "image_sha256": "57984f4f05dde0229a776dccd64cef0d996e419d034738f8dcb58b8ec555708b",
+   "image_shape": [
+    1080,
+    960
+   ],
+   "image_bytes": 692893,
+   "board_rect": [
+    495.0,
+    167.0,
+    323.0,
+    655.0
+   ],
+   "label_crops": {
+    "full": "C:\\tmp\\tetris-video\\label-crops\\BPhzi-fWd5Q_t266.00_L_full.jpg",
+    "grid": "C:\\tmp\\tetris-video\\label-crops\\BPhzi-fWd5Q_t266.00_L_grid.jpg",
+    "plain": "C:\\tmp\\tetris-video\\label-crops\\BPhzi-fWd5Q_t266.00_L_plain.jpg",
+    "context": "C:\\tmp\\tetris-video\\label-crops\\BPhzi-fWd5Q_t266.00_L_context.jpg",
+    "crop_bounds_in_image": [
+     463,
+     92,
+     850,
+     845
+    ],
+    "board_rect_in_grid": [
+     61.42,
+     143.96,
+     620.0,
+     1257.28
+    ]
+   }
+  },
+  {
+   "sample_id": "BPhzi-fWd5Q_t266.00_R",
+   "image": "BPhzi-fWd5Q_t266.00_R.png",
+   "client_family": "tetr-io-1v1",
+   "side": "R",
+   "group_id": "BPhzi-fWd5Q",
+   "split": "test",
+   "stratum": "tetr-io-replay-1v1",
+   "tier": "wild-video",
+   "source_url": "https://www.youtube.com/watch?v=BPhzi-fWd5Q",
+   "source_video_id": "BPhzi-fWd5Q",
+   "source_title": "5han (Rank #1) vs. Turtle  (Rank #2) - TETR.IO High Level Replays",
+   "source_channel": "TETR.IO: High Level Gameplay",
+   "source_channel_id": "UCra7v_RowX3UlKQxAIqIx0w",
+   "source_upload_date": "20260321",
+   "source_license": null,
+   "source_duration_seconds": 589,
+   "source_width": 1920,
+   "source_height": 1080,
+   "source_fps": 60,
+   "source_format_heights": [
+    144,
+    240,
+    360,
+    480,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    15.0,
+    30.0,
+    60.0
+   ],
+   "clip_path": "C:\\tmp\\tetris-video\\clips\\BPhzi-fWd5Q.mp4",
+   "clip_sha256": "5e7e56c1aed73e13c9eecd79087b7a80d4705e1c2f074619e033fd2945238aaa",
+   "clip_bytes": 4945852,
+   "section_start_seconds": 265.0,
+   "relative_time_in_clip_seconds": 1.0,
+   "source_time_seconds": 266.0,
+   "source_frame_note": "split-half side crop",
+   "crop_rectangle_in_full_frame": [
+    960,
+    0,
+    960,
+    1080
+   ],
+   "image_sha256": "112c8730a99edc1cc97e4c09935f0c33654008e76115b121b48d89a11e0aa50e",
+   "image_shape": [
+    1080,
+    960
+   ],
+   "image_bytes": 736916,
+   "board_rect": [
+    227.0,
+    167.0,
+    324.0,
+    652.0
+   ],
+   "label_crops": {
+    "full": "C:\\tmp\\tetris-video\\label-crops\\BPhzi-fWd5Q_t266.00_R_full.jpg",
+    "grid": "C:\\tmp\\tetris-video\\label-crops\\BPhzi-fWd5Q_t266.00_R_grid.jpg",
+    "plain": "C:\\tmp\\tetris-video\\label-crops\\BPhzi-fWd5Q_t266.00_R_plain.jpg",
+    "context": "C:\\tmp\\tetris-video\\label-crops\\BPhzi-fWd5Q_t266.00_R_context.jpg",
+    "crop_bounds_in_image": [
+     195,
+     92,
+     583,
+     842
+    ],
+    "board_rect_in_grid": [
+     61.23,
+     143.52,
+     620.0,
+     1247.65
+    ]
+   }
+  },
+  {
+   "sample_id": "aT0fAYapGyU_t275.00",
+   "image": "aT0fAYapGyU_t275.00.png",
+   "client_family": "tetr-io-desktop",
+   "side": null,
+   "group_id": "aT0fAYapGyU",
+   "split": "test",
+   "stratum": "tetr-io-desktop",
+   "tier": "clear-video",
+   "source_url": "https://www.youtube.com/watch?v=aT0fAYapGyU",
+   "source_video_id": "aT0fAYapGyU",
+   "source_title": "[QP] Asceticism, 1,755.6m by VinceHD - TETR.IO High Level Replays",
+   "source_channel": "TETR.IO: High Level Gameplay",
+   "source_channel_id": "UCra7v_RowX3UlKQxAIqIx0w",
+   "source_upload_date": "20260702",
+   "source_license": null,
+   "source_duration_seconds": 599,
+   "source_width": 1920,
+   "source_height": 1080,
+   "source_fps": 60,
+   "source_format_heights": [
+    144,
+    240,
+    360,
+    480,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    15.0,
+    30.0,
+    60.0
+   ],
+   "clip_path": "C:\\tmp\\tetris-video\\clips\\aT0fAYapGyU.mp4",
+   "clip_sha256": "83b5223a1a4df9bd03e4012e8d32169f92b188485dccb491f7dadb7a36dca44c",
+   "clip_bytes": 1660955,
+   "section_start_seconds": 270.0,
+   "relative_time_in_clip_seconds": 5.0,
+   "source_time_seconds": 275.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    1920,
+    1080
+   ],
+   "image_sha256": "d1a6e63528fede5f2596dfdad720ae1219fd878579ce860989eeb6858887a438",
+   "image_shape": [
+    1080,
+    1920
+   ],
+   "image_bytes": 966850,
+   "board_rect": [
+    798.0,
+    173.0,
+    323.0,
+    647.0
+   ],
+   "label_crops": {
+    "full": "C:\\tmp\\tetris-video\\label-crops\\aT0fAYapGyU_t275.00_full.jpg",
+    "grid": "C:\\tmp\\tetris-video\\label-crops\\aT0fAYapGyU_t275.00_grid.jpg",
+    "plain": "C:\\tmp\\tetris-video\\label-crops\\aT0fAYapGyU_t275.00_plain.jpg",
+    "context": "C:\\tmp\\tetris-video\\label-crops\\aT0fAYapGyU_t275.00_context.jpg",
+    "crop_bounds_in_image": [
+     766,
+     99,
+     1153,
+     843
+    ],
+    "board_rect_in_grid": [
+     61.42,
+     142.04,
+     620.0,
+     1241.92
+    ]
+   }
+  },
+  {
+   "sample_id": "aT0fAYapGyU_t279.00",
+   "image": "aT0fAYapGyU_t279.00.png",
+   "client_family": "tetr-io-desktop",
+   "side": null,
+   "group_id": "aT0fAYapGyU",
+   "split": "test",
+   "stratum": "tetr-io-desktop",
+   "tier": "clear-video",
+   "source_url": "https://www.youtube.com/watch?v=aT0fAYapGyU",
+   "source_video_id": "aT0fAYapGyU",
+   "source_title": "[QP] Asceticism, 1,755.6m by VinceHD - TETR.IO High Level Replays",
+   "source_channel": "TETR.IO: High Level Gameplay",
+   "source_channel_id": "UCra7v_RowX3UlKQxAIqIx0w",
+   "source_upload_date": "20260702",
+   "source_license": null,
+   "source_duration_seconds": 599,
+   "source_width": 1920,
+   "source_height": 1080,
+   "source_fps": 60,
+   "source_format_heights": [
+    144,
+    240,
+    360,
+    480,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    15.0,
+    30.0,
+    60.0
+   ],
+   "clip_path": "C:\\tmp\\tetris-video\\clips\\aT0fAYapGyU.mp4",
+   "clip_sha256": "83b5223a1a4df9bd03e4012e8d32169f92b188485dccb491f7dadb7a36dca44c",
+   "clip_bytes": 1660955,
+   "section_start_seconds": 270.0,
+   "relative_time_in_clip_seconds": 9.0,
+   "source_time_seconds": 279.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    1920,
+    1080
+   ],
+   "image_sha256": "4284ec313bcaaba953f37d4b18c8dd7275b0220a3b6a03bd887c2d9667a6fd3c",
+   "image_shape": [
+    1080,
+    1920
+   ],
+   "image_bytes": 910835,
+   "board_rect": [
+    797.0,
+    169.0,
+    323.0,
+    650.0
+   ],
+   "label_crops": {
+    "full": "C:\\tmp\\tetris-video\\label-crops\\aT0fAYapGyU_t279.00_full.jpg",
+    "grid": "C:\\tmp\\tetris-video\\label-crops\\aT0fAYapGyU_t279.00_grid.jpg",
+    "plain": "C:\\tmp\\tetris-video\\label-crops\\aT0fAYapGyU_t279.00_plain.jpg",
+    "context": "C:\\tmp\\tetris-video\\label-crops\\aT0fAYapGyU_t279.00_context.jpg",
+    "crop_bounds_in_image": [
+     765,
+     94,
+     1152,
+     842
+    ],
+    "board_rect_in_grid": [
+     61.42,
+     143.96,
+     620.0,
+     1247.68
+    ]
+   }
+  },
+  {
+   "sample_id": "yuBlGORFLmo_t242.00_L",
+   "image": "yuBlGORFLmo_t242.00_L.png",
+   "client_family": "tetr-io-1v1",
+   "side": "L",
+   "group_id": "yuBlGORFLmo",
+   "split": "test",
+   "stratum": "tetr-io-replay-1v1",
+   "tier": "wild-video",
+   "source_url": "https://www.youtube.com/watch?v=yuBlGORFLmo",
+   "source_video_id": "yuBlGORFLmo",
+   "source_title": "TETR.IO Tetra League (Season 2) VINCEHD vs 5HAN",
+   "source_channel": "TETRIO REPLAYS",
+   "source_channel_id": "UCpnkfYQbx5qOWGcrJ8r9wrg",
+   "source_upload_date": "20250116",
+   "source_license": null,
+   "source_duration_seconds": 526,
+   "source_width": 1920,
+   "source_height": 1080,
+   "source_fps": 60,
+   "source_format_heights": [
+    144,
+    360,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    30.0,
+    60.0
+   ],
+   "clip_path": "C:\\tmp\\tetris-video\\clips\\yuBlGORFLmo.mp4",
+   "clip_sha256": "a02438bd581c56b0d6cba029bab2c33a4c8bd5639dfe5345338dfe9a7aa7a73a",
+   "clip_bytes": 4162160,
+   "section_start_seconds": 237.0,
+   "relative_time_in_clip_seconds": 5.0,
+   "source_time_seconds": 242.0,
+   "source_frame_note": "split-half side crop",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    960,
+    1080
+   ],
+   "image_sha256": "eefe0928c89e1a6ae4bb21f26e7582c6f5783dd8ec0b548fc24d6d7ebf620d61",
+   "image_shape": [
+    1080,
+    960
+   ],
+   "image_bytes": 262823,
+   "board_rect": [
+    371.0,
+    101.0,
+    392.0,
+    779.0
+   ],
+   "label_crops": {
+    "full": "C:\\tmp\\tetris-video\\label-crops\\yuBlGORFLmo_t242.00_L_full.jpg",
+    "grid": "C:\\tmp\\tetris-video\\label-crops\\yuBlGORFLmo_t242.00_L_grid.jpg",
+    "plain": "C:\\tmp\\tetris-video\\label-crops\\yuBlGORFLmo_t242.00_L_plain.jpg",
+    "context": "C:\\tmp\\tetris-video\\label-crops\\yuBlGORFLmo_t242.00_L_context.jpg",
+    "crop_bounds_in_image": [
+     332,
+     11,
+     802,
+     907
+    ],
+    "board_rect_in_grid": [
+     61.68,
+     142.35,
+     620.0,
+     1232.09
+    ]
+   }
+  },
+  {
+   "sample_id": "yuBlGORFLmo_t242.00_R",
+   "image": "yuBlGORFLmo_t242.00_R.png",
+   "client_family": "tetr-io-1v1",
+   "side": "R",
+   "group_id": "yuBlGORFLmo",
+   "split": "test",
+   "stratum": "tetr-io-replay-1v1",
+   "tier": "wild-video",
+   "source_url": "https://www.youtube.com/watch?v=yuBlGORFLmo",
+   "source_video_id": "yuBlGORFLmo",
+   "source_title": "TETR.IO Tetra League (Season 2) VINCEHD vs 5HAN",
+   "source_channel": "TETRIO REPLAYS",
+   "source_channel_id": "UCpnkfYQbx5qOWGcrJ8r9wrg",
+   "source_upload_date": "20250116",
+   "source_license": null,
+   "source_duration_seconds": 526,
+   "source_width": 1920,
+   "source_height": 1080,
+   "source_fps": 60,
+   "source_format_heights": [
+    144,
+    360,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    30.0,
+    60.0
+   ],
+   "clip_path": "C:\\tmp\\tetris-video\\clips\\yuBlGORFLmo.mp4",
+   "clip_sha256": "a02438bd581c56b0d6cba029bab2c33a4c8bd5639dfe5345338dfe9a7aa7a73a",
+   "clip_bytes": 4162160,
+   "section_start_seconds": 237.0,
+   "relative_time_in_clip_seconds": 5.0,
+   "source_time_seconds": 242.0,
+   "source_frame_note": "split-half side crop",
+   "crop_rectangle_in_full_frame": [
+    960,
+    0,
+    960,
+    1080
+   ],
+   "image_sha256": "93cfb99561ffd3a301286abec2588bccc34b38020c94856a2a0516db308cc70b",
+   "image_shape": [
+    1080,
+    960
+   ],
+   "image_bytes": 297080,
+   "board_rect": [
+    235.0,
+    95.0,
+    389.0,
+    782.0
+   ],
+   "label_crops": {
+    "full": "C:\\tmp\\tetris-video\\label-crops\\yuBlGORFLmo_t242.00_R_full.jpg",
+    "grid": "C:\\tmp\\tetris-video\\label-crops\\yuBlGORFLmo_t242.00_R_grid.jpg",
+    "plain": "C:\\tmp\\tetris-video\\label-crops\\yuBlGORFLmo_t242.00_R_plain.jpg",
+    "context": "C:\\tmp\\tetris-video\\label-crops\\yuBlGORFLmo_t242.00_R_context.jpg",
+    "crop_bounds_in_image": [
+     196,
+     5,
+     663,
+     904
+    ],
+    "board_rect_in_grid": [
+     62.16,
+     143.44,
+     620.0,
+     1246.38
+    ]
+   }
+  },
+  {
+   "sample_id": "WCD-a8Kr0vk_t311.00_P1",
+   "image": "WCD-a8Kr0vk_t311.00_P1.png",
+   "client_family": "tetr-io-duo",
+   "side": "P1",
+   "group_id": "WCD-a8Kr0vk",
+   "split": "test",
+   "stratum": "tetr-io-desktop",
+   "tier": "clear-video",
+   "source_url": "https://www.youtube.com/watch?v=WCD-a8Kr0vk",
+   "source_video_id": "WCD-a8Kr0vk",
+   "source_title": "[TETR.IO] DUO QUICKPLAY WORLD RECORD + FIRST 8K ALTITUDE w/@CaboozledPie",
+   "source_channel": "Promooooooo",
+   "source_channel_id": "UCYq_WVnFiQpt0_rmJ-JmRpw",
+   "source_upload_date": "20250404",
+   "source_license": null,
+   "source_duration_seconds": 688,
+   "source_width": 1920,
+   "source_height": 1080,
+   "source_fps": 60,
+   "source_format_heights": [
+    144,
+    360,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    30.0,
+    60.0
+   ],
+   "clip_path": "C:\\tmp\\tetris-video\\clips\\WCD-a8Kr0vk.mp4",
+   "clip_sha256": "1a8b34c63a174185307184de51c294800caaa14ecf96e39b76b72f9d041389d3",
+   "clip_bytes": 5005918,
+   "section_start_seconds": 310.0,
+   "relative_time_in_clip_seconds": 1.0,
+   "source_time_seconds": 311.0,
+   "source_frame_note": "left-player tile from full duo frame; box x=140 y=40 w=900 h=940",
+   "crop_rectangle_in_full_frame": [
+    140,
+    40,
+    900,
+    940
+   ],
+   "image_sha256": "d3ebcc6794518d33c1e74f61e35c1eee3ca3a32b85b2cc715ea58a2ba6ac5908",
+   "image_shape": [
+    940,
+    900
+   ],
+   "image_bytes": 296909,
+   "board_rect": [
+    347.0,
+    148.0,
+    350.0,
+    698.0
+   ],
+   "label_crops": {
+    "full": "C:\\tmp\\tetris-video\\label-crops\\WCD-a8Kr0vk_t311.00_P1_full.jpg",
+    "grid": "C:\\tmp\\tetris-video\\label-crops\\WCD-a8Kr0vk_t311.00_P1_grid.jpg",
+    "plain": "C:\\tmp\\tetris-video\\label-crops\\WCD-a8Kr0vk_t311.00_P1_plain.jpg",
+    "context": "C:\\tmp\\tetris-video\\label-crops\\WCD-a8Kr0vk_t311.00_P1_context.jpg",
+    "crop_bounds_in_image": [
+     312,
+     68,
+     732,
+     870
+    ],
+    "board_rect_in_grid": [
+     62.0,
+     141.71,
+     620.0,
+     1236.46
+    ]
+   }
+  },
+  {
+   "sample_id": "WCD-a8Kr0vk_t315.00_P1",
+   "image": "WCD-a8Kr0vk_t315.00_P1.png",
+   "client_family": "tetr-io-duo",
+   "side": "P1",
+   "group_id": "WCD-a8Kr0vk",
+   "split": "test",
+   "stratum": "tetr-io-desktop",
+   "tier": "clear-video",
+   "source_url": "https://www.youtube.com/watch?v=WCD-a8Kr0vk",
+   "source_video_id": "WCD-a8Kr0vk",
+   "source_title": "[TETR.IO] DUO QUICKPLAY WORLD RECORD + FIRST 8K ALTITUDE w/@CaboozledPie",
+   "source_channel": "Promooooooo",
+   "source_channel_id": "UCYq_WVnFiQpt0_rmJ-JmRpw",
+   "source_upload_date": "20250404",
+   "source_license": null,
+   "source_duration_seconds": 688,
+   "source_width": 1920,
+   "source_height": 1080,
+   "source_fps": 60,
+   "source_format_heights": [
+    144,
+    360,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    30.0,
+    60.0
+   ],
+   "clip_path": "C:\\tmp\\tetris-video\\clips\\WCD-a8Kr0vk.mp4",
+   "clip_sha256": "1a8b34c63a174185307184de51c294800caaa14ecf96e39b76b72f9d041389d3",
+   "clip_bytes": 5005918,
+   "section_start_seconds": 310.0,
+   "relative_time_in_clip_seconds": 5.0,
+   "source_time_seconds": 315.0,
+   "source_frame_note": "left-player tile from full duo frame; box x=140 y=40 w=900 h=940",
+   "crop_rectangle_in_full_frame": [
+    140,
+    40,
+    900,
+    940
+   ],
+   "image_sha256": "60e71a87176290ecf07cf308ac59db8818c7dc194422918c564b77d98fbd194e",
+   "image_shape": [
+    940,
+    900
+   ],
+   "image_bytes": 288381,
+   "board_rect": [
+    347.0,
+    148.0,
+    350.0,
+    698.0
+   ],
+   "label_crops": {
+    "full": "C:\\tmp\\tetris-video\\label-crops\\WCD-a8Kr0vk_t315.00_P1_full.jpg",
+    "grid": "C:\\tmp\\tetris-video\\label-crops\\WCD-a8Kr0vk_t315.00_P1_grid.jpg",
+    "plain": "C:\\tmp\\tetris-video\\label-crops\\WCD-a8Kr0vk_t315.00_P1_plain.jpg",
+    "context": "C:\\tmp\\tetris-video\\label-crops\\WCD-a8Kr0vk_t315.00_P1_context.jpg",
+    "crop_bounds_in_image": [
+     312,
+     68,
+     732,
+     870
+    ],
+    "board_rect_in_grid": [
+     62.0,
+     141.71,
+     620.0,
+     1236.46
+    ]
+   }
+  },
+  {
+   "sample_id": "Nzm3tagr68s_t067.00",
+   "image": "Nzm3tagr68s_t067.00.png",
+   "client_family": "tetr-io-mobile",
+   "side": null,
+   "group_id": "Nzm3tagr68s",
+   "split": "test",
+   "stratum": "unusual-capture",
+   "tier": "clear-video",
+   "source_url": "https://www.youtube.com/watch?v=Nzm3tagr68s",
+   "source_video_id": "Nzm3tagr68s",
+   "source_title": "tetrio mobile",
+   "source_channel": "szymonn",
+   "source_channel_id": "UCmWekVi4k5dMrTmiTaeVYPQ",
+   "source_upload_date": "20200229",
+   "source_license": null,
+   "source_duration_seconds": 139,
+   "source_width": 1280,
+   "source_height": 640,
+   "source_fps": 24,
+   "source_format_heights": [
+    128,
+    320,
+    640
+   ],
+   "source_format_fps": [
+    24.0
+   ],
+   "clip_path": "C:\\tmp\\tetris-video\\clips\\Nzm3tagr68s.mp4",
+   "clip_sha256": "5961a26c420aea8be9e036384621e7d46bdf64ddf0761a17eff4032ae36e9f0a",
+   "clip_bytes": 257289,
+   "section_start_seconds": 62.0,
+   "relative_time_in_clip_seconds": 5.0,
+   "source_time_seconds": 67.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    1280,
+    640
+   ],
+   "image_sha256": "98c834020e6e289fd22d15c0c0316ef5801372e81a686b2cb7bcc7402206c288",
+   "image_shape": [
+    640,
+    1280
+   ],
+   "image_bytes": 143993,
+   "board_rect": [
+    542.0,
+    145.5,
+    195.5,
+    390.5
+   ],
+   "label_crops": {
+    "full": "C:\\tmp\\tetris-video\\label-crops\\Nzm3tagr68s_t067.00_full.jpg",
+    "grid": "C:\\tmp\\tetris-video\\label-crops\\Nzm3tagr68s_t067.00_grid.jpg",
+    "plain": "C:\\tmp\\tetris-video\\label-crops\\Nzm3tagr68s_t067.00_plain.jpg",
+    "context": "C:\\tmp\\tetris-video\\label-crops\\Nzm3tagr68s_t067.00_context.jpg",
+    "crop_bounds_in_image": [
+     522,
+     101,
+     757,
+     550
+    ],
+    "board_rect_in_grid": [
+     63.43,
+     141.13,
+     620.0,
+     1238.41
+    ]
+   }
+  },
+  {
+   "sample_id": "Nzm3tagr68s_t071.00",
+   "image": "Nzm3tagr68s_t071.00.png",
+   "client_family": "tetr-io-mobile",
+   "side": null,
+   "group_id": "Nzm3tagr68s",
+   "split": "test",
+   "stratum": "unusual-capture",
+   "tier": "clear-video",
+   "source_url": "https://www.youtube.com/watch?v=Nzm3tagr68s",
+   "source_video_id": "Nzm3tagr68s",
+   "source_title": "tetrio mobile",
+   "source_channel": "szymonn",
+   "source_channel_id": "UCmWekVi4k5dMrTmiTaeVYPQ",
+   "source_upload_date": "20200229",
+   "source_license": null,
+   "source_duration_seconds": 139,
+   "source_width": 1280,
+   "source_height": 640,
+   "source_fps": 24,
+   "source_format_heights": [
+    128,
+    320,
+    640
+   ],
+   "source_format_fps": [
+    24.0
+   ],
+   "clip_path": "C:\\tmp\\tetris-video\\clips\\Nzm3tagr68s.mp4",
+   "clip_sha256": "5961a26c420aea8be9e036384621e7d46bdf64ddf0761a17eff4032ae36e9f0a",
+   "clip_bytes": 257289,
+   "section_start_seconds": 62.0,
+   "relative_time_in_clip_seconds": 9.0,
+   "source_time_seconds": 71.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    1280,
+    640
+   ],
+   "image_sha256": "eb37ca7dc9cb91ebc3737128a1253c357f09e0922013fde274e3ebc5e49557ec",
+   "image_shape": [
+    640,
+    1280
+   ],
+   "image_bytes": 138138,
+   "board_rect": [
+    542.0,
+    145.0,
+    195.0,
+    391.5
+   ],
+   "label_crops": {
+    "full": "C:\\tmp\\tetris-video\\label-crops\\Nzm3tagr68s_t071.00_full.jpg",
+    "grid": "C:\\tmp\\tetris-video\\label-crops\\Nzm3tagr68s_t071.00_grid.jpg",
+    "plain": "C:\\tmp\\tetris-video\\label-crops\\Nzm3tagr68s_t071.00_plain.jpg",
+    "context": "C:\\tmp\\tetris-video\\label-crops\\Nzm3tagr68s_t071.00_context.jpg",
+    "crop_bounds_in_image": [
+     522,
+     100,
+     756,
+     550
+    ],
+    "board_rect_in_grid": [
+     63.59,
+     143.08,
+     620.0,
+     1244.77
+    ]
+   }
+  },
+  {
+   "sample_id": "Wi_vR69GveQ_t073.00",
+   "image": "Wi_vR69GveQ_t073.00.png",
+   "client_family": "tetr-io-browser-mobile",
+   "side": null,
+   "group_id": "Wi_vR69GveQ",
+   "split": "test",
+   "stratum": "unusual-capture",
+   "tier": "clear-video",
+   "source_url": "https://www.youtube.com/watch?v=Wi_vR69GveQ",
+   "source_video_id": "Wi_vR69GveQ",
+   "source_title": "Tetrio but on mobile gameplay 1",
+   "source_channel": "The5thmilkiway",
+   "source_channel_id": "UCmtsWcqNMb9zZyk8_z-BVxw",
+   "source_upload_date": "20220721",
+   "source_license": null,
+   "source_duration_seconds": 151,
+   "source_width": 1920,
+   "source_height": 1440,
+   "source_fps": 60,
+   "source_format_heights": [
+    144,
+    240,
+    360,
+    480,
+    720,
+    1080,
+    1440
+   ],
+   "source_format_fps": [
+    15.0,
+    30.0,
+    60.0
+   ],
+   "clip_path": "C:\\tmp\\tetris-video\\clips\\Wi_vR69GveQ.mp4",
+   "clip_sha256": "90147695f2802bf921065dc3f948e69388cba967aa07a4c3af7bb7005f597249",
+   "clip_bytes": 934093,
+   "section_start_seconds": 68.0,
+   "relative_time_in_clip_seconds": 5.0,
+   "source_time_seconds": 73.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    1440,
+    1080
+   ],
+   "image_sha256": "0478aea51f78479b12e851cbcc1738e427fce9d7eb316c305a5649f8d53630ce",
+   "image_shape": [
+    1080,
+    1440
+   ],
+   "image_bytes": 1012392,
+   "board_rect": [
+    590.0,
+    356.0,
+    256.0,
+    512.0
+   ],
+   "label_crops": {
+    "full": "C:\\tmp\\tetris-video\\label-crops\\Wi_vR69GveQ_t073.00_full.jpg",
+    "grid": "C:\\tmp\\tetris-video\\label-crops\\Wi_vR69GveQ_t073.00_grid.jpg",
+    "plain": "C:\\tmp\\tetris-video\\label-crops\\Wi_vR69GveQ_t073.00_plain.jpg",
+    "context": "C:\\tmp\\tetris-video\\label-crops\\Wi_vR69GveQ_t073.00_context.jpg",
+    "crop_bounds_in_image": [
+     564,
+     297,
+     872,
+     886
+    ],
+    "board_rect_in_grid": [
+     62.97,
+     142.89,
+     620.0,
+     1240.0
+    ]
+   }
+  },
+  {
+   "sample_id": "Wi_vR69GveQ_t077.00",
+   "image": "Wi_vR69GveQ_t077.00.png",
+   "client_family": "tetr-io-browser-mobile",
+   "side": null,
+   "group_id": "Wi_vR69GveQ",
+   "split": "test",
+   "stratum": "unusual-capture",
+   "tier": "clear-video",
+   "source_url": "https://www.youtube.com/watch?v=Wi_vR69GveQ",
+   "source_video_id": "Wi_vR69GveQ",
+   "source_title": "Tetrio but on mobile gameplay 1",
+   "source_channel": "The5thmilkiway",
+   "source_channel_id": "UCmtsWcqNMb9zZyk8_z-BVxw",
+   "source_upload_date": "20220721",
+   "source_license": null,
+   "source_duration_seconds": 151,
+   "source_width": 1920,
+   "source_height": 1440,
+   "source_fps": 60,
+   "source_format_heights": [
+    144,
+    240,
+    360,
+    480,
+    720,
+    1080,
+    1440
+   ],
+   "source_format_fps": [
+    15.0,
+    30.0,
+    60.0
+   ],
+   "clip_path": "C:\\tmp\\tetris-video\\clips\\Wi_vR69GveQ.mp4",
+   "clip_sha256": "90147695f2802bf921065dc3f948e69388cba967aa07a4c3af7bb7005f597249",
+   "clip_bytes": 934093,
+   "section_start_seconds": 68.0,
+   "relative_time_in_clip_seconds": 9.0,
+   "source_time_seconds": 77.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    1440,
+    1080
+   ],
+   "image_sha256": "1b303705fcc3d9a13838b3065e0dbb59f7ce04bdad35ac4d71399ccc4a91f42f",
+   "image_shape": [
+    1080,
+    1440
+   ],
+   "image_bytes": 1002902,
+   "board_rect": [
+    592.0,
+    355.0,
+    256.0,
+    513.0
+   ],
+   "label_crops": {
+    "full": "C:\\tmp\\tetris-video\\label-crops\\Wi_vR69GveQ_t077.00_full.jpg",
+    "grid": "C:\\tmp\\tetris-video\\label-crops\\Wi_vR69GveQ_t077.00_grid.jpg",
+    "plain": "C:\\tmp\\tetris-video\\label-crops\\Wi_vR69GveQ_t077.00_plain.jpg",
+    "context": "C:\\tmp\\tetris-video\\label-crops\\Wi_vR69GveQ_t077.00_context.jpg",
+    "crop_bounds_in_image": [
+     566,
+     296,
+     874,
+     886
+    ],
+    "board_rect_in_grid": [
+     62.97,
+     142.89,
+     620.0,
+     1242.42
+    ]
+   }
+  },
+  {
+   "sample_id": "cgOp7-Mty34_t255.00",
+   "image": "cgOp7-Mty34_t255.00.png",
+   "client_family": "tetr-io-event",
+   "side": null,
+   "group_id": "cgOp7-Mty34",
+   "split": "test",
+   "stratum": "tetr-io-desktop",
+   "tier": "clear-video",
+   "source_url": "https://www.youtube.com/watch?v=cgOp7-Mty34",
+   "source_video_id": "cgOp7-Mty34",
+   "source_title": "The Craftsman 5500.4m - TETR.IO Christmas Event, 2nd Day",
+   "source_channel": "Riviclia",
+   "source_channel_id": "UCwdROznVEKD1r1fGwIIkWGA",
+   "source_upload_date": "20261220",
+   "source_license": null,
+   "source_duration_seconds": 554,
+   "source_width": 1280,
+   "source_height": 720,
+   "source_fps": 60,
+   "source_format_heights": [
+    144,
+    240,
+    360,
+    480,
+    720
+   ],
+   "source_format_fps": [
+    15.0,
+    30.0,
+    60.0
+   ],
+   "clip_path": "C:\\tmp\\tetris-video\\clips\\cgOp7-Mty34.mp4",
+   "clip_sha256": "721cf29babfb504cdc8aa9c4b6d391f1f775a4763a55a7b95beaa1606946d041",
+   "clip_bytes": 1589094,
+   "section_start_seconds": 250.0,
+   "relative_time_in_clip_seconds": 5.0,
+   "source_time_seconds": 255.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "image_sha256": "692b61d91f760f52b5aac91a203086089856a66c3cca88d63a0ea1cb9b8a79d8",
+   "image_shape": [
+    720,
+    1280
+   ],
+   "image_bytes": 502319,
+   "board_rect": [
+    369.0,
+    129.0,
+    228.0,
+    458.0
+   ],
+   "label_crops": {
+    "full": "C:\\tmp\\tetris-video\\label-crops\\cgOp7-Mty34_t255.00_full.jpg",
+    "grid": "C:\\tmp\\tetris-video\\label-crops\\cgOp7-Mty34_t255.00_grid.jpg",
+    "plain": "C:\\tmp\\tetris-video\\label-crops\\cgOp7-Mty34_t255.00_plain.jpg",
+    "context": "C:\\tmp\\tetris-video\\label-crops\\cgOp7-Mty34_t255.00_context.jpg",
+    "crop_bounds_in_image": [
+     346,
+     76,
+     620,
+     603
+    ],
+    "board_rect_in_grid": [
+     62.54,
+     144.12,
+     620.0,
+     1245.44
+    ]
+   }
+  },
+  {
+   "sample_id": "cgOp7-Mty34_t259.00",
+   "image": "cgOp7-Mty34_t259.00.png",
+   "client_family": "tetr-io-event",
+   "side": null,
+   "group_id": "cgOp7-Mty34",
+   "split": "test",
+   "stratum": "tetr-io-desktop",
+   "tier": "clear-video",
+   "source_url": "https://www.youtube.com/watch?v=cgOp7-Mty34",
+   "source_video_id": "cgOp7-Mty34",
+   "source_title": "The Craftsman 5500.4m - TETR.IO Christmas Event, 2nd Day",
+   "source_channel": "Riviclia",
+   "source_channel_id": "UCwdROznVEKD1r1fGwIIkWGA",
+   "source_upload_date": "20261220",
+   "source_license": null,
+   "source_duration_seconds": 554,
+   "source_width": 1280,
+   "source_height": 720,
+   "source_fps": 60,
+   "source_format_heights": [
+    144,
+    240,
+    360,
+    480,
+    720
+   ],
+   "source_format_fps": [
+    15.0,
+    30.0,
+    60.0
+   ],
+   "clip_path": "C:\\tmp\\tetris-video\\clips\\cgOp7-Mty34.mp4",
+   "clip_sha256": "721cf29babfb504cdc8aa9c4b6d391f1f775a4763a55a7b95beaa1606946d041",
+   "clip_bytes": 1589094,
+   "section_start_seconds": 250.0,
+   "relative_time_in_clip_seconds": 9.0,
+   "source_time_seconds": 259.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "image_sha256": "d249e7efb2b1666fdb9fc1e35aefe92245caaae4b02c327a6d476f9a79a63f91",
+   "image_shape": [
+    720,
+    1280
+   ],
+   "image_bytes": 519825,
+   "board_rect": [
+    369.0,
+    129.0,
+    228.0,
+    458.0
+   ],
+   "label_crops": {
+    "full": "C:\\tmp\\tetris-video\\label-crops\\cgOp7-Mty34_t259.00_full.jpg",
+    "grid": "C:\\tmp\\tetris-video\\label-crops\\cgOp7-Mty34_t259.00_grid.jpg",
+    "plain": "C:\\tmp\\tetris-video\\label-crops\\cgOp7-Mty34_t259.00_plain.jpg",
+    "context": "C:\\tmp\\tetris-video\\label-crops\\cgOp7-Mty34_t259.00_context.jpg",
+    "crop_bounds_in_image": [
+     346,
+     76,
+     620,
+     603
+    ],
+    "board_rect_in_grid": [
+     62.54,
+     144.12,
+     620.0,
+     1245.44
+    ]
+   }
+  },
+  {
+   "sample_id": "5Rt5dSm1mN0_t065.00",
+   "image": "5Rt5dSm1mN0_t065.00.png",
+   "client_family": "tetr-io-desktop",
+   "side": null,
+   "group_id": "5Rt5dSm1mN0",
+   "split": "test",
+   "stratum": "tetr-io-desktop",
+   "tier": "clear-video",
+   "source_url": "https://www.youtube.com/watch?v=5Rt5dSm1mN0",
+   "source_video_id": "5Rt5dSm1mN0",
+   "source_title": "TETR.IO Expert Lobby - 1v1 vs Doremy",
+   "source_channel": "Wumbotize",
+   "source_channel_id": "UCVx7kmzyY3z5T_jAgbDW-Fw",
+   "source_upload_date": "20200213",
+   "source_license": null,
+   "source_duration_seconds": 141,
+   "source_width": 1920,
+   "source_height": 1080,
+   "source_fps": 30,
+   "source_format_heights": [
+    144,
+    360,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    30.0
+   ],
+   "clip_path": "C:\\tmp\\tetris-video\\clips\\5Rt5dSm1mN0.mp4",
+   "clip_sha256": "72daa78998743640e9ec162107f62bc1f9e4214d20c3fd453ef929bd5c33aa97",
+   "clip_bytes": 1045654,
+   "section_start_seconds": 64.0,
+   "relative_time_in_clip_seconds": 1.0,
+   "source_time_seconds": 65.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    1920,
+    1080
+   ],
+   "image_sha256": "f364eb0d9570d5b583db6b8a6a00ad2d0125970fdcf03bf429751167bacc0e43",
+   "image_shape": [
+    1080,
+    1920
+   ],
+   "image_bytes": 404472,
+   "board_rect": [
+    798.0,
+    184.0,
+    316.0,
+    637.0
+   ],
+   "label_crops": {
+    "full": "C:\\tmp\\tetris-video\\label-crops\\5Rt5dSm1mN0_t065.00_full.jpg",
+    "grid": "C:\\tmp\\tetris-video\\label-crops\\5Rt5dSm1mN0_t065.00_grid.jpg",
+    "plain": "C:\\tmp\\tetris-video\\label-crops\\5Rt5dSm1mN0_t065.00_plain.jpg",
+    "context": "C:\\tmp\\tetris-video\\label-crops\\5Rt5dSm1mN0_t065.00_context.jpg",
+    "crop_bounds_in_image": [
+     766,
+     111,
+     1146,
+     843
+    ],
+    "board_rect_in_grid": [
+     62.78,
+     143.23,
+     620.0,
+     1249.81
+    ]
+   }
+  },
+  {
+   "sample_id": "5Rt5dSm1mN0_t069.00",
+   "image": "5Rt5dSm1mN0_t069.00.png",
+   "client_family": "tetr-io-desktop",
+   "side": null,
+   "group_id": "5Rt5dSm1mN0",
+   "split": "test",
+   "stratum": "tetr-io-desktop",
+   "tier": "clear-video",
+   "source_url": "https://www.youtube.com/watch?v=5Rt5dSm1mN0",
+   "source_video_id": "5Rt5dSm1mN0",
+   "source_title": "TETR.IO Expert Lobby - 1v1 vs Doremy",
+   "source_channel": "Wumbotize",
+   "source_channel_id": "UCVx7kmzyY3z5T_jAgbDW-Fw",
+   "source_upload_date": "20200213",
+   "source_license": null,
+   "source_duration_seconds": 141,
+   "source_width": 1920,
+   "source_height": 1080,
+   "source_fps": 30,
+   "source_format_heights": [
+    144,
+    360,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    30.0
+   ],
+   "clip_path": "C:\\tmp\\tetris-video\\clips\\5Rt5dSm1mN0.mp4",
+   "clip_sha256": "72daa78998743640e9ec162107f62bc1f9e4214d20c3fd453ef929bd5c33aa97",
+   "clip_bytes": 1045654,
+   "section_start_seconds": 64.0,
+   "relative_time_in_clip_seconds": 5.0,
+   "source_time_seconds": 69.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    1920,
+    1080
+   ],
+   "image_sha256": "035ac8e41ce076beee950e3bdbb53f0528f7dc78fa89f0ea9dde59cc6cb924c4",
+   "image_shape": [
+    1080,
+    1920
+   ],
+   "image_bytes": 427848,
+   "board_rect": [
+    798.0,
+    184.0,
+    316.0,
+    637.0
+   ],
+   "label_crops": {
+    "full": "C:\\tmp\\tetris-video\\label-crops\\5Rt5dSm1mN0_t069.00_full.jpg",
+    "grid": "C:\\tmp\\tetris-video\\label-crops\\5Rt5dSm1mN0_t069.00_grid.jpg",
+    "plain": "C:\\tmp\\tetris-video\\label-crops\\5Rt5dSm1mN0_t069.00_plain.jpg",
+    "context": "C:\\tmp\\tetris-video\\label-crops\\5Rt5dSm1mN0_t069.00_context.jpg",
+    "crop_bounds_in_image": [
+     766,
+     111,
+     1146,
+     843
+    ],
+    "board_rect_in_grid": [
+     62.78,
+     143.23,
+     620.0,
+     1249.81
+    ]
+   }
+  },
+  {
+   "sample_id": "jdEIQ17AS6Y_t1703.00_L",
+   "image": "jdEIQ17AS6Y_t1703.00_L.png",
+   "client_family": "tetr-io-broadcast",
+   "side": "L",
+   "group_id": "jdEIQ17AS6Y",
+   "split": "test",
+   "stratum": "tetr-io-replay-1v1",
+   "tier": "wild-video",
+   "source_url": "https://www.youtube.com/watch?v=jdEIQ17AS6Y",
+   "source_video_id": "jdEIQ17AS6Y",
+   "source_title": "Week 1 Group G: Japan (#2) vs. Germany (#19)",
+   "source_channel": "TETR.​IO World Series",
+   "source_channel_id": "UCgVTYtkHH9hEFhF6l_ZDL4A",
+   "source_upload_date": "20261025",
+   "source_license": null,
+   "source_duration_seconds": 3773,
+   "source_width": 1920,
+   "source_height": 1080,
+   "source_fps": 60,
+   "source_format_heights": [
+    144,
+    240,
+    360,
+    480,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    15.0,
+    30.0,
+    60.0
+   ],
+   "clip_path": "C:\\tmp\\tetris-video\\clips\\jdEIQ17AS6Y.mp4",
+   "clip_sha256": "bf1ceb73470363a741ea9e0ce1a35668bb9325b26600ac158a12382d9cc2c3ef",
+   "clip_bytes": 2575848,
+   "section_start_seconds": 1698.0,
+   "relative_time_in_clip_seconds": 5.0,
+   "source_time_seconds": 1703.0,
+   "source_frame_note": "split-half side crop",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    960,
+    1080
+   ],
+   "image_sha256": "b4bc6f18839cf9a78af6d05a22947fcd800ba1f74a122b8f52edd700e5c00669",
+   "image_shape": [
+    1080,
+    960
+   ],
+   "image_bytes": 505500,
+   "board_rect": [
+    496.0,
+    247.0,
+    296.0,
+    591.0
+   ],
+   "label_crops": {
+    "full": "C:\\tmp\\tetris-video\\label-crops\\jdEIQ17AS6Y_t1703.00_L_full.jpg",
+    "grid": "C:\\tmp\\tetris-video\\label-crops\\jdEIQ17AS6Y_t1703.00_L_grid.jpg",
+    "plain": "C:\\tmp\\tetris-video\\label-crops\\jdEIQ17AS6Y_t1703.00_L_plain.jpg",
+    "context": "C:\\tmp\\tetris-video\\label-crops\\jdEIQ17AS6Y_t1703.00_L_context.jpg",
+    "crop_bounds_in_image": [
+     466,
+     179,
+     822,
+     859
+    ],
+    "board_rect_in_grid": [
+     62.84,
+     142.43,
+     620.0,
+     1237.91
+    ]
+   }
+  },
+  {
+   "sample_id": "jdEIQ17AS6Y_t1703.00_R",
+   "image": "jdEIQ17AS6Y_t1703.00_R.png",
+   "client_family": "tetr-io-broadcast",
+   "side": "R",
+   "group_id": "jdEIQ17AS6Y",
+   "split": "test",
+   "stratum": "tetr-io-replay-1v1",
+   "tier": "wild-video",
+   "source_url": "https://www.youtube.com/watch?v=jdEIQ17AS6Y",
+   "source_video_id": "jdEIQ17AS6Y",
+   "source_title": "Week 1 Group G: Japan (#2) vs. Germany (#19)",
+   "source_channel": "TETR.​IO World Series",
+   "source_channel_id": "UCgVTYtkHH9hEFhF6l_ZDL4A",
+   "source_upload_date": "20261025",
+   "source_license": null,
+   "source_duration_seconds": 3773,
+   "source_width": 1920,
+   "source_height": 1080,
+   "source_fps": 60,
+   "source_format_heights": [
+    144,
+    240,
+    360,
+    480,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    15.0,
+    30.0,
+    60.0
+   ],
+   "clip_path": "C:\\tmp\\tetris-video\\clips\\jdEIQ17AS6Y.mp4",
+   "clip_sha256": "bf1ceb73470363a741ea9e0ce1a35668bb9325b26600ac158a12382d9cc2c3ef",
+   "clip_bytes": 2575848,
+   "section_start_seconds": 1698.0,
+   "relative_time_in_clip_seconds": 5.0,
+   "source_time_seconds": 1703.0,
+   "source_frame_note": "split-half side crop",
+   "crop_rectangle_in_full_frame": [
+    960,
+    0,
+    960,
+    1080
+   ],
+   "image_sha256": "95d40262c3626e0bbbb7c1abeb180520397739f17c2aa7b3de481cdfa2b3a84a",
+   "image_shape": [
+    1080,
+    960
+   ],
+   "image_bytes": 513466,
+   "board_rect": [
+    166.0,
+    271.02,
+    299.0,
+    598.98
+   ],
+   "label_crops": {
+    "full": "C:\\tmp\\tetris-video\\label-crops\\jdEIQ17AS6Y_t1703.00_R_full.jpg",
+    "grid": "C:\\tmp\\tetris-video\\label-crops\\jdEIQ17AS6Y_t1703.00_R_grid.jpg",
+    "plain": "C:\\tmp\\tetris-video\\label-crops\\jdEIQ17AS6Y_t1703.00_R_plain.jpg",
+    "context": "C:\\tmp\\tetris-video\\label-crops\\jdEIQ17AS6Y_t1703.00_R_context.jpg",
+    "crop_bounds_in_image": [
+     136,
+     202,
+     495,
+     891
+    ],
+    "board_rect_in_grid": [
+     62.21,
+     143.12,
+     620.0,
+     1242.03
+    ]
+   }
+  },
+  {
+   "sample_id": "JqxkocEfoVc_t032.00",
+   "image": "JqxkocEfoVc_t032.00.png",
+   "client_family": "jstris-desktop",
+   "side": null,
+   "group_id": "JqxkocEfoVc",
+   "split": "test",
+   "stratum": "jstris",
+   "tier": "clear-video",
+   "source_url": "https://www.youtube.com/watch?v=JqxkocEfoVc",
+   "source_video_id": "JqxkocEfoVc",
+   "source_title": "[Jstris] Polymers in Practice (With Thought Process)",
+   "source_channel": "Maosense",
+   "source_channel_id": "UClO6PPKeO4t8PSsXNDplr3w",
+   "source_upload_date": "20230218",
+   "source_license": null,
+   "source_duration_seconds": 61,
+   "source_width": 1920,
+   "source_height": 1080,
+   "source_fps": 30,
+   "source_format_heights": [
+    144,
+    360,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    30.0
+   ],
+   "clip_path": "C:\\tmp\\tetris-video\\clips\\JqxkocEfoVc.mp4",
+   "clip_sha256": "8da592f7108b41dd003bdc9622fddcf07e8ff4d70a9dbdac57c24c1766681036",
+   "clip_bytes": 213270,
+   "section_start_seconds": 27.0,
+   "relative_time_in_clip_seconds": 5.0,
+   "source_time_seconds": 32.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    1920,
+    1080
+   ],
+   "image_sha256": "419ea41a33aad4a8bea0a5effbc9af0469e48685d13172ae6c34f6f399e7bf78",
+   "image_shape": [
+    1080,
+    1920
+   ],
+   "image_bytes": 155031,
+   "board_rect": [
+    737.0,
+    185.0,
+    331.0,
+    659.0
+   ],
+   "label_crops": {
+    "full": "C:\\tmp\\tetris-video\\label-crops\\JqxkocEfoVc_t032.00_full.jpg",
+    "grid": "C:\\tmp\\tetris-video\\label-crops\\JqxkocEfoVc_t032.00_grid.jpg",
+    "plain": "C:\\tmp\\tetris-video\\label-crops\\JqxkocEfoVc_t032.00_plain.jpg",
+    "context": "C:\\tmp\\tetris-video\\label-crops\\JqxkocEfoVc_t032.00_context.jpg",
+    "crop_bounds_in_image": [
+     704,
+     109,
+     1101,
+     867
+    ],
+    "board_rect_in_grid": [
+     61.81,
+     142.36,
+     620.0,
+     1234.38
+    ]
+   }
+  },
+  {
+   "sample_id": "JqxkocEfoVc_t036.00",
+   "image": "JqxkocEfoVc_t036.00.png",
+   "client_family": "jstris-desktop",
+   "side": null,
+   "group_id": "JqxkocEfoVc",
+   "split": "test",
+   "stratum": "jstris",
+   "tier": "clear-video",
+   "source_url": "https://www.youtube.com/watch?v=JqxkocEfoVc",
+   "source_video_id": "JqxkocEfoVc",
+   "source_title": "[Jstris] Polymers in Practice (With Thought Process)",
+   "source_channel": "Maosense",
+   "source_channel_id": "UClO6PPKeO4t8PSsXNDplr3w",
+   "source_upload_date": "20230218",
+   "source_license": null,
+   "source_duration_seconds": 61,
+   "source_width": 1920,
+   "source_height": 1080,
+   "source_fps": 30,
+   "source_format_heights": [
+    144,
+    360,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    30.0
+   ],
+   "clip_path": "C:\\tmp\\tetris-video\\clips\\JqxkocEfoVc.mp4",
+   "clip_sha256": "8da592f7108b41dd003bdc9622fddcf07e8ff4d70a9dbdac57c24c1766681036",
+   "clip_bytes": 213270,
+   "section_start_seconds": 27.0,
+   "relative_time_in_clip_seconds": 9.0,
+   "source_time_seconds": 36.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    1920,
+    1080
+   ],
+   "image_sha256": "4ddd5cb683f83899ec5cc6ad5b1c7d79dad0c326ecd10e1148a2460c7fc54480",
+   "image_shape": [
+    1080,
+    1920
+   ],
+   "image_bytes": 158697,
+   "board_rect": [
+    737.0,
+    185.0,
+    331.0,
+    659.0
+   ],
+   "label_crops": {
+    "full": "C:\\tmp\\tetris-video\\label-crops\\JqxkocEfoVc_t036.00_full.jpg",
+    "grid": "C:\\tmp\\tetris-video\\label-crops\\JqxkocEfoVc_t036.00_grid.jpg",
+    "plain": "C:\\tmp\\tetris-video\\label-crops\\JqxkocEfoVc_t036.00_plain.jpg",
+    "context": "C:\\tmp\\tetris-video\\label-crops\\JqxkocEfoVc_t036.00_context.jpg",
+    "crop_bounds_in_image": [
+     704,
+     109,
+     1101,
+     867
+    ],
+    "board_rect_in_grid": [
+     61.81,
+     142.36,
+     620.0,
+     1234.38
+    ]
+   }
+  },
+  {
+   "sample_id": "UtNpwYFV14g_t060.00",
+   "image": "UtNpwYFV14g_t060.00.png",
+   "client_family": "jstris-replay",
+   "side": null,
+   "group_id": "UtNpwYFV14g",
+   "split": "test",
+   "stratum": "jstris",
+   "tier": "clear-video",
+   "source_url": "https://www.youtube.com/watch?v=UtNpwYFV14g",
+   "source_video_id": "UtNpwYFV14g",
+   "source_title": "Jstris Ultra 115140 - Infinite TST",
+   "source_channel": "TSTdoll",
+   "source_channel_id": "UCxakLnL5UbsBXwQPq0oQd2Q",
+   "source_upload_date": "20190518",
+   "source_license": "Creative Commons Attribution license (reuse allowed)",
+   "source_duration_seconds": 123,
+   "source_width": 786,
+   "source_height": 480,
+   "source_fps": 30,
+   "source_format_heights": [
+    144,
+    360,
+    480
+   ],
+   "source_format_fps": [
+    30.0
+   ],
+   "clip_path": "C:\\tmp\\tetris-video\\clips\\UtNpwYFV14g.mp4",
+   "clip_sha256": "9991f7ac1d8508ec9196488d671304cd481c1a867a15079a5964609336464801",
+   "clip_bytes": 278085,
+   "section_start_seconds": 55.0,
+   "relative_time_in_clip_seconds": 5.0,
+   "source_time_seconds": 60.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    786,
+    480
+   ],
+   "image_sha256": "8c586a586e9110f4faae23583b6975c15bcba29203e28eba29f3f7fd0d389b5d",
+   "image_shape": [
+    480,
+    786
+   ],
+   "image_bytes": 117128,
+   "board_rect": [
+    100.0,
+    29.0,
+    226.0,
+    448.0
+   ],
+   "label_crops": {
+    "full": "C:\\tmp\\tetris-video\\label-crops\\UtNpwYFV14g_t060.00_full.jpg",
+    "grid": "C:\\tmp\\tetris-video\\label-crops\\UtNpwYFV14g_t060.00_grid.jpg",
+    "plain": "C:\\tmp\\tetris-video\\label-crops\\UtNpwYFV14g_t060.00_plain.jpg",
+    "context": "C:\\tmp\\tetris-video\\label-crops\\UtNpwYFV14g_t060.00_context.jpg",
+    "crop_bounds_in_image": [
+     77,
+     0,
+     349,
+     480
+    ],
+    "board_rect_in_grid": [
+     63.1,
+     79.56,
+     620.0,
+     1229.03
+    ]
+   }
+  },
+  {
+   "sample_id": "UtNpwYFV14g_t064.00",
+   "image": "UtNpwYFV14g_t064.00.png",
+   "client_family": "jstris-replay",
+   "side": null,
+   "group_id": "UtNpwYFV14g",
+   "split": "test",
+   "stratum": "jstris",
+   "tier": "clear-video",
+   "source_url": "https://www.youtube.com/watch?v=UtNpwYFV14g",
+   "source_video_id": "UtNpwYFV14g",
+   "source_title": "Jstris Ultra 115140 - Infinite TST",
+   "source_channel": "TSTdoll",
+   "source_channel_id": "UCxakLnL5UbsBXwQPq0oQd2Q",
+   "source_upload_date": "20190518",
+   "source_license": "Creative Commons Attribution license (reuse allowed)",
+   "source_duration_seconds": 123,
+   "source_width": 786,
+   "source_height": 480,
+   "source_fps": 30,
+   "source_format_heights": [
+    144,
+    360,
+    480
+   ],
+   "source_format_fps": [
+    30.0
+   ],
+   "clip_path": "C:\\tmp\\tetris-video\\clips\\UtNpwYFV14g.mp4",
+   "clip_sha256": "9991f7ac1d8508ec9196488d671304cd481c1a867a15079a5964609336464801",
+   "clip_bytes": 278085,
+   "section_start_seconds": 55.0,
+   "relative_time_in_clip_seconds": 9.0,
+   "source_time_seconds": 64.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    786,
+    480
+   ],
+   "image_sha256": "82428f9d94a10f6592d7e3a61d6459f99fac2b62cf9c8633e630a63f8ecfb9a6",
+   "image_shape": [
+    480,
+    786
+   ],
+   "image_bytes": 110892,
+   "board_rect": [
+    100.0,
+    29.0,
+    226.0,
+    448.0
+   ],
+   "label_crops": {
+    "full": "C:\\tmp\\tetris-video\\label-crops\\UtNpwYFV14g_t064.00_full.jpg",
+    "grid": "C:\\tmp\\tetris-video\\label-crops\\UtNpwYFV14g_t064.00_grid.jpg",
+    "plain": "C:\\tmp\\tetris-video\\label-crops\\UtNpwYFV14g_t064.00_plain.jpg",
+    "context": "C:\\tmp\\tetris-video\\label-crops\\UtNpwYFV14g_t064.00_context.jpg",
+    "crop_bounds_in_image": [
+     77,
+     0,
+     349,
+     480
+    ],
+    "board_rect_in_grid": [
+     63.1,
+     79.56,
+     620.0,
+     1229.03
+    ]
+   }
+  },
+  {
+   "sample_id": "7hspS8lfuq8_t034.00",
+   "image": "7hspS8lfuq8_t034.00.png",
+   "client_family": "jstris-mobile",
+   "side": null,
+   "group_id": "7hspS8lfuq8",
+   "split": "test",
+   "stratum": "jstris",
+   "tier": "clear-video",
+   "source_url": "https://www.youtube.com/watch?v=7hspS8lfuq8",
+   "source_video_id": "7hspS8lfuq8",
+   "source_title": "Jstris Mobile custom Skin And Sound",
+   "source_channel": "ore 100",
+   "source_channel_id": "UCwBwMtX9Q2dymp3RIglMy5w",
+   "source_upload_date": "20200112",
+   "source_license": null,
+   "source_duration_seconds": 74,
+   "source_width": 720,
+   "source_height": 1280,
+   "source_fps": 14,
+   "source_format_heights": [
+    256,
+    426,
+    640,
+    854,
+    1280
+   ],
+   "source_format_fps": [
+    14.0
+   ],
+   "clip_path": "C:\\tmp\\tetris-video\\clips\\7hspS8lfuq8.mp4",
+   "clip_sha256": "601eab7c7ad57acb9e51ef311d129fc10381109530aed18fe0f67a9497c363c9",
+   "clip_bytes": 223280,
+   "section_start_seconds": 33.0,
+   "relative_time_in_clip_seconds": 1.0,
+   "source_time_seconds": 34.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    480,
+    854
+   ],
+   "image_sha256": "4d3380bacca0d27f9aae68a95a39499e48ee9109ea3e16f61ea0bd39f1634818",
+   "image_shape": [
+    854,
+    480
+   ],
+   "image_bytes": 209057,
+   "board_rect": [
+    104.0,
+    171.0,
+    236.0,
+    470.0
+   ],
+   "label_crops": {
+    "full": "C:\\tmp\\tetris-video\\label-crops\\7hspS8lfuq8_t034.00_full.jpg",
+    "grid": "C:\\tmp\\tetris-video\\label-crops\\7hspS8lfuq8_t034.00_grid.jpg",
+    "plain": "C:\\tmp\\tetris-video\\label-crops\\7hspS8lfuq8_t034.00_plain.jpg",
+    "context": "C:\\tmp\\tetris-video\\label-crops\\7hspS8lfuq8_t034.00_context.jpg",
+    "crop_bounds_in_image": [
+     80,
+     117,
+     364,
+     657
+    ],
+    "board_rect_in_grid": [
+     63.05,
+     141.86,
+     620.0,
+     1234.75
+    ]
+   }
+  },
+  {
+   "sample_id": "7hspS8lfuq8_t038.00",
+   "image": "7hspS8lfuq8_t038.00.png",
+   "client_family": "jstris-mobile",
+   "side": null,
+   "group_id": "7hspS8lfuq8",
+   "split": "test",
+   "stratum": "jstris",
+   "tier": "clear-video",
+   "source_url": "https://www.youtube.com/watch?v=7hspS8lfuq8",
+   "source_video_id": "7hspS8lfuq8",
+   "source_title": "Jstris Mobile custom Skin And Sound",
+   "source_channel": "ore 100",
+   "source_channel_id": "UCwBwMtX9Q2dymp3RIglMy5w",
+   "source_upload_date": "20200112",
+   "source_license": null,
+   "source_duration_seconds": 74,
+   "source_width": 720,
+   "source_height": 1280,
+   "source_fps": 14,
+   "source_format_heights": [
+    256,
+    426,
+    640,
+    854,
+    1280
+   ],
+   "source_format_fps": [
+    14.0
+   ],
+   "clip_path": "C:\\tmp\\tetris-video\\clips\\7hspS8lfuq8.mp4",
+   "clip_sha256": "601eab7c7ad57acb9e51ef311d129fc10381109530aed18fe0f67a9497c363c9",
+   "clip_bytes": 223280,
+   "section_start_seconds": 33.0,
+   "relative_time_in_clip_seconds": 5.0,
+   "source_time_seconds": 38.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    480,
+    854
+   ],
+   "image_sha256": "303d2d97c01b36c6295a39f9e0069d90dfd3001faa93905dac693202884ecd05",
+   "image_shape": [
+    854,
+    480
+   ],
+   "image_bytes": 211220,
+   "board_rect": [
+    104.0,
+    171.0,
+    236.0,
+    470.0
+   ],
+   "label_crops": {
+    "full": "C:\\tmp\\tetris-video\\label-crops\\7hspS8lfuq8_t038.00_full.jpg",
+    "grid": "C:\\tmp\\tetris-video\\label-crops\\7hspS8lfuq8_t038.00_grid.jpg",
+    "plain": "C:\\tmp\\tetris-video\\label-crops\\7hspS8lfuq8_t038.00_plain.jpg",
+    "context": "C:\\tmp\\tetris-video\\label-crops\\7hspS8lfuq8_t038.00_context.jpg",
+    "crop_bounds_in_image": [
+     80,
+     117,
+     364,
+     657
+    ],
+    "board_rect_in_grid": [
+     63.05,
+     141.86,
+     620.0,
+     1234.75
+    ]
+   }
+  },
+  {
+   "sample_id": "fdQEzQVLaio_t093.00",
+   "image": "fdQEzQVLaio_t093.00.png",
+   "client_family": "jstris-mobile",
+   "side": null,
+   "group_id": "fdQEzQVLaio",
+   "split": "test",
+   "stratum": "unusual-capture",
+   "tier": "clear-video",
+   "source_url": "https://www.youtube.com/watch?v=fdQEzQVLaio",
+   "source_video_id": "fdQEzQVLaio",
+   "source_title": "Mobile  20TSD  show buttons [Jstris]",
+   "source_channel": "ore 100",
+   "source_channel_id": "UCwBwMtX9Q2dymp3RIglMy5w",
+   "source_upload_date": "20210818",
+   "source_license": null,
+   "source_duration_seconds": 195,
+   "source_width": 960,
+   "source_height": 1728,
+   "source_fps": 30,
+   "source_format_heights": [
+    144,
+    240,
+    360,
+    480,
+    720,
+    1080,
+    1440,
+    1728
+   ],
+   "source_format_fps": [
+    15.0,
+    30.0
+   ],
+   "clip_path": "C:\\tmp\\tetris-video\\clips\\fdQEzQVLaio.mp4",
+   "clip_sha256": "bbf8d5eafa1c9574bc542b167dec60b58ac70ae9e3e3dcabdaeb7b82ae6ee406",
+   "clip_bytes": 188477,
+   "section_start_seconds": 88.0,
+   "relative_time_in_clip_seconds": 5.0,
+   "source_time_seconds": 93.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    600,
+    1080
+   ],
+   "image_sha256": "c25688db12523693c654e43c3d82ff811486de09d1fb1f1eadccd4a1d713c2d4",
+   "image_shape": [
+    1080,
+    600
+   ],
+   "image_bytes": 256824,
+   "board_rect": [
+    156.0,
+    304.0,
+    286.0,
+    572.0
+   ],
+   "label_crops": {
+    "full": "C:\\tmp\\tetris-video\\label-crops\\fdQEzQVLaio_t093.00_full.jpg",
+    "grid": "C:\\tmp\\tetris-video\\label-crops\\fdQEzQVLaio_t093.00_grid.jpg",
+    "plain": "C:\\tmp\\tetris-video\\label-crops\\fdQEzQVLaio_t093.00_plain.jpg",
+    "context": "C:\\tmp\\tetris-video\\label-crops\\fdQEzQVLaio_t093.00_context.jpg",
+    "crop_bounds_in_image": [
+     127,
+     238,
+     471,
+     896
+    ],
+    "board_rect_in_grid": [
+     62.87,
+     143.08,
+     620.0,
+     1240.0
+    ]
+   }
+  },
+  {
+   "sample_id": "fdQEzQVLaio_t097.00",
+   "image": "fdQEzQVLaio_t097.00.png",
+   "client_family": "jstris-mobile",
+   "side": null,
+   "group_id": "fdQEzQVLaio",
+   "split": "test",
+   "stratum": "unusual-capture",
+   "tier": "clear-video",
+   "source_url": "https://www.youtube.com/watch?v=fdQEzQVLaio",
+   "source_video_id": "fdQEzQVLaio",
+   "source_title": "Mobile  20TSD  show buttons [Jstris]",
+   "source_channel": "ore 100",
+   "source_channel_id": "UCwBwMtX9Q2dymp3RIglMy5w",
+   "source_upload_date": "20210818",
+   "source_license": null,
+   "source_duration_seconds": 195,
+   "source_width": 960,
+   "source_height": 1728,
+   "source_fps": 30,
+   "source_format_heights": [
+    144,
+    240,
+    360,
+    480,
+    720,
+    1080,
+    1440,
+    1728
+   ],
+   "source_format_fps": [
+    15.0,
+    30.0
+   ],
+   "clip_path": "C:\\tmp\\tetris-video\\clips\\fdQEzQVLaio.mp4",
+   "clip_sha256": "bbf8d5eafa1c9574bc542b167dec60b58ac70ae9e3e3dcabdaeb7b82ae6ee406",
+   "clip_bytes": 188477,
+   "section_start_seconds": 88.0,
+   "relative_time_in_clip_seconds": 9.0,
+   "source_time_seconds": 97.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    600,
+    1080
+   ],
+   "image_sha256": "5b250903bc7927d527e8b0f7718ad2c2ba01b23ea6837870cc42f2c4c2ab3698",
+   "image_shape": [
+    1080,
+    600
+   ],
+   "image_bytes": 274630,
+   "board_rect": [
+    156.0,
+    304.0,
+    286.0,
+    572.0
+   ],
+   "label_crops": {
+    "full": "C:\\tmp\\tetris-video\\label-crops\\fdQEzQVLaio_t097.00_full.jpg",
+    "grid": "C:\\tmp\\tetris-video\\label-crops\\fdQEzQVLaio_t097.00_grid.jpg",
+    "plain": "C:\\tmp\\tetris-video\\label-crops\\fdQEzQVLaio_t097.00_plain.jpg",
+    "context": "C:\\tmp\\tetris-video\\label-crops\\fdQEzQVLaio_t097.00_context.jpg",
+    "crop_bounds_in_image": [
+     127,
+     238,
+     471,
+     896
+    ],
+    "board_rect_in_grid": [
+     62.87,
+     143.08,
+     620.0,
+     1240.0
+    ]
+   }
+  },
+  {
+   "sample_id": "XZktMFpcHtE_t174.00_L",
+   "image": "XZktMFpcHtE_t174.00_L.png",
+   "client_family": "jstris-1v1-bots",
+   "side": "L",
+   "group_id": "XZktMFpcHtE",
+   "split": "test",
+   "stratum": "jstris",
+   "tier": "wild-video",
+   "source_url": "https://www.youtube.com/watch?v=XZktMFpcHtE",
+   "source_video_id": "XZktMFpcHtE",
+   "source_title": "JSTRIS FINALLY ADDED BOTS 1v1",
+   "source_channel": "Marshmel",
+   "source_channel_id": "UCgdCSo7Cdt55FuP4RvpgzlA",
+   "source_upload_date": "20220115",
+   "source_license": null,
+   "source_duration_seconds": 384,
+   "source_width": 1920,
+   "source_height": 1080,
+   "source_fps": 30,
+   "source_format_heights": [
+    144,
+    360,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    30.0
+   ],
+   "clip_path": "C:\\tmp\\tetris-video\\clips\\XZktMFpcHtE.mp4",
+   "clip_sha256": "b533a9e8591d589ef442c74caf176b774a1cf41cef7b227a59193ea794c0a4a0",
+   "clip_bytes": 496753,
+   "section_start_seconds": 173.0,
+   "relative_time_in_clip_seconds": 1.0,
+   "source_time_seconds": 174.0,
+   "source_frame_note": "left-bot tile from full 1v1 frame; box x=290 y=90 w=700 h=730",
+   "crop_rectangle_in_full_frame": [
+    290,
+    90,
+    700,
+    730
+   ],
+   "image_sha256": "a1a2347ad2459930a528e06c04446a75ab16bbbe97efe6c15c7b3ab546adb3a7",
+   "image_shape": [
+    730,
+    700
+   ],
+   "image_bytes": 119682,
+   "board_rect": [
+    183.0,
+    45.0,
+    317.0,
+    633.0
+   ],
+   "label_crops": {
+    "full": "C:\\tmp\\tetris-video\\label-crops\\XZktMFpcHtE_t174.00_L_full.jpg",
+    "grid": "C:\\tmp\\tetris-video\\label-crops\\XZktMFpcHtE_t174.00_L_grid.jpg",
+    "plain": "C:\\tmp\\tetris-video\\label-crops\\XZktMFpcHtE_t174.00_L_plain.jpg",
+    "context": "C:\\tmp\\tetris-video\\label-crops\\XZktMFpcHtE_t174.00_L_context.jpg",
+    "crop_bounds_in_image": [
+     151,
+     0,
+     532,
+     700
+    ],
+    "board_rect_in_grid": [
+     62.59,
+     88.01,
+     620.0,
+     1238.04
+    ]
+   }
+  },
+  {
+   "sample_id": "XZktMFpcHtE_t174.00_R",
+   "image": "XZktMFpcHtE_t174.00_R.png",
+   "client_family": "jstris-1v1-bots",
+   "side": "R",
+   "group_id": "XZktMFpcHtE",
+   "split": "test",
+   "stratum": "jstris",
+   "tier": "wild-video",
+   "source_url": "https://www.youtube.com/watch?v=XZktMFpcHtE",
+   "source_video_id": "XZktMFpcHtE",
+   "source_title": "JSTRIS FINALLY ADDED BOTS 1v1",
+   "source_channel": "Marshmel",
+   "source_channel_id": "UCgdCSo7Cdt55FuP4RvpgzlA",
+   "source_upload_date": "20220115",
+   "source_license": null,
+   "source_duration_seconds": 384,
+   "source_width": 1920,
+   "source_height": 1080,
+   "source_fps": 30,
+   "source_format_heights": [
+    144,
+    360,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    30.0
+   ],
+   "clip_path": "C:\\tmp\\tetris-video\\clips\\XZktMFpcHtE.mp4",
+   "clip_sha256": "b533a9e8591d589ef442c74caf176b774a1cf41cef7b227a59193ea794c0a4a0",
+   "clip_bytes": 496753,
+   "section_start_seconds": 173.0,
+   "relative_time_in_clip_seconds": 1.0,
+   "source_time_seconds": 174.0,
+   "source_frame_note": "right-bot tile from full 1v1 frame; box x=1000 y=30 w=680 h=720",
+   "crop_rectangle_in_full_frame": [
+    1000,
+    30,
+    680,
+    720
+   ],
+   "image_sha256": "66f07acec2fdd2355fd046293f20d22a6008ef8e390c244921e2ef901ee26ed2",
+   "image_shape": [
+    720,
+    680
+   ],
+   "image_bytes": 67130,
+   "board_rect": [
+    141.0,
+    110.0,
+    291.0,
+    581.0
+   ],
+   "label_crops": {
+    "full": "C:\\tmp\\tetris-video\\label-crops\\XZktMFpcHtE_t174.00_R_full.jpg",
+    "grid": "C:\\tmp\\tetris-video\\label-crops\\XZktMFpcHtE_t174.00_R_grid.jpg",
+    "plain": "C:\\tmp\\tetris-video\\label-crops\\XZktMFpcHtE_t174.00_R_plain.jpg",
+    "context": "C:\\tmp\\tetris-video\\label-crops\\XZktMFpcHtE_t174.00_R_context.jpg",
+    "crop_bounds_in_image": [
+     112,
+     43,
+     461,
+     711
+    ],
+    "board_rect_in_grid": [
+     61.79,
+     142.75,
+     620.0,
+     1237.87
+    ]
+   }
+  },
+  {
+   "sample_id": "cat9TbAwRWU_t245.00",
+   "image": "cat9TbAwRWU_t245.00.png",
+   "client_family": "tetris-99",
+   "side": null,
+   "group_id": "cat9TbAwRWU",
+   "split": "test",
+   "stratum": "other-guideline",
+   "tier": "wild-video",
+   "source_url": "https://www.youtube.com/watch?v=cat9TbAwRWU",
+   "source_video_id": "cat9TbAwRWU",
+   "source_title": "[Tetris 99] 51 KO game",
+   "source_channel": "Doremy",
+   "source_channel_id": "UCtN63NgulXsTAc-tPsJOAyA",
+   "source_upload_date": "20190506",
+   "source_license": null,
+   "source_duration_seconds": 535,
+   "source_width": 1916,
+   "source_height": 1080,
+   "source_fps": 30,
+   "source_format_heights": [
+    144,
+    240,
+    360,
+    480,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    15.0,
+    30.0
+   ],
+   "clip_path": "C:\\tmp\\tetris-video\\clips\\cat9TbAwRWU.mp4",
+   "clip_sha256": "51b29db313ddd1151b0cba1442fc5642f2cb7e1e21563450db5a2bae67ec2514",
+   "clip_bytes": 2981075,
+   "section_start_seconds": 240.0,
+   "relative_time_in_clip_seconds": 5.0,
+   "source_time_seconds": 245.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    1916,
+    1080
+   ],
+   "image_sha256": "54b3dca58c0a19f2f360b61fc82ead5a8c2fdfd0c502a8313d3e5e8d5624d8f0",
+   "image_shape": [
+    1080,
+    1916
+   ],
+   "image_bytes": 1888116,
+   "board_rect": [
+    717.0,
+    57.0,
+    480.0,
+    962.0
+   ],
+   "label_crops": {
+    "full": "C:\\tmp\\tetris-video\\label-crops\\cat9TbAwRWU_t245.00_full.jpg",
+    "grid": "C:\\tmp\\tetris-video\\label-crops\\cat9TbAwRWU_t245.00_grid.jpg",
+    "plain": "C:\\tmp\\tetris-video\\label-crops\\cat9TbAwRWU_t245.00_plain.jpg",
+    "context": "C:\\tmp\\tetris-video\\label-crops\\cat9TbAwRWU_t245.00_context.jpg",
+    "crop_bounds_in_image": [
+     669,
+     0,
+     1245,
+     1053
+    ],
+    "board_rect_in_grid": [
+     62.4,
+     74.1,
+     624.0,
+     1250.6
+    ]
+   }
+  },
+  {
+   "sample_id": "cat9TbAwRWU_t249.00",
+   "image": "cat9TbAwRWU_t249.00.png",
+   "client_family": "tetris-99",
+   "side": null,
+   "group_id": "cat9TbAwRWU",
+   "split": "test",
+   "stratum": "other-guideline",
+   "tier": "wild-video",
+   "source_url": "https://www.youtube.com/watch?v=cat9TbAwRWU",
+   "source_video_id": "cat9TbAwRWU",
+   "source_title": "[Tetris 99] 51 KO game",
+   "source_channel": "Doremy",
+   "source_channel_id": "UCtN63NgulXsTAc-tPsJOAyA",
+   "source_upload_date": "20190506",
+   "source_license": null,
+   "source_duration_seconds": 535,
+   "source_width": 1916,
+   "source_height": 1080,
+   "source_fps": 30,
+   "source_format_heights": [
+    144,
+    240,
+    360,
+    480,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    15.0,
+    30.0
+   ],
+   "clip_path": "C:\\tmp\\tetris-video\\clips\\cat9TbAwRWU.mp4",
+   "clip_sha256": "51b29db313ddd1151b0cba1442fc5642f2cb7e1e21563450db5a2bae67ec2514",
+   "clip_bytes": 2981075,
+   "section_start_seconds": 240.0,
+   "relative_time_in_clip_seconds": 9.0,
+   "source_time_seconds": 249.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    1916,
+    1080
+   ],
+   "image_sha256": "29d28855689f806d08f9201c11280ac92e5bbd848031fc70a866a8262173aafa",
+   "image_shape": [
+    1080,
+    1916
+   ],
+   "image_bytes": 2009585,
+   "board_rect": [
+    717.0,
+    55.0,
+    479.0,
+    963.0
+   ],
+   "label_crops": {
+    "full": "C:\\tmp\\tetris-video\\label-crops\\cat9TbAwRWU_t249.00_full.jpg",
+    "grid": "C:\\tmp\\tetris-video\\label-crops\\cat9TbAwRWU_t249.00_grid.jpg",
+    "plain": "C:\\tmp\\tetris-video\\label-crops\\cat9TbAwRWU_t249.00_plain.jpg",
+    "context": "C:\\tmp\\tetris-video\\label-crops\\cat9TbAwRWU_t249.00_context.jpg",
+    "crop_bounds_in_image": [
+     669,
+     0,
+     1244,
+     1052
+    ],
+    "board_rect_in_grid": [
+     62.4,
+     71.5,
+     622.7,
+     1251.9
+    ]
+   }
+  },
+  {
+   "sample_id": "YALbig68rpc_t255.00",
+   "image": "YALbig68rpc_t255.00.png",
+   "client_family": "tetris-99",
+   "side": null,
+   "group_id": "YALbig68rpc",
+   "split": "test",
+   "stratum": "other-guideline",
+   "tier": "wild-video",
+   "source_url": "https://www.youtube.com/watch?v=YALbig68rpc",
+   "source_video_id": "YALbig68rpc",
+   "source_title": "Tetris 99 - Insane 3 Minute 1v1 - Intense #1 Victory Royale",
+   "source_channel": "Wumbotize",
+   "source_channel_id": "UCVx7kmzyY3z5T_jAgbDW-Fw",
+   "source_upload_date": "20190629",
+   "source_license": null,
+   "source_duration_seconds": 560,
+   "source_width": 1920,
+   "source_height": 1080,
+   "source_fps": 30,
+   "source_format_heights": [
+    144,
+    360,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    30.0
+   ],
+   "clip_path": "C:\\tmp\\tetris-video\\clips\\YALbig68rpc.mp4",
+   "clip_sha256": "59000958a1dc558c626bf0106a9148e1dd8d31cc446292ad7f4eeb07a6a1a6f6",
+   "clip_bytes": 3339089,
+   "section_start_seconds": 250.0,
+   "relative_time_in_clip_seconds": 5.0,
+   "source_time_seconds": 255.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    1920,
+    1080
+   ],
+   "image_sha256": "208e7b2237f140cbd9045e751becb911b9f6e78818573fc7c91f1b10c168a3d4",
+   "image_shape": [
+    1080,
+    1920
+   ],
+   "image_bytes": 1661868,
+   "board_rect": [
+    689.0,
+    96.0,
+    463.0,
+    928.0
+   ],
+   "label_crops": {
+    "full": "C:\\tmp\\tetris-video\\label-crops\\YALbig68rpc_t255.00_full.jpg",
+    "grid": "C:\\tmp\\tetris-video\\label-crops\\YALbig68rpc_t255.00_grid.jpg",
+    "plain": "C:\\tmp\\tetris-video\\label-crops\\YALbig68rpc_t255.00_plain.jpg",
+    "context": "C:\\tmp\\tetris-video\\label-crops\\YALbig68rpc_t255.00_context.jpg",
+    "crop_bounds_in_image": [
+     643,
+     0,
+     1198,
+     1056
+    ],
+    "board_rect_in_grid": [
+     61.6,
+     128.55,
+     620.0,
+     1242.68
+    ]
+   }
+  },
+  {
+   "sample_id": "YALbig68rpc_t259.00",
+   "image": "YALbig68rpc_t259.00.png",
+   "client_family": "tetris-99",
+   "side": null,
+   "group_id": "YALbig68rpc",
+   "split": "test",
+   "stratum": "other-guideline",
+   "tier": "wild-video",
+   "source_url": "https://www.youtube.com/watch?v=YALbig68rpc",
+   "source_video_id": "YALbig68rpc",
+   "source_title": "Tetris 99 - Insane 3 Minute 1v1 - Intense #1 Victory Royale",
+   "source_channel": "Wumbotize",
+   "source_channel_id": "UCVx7kmzyY3z5T_jAgbDW-Fw",
+   "source_upload_date": "20190629",
+   "source_license": null,
+   "source_duration_seconds": 560,
+   "source_width": 1920,
+   "source_height": 1080,
+   "source_fps": 30,
+   "source_format_heights": [
+    144,
+    360,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    30.0
+   ],
+   "clip_path": "C:\\tmp\\tetris-video\\clips\\YALbig68rpc.mp4",
+   "clip_sha256": "59000958a1dc558c626bf0106a9148e1dd8d31cc446292ad7f4eeb07a6a1a6f6",
+   "clip_bytes": 3339089,
+   "section_start_seconds": 250.0,
+   "relative_time_in_clip_seconds": 9.0,
+   "source_time_seconds": 259.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    1920,
+    1080
+   ],
+   "image_sha256": "7f9061604bfaba788497d29658ba0eb61e8eb5ffa6e1d28fb482c4dad6523db4",
+   "image_shape": [
+    1080,
+    1920
+   ],
+   "image_bytes": 1700790,
+   "board_rect": [
+    689.0,
+    97.0,
+    463.0,
+    927.0
+   ],
+   "label_crops": {
+    "full": "C:\\tmp\\tetris-video\\label-crops\\YALbig68rpc_t259.00_full.jpg",
+    "grid": "C:\\tmp\\tetris-video\\label-crops\\YALbig68rpc_t259.00_grid.jpg",
+    "plain": "C:\\tmp\\tetris-video\\label-crops\\YALbig68rpc_t259.00_plain.jpg",
+    "context": "C:\\tmp\\tetris-video\\label-crops\\YALbig68rpc_t259.00_context.jpg",
+    "crop_bounds_in_image": [
+     643,
+     0,
+     1198,
+     1056
+    ],
+    "board_rect_in_grid": [
+     61.6,
+     129.89,
+     620.0,
+     1241.34
+    ]
+   }
+  },
+  {
+   "sample_id": "itiBl4O-Og8_t193.00",
+   "image": "itiBl4O-Og8_t193.00.png",
+   "client_family": "puyo-puyo-tetris-2",
+   "side": null,
+   "group_id": "itiBl4O-Og8",
+   "split": "test",
+   "stratum": "other-guideline",
+   "tier": "clear-video",
+   "source_url": "https://www.youtube.com/watch?v=itiBl4O-Og8",
+   "source_video_id": "itiBl4O-Og8",
+   "source_title": "Puyo Puyo Tetris 2 - Slight Disadvantage? Fighting for My Life",
+   "source_channel": "Wumbotize",
+   "source_channel_id": "UCVx7kmzyY3z5T_jAgbDW-Fw",
+   "source_upload_date": "20201223",
+   "source_license": null,
+   "source_duration_seconds": 418,
+   "source_width": 1920,
+   "source_height": 1080,
+   "source_fps": 30,
+   "source_format_heights": [
+    144,
+    240,
+    360,
+    480,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    30.0
+   ],
+   "clip_path": "C:\\tmp\\tetris-video\\clips\\itiBl4O-Og8.mp4",
+   "clip_sha256": "951cb5164ceaf27472c0be896bd0a0da5fa255c66bc6b23718a8bec0e7a167dd",
+   "clip_bytes": 3773922,
+   "section_start_seconds": 188.0,
+   "relative_time_in_clip_seconds": 5.0,
+   "source_time_seconds": 193.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    1920,
+    1080
+   ],
+   "image_sha256": "15c7b77ac93cad10e339bdf315a7108645fe618ca7f721c45c985c64aca54496",
+   "image_shape": [
+    1080,
+    1920
+   ],
+   "image_bytes": 1863545,
+   "board_rect": [
+    306.0,
+    163.0,
+    358.0,
+    715.0
+   ],
+   "label_crops": {
+    "full": "C:\\tmp\\tetris-video\\label-crops\\itiBl4O-Og8_t193.00_full.jpg",
+    "grid": "C:\\tmp\\tetris-video\\label-crops\\itiBl4O-Og8_t193.00_grid.jpg",
+    "plain": "C:\\tmp\\tetris-video\\label-crops\\itiBl4O-Og8_t193.00_plain.jpg",
+    "context": "C:\\tmp\\tetris-video\\label-crops\\itiBl4O-Og8_t193.00_context.jpg",
+    "crop_bounds_in_image": [
+     270,
+     81,
+     700,
+     903
+    ],
+    "board_rect_in_grid": [
+     62.35,
+     142.01,
+     620.0,
+     1238.27
+    ]
+   }
+  },
+  {
+   "sample_id": "itiBl4O-Og8_t197.00",
+   "image": "itiBl4O-Og8_t197.00.png",
+   "client_family": "puyo-puyo-tetris-2",
+   "side": null,
+   "group_id": "itiBl4O-Og8",
+   "split": "test",
+   "stratum": "other-guideline",
+   "tier": "clear-video",
+   "source_url": "https://www.youtube.com/watch?v=itiBl4O-Og8",
+   "source_video_id": "itiBl4O-Og8",
+   "source_title": "Puyo Puyo Tetris 2 - Slight Disadvantage? Fighting for My Life",
+   "source_channel": "Wumbotize",
+   "source_channel_id": "UCVx7kmzyY3z5T_jAgbDW-Fw",
+   "source_upload_date": "20201223",
+   "source_license": null,
+   "source_duration_seconds": 418,
+   "source_width": 1920,
+   "source_height": 1080,
+   "source_fps": 30,
+   "source_format_heights": [
+    144,
+    240,
+    360,
+    480,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    30.0
+   ],
+   "clip_path": "C:\\tmp\\tetris-video\\clips\\itiBl4O-Og8.mp4",
+   "clip_sha256": "951cb5164ceaf27472c0be896bd0a0da5fa255c66bc6b23718a8bec0e7a167dd",
+   "clip_bytes": 3773922,
+   "section_start_seconds": 188.0,
+   "relative_time_in_clip_seconds": 9.0,
+   "source_time_seconds": 197.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    1920,
+    1080
+   ],
+   "image_sha256": "99011ca012f15297605bdc09f2596ecdf843459718c510a217ab68227d43dbca",
+   "image_shape": [
+    1080,
+    1920
+   ],
+   "image_bytes": 1714941,
+   "board_rect": [
+    306.0,
+    163.0,
+    358.0,
+    715.0
+   ],
+   "label_crops": {
+    "full": "C:\\tmp\\tetris-video\\label-crops\\itiBl4O-Og8_t197.00_full.jpg",
+    "grid": "C:\\tmp\\tetris-video\\label-crops\\itiBl4O-Og8_t197.00_grid.jpg",
+    "plain": "C:\\tmp\\tetris-video\\label-crops\\itiBl4O-Og8_t197.00_plain.jpg",
+    "context": "C:\\tmp\\tetris-video\\label-crops\\itiBl4O-Og8_t197.00_context.jpg",
+    "crop_bounds_in_image": [
+     270,
+     81,
+     700,
+     903
+    ],
+    "board_rect_in_grid": [
+     62.35,
+     142.01,
+     620.0,
+     1238.27
+    ]
+   }
+  },
+  {
+   "sample_id": "bkGng6XOUqU_t249.00",
+   "image": "bkGng6XOUqU_t249.00.png",
+   "client_family": "tetris-effect-connected",
+   "side": null,
+   "group_id": "bkGng6XOUqU",
+   "split": "test",
+   "stratum": "other-guideline",
+   "tier": "wild-video",
+   "source_url": "https://www.youtube.com/watch?v=bkGng6XOUqU",
+   "source_video_id": "bkGng6XOUqU",
+   "source_title": "Tetris Effect: Connected - Classic Score Attack (Singleplayer ver.)",
+   "source_channel": "RalphJeremy65",
+   "source_channel_id": "UCiNprO_4fz9wf_cIF1T8TYw",
+   "source_upload_date": "20230222",
+   "source_license": null,
+   "source_duration_seconds": 542,
+   "source_width": 1920,
+   "source_height": 1080,
+   "source_fps": 60,
+   "source_format_heights": [
+    144,
+    360,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    30.0,
+    60.0
+   ],
+   "clip_path": "C:\\tmp\\tetris-video\\clips\\bkGng6XOUqU.mp4",
+   "clip_sha256": "b9db7d6f6fd9d4ca3c6e588840ae0ef0520a6cf4db542cebcd0715e8d60f02f0",
+   "clip_bytes": 9015301,
+   "section_start_seconds": 244.0,
+   "relative_time_in_clip_seconds": 5.0,
+   "source_time_seconds": 249.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    1920,
+    1080
+   ],
+   "image_sha256": "f99b49ad638cadb3d10d134811fc07589352c9f89ebb7ee751bfbc0a0ee6ce2f",
+   "image_shape": [
+    1080,
+    1920
+   ],
+   "image_bytes": 1384505,
+   "board_rect": [
+    839.0,
+    279.0,
+    241.0,
+    478.0
+   ],
+   "label_crops": {
+    "full": "C:\\tmp\\tetris-video\\label-crops\\bkGng6XOUqU_t249.00_full.jpg",
+    "grid": "C:\\tmp\\tetris-video\\label-crops\\bkGng6XOUqU_t249.00_grid.jpg",
+    "plain": "C:\\tmp\\tetris-video\\label-crops\\bkGng6XOUqU_t249.00_plain.jpg",
+    "context": "C:\\tmp\\tetris-video\\label-crops\\bkGng6XOUqU_t249.00_context.jpg",
+    "crop_bounds_in_image": [
+     815,
+     224,
+     1104,
+     774
+    ],
+    "board_rect_in_grid": [
+     61.74,
+     141.49,
+     620.0,
+     1229.71
+    ]
+   }
+  },
+  {
+   "sample_id": "bkGng6XOUqU_t253.00",
+   "image": "bkGng6XOUqU_t253.00.png",
+   "client_family": "tetris-effect-connected",
+   "side": null,
+   "group_id": "bkGng6XOUqU",
+   "split": "test",
+   "stratum": "other-guideline",
+   "tier": "wild-video",
+   "source_url": "https://www.youtube.com/watch?v=bkGng6XOUqU",
+   "source_video_id": "bkGng6XOUqU",
+   "source_title": "Tetris Effect: Connected - Classic Score Attack (Singleplayer ver.)",
+   "source_channel": "RalphJeremy65",
+   "source_channel_id": "UCiNprO_4fz9wf_cIF1T8TYw",
+   "source_upload_date": "20230222",
+   "source_license": null,
+   "source_duration_seconds": 542,
+   "source_width": 1920,
+   "source_height": 1080,
+   "source_fps": 60,
+   "source_format_heights": [
+    144,
+    360,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    30.0,
+    60.0
+   ],
+   "clip_path": "C:\\tmp\\tetris-video\\clips\\bkGng6XOUqU.mp4",
+   "clip_sha256": "b9db7d6f6fd9d4ca3c6e588840ae0ef0520a6cf4db542cebcd0715e8d60f02f0",
+   "clip_bytes": 9015301,
+   "section_start_seconds": 244.0,
+   "relative_time_in_clip_seconds": 9.0,
+   "source_time_seconds": 253.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    1920,
+    1080
+   ],
+   "image_sha256": "91945a1a1e5d27d73a99907e5690cfa1726279299aaae3da120a36c776f4f312",
+   "image_shape": [
+    1080,
+    1920
+   ],
+   "image_bytes": 1541058,
+   "board_rect": [
+    839.0,
+    279.0,
+    241.0,
+    478.0
+   ],
+   "label_crops": {
+    "full": "C:\\tmp\\tetris-video\\label-crops\\bkGng6XOUqU_t253.00_full.jpg",
+    "grid": "C:\\tmp\\tetris-video\\label-crops\\bkGng6XOUqU_t253.00_grid.jpg",
+    "plain": "C:\\tmp\\tetris-video\\label-crops\\bkGng6XOUqU_t253.00_plain.jpg",
+    "context": "C:\\tmp\\tetris-video\\label-crops\\bkGng6XOUqU_t253.00_context.jpg",
+    "crop_bounds_in_image": [
+     815,
+     224,
+     1104,
+     774
+    ],
+    "board_rect_in_grid": [
+     61.74,
+     141.49,
+     620.0,
+     1229.71
+    ]
+   }
+  },
+  {
+   "sample_id": "_zyYasrOVUA_t215.00",
+   "image": "_zyYasrOVUA_t215.00.png",
+   "client_family": "ea-tetris-mobile",
+   "side": null,
+   "group_id": "_zyYasrOVUA",
+   "split": "test",
+   "stratum": "unusual-capture",
+   "tier": "clear-video",
+   "source_url": "https://www.youtube.com/watch?v=_zyYasrOVUA",
+   "source_video_id": "_zyYasrOVUA",
+   "source_title": "Tetris - Gameplay (iOS, Android)",
+   "source_channel": "TapGameplay",
+   "source_channel_id": "UCRu4Stv2mLoUaLw2kWsowSA",
+   "source_upload_date": "20251213",
+   "source_license": null,
+   "source_duration_seconds": 466,
+   "source_width": 1920,
+   "source_height": 1080,
+   "source_fps": 60,
+   "source_format_heights": [
+    144,
+    240,
+    360,
+    480,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    15.0,
+    30.0,
+    60.0
+   ],
+   "clip_path": "C:\\tmp\\tetris-video\\clips\\_zyYasrOVUA.mp4",
+   "clip_sha256": "e247dc90bb6d344b440fef02ec0bee796e0a4672443d81fe24b64b0ca3c696ce",
+   "clip_bytes": 206918,
+   "section_start_seconds": 210.0,
+   "relative_time_in_clip_seconds": 5.0,
+   "source_time_seconds": 215.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    1920,
+    1080
+   ],
+   "image_sha256": "a3f7ff2e71830c1bec8ba86c1aeb41c5cf58196f173288256c1d9d8ccaf907ac",
+   "image_shape": [
+    1080,
+    1920
+   ],
+   "image_bytes": 269726,
+   "board_rect": [
+    745.0,
+    180.0,
+    434.0,
+    869.0
+   ],
+   "label_crops": {
+    "full": "C:\\tmp\\tetris-video\\label-crops\\_zyYasrOVUA_t215.00_full.jpg",
+    "grid": "C:\\tmp\\tetris-video\\label-crops\\_zyYasrOVUA_t215.00_grid.jpg",
+    "plain": "C:\\tmp\\tetris-video\\label-crops\\_zyYasrOVUA_t215.00_plain.jpg",
+    "context": "C:\\tmp\\tetris-video\\label-crops\\_zyYasrOVUA_t215.00_context.jpg",
+    "crop_bounds_in_image": [
+     702,
+     80,
+     1222,
+     1079
+    ],
+    "board_rect_in_grid": [
+     61.43,
+     142.86,
+     620.0,
+     1241.43
+    ]
+   }
+  },
+  {
+   "sample_id": "_zyYasrOVUA_t219.00",
+   "image": "_zyYasrOVUA_t219.00.png",
+   "client_family": "ea-tetris-mobile",
+   "side": null,
+   "group_id": "_zyYasrOVUA",
+   "split": "test",
+   "stratum": "unusual-capture",
+   "tier": "clear-video",
+   "source_url": "https://www.youtube.com/watch?v=_zyYasrOVUA",
+   "source_video_id": "_zyYasrOVUA",
+   "source_title": "Tetris - Gameplay (iOS, Android)",
+   "source_channel": "TapGameplay",
+   "source_channel_id": "UCRu4Stv2mLoUaLw2kWsowSA",
+   "source_upload_date": "20251213",
+   "source_license": null,
+   "source_duration_seconds": 466,
+   "source_width": 1920,
+   "source_height": 1080,
+   "source_fps": 60,
+   "source_format_heights": [
+    144,
+    240,
+    360,
+    480,
+    720,
+    1080
+   ],
+   "source_format_fps": [
+    15.0,
+    30.0,
+    60.0
+   ],
+   "clip_path": "C:\\tmp\\tetris-video\\clips\\_zyYasrOVUA.mp4",
+   "clip_sha256": "e247dc90bb6d344b440fef02ec0bee796e0a4672443d81fe24b64b0ca3c696ce",
+   "clip_bytes": 206918,
+   "section_start_seconds": 210.0,
+   "relative_time_in_clip_seconds": 9.0,
+   "source_time_seconds": 219.0,
+   "source_frame_note": "full video frame",
+   "crop_rectangle_in_full_frame": [
+    0,
+    0,
+    1920,
+    1080
+   ],
+   "image_sha256": "1aa681a256354b82ce0934c268a760494ef956d2fa24f77e625d7b169951c02e",
+   "image_shape": [
+    1080,
+    1920
+   ],
+   "image_bytes": 262728,
+   "board_rect": [
+    742.0,
+    175.0,
+    433.0,
+    872.0
+   ],
+   "label_crops": {
+    "full": "C:\\tmp\\tetris-video\\label-crops\\_zyYasrOVUA_t219.00_full.jpg",
+    "grid": "C:\\tmp\\tetris-video\\label-crops\\_zyYasrOVUA_t219.00_grid.jpg",
+    "plain": "C:\\tmp\\tetris-video\\label-crops\\_zyYasrOVUA_t219.00_plain.jpg",
+    "context": "C:\\tmp\\tetris-video\\label-crops\\_zyYasrOVUA_t219.00_context.jpg",
+    "crop_bounds_in_image": [
+     699,
+     75,
+     1218,
+     1078
+    ],
+    "board_rect_in_grid": [
+     61.57,
+     143.19,
+     620.0,
+     1248.59
+    ]
+   }
+  }
+ ]
+}
