@@ -455,6 +455,46 @@ Receipt `runs/feed-upgrade-r4-job.json` (`passed`, exit `0`, `44.068` s, peak jo
 (`tetris-vision` imported as `0.5.6`), then `verify_feed.py --action upgrade` installed
 `0.5.7` from `dist/feed`, reported `0.5.7` and repeated the CLI read and console round trip.
 
+### The 0.5.8 artifact, proven
+
+Receipt `runs/artifact-check-r31-job.json` (`passed`, exit `0`, `259.391` s, peak job commit
+`867,471,360` B under the declared `2,048` MiB, `git_dirty: false` at `899575e`) and report
+[artifact-check-r17.json](artifact-check-r17.json).
+
+| fact | value |
+|---|---|
+| wheel | `tetris_state_vision-0.5.8-py3-none-any.whl`, `3,399,436` B, `sha256 f7733d69d39a69f5d9b40079954aa0ba6237efcbc7928ed9e4d185ffc374a390` |
+| package data | `example-checkpoint/{manifest.json,weights.pt}` and `example-checkpoint/panel-reader/{manifest.json,weights.pt}` |
+| versions | metadata, code, document and generator all `0.5.8`, under Python `3.14.7` |
+| quickstart `read` | exit `0`, schema `1.4`, `needs_review`, review `required` with 1 row, `model_id` the packaged digest |
+| console | 1 work row, one cell type recorded, the exported pair validates, `review_status: valid` |
+| library | the same document as the CLI in state, review, abstentions, reason, decision and versions |
+| exits | `2`, `3`, `4`, `5`, `6`, `9`, no traceback |
+| base install | `read` exits `8` `read-unavailable`; `generate` completes |
+| missing package data | `read` exits `6` `checkpoint-missing` |
+
+The wheel digest matches the one `dist/release.json` records. This is one build on one host
+of the synthetic example artifact: it establishes that the release installs and runs, not an
+accuracy claim and not a public release.
+
+### The 0.5.8 feed, verified
+
+Receipt `runs/feed-install-r8-job.json` (`passed`, exit `0`, `76.709` s, peak job commit
+`838,737,920` B under the declared `2,048` MiB, `git_dirty: false` at `6fda40d`) and report
+[feed-install-r6.json](feed-install-r6.json): the wheel
+`tetris_state_vision-0.5.8-py3-none-any.whl` (`sha256 f7733d69...74a390`) installs from
+`dist/feed` into `C:/tmp/feed-env-058`, imports from `site-packages`, reports `0.5.8`, and
+completes the CLI read (`needs_review`) and the console review round trip (`valid`).
+
+Receipt `runs/feed-upgrade-r6-job.json` (`passed`, exit `0`, `47.488` s, peak job commit
+`839,258,112` B under the declared `2,048` MiB, `git_dirty: false` at `b6973a4`) and report
+[feed-upgrade-r6.json](feed-upgrade-r6.json): the same environment rolled back to `0.5.7`
+(`tetris-vision` reported `0.5.7`), then `verify_feed.py --action upgrade` installed
+`0.5.8` from `dist/feed`, reported `0.5.8` and repeated the CLI read and console round trip.
+The earlier `runs/feed-upgrade-r5-dirty-job.json` attempt passed functionally but recorded
+`git_dirty: true` because the install report was still untracked; it is retained as
+history, and the install report was committed before the clean `r6` run.
+
 ### The install, upgrade and roll-back cycle, re-run 2026-12-12
 
 One temporary folder and one new environment, on Windows with Python `3.13.5`, using only

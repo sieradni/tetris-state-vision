@@ -3,7 +3,7 @@
   "what_this_is": "Recorded state of every committed evidence directory under docs/evidence/: the full relative file listing and each file's sha256, keyed to the commit that last recorded that directory, plus the loose files at the evidence root. An evidence directory is an atomic record keyed by its name (the recorders refuse an existing evidence path), so its file set is part of the record: a file must never be planted in, moved out of, or edited inside a recorded directory (V-041). tools/check_frozen_evidence.py enforces this.",
   "digest": "sha256 over content with CRLF normalized to LF, so a checkout's line-ending policy is not drift while every content change still fails.",
   "derivation": {
-    "generated_at_commit": "c0315d09d09c7d30586c15c3862e95283f94514d",
+    "generated_at_commit": "b9ccb78e28c5bf0511670fc4b78d32a4f849219f",
     "method": "walk docs/evidence/<name>/; sha256 each file with CRLF->LF normalization; key the directory to `git log -1 --format=%H -- docs/evidence/<name>`; do the same for loose files at the evidence root",
     "regeneration": "Regenerate only as a reviewed commit that adds a new record or repairs the manifest; the checker never writes it, so re-baselining cannot happen silently."
   },
@@ -463,6 +463,54 @@
         "analysis-job.json": "b3ba6564731a4d7bb2b98cdc11e80378a604eb7993af2d82f0ad18e03c0823a8",
         "analysis.json": "81e29aa9f1aaf11bb464a26026febfd4506603e0cdfad1a4d7007fca3c8cbbdd",
         "analysis.log": "46ec029cd418d964a7542b1a3db8292cc5915872c80ea15c4d9087f97542cf31"
+      }
+    },
+    "clean-gaps-r1": {
+      "record_commit": "899575ef394074b22ee49dd8d2d3bf8d1279ba78",
+      "files": {
+        "after-calibration-r2.json": "2f5af340cc2f9f2342f2d504737f1ae8b7ab29c95ea6eb6af8971b366019410e",
+        "after-corpus.json": "41ee8f8ecdb5ab65943658a7f70c27572042aa0787ee0440885d0e27a8d85358",
+        "after-holdout-r1.json": "bd6fc745e3afe1fbd7639ba4405b1f45f3814ebd7935fa5d008b204c2c02c5b6",
+        "after-holdout-r2.json": "97b80cd7af2cc931864aa85e7e0b55073cdb94d43e93aaf79e51a201c6fb5aab",
+        "after-independent-r2.json": "a312ff038d8aceca9617e36a365c3a075b8cda21b11d6832d388d3b4275a4323",
+        "after-independent-r3.json": "1991645a77f27ee431535a322084a00e5acc3a809d13d6a137eb25d7f35a1ace",
+        "after-independent.json": "328e032197d808abb7da3beffe63d778d3ce135f5a27e5fbd0432a238cabca05",
+        "after-piece-types-r1.json": "52c4087108c00910c6270a6deeb77419e247d1d298e89788770d4d0ecba23c89",
+        "after-robustness-r1.json": "b7e077e08fd1188bf74611ef9ee2ccc7532fd0fb5c03341f9ffb923f3dbc07bb",
+        "after-summary.json": "938ab64b38c182eb8c4f66956ba925b236ce84d674da405d51a90aa8d846d4b1",
+        "after-video-match-r1.json": "c89a80e90861e8b2a19b49f0a8a5538fa51669448a8389eaae4531d891007638",
+        "after-video-match-r2.json": "4aef3a2dc3aab85fe40c4c286ee4a9f1e60f726bca170bab186d1d0027800e03",
+        "after.log": "8441fa6655187a9f00f4d4b890e13d2f17e9d1365b6f05645e81b3fa9bae5ac4",
+        "baseline-calibration-r2-job.json": "6b9af79e1b7ce198476fbdc35a4828edba10c6eda83018fb62368cb680dbb3c8",
+        "baseline-calibration-r2.json": "e7a23bd3c7bc77ee2215297f288090b7623f5df79233585479a5933373a173d2",
+        "baseline-calibration-r2.log": "8b841494790ea9000ce3bfbe76b4c5856da83770031f5634925278915dd539fa",
+        "baseline-holdout-r1.json": "5a8b0d0e3a94ad8d0158551bed1a8074e542056caaaa36ec0c01513c9015586c",
+        "baseline-holdout-r2.json": "f9d2570d527d585ff2b0553f3e37f95848b83da0d37856ce9e569da0a1382e2d",
+        "baseline-independent-r2.json": "50a2d3c8573616625414ce161b151886bde81f099dc9e45ffe1be6962b4193aa",
+        "baseline-independent-r3.json": "7c80f5451a6cfbba1ceaf2b3c6ca951c6c00cf1c1d4e8cef481fd91c02a5c11a",
+        "baseline-independent.json": "aaec0375c8404729ac49126218b4167da45611666802b36e59a48c18badf7103",
+        "baseline-robustness-r1.json": "fc13cc4e32b1547060a2adac778094b26c2a5b8d8802f432acb454f65e5095a9",
+        "baseline-video-match-r2.json": "5570ea8801c9dbe20213ba0a6ec6c1b750bc06bc1eff501b4cc0ca0003ae9a0e",
+        "baseline-video-match-r3-job.json": "cf4c11a10e8f23f55fa4d17da94b25e0264bc046ecf55b0ab1159a4687f88421",
+        "baseline-video-match-r3.json": "fe90d1d49097f6f81c96223cd2a05c2ffba19f6c392289dbca8429812dbdf9a8",
+        "baseline-video-match-r3.log": "4752ed6dc6f6d9e2fdee336692ba9640f50192560cc6e44f7e5692b3fdf77122",
+        "final-calibration-r2.json": "c17e9c8b3f965f0170bc246b0497ddec35796aed80e1859765b421a5ad4dd810",
+        "final-corpus.json": "c7b3a2f863a7af506ba4026ae246329bfb93ba78215236efdddd010b964708bd",
+        "final-holdout-r1.json": "6a2718efa678b6819727186431e896b20561d0b7d0948353f2a4202175e60322",
+        "final-holdout-r2.json": "ea52af59f986701b9d94df2b81846770961febabf83a53d3ec4ad018d31304f7",
+        "final-independent-r2.json": "3f85a0b929f3b72e2f70849b6deb20c0880cbd18a3338fc8551d45ddc963b51a",
+        "final-independent-r3.json": "02cceb88fc9801ef1274f8abf62e73f37456030c649e0d84d05562c13d3b92bc",
+        "final-independent.json": "a5f223a77e97bb33fa43a91bc258024ce645bb45d4b993e17c1e51b31a7161ef",
+        "final-job.json": "dd5f6095fcdccd1dc75fde2776731ee173f4b6f0ca73b4569bf57665febab376",
+        "final-piece-types-r1.json": "8bd1e8c82214b2c5d471c269d7f84a421bd962e2f05f8768372e505423d0ef35",
+        "final-robustness-r1.json": "4c068b6c7a911c014831cec3b480ffc5e8397e309d2d955d9cdfb55e13534ba4",
+        "final-summary.json": "5b5c6653fb7d6331568ee3f45250f6134d4738916f21524928e459173feb5ee2",
+        "final-unit-job.json": "67cd36ebeeb0567e177a3ee436874682c296b53a585d4a70a05c0dd8eb56c990",
+        "final-unit.log": "13cbccf49ace08c92930d67d9bd31181cddfa6109e795c091a653f8e1c1d55da",
+        "final-video-match-r1.json": "bcde19a4de65ef1aec77724d2bf2e397549e2611dbd2fef635b2adb47a9cbf08",
+        "final-video-match-r2.json": "36c27159491538264c01b46c97696cc2f0e5b8af63e8b3bc16b52a77838c42bb",
+        "final-video-match-r3.json": "c5cbf513949746688d419157cdfb751f6bd0f63bbb0967b25287dc044b52ccae",
+        "final.log": "d02a1b8551444dbadfe295964611fa3cf46d6f52be6807d12825a36d0321d214"
       }
     },
     "conditional-pixel-interleaved-r1": {
@@ -5721,6 +5769,15 @@
         "unit.log": "65a0b47edb74976efbc19da10638b7b999fbfaa5d5e2c05316dc3de22b3554a8"
       }
     },
+    "video-match-r3": {
+      "record_commit": "899575ef394074b22ee49dd8d2d3bf8d1279ba78",
+      "files": {
+        "baseline-video-match-r3-job.json": "cf4c11a10e8f23f55fa4d17da94b25e0264bc046ecf55b0ab1159a4687f88421",
+        "baseline-video-match-r3.json": "fe90d1d49097f6f81c96223cd2a05c2ffba19f6c392289dbca8429812dbdf9a8",
+        "baseline-video-match-r3.log": "4752ed6dc6f6d9e2fdee336692ba9640f50192560cc6e44f7e5692b3fdf77122",
+        "final-video-match-r3.json": "c5cbf513949746688d419157cdfb751f6bd0f63bbb0967b25287dc044b52ccae"
+      }
+    },
     "visibleboard-proof-archive-r1": {
       "record_commit": "5988747c83166d9a7f1ee59adac36e730a3efbb4",
       "files": {
@@ -5735,7 +5792,7 @@
     }
   },
   "totals": {
-    "directories": 357,
-    "files": 3939
+    "directories": 359,
+    "files": 3986
   }
 }
