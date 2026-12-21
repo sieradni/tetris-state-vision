@@ -1145,6 +1145,9 @@ class CleanReadTests(unittest.TestCase):
     def test_video_match_r2_side_crops_read_full_state(self):
         self._check_video_match_fixture("video-match-r2")
 
+    def test_video_match_r3_side_crops_read_full_state(self):
+        self._check_video_match_fixture("video-match-r3")
+
     def _check_video_match_fixture(self, name):
         import json
         from pathlib import Path
@@ -1190,6 +1193,49 @@ class CleanReadTests(unittest.TestCase):
         self.assertFalse(_is_bright_ghost(_features(center=241.0, fill=1.0, strong=1.0,
                                                     neutral=0.0, colored=0.021,
                                                     edge_bright=0.9, center_std=0.0)))
+
+    def test_hollow_gray_combo_glyph_is_not_garbage_but_textured_garbage_is(self):
+        glyph = _features(center=64.87, fill=0.53, strong=0.39, neutral=0.50,
+                          grayish=0.52, center_std=59.47, top_fill=0.57,
+                          color=np.array([65.4, 63.1, 66.1], dtype=np.float32))
+        self.assertEqual(_classify(glyph), "empty")
+        textured = _features(center=80.6, fill=0.90, strong=0.77, neutral=0.89,
+                             grayish=0.90, center_std=48.12, top_fill=0.83,
+                             color=np.array([80.0, 80.0, 80.0], dtype=np.float32))
+        self.assertEqual(_classify(textured), "garbage")
+        noisy = _features(center=89.12, fill=0.54, strong=0.52, neutral=0.42,
+                          grayish=0.54, center_std=92.07, edge_bright=0.11, top_fill=0.53,
+                          color=np.array([80.0, 80.0, 80.0], dtype=np.float32))
+        self.assertEqual(_classify(noisy), "garbage")
+
+    def test_dim_gray_hold_piece_below_the_old_neutral_floor_is_read(self):
+        image = Image.new("RGB", (640, 640), (0, 0, 0))
+        draw = ImageDraw.Draw(image)
+        for x, y in ((60, 160), (60, 184), (60, 208), (84, 208)):
+            draw.rectangle((x, y, x + 23, y + 23), fill=(38, 38, 38))
+        queue, hold = _panel_read(_rgb(image), Lattice((200, 600), (CELL, 0), (0, -CELL)))
+        self.assertEqual(hold, "L")
+        self.assertEqual(queue, [])
+
+    def test_short_cell_i_split_from_a_header_word_is_not_an_i_preview(self):
+        image = Image.new("RGB", (300, 240), (0, 0, 0))
+        draw = ImageDraw.Draw(image)
+        # A 1.84 x 0.63 pitch tinted header bar splits into four cells that are 0.73 as
+        # wide as they are tall.  Dark glyph strokes (a "NEXT" word) cut holes into the
+        # cell centres, so the bar is a header, not an I preview.
+        draw.rectangle((40, 100, 83, 114), fill=(220, 140, 120))
+        for g in range(4):
+            x0 = 40 + g * 11
+            draw.rectangle((x0 + 3, 102, x0 + 7, 112), fill=(20, 20, 20))
+        self.assertIsNone(_panel_piece(_rgb(image), [40, 100, 84, 115], 24.0))
+        # A blurred, dim I preview has non-square cells but solid cell centres.
+        blurred = Image.new("RGB", (300, 240), (0, 0, 0))
+        ImageDraw.Draw(blurred).rectangle((40, 100, 119, 127), fill=COLORS["I"])
+        self.assertEqual(_panel_piece(_rgb(blurred), [40, 100, 120, 128], 58.3), "I")
+        # Real I previews keep near-square cells.
+        preview = Image.new("RGB", (300, 240), (0, 0, 0))
+        ImageDraw.Draw(preview).rectangle((40, 100, 135, 124), fill=COLORS["I"])
+        self.assertEqual(_panel_piece(_rgb(preview), [40, 100, 136, 125], 24.0), "I")
 
     def test_long_preview_limit_reads_i_preview_and_rejects_neutral_header_bar(self):
         image = Image.new("RGB", (300, 240), (0, 0, 0))
@@ -1265,6 +1311,12 @@ class CleanReadTests(unittest.TestCase):
         self.assertEqual((state.hold.status, state.hold.piece), ("observed", frame["hold"]))
         frame = next(item for item in holdout_r1["frames"] if item["sample_id"] == "hold_rot_050646")
         state, _ = read_clean(Image.open(root / frame["image"]))
+        self.assertEqual([icon.piece for icon in state.queue.items], frame["queue"])
+        self.assertEqual((state.hold.status, state.hold.piece), ("observed", frame["hold"]))
+        frame = next(item for item in holdout_r1["frames"] if item["sample_id"] == "hold_blur40_050612")
+        state, info = read_clean(Image.open(root / frame["image"]))
+        # A short queue-panel rectangle must not win the lattice over the full-height board.
+        self.assertGreater(abs(info["lattice"].u[0]), 30.0)
         self.assertEqual([icon.piece for icon in state.queue.items], frame["queue"])
         self.assertEqual((state.hold.status, state.hold.piece), ("observed", frame["hold"]))
         holdout_r2 = json.loads(Path("data/real-clean-benchmark/holdout-r2-expected.json").read_text())

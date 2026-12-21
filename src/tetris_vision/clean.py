@@ -43,6 +43,7 @@ EDGE_BRIGHT = 0.08
 # highlighted panel slot into one large component.
 PANEL_COLOR_VALUE = 110.0
 PANEL_NEUTRAL_FLOOR = 40.0
+PANEL_DIM_NEUTRAL_FLOOR = 30.0
 PANEL_NEUTRAL_CEIL = 215.0
 SKEW_LIMIT = 15.0
 SKEW_MIN = 0.35
@@ -595,14 +596,21 @@ def _detect_lattice_array(array, use_strength=False, deskewed=False):
             if span < 120 or span > 0.95 * width:
                 continue  # a tightly cropped board-only frame can fill almost the full width
             pitch = span / 10.0
-            if 20 * pitch < 0.60 * height or 20 * pitch > 1.15 * height:
+            height_ratio = 20 * pitch / height
+            if height_ratio < 0.55 or height_ratio > 1.15:
                 continue
+            short_board = height_ratio < 0.60
             for mode, yt_arr, yb_arr in (
                     ("bottom", yb_bottom - 2 * span, yb_bottom),
                     ("top", yt_top, yt_top + 2 * span),
                     ("edge", edge - 2 * span, edge)):
                 candidate = evaluate(xl, xr, span, yt_arr, yb_arr, mode)
                 if candidate is None:
+                    continue
+                if short_board and candidate[1] < 0.95:
+                    # A playfield spanning about half the frame height is admitted only
+                    # with a near-complete frame border; a panel or preview column can
+                    # otherwise form a high-scoring grid-like rectangle inside the frame.
                     continue
                 if mode == "edge":
                     if best_edge is None or candidate[0] > best_edge[0]:
@@ -1235,6 +1243,13 @@ def _is_garbage(features):
             and features.get("neutral", 0.0) > 0.55 and features["center_std"] < 30.0
             and features.get("strong", 0.0) > 0.30):
         return True
+    # A hollow gray UI glyph (for example a thin combo digit outline drawn over empty
+    # cells) fills about half the cell with high variance but stays flat (low strong
+    # texture); textured garbage at the same fill has a strong noisy edge response.
+    if (features.get("neutral", 0.0) >= 0.30 and features.get("grayish", 0.0) >= 0.30
+            and features["fill"] < 0.75 and features["center_std"] > 25.0
+            and features.get("strong", 0.0) < 0.45):
+        return False
     return (features["strong"] > GARBAGE_STRONG
             and features["fill"] > GARBAGE_STRONG_FILL
             and (features.get("top_fill", 1.0) > 0.25 or features["center"] > 95.0)
@@ -1740,7 +1755,7 @@ def _panel_grid(aspect):
     return None
 
 
-def _panel_piece(array, box, pitch):
+def _panel_piece(array, box, pitch, neutral_floor=PANEL_NEUTRAL_FLOOR):
     x0, y0, x1, y1 = box
     box_w, box_h = x1 - x0, y1 - y0
     min_dim, max_dim = min(box_w, box_h), max(box_w, box_h)
@@ -1760,7 +1775,7 @@ def _panel_piece(array, box, pitch):
     mx = patch.max(2)
     mn = patch.min(2)
     sat = (mx - mn) / np.maximum(mx, 1.0)
-    mask = ((sat > COLOR_SAT) & (mx > PANEL_COLOR_VALUE)) | ((sat < 0.20) & (lum > PANEL_NEUTRAL_FLOOR) & (lum < PANEL_NEUTRAL_CEIL))
+    mask = ((sat > COLOR_SAT) & (mx > PANEL_COLOR_VALUE)) | ((sat < 0.20) & (lum > neutral_floor) & (lum < PANEL_NEUTRAL_CEIL))
     # The page/panel fill can be saturated (for example a yellow theme).  Remove it before
     # splitting the piece bounding box into cells so the empty part of the box is not counted.
     # A near-neutral light page fill is already excluded by the neutral ceiling and can be
@@ -1834,6 +1849,31 @@ def _panel_piece(array, box, pitch):
         if (columns, rows) == (2, 2):
             # A square O preview has near-square cells; a wider UI blob is not a 2x2 piece.
             if cell_aspect < 0.72 or cell_aspect > 1.40:
+                continue
+        if (columns, rows) in ((4, 1), (1, 4)) and not (0.78 <= cell_aspect <= 1.28):
+            # Blurred preview cells can be taller than wide; a header bar with dark glyph
+            # strokes (for example a "NEXT" label split into four cells) has holes in the
+            # cell centres.  Keep only a bar whose four cell centres are solid.
+            solid_cells = True
+            for gy in range(rows):
+                for gx in range(columns):
+                    cx0 = int(round(gx * box_w / columns))
+                    cx1 = int(round((gx + 1) * box_w / columns))
+                    cy0 = int(round(gy * box_h / rows))
+                    cy1 = int(round((gy + 1) * box_h / rows))
+                    sub = mask[cy0:cy1, cx0:cx1]
+                    sh, sw = sub.shape
+                    if sh < 3 or sw < 3:
+                        solid_cells = False
+                        break
+                    inner = sub[sh // 4:max(sh // 4 + 1, (3 * sh) // 4),
+                                sw // 4:max(sw // 4 + 1, (3 * sw) // 4)]
+                    if inner.size == 0 or float(inner.mean()) < 0.50:
+                        solid_cells = False
+                        break
+                if not solid_cells:
+                    break
+            if not solid_cells:
                 continue
         if trimmed and (columns, rows) in ((4, 1), (1, 4)):
             # A trimmed 4x1 I preview has near-square cells; a slanted UI glyph trimmed to
@@ -2506,17 +2546,50 @@ def _panel_read(array, lattice, soft=False, return_palette=False):
         left_pieces, right_pieces = right_pieces, left_pieces
     hold = "empty"
     hold_box = None
+
+    def _hold_key(item):
+        box = item[0]
+        area = (box[2] - box[0]) * (box[3] - box[1])
+        return ((box[1] + box[3]) / 2.0, -area)
+
     if left_pieces:
         # The hold panel sits at the top-left of the frame; UI text and a combo/attack badge
         # can draw small or larger tetromino-shaped components on the left.  Drop the small
         # icons by area, then choose the topmost piece in the hold band and break a vertical
         # tie by area.
-        def _hold_key(item):
-            box = item[0]
-            area = (box[2] - box[0]) * (box[3] - box[1])
-            return ((box[1] + box[3]) / 2.0, -area)
         hold_item = min(left_pieces, key=_hold_key)
         hold, hold_box = hold_item[1], hold_item[0]
+    if (hold_box is None
+            or (hold_box[1] + hold_box[3]) / 2.0 > top + 4.0 * pitch):
+        # A dim gray hold piece can sit below the neutral floor used for the main panel mask.
+        # When no hold piece was read in the top-left hold band, retry that band with a lower
+        # floor and a full-size piece guard so text or small icons do not become the hold.
+        hx0 = 0
+        hx1 = int(min(width, max(0, np.ceil(left + 0.55 * pitch))))
+        hy0 = int(max(0, np.floor(top - 3.5 * pitch)))
+        hy1 = int(min(height, np.ceil(top + 5.5 * pitch)))
+        if hx1 > hx0 and hy1 > hy0:
+            dim_zone = np.zeros((height, width), dtype=bool)
+            dim_zone[hy0:hy1, hx0:hx1] = True
+            dim_pixels = ((sat < 0.20) & (lum > PANEL_DIM_NEUTRAL_FLOOR)
+                          & (lum < PANEL_NEUTRAL_CEIL))
+            dim_mask = (mask | dim_pixels) & outside & dim_zone
+            dim_mask &= np.linalg.norm(array - border_color, axis=2) > 28.0
+            dim_candidates = []
+            for box in _run_components(dim_mask):
+                bx0, by0, bx1, by1 = box
+                bw, bh = bx1 - bx0, by1 - by0
+                if bw > 4.4 * pitch or bh > 4.4 * pitch:
+                    continue
+                if max(bw, bh) < 1.8 * pitch or min(bw, bh) < 0.8 * pitch:
+                    continue
+                candidate = _panel_piece(array, box, pitch,
+                                         neutral_floor=PANEL_DIM_NEUTRAL_FLOOR)
+                if candidate is not None:
+                    dim_candidates.append((list(box), candidate))
+            if dim_candidates:
+                hold_item = min(dim_candidates, key=_hold_key)
+                hold, hold_box = hold_item[1], hold_item[0]
     right_pieces.sort(key=lambda item: (item[0][1] + item[0][3]) / 2.0)
     deduped = []
     for box, piece in right_pieces:
