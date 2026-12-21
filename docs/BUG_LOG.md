@@ -9373,3 +9373,59 @@ fails if the rule cannot find it - the case the real frames alone would not dist
 - Root cause: the prior was fitted to unrefined queue/hold samples (sometimes shifted by panel highlight or active tint) instead of the frame's matched board cluster colours; missing-cluster assignment maximised only the count and colour distance, so a one-cell overlay fragment could beat a real multi-cell cluster, and singleton clusters were excluded even when they were the only evidence for a missing type.
 - Repair: fit the prior to observed board-cluster medians where available, allow singleton unmatched clusters, and score assignments by `(types named, cells explained, -colour distance)`; keep ambiguous, tinted or collision cases unknown and removed the unused shape-vote fallback. Green run: `docs/evidence/piece-types-r1/report.json` (dev `99.14%`, test `99.51%`, 0 wrong, garbage `100%`), `corpus166-check.json` (166/166) and the three new tests in `tests/test_clean_read.py`.
 - Detection class: **clean parser piece-type assignment**. First occurrence; the frozen piece-type fixture report, confusion matrix and synthetic palette tests are the standing instrument.
+
+## V-475 - bottom-frame ringing lines and pale bright ghosts hid the inner floor and a ghost
+
+- Symptom: holdout-r1 `hold_per_050612` missed board cells at the bottom frame of the playfield and `hold_rot_173951` lost a pale ghost over a bright board (ghost identity and cells).
+- Root cause: `_inner_floor` stopped at the first ring line above the chosen bottom frame instead of climbing the chain to the innermost parallel group; `_is_bright_ghost` required a coloured fraction above `0.05`, which a faint pale ghost on a bright board does not reach.
+- Repair: `_inner_floor` climbs parallel ring groups within `0.50*step` to the innermost floor above the chosen line; `_is_bright_ghost` lowers the coloured-fraction floor to `0.005` while flat empty cream still fails the ghost gates. Regression: `test_bottom_frame_ringing_chain_climbs_to_the_inner_floor`, `test_pale_bright_ghost_is_accepted_but_flat_empty_cream_is_not`, `test_ringing_floor_pale_ghost_and_garbage_frames_stay_exact` in `tests/test_clean_read.py`. Green run at clean `a27029e`: `docs/evidence/clean-gaps-r1/after-holdout-r1.json` (`27/32` exact, 0 regressions).
+- Detection class: **clean parser board and ghost geometry**. First occurrence; the holdout and robustness fixtures and unit tests are the standing instrument.
+
+## V-476 - queue and hold panels lost pieces on left-side layouts, dark panels and clipped previews
+
+- Symptom: calibration-r2 queue length/piece wrong on visible queue bars (`cal2_c_1_89671f_per`, `cal2_c_4_4e41f6_jpeg`, `cal2_c_10_5c8186_jpeg`, `cal2_c_10_5c8186_blur`), holdout-r2 queue wrong on downscale/JPEG frames (`h2_downscale_1_4d8bb385`, `h2_jpeg_3_10172708`), and dark panels lost small outlined cells or duplicated one icon cell.
+- Root cause: `_panel_read` only assembled small coloured cells on bright panels and had no solidity dedupe; the highlighted queue-bar threshold (`2.8*pitch`) and queue band were too narrow; a detached UI icon was counted as a queue slot; queue and hold were not assigned by side when the multi-slot column sat on the left; `_panel_piece` rejected long 4x1 I previews with near-square cells and neutral header bars.
+- Repair: queue/hold side assignment when the right column has 3+ pieces or the left has 2+ and the right at most 1; detached queue icons trimmed from the ends of the queue column; highlighted queue-bar threshold `2.8*pitch`; queue band `top - 2.5*pitch`; coloured small-cell assembly on dark panels (`0.14..0.65*pitch`, fill `>= 0.65`) with solidity/colour dedupe (`dist <= 28`); long preview limit `5.25*pitch` with a colour-fraction floor for neutral bars and near-square cell checks for 2x2 and trimmed 4x1/1x4 previews. Regression: six panel tests in `tests/test_clean_read.py`. Green run at clean `a27029e`: `docs/evidence/clean-gaps-r1/after-calibration-r2.json` (`104/151`), `after-holdout-r2.json` (`21/36`), `after-corpus.json` (`166/166`).
+- Detection class: **clean parser panel reader**. First occurrence of the side-assignment and dark small-cell rules; panel unit tests and the calibration/holdout fixtures are the standing instrument.
+
+## V-477 - crisp gray garbage accepted without contrast to the board background
+
+- Symptom: a synthetic robustness check showed crisp neutral gray panel/decoration squares on a similar gray board being classified as garbage; a real board garbage cell on a bright board still had to stay garbage.
+- Root cause: `_is_garbage` compared a crisp gray cell with fixed brightness gates only, not with the estimated board background, so flat chrome gray of nearly the same brightness passed.
+- Repair: `_is_garbage` keeps crisp gray garbage only when the cell centre is at least `max(66, background + 40)`; textured gray garbage and the near-full neutral-gray ornament rule still accept real garbage. Regression: `test_ringing_floor_pale_ghost_and_garbage_frames_stay_exact` and garbage classifier cases in `tests/test_clean_read.py`. Green run at clean `a27029e`: `after-corpus.json` (`166/166`), `after-robustness-r1.json` (`30/30`).
+- Detection class: **clean parser cell classifier**. First occurrence; classifier unit tests and the corpus/robustness fixtures are the standing instrument.
+
+## V-478 - video-match-r3 label read a particle spark as a locked S mino
+
+- Symptom: frozen `video-match-r3` frame `a015_R` row 5 was labelled `#...#.....` with a lime S at column 4, but the enlarged crop and cell-centre RGB show the cell is mostly empty (RGB 72,74,44) with a bright vertical particle spark (186,206,35).
+- Root cause: the agent reading the full side crop mistook a thin particle streak at the cell edge for a locked mino; the cell centre is not filled and the locked row below already holds the real cyan I and lime S cells.
+- Repair: corrected `board_rows_bottom_first[5]` to `#.........` and recorded the correction in the fixture `label_corrections` at commit `239587b` before the baseline parser run; re-read the five affected row cells with cell-centre RGB. Regression: fixture test `test_video_match_r3_side_crops_read_full_state`. Green run: `docs/evidence/video-match-r3/baseline-video-match-r3.json` and `final-video-match-r3.json` (`9/9` exact).
+- Detection class: **agent fixture label transcription**. First occurrence in this fixture; cell-centre RGB checks and the frozen fixture test are the standing instrument.
+
+## V-479 - short side-crop playfields were missed and a low lattice gate admitted panel slices
+
+- Symptom: the frozen parser read `video-match-r3` `0/9` exact: boards fell below the short-board height gate (`0.60`), active/ghost were lost and panel slices caused seven board false-positive frames; a first fix lowered the gate to `0.50` and then regressed five already-exact frames (`cal2_6_93ee52_blur`, `cal2_8_8fe9e3_blur`, corpus `frame-00011-4523e5771357`, `frame-00015-22e06460d592`, `frame-00130-271c1a615b79`, where frame-00130 read a panel lattice pitch of `28.2` instead of `24.9`).
+- Root cause: the lower gate had to sit between the real side-crop boards (height ratio `0.564`-`0.583`, border `0.995`-`1.0`, `y/H` `0.204`-`0.224`) and a false NEXT-panel candidate on corpus frame-00130 (height ratio `0.518`/`0.529`, border `0.982`, low row/column votes).
+- Repair: `_detect_lattice_array` accepts short boards down to `0.55` of frame height (between the two populations) and keeps a near-complete border guard (`border >= 0.95`) for the short-board path. Regression: the nine frame-00130/cal2_6/cal2_8 and r3 cases in `tests/test_clean_read.py` and the full audit. Green run at clean `df583df`: `final-video-match-r3.json` (`9/9`), `final-corpus.json` (`166/166`), `final-calibration-r2.json` (`104/151`); superseded `93f76ee` run retained at `runs/clean-gaps-r1/superseded-final-93f76ee/`.
+- Detection class: **clean parser lattice detection**. First occurrence of the short-height video side-crop rule; the video-match-r3 and corpus fixtures and unit tests are the standing instrument.
+
+## V-480 - dim gray hold piece below the neutral floor was read as empty
+
+- Symptom: calibration-r2 hold exact frames stayed at `146/151` after round 1; one dim gray hold piece was reported empty.
+- Root cause: `_panel_read`'s top-left hold-band retry used a neutral floor of `34.0`, above the neutral level of a dim gray held piece.
+- Repair: `PANEL_DIM_NEUTRAL_FLOOR = 30.0` for the top-left hold-band retry with the existing full-size guards, so dim gray holds are read without admitting panel chrome. Regression: `test_dim_gray_hold_piece_below_the_old_neutral_floor_is_read`; failed intermediate attempts retained as `runs/clean-gaps-r1/unit-floor34-failed*`. Green run at clean `df583df`: `final-calibration-r2.json` (`hold 147/151`, `104/151` exact).
+- Detection class: **clean parser panel reader**. First occurrence; calibration-r2 and the hold unit test are the standing instrument.
+
+## V-481 - non-square I previews were rejected, then a NEXT header word was read as an I preview
+
+- Symptom: holdout-r2 `h2_theme_crop_left` read a non-square header word as an I preview (board false positive/negative); the first non-square guard rejected real blurred non-square I previews (`cal2_6_93ee52_blur`, `cal2_8_8fe9e3_blur`), and the earlier `0.78..1.28` aspect guard rejected them too.
+- Root cause: a header word split into square-looking cells and a real blurred I preview are both non-square strips (`cell_aspect` `0.70`-`0.80`), but the header glyph cells have dark holes in their centres while the preview cells are solid.
+- Repair: `_panel_piece` keeps a non-square 4x1/1x4 strip only when all four cell centres (inner 50%x50% region) have mean mask fill `>= 0.50`; blurred I previews have minimum centre fill `0.66`/`0.88` and stay accepted, a header bar has `0.29`-`0.34` and is rejected. Regression: `test_short_cell_i_split_from_a_header_word_is_not_an_i_preview` and `test_long_preview_limit_reads_i_preview_and_rejects_neutral_header_bar`. Green run at clean `df583df`: `final-holdout-r2.json` (`22/36`, `h2_theme_crop_left` exact), `final-calibration-r2.json` unchanged at `104/151` with zero regressions.
+- Detection class: **clean parser panel reader**. First occurrence of the solid-centre rule; panel unit tests and the holdout/calibration fixtures are the standing instrument.
+
+## V-482 - hollow gray combo glyph was accepted as garbage while textured garbage was at risk
+
+- Symptom: corpus `frame-00015-22e06460d592` gained a garbage false negative under the intermediate parser, while a hollow gray combo UI glyph could be classified as occupied garbage; a rough guard that rejected hollow glyphs also risked demoting textured lost garbage cells.
+- Root cause: hollow gray combo glyphs (strong `0.26`-`0.40`) and textured gray garbage cells (strong `0.52`-`0.73`, edge bright `0.06`-`0.11`) both pass the near-full neutral-gray fill tests; only their border/glyph strength separates flat UI chrome from textured garbage.
+- Repair: `_is_garbage` keeps the near-full neutral-gray ornament rule but requires `strong < 0.45` for that hollow-glyph branch, so hollow combo glyphs stay empty while textured garbage stays occupied. Regression: `test_hollow_gray_combo_glyph_is_not_garbage_but_textured_garbage_is` and the corpus frames. Green run at clean `df583df`: `final-corpus.json` (`166/166`), `final-video-match-r3.json` (`9/9`).
+- Detection class: **clean parser cell classifier**. First occurrence; classifier unit tests and the corpus and video-match fixtures are the standing instrument.

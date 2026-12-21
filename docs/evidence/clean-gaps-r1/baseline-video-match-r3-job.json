@@ -1,0 +1,80 @@
+{
+  "supervisor_pid": 9188,
+  "command": [
+    "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe",
+    "-X",
+    "utf8",
+    "scripts/eval_independent_clean.py",
+    "--fixture",
+    "data/real-clean-benchmark/video-match-r3-expected.json",
+    "--report",
+    "runs/clean-gaps-r1/baseline-video-match-r3.json",
+    "--quiet"
+  ],
+  "git_head": "239587b3db53c12164656ed0df7d4b378021f15e",
+  "git_dirty": false,
+  "git_worktree": "C:\\Users\\micha\\Code\\tetris-state-vision",
+  "memory_bytes": 1073741824,
+  "wall_seconds": 600.0,
+  "work_items": 200,
+  "cpu_library_threads": {
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OPENBLAS_DEFAULT_NUM_THREADS": "1",
+    "GOTO_NUM_THREADS": "1"
+  },
+  "thread_policy": {
+    "threads": 1,
+    "mode": "single"
+  },
+  "accelerator": {
+    "gpu_mib": null
+  },
+  "launch_budget": {
+    "verdict": "launch-budget-unpriced",
+    "command": [
+      "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe",
+      "-X",
+      "utf8",
+      "scripts/eval_independent_clean.py",
+      "--fixture",
+      "data/real-clean-benchmark/video-match-r3-expected.json",
+      "--report",
+      "runs/clean-gaps-r1/baseline-video-match-r3.json",
+      "--quiet"
+    ],
+    "searched": "runs",
+    "reason": "no measured record for this command: no runner receipt under runs/ carries the same argv, so the declaration could not be priced; the launch is admitted unpriced and this verdict is in the receipt"
+  },
+  "child_executable": "C:\\Users\\micha\\Code\\tetris-state-vision\\.venv\\Scripts\\python.exe",
+  "job_name": "Local\\TetrisStateVision-e811627dd3824c1c9ce533b90629257d",
+  "guard": "readback-verified Windows aggregate Job commit + kill-on-close",
+  "supervisor_script_sha256": "412ed16232b6a8b6dfd359fb835fba267b325f5bf57dd537ef150ac5cd40ddb5",
+  "system_pressure_guard": "GetPerformanceInfo/0.2s",
+  "system_at_admission": {
+    "commit_bytes": 36780748800,
+    "commit_limit_bytes": 42903150592,
+    "physical_bytes": 33515835392,
+    "available_physical_bytes": 6265602048,
+    "counter_source": "GetPerformanceInfo"
+  },
+  "system_pressure": {
+    "reason": null,
+    "stop_commit_bytes": 38612835532,
+    "minimum_available_physical_bytes": 2147483648,
+    "reserved_job_bytes": 0
+  },
+  "status": "passed",
+  "exit_code": 0,
+  "elapsed_seconds": 14.041,
+  "child_pid": 6732,
+  "last_system_memory": {
+    "commit_bytes": 37104504832,
+    "commit_limit_bytes": 42903150592,
+    "physical_bytes": 33515835392,
+    "available_physical_bytes": 5954211840,
+    "counter_source": "GetPerformanceInfo"
+  },
+  "peak_job_commit_bytes": 342904832
+}

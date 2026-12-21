@@ -1,0 +1,80 @@
+{
+  "supervisor_pid": 24492,
+  "command": [
+    "C:\\Users\\micha\\Code\\tetris-state-vision\\.venv\\Scripts\\python.exe",
+    "-X",
+    "utf8",
+    "scripts/eval_independent_clean.py",
+    "--fixture",
+    "data/real-clean-benchmark/calibration-r2-expected.json",
+    "--report",
+    "C:/Users/micha/Code/tetris-state-vision/runs/clean-gaps-r1/baseline-calibration-r2.json",
+    "--quiet"
+  ],
+  "git_head": "00cb84c411c641e816b20762d21065f7fa694b7f",
+  "git_dirty": false,
+  "git_worktree": "C:\\Users\\micha\\Code\\tetris-state-vision\\runs\\wt-00cb84c",
+  "memory_bytes": 2147483648,
+  "wall_seconds": 900.0,
+  "work_items": 200,
+  "cpu_library_threads": {
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OPENBLAS_DEFAULT_NUM_THREADS": "1",
+    "GOTO_NUM_THREADS": "1"
+  },
+  "thread_policy": {
+    "threads": 1,
+    "mode": "single"
+  },
+  "accelerator": {
+    "gpu_mib": null
+  },
+  "launch_budget": {
+    "verdict": "launch-budget-unpriced",
+    "command": [
+      "C:\\Users\\micha\\Code\\tetris-state-vision\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "scripts/eval_independent_clean.py",
+      "--fixture",
+      "data/real-clean-benchmark/calibration-r2-expected.json",
+      "--report",
+      "C:/Users/micha/Code/tetris-state-vision/runs/clean-gaps-r1/baseline-calibration-r2.json",
+      "--quiet"
+    ],
+    "searched": "runs",
+    "reason": "no measured record for this command: no runner receipt under runs/ carries the same argv, so the declaration could not be priced; the launch is admitted unpriced and this verdict is in the receipt"
+  },
+  "child_executable": "C:\\Users\\micha\\Code\\tetris-state-vision\\.venv\\Scripts\\python.exe",
+  "job_name": "Local\\TetrisStateVision-bafd060488c7458783381ffc2911cf96",
+  "guard": "readback-verified Windows aggregate Job commit + kill-on-close",
+  "supervisor_script_sha256": "412ed16232b6a8b6dfd359fb835fba267b325f5bf57dd537ef150ac5cd40ddb5",
+  "system_pressure_guard": "GetPerformanceInfo/0.2s",
+  "system_at_admission": {
+    "commit_bytes": 35441463296,
+    "commit_limit_bytes": 43683229696,
+    "physical_bytes": 33515835392,
+    "available_physical_bytes": 6393167872,
+    "counter_source": "GetPerformanceInfo"
+  },
+  "system_pressure": {
+    "reason": null,
+    "stop_commit_bytes": 39314906726,
+    "minimum_available_physical_bytes": 2147483648,
+    "reserved_job_bytes": 0
+  },
+  "status": "passed",
+  "exit_code": 0,
+  "elapsed_seconds": 461.963,
+  "child_pid": 12752,
+  "last_system_memory": {
+    "commit_bytes": 35426902016,
+    "commit_limit_bytes": 43683229696,
+    "physical_bytes": 33515835392,
+    "available_physical_bytes": 6633934848,
+    "counter_source": "GetPerformanceInfo"
+  },
+  "peak_job_commit_bytes": 840376320
+}

@@ -10,6 +10,25 @@ release does not promise a complete screenshot parser.
 
 ## [Unreleased]
 
+## [0.5.8] - 2026-12-21
+
+### Changed
+
+- Improved the clean structural read on real TETR.IO screenshots: short-height side-crop
+  playfields are found with a guarded `0.55` height gate, dim gray hold pieces are read,
+  queue and hold are assigned by side with dark-panel small-cell assembly, blurred
+  non-square I previews are kept only when their cell centres are solid, bottom-frame
+  compression ringing climbs to the inner floor, pale bright ghosts are accepted, and
+  hollow gray UI glyphs stay out of garbage while textured garbage stays occupied. On the
+  frozen fixtures the clean read now scores calibration-r2 `104/151` exact (`147/151`
+  hold), holdout-r1 `27/32`, holdout-r2 `22/36` and the new 9-frame `video-match-r3` set
+  `9/9` exact with board F1, queue, hold, active and ghost all `1.0000`
+  ([docs/REAL_CLEAN_GAPS_R1.md](docs/REAL_CLEAN_GAPS_R1.md),
+  [docs/REAL_CLEAN_VIDEO_MATCH_R3.md](docs/REAL_CLEAN_VIDEO_MATCH_R3.md)); the 166-frame
+  corpus, video-match-r1/r2, robustness-r1 and the other frozen fixtures stay exact with
+  zero frame regressions. Every read remains a review request. No API or schema change:
+  `api 1.0`, document schema `1.4`, state schema `1.1`.
+
 ## [0.5.7] - 2026-12-20
 
 ### Added

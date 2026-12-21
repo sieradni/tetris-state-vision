@@ -1,10 +1,10 @@
 {
   "format": "tetris-vision-catalogue-allowance",
   "version": 1,
-  "live": "e3957dd3a4211a58e122782b33171829523dcea99c20185fde6d656c693e9861",
+  "live": "77e5e7e12385bfa88a285ad80cb23a547162d45ded29ad6906a1d296c31574ce",
   "covers": [
     "EXP-022",
     "EXP-028"
   ],
-  "reason": "The locked board piece-type clean-read changes in src/tetris_vision/clean.py (per-frame panel/active palette, colour clustering, fitted missing-type prior and garbage G semantics) move the source catalogue; the 0.5.7 release moved the package version in src/tetris_vision/__init__.py and pyproject.toml from 0.5.6 to 0.5.7."
+  "reason": "The clean-read gap pass changes in src/tetris_vision/clean.py (short-height lattice gate with border guard, dim gray hold fallback, solid-centre non-square I preview check and hollow gray glyph guard, plus round-1 floor, ghost, panel and garbage fixes) move the source catalogue; the 0.5.8 release moved the package version in src/tetris_vision/__init__.py and pyproject.toml from 0.5.7 to 0.5.8."
 }
