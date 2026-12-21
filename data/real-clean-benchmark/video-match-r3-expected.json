@@ -11,7 +11,16 @@
   "reader": "Buffys coding agent with image viewing, reading assigned frames from enlarged board-grid overlays with column and row labels extending four rows above the playfield (red cell boundaries), enlarged HOLD and NEXT crop sheets, full side crops, and cell-centre colour checks to confirm occupancy, colour and overlay artefacts.",
   "source": "Frames extracted with ffmpeg from two TETR.IO 1v1 clip videos: C:/Users/micha/Downloads/NocdrkZN1Xv3m5knunTr3g.mp4 (1280x720, 60 fps, 15.11 s, sha256 21cc97f7...c02737) and C:/Users/micha/Downloads/d3HvskwHNPlJ80p3kbZn5Q.mp4 (1280x720, 60 fps, 29.97 s, sha256 55f4568c...bf9b0). Times sampled: 1.5 and 7.5 s from the first video and 1.0, 5.0, 17.0 and 25.0 s from the second. Left side is x 0..632 and right side x 632..1280 of the full frame; images are the unmodified PNG side crops of those frames. Frames with HUD digits or icons overlapping playfield cells were skipped.",
   "reading_method": "Expected output was read by the agent from the images themselves, not from the parser or a game log: board rows bottom-first, '#' locked coloured minos, 'G' opaque light-gray garbage, '.' empty; active piece cells include rows above the top of the playfield; ghost cells are the hard-drop landing position of the active piece on the locked board; queue is the five visible NEXT entries top to bottom; hold is the HOLD panel piece (colour and shape; gray pieces by shape using NEXT orientation) or 'empty'. Board rectangles: left crop x=318 y=153 w=206 h=412, right crop x=123 (full x=755) y=153 w=206 h=412 (small per-frame x differences: a045 etc not included; right boards at full x=755-756 are recorded per frame in board_rect). Cell-centre RGB checks were used to separate gray garbage from dark ghost squares and colored cells from transparent effect streaks.",
-  "independence": "These 9 frames come from two clip videos disjoint from match.mp4 and from every earlier fixture and the 166-frame corpus manifest. Labels were frozen before any parser run on these images."
+  "independence": "These 9 frames come from two clip videos disjoint from match.mp4 and from every earlier fixture and the 166-frame corpus manifest. Labels were frozen before any parser run on these images.",
+  "label_corrections": [
+   {
+    "sample_id": "a015_R",
+    "field": "board_rows_bottom_first[5]",
+    "before": "#...#.....",
+    "after": "#.........",
+    "reason": "misread a thin yellow-green particle spark at (4,5) as a locked lime S mino; enlarged crop and cell-centre RGB show the cell is mostly empty (centre RGB 72,74,44; bright stroke RGB 186,206,35 only along a narrow vertical spark), and the stacked row 4 below holds the real cyan I and lime S cells"
+   }
+  ]
  },
  "frames": [
   {
@@ -390,7 +399,7 @@
     "####.###..",
     "#######...",
     "#######...",
-    "#...#.....",
+    "#.........",
     "..........",
     "..........",
     "..........",
@@ -462,7 +471,7 @@
     "cells": []
    },
    "occluded_cells": [],
-   "reading_notes": "Right player (QUARPIOI). Garbage bottom rows 0 with colored stack rows 1-5; red '-9' attack number sits over empty rows 16-17 and is not a cell. No active or ghost piece on this frame."
+   "reading_notes": "Right player (QUARPIOI). Garbage bottom rows 0 with colored stack rows 1-5; red '-9' attack number sits over empty rows 16-17 and is not a cell. The yellow-green spark above row 4 col 4 is a particle streak, not a locked cell. No active or ghost piece on this frame."
   },
   {
    "sample_id": "a075_L",
