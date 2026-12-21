@@ -1,10 +1,10 @@
 {
   "format": "tetris-vision-catalogue-allowance",
   "version": 1,
-  "live": "77e5e7e12385bfa88a285ad80cb23a547162d45ded29ad6906a1d296c31574ce",
+  "live": "78bad315f8dea94f4f3e715d96d5dff59a04af7dff742a11aaac17606e7ae49b",
   "covers": [
     "EXP-022",
     "EXP-028"
   ],
-  "reason": "The clean-read gap pass changes in src/tetris_vision/clean.py (short-height lattice gate with border guard, dim gray hold fallback, solid-centre non-square I preview check and hollow gray glyph guard, plus round-1 floor, ghost, panel and garbage fixes) move the source catalogue; the 0.5.8 release moved the package version in src/tetris_vision/__init__.py and pyproject.toml from 0.5.7 to 0.5.8."
+  "reason": "The clean-read gap pass changes in src/tetris_vision/clean.py (short-height lattice gate with border guard, dim gray hold fallback, solid-centre non-square I preview check, hollow gray glyph guard, tall queue strip band to the frame bottom and neutral outlined preview cells on dark panels, plus round-1 floor, ghost, panel and garbage fixes) move the source catalogue; the 0.5.8 release moved the package version in src/tetris_vision/__init__.py and pyproject.toml from 0.5.7 to 0.5.8."
 }

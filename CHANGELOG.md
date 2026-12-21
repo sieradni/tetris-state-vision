@@ -19,7 +19,9 @@ release does not promise a complete screenshot parser.
   queue and hold are assigned by side with dark-panel small-cell assembly, blurred
   non-square I previews are kept only when their cell centres are solid, bottom-frame
   compression ringing climbs to the inner floor, pale bright ghosts are accepted, and
-  hollow gray UI glyphs stay out of garbage while textured garbage stays occupied. On the
+  hollow gray UI glyphs stay out of garbage while textured garbage stays occupied. The
+  panel reader also reads tall queue strips below the board bottom and neutral outlined
+  previews on dark panels. On the
   frozen fixtures the clean read now scores calibration-r2 `104/151` exact (`147/151`
   hold), holdout-r1 `27/32`, holdout-r2 `22/36` and the new 9-frame `video-match-r3` set
   `9/9` exact with board F1, queue, hold, active and ghost all `1.0000`

@@ -1,0 +1,148 @@
+{
+  "independent": {
+    "name": "independent",
+    "returncode": 0,
+    "seconds": 16.48,
+    "exact": [
+      9,
+      9
+    ],
+    "board_f1": 1.0,
+    "queue": 9,
+    "hold": 9
+  },
+  "independent-r2": {
+    "name": "independent-r2",
+    "returncode": 0,
+    "seconds": 48.64,
+    "exact": [
+      28,
+      30
+    ],
+    "board_f1": 0.9996,
+    "queue": 30,
+    "hold": 29
+  },
+  "independent-r3": {
+    "name": "independent-r3",
+    "returncode": 0,
+    "seconds": 13.04,
+    "exact": [
+      10,
+      10
+    ],
+    "board_f1": 1.0,
+    "queue": 10,
+    "hold": 10
+  },
+  "video-match-r1": {
+    "name": "video-match-r1",
+    "returncode": 0,
+    "seconds": 24.18,
+    "exact": [
+      20,
+      20
+    ],
+    "board_f1": 1.0,
+    "queue": 20,
+    "hold": 20
+  },
+  "video-match-r2": {
+    "name": "video-match-r2",
+    "returncode": 0,
+    "seconds": 38.29,
+    "exact": [
+      32,
+      32
+    ],
+    "board_f1": 1.0,
+    "queue": 32,
+    "hold": 32
+  },
+  "video-match-r3": {
+    "name": "video-match-r3",
+    "returncode": 0,
+    "seconds": 33.68,
+    "exact": [
+      9,
+      9
+    ],
+    "board_f1": 1.0,
+    "queue": 9,
+    "hold": 9
+  },
+  "robustness-r1": {
+    "name": "robustness-r1",
+    "returncode": 0,
+    "seconds": 45.92,
+    "exact": [
+      30,
+      30
+    ],
+    "board_f1": 1.0,
+    "queue": 30,
+    "hold": 30
+  },
+  "holdout-r1": {
+    "name": "holdout-r1",
+    "returncode": 0,
+    "seconds": 55.47,
+    "exact": [
+      27,
+      32
+    ],
+    "board_f1": 0.9698,
+    "queue": 32,
+    "hold": 32
+  },
+  "holdout-r2": {
+    "name": "holdout-r2",
+    "returncode": 0,
+    "seconds": 93.4,
+    "exact": [
+      22,
+      36
+    ],
+    "board_f1": 0.8909,
+    "queue": 33,
+    "hold": 30
+  },
+  "calibration-r2": {
+    "name": "calibration-r2",
+    "returncode": 0,
+    "seconds": 378.28,
+    "exact": [
+      104,
+      151
+    ],
+    "board_f1": 0.9505,
+    "queue": 141,
+    "hold": 147
+  },
+  "corpus": {
+    "name": "corpus",
+    "returncode": 0,
+    "seconds": 252.23,
+    "exact": [
+      166,
+      166
+    ],
+    "board_f1": 1.0,
+    "queue": 166,
+    "hold": 166
+  },
+  "piece-types-r1": {
+    "name": "piece-types-r1",
+    "returncode": 0,
+    "seconds": 48.74,
+    "exact_frames": 24,
+    "typed": [
+      1421,
+      1431
+    ],
+    "garbage": [
+      783,
+      783
+    ]
+  }
+}

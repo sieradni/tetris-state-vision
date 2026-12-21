@@ -16,9 +16,12 @@ exact.
 | Round 1 (general fixes) | `a27029e` (clean) | `626e3878e7...` | `after-*.json` | [job.json](evidence/clean-gaps-r1/job.json) |
 | Intermediate (superseded) | `93f76ee` (clean) | see `runs/clean-gaps-r1/superseded-final-93f76ee/` | `final-*.json` (moved) | superseded `final-job.json` |
 | Final (round 1 + refinements) | `df583df` (clean) | `6c79b4fcef...` | `final-*.json` | [final-job.json](evidence/clean-gaps-r1/final-job.json) |
+| Closing (same fixture results after the panel follow-up) | `5853e34` (clean) | `f5037e6196...` | `final-*.json` in `docs/evidence/clean-gaps-r1-fix/` | [final-job.json](evidence/clean-gaps-r1-fix/final-job.json) |
 
-All four reports sets are under `docs/evidence/clean-gaps-r1/`; the runner logs are
-`baseline-calibration-r2.log`, `after.log` and `final.log` there. The baseline reports
+The baseline, round-1, intermediate and first final report sets are under
+`docs/evidence/clean-gaps-r1/`; the runner logs are `baseline-calibration-r2.log`,
+`after.log` and `final.log` there. The panel follow-up re-run is under
+`docs/evidence/clean-gaps-r1-fix/` (see below). The baseline reports
 were evaluated at clean HEAD `00cb84c` (`git_dirty: false`); the baseline
 `video-match-r3` report was evaluated at clean HEAD `239587b` with the round-1 parser
 (see the r3 report). The baseline calibration receipt is `passed`, exit `0`, `461.963` s,
@@ -26,15 +29,20 @@ peak `840,376,320` B under `2,048` MiB / `900` s / `200` items. The round-1 rece
 `passed`, exit `0`, `1,189.884` s, peak `824,893,440` B under `2,048` MiB / `1,800` s /
 `600` items. The superseded intermediate receipt is `passed`, exit `0`, `1,339.76` s,
 peak `833,302,528` B under `3,072` MiB / `3,600` s / `4,000` items at clean `93f76ee`.
-The final receipt is `passed`, exit `0`, `1,107.892` s, peak `831,561,728` B under
+The first final receipt is `passed`, exit `0`, `1,107.892` s, peak `831,561,728` B under
 `3,072` MiB / `3,600` s / `4,000` items at clean `df583df` (`launch-budget-unpriced`,
-first use of this argv).
+first use of this argv). The closing receipt at clean `5853e34` is `passed`, exit `0`,
+`1,048.683` s, peak `832,577,536` B under the same ceiling (`launch-budget-unpriced`);
+its twelve report sets match the `df583df` reports frame-for-frame.
 
 Unit checks: round 1 [unit.log](evidence/clean-gaps-r1/unit.log) /
-`unit-job.json` passed `57` tests in `187.344` s at clean `a27029e`; final
+`unit-job.json` passed `57` tests in `187.344` s at clean `a27029e`; the first final
 [final-unit.log](evidence/clean-gaps-r1/final-unit.log) /
 [final-unit-job.json](evidence/clean-gaps-r1/final-unit-job.json) passed `61` tests in
-`364.093` s at clean `df583df`. Failed or superseded attempts are retained under
+`364.093` s at clean `df583df`; the closing
+[unit.log](evidence/clean-gaps-r1-fix/unit.log) /
+[unit-job.json](evidence/clean-gaps-r1-fix/unit-job.json) passed `63` tests in
+`208.345` s at clean `5853e34`. Failed or superseded attempts are retained under
 `runs/clean-gaps-r1/`: `unit-floor34-failed*`, `unit-underpriced-failed*`,
 `unit-badpath-failed*`, `unit-pre-lattice-guard.log` and `superseded-final-93f76ee/`.
 
@@ -44,8 +52,14 @@ during the gap pass an intermediate parser exposed the short-height / non-square
 `corpus` `163/166`, `calibration-r2` `102/151`, `holdout-r2` `22/36` with `five` frame
 regressions against round 1 (`cal2_6_93ee52_blur`, `cal2_8_8fe9e3_blur`,
 `frame-00011-4523e5771357`, `frame-00015-22e06460d592`,
-`frame-00130-271c1a615b79`). The refinements in `df583df` restore all five; the final
-audit is the closing reading.
+`frame-00130-271c1a615b79`). The refinements in `df583df` restore all five. The first
+final audit at `df583df` passed all twelve fixtures, but the full suite at the release
+candidate `a118eb7` (`runs/suite-checkpoint-r240-job.json`) failed 5 of 4,377 tests:
+three synthetic panel-contract subtests (a tall queue strip read 13 of 15 slots, and
+neutral outlined previews on dark panels were skipped) and two stale gate-receipt
+checks. The panel follow-up commit `5853e34` fixes the two panel rules (V-483); the
+closing audit at `5853e34` is the reading reported here and matches every `df583df`
+report frame-for-frame.
 
 ### Aggregate metrics, baseline to final
 
@@ -173,30 +187,49 @@ added.
    textured lost garbage cells (strong `0.52`-`0.73`, edge bright `0.06`-`0.11`) remain
    occupied garbage. Restores the corpus garbage frames and the `cal2_8` queue I.
 
+### Panel follow-up (`5853e34`, "Read tall queue strips and neutral outlined previews on dark panels")
+
+1. **Tall queue strips below the board bottom.** The synthetic 15-slot panel contract
+   showed that `_panel_read`'s band stopped at `oy + 0.75*pitch`, so slots 14 and 15
+   were dropped when a queue column ran past the board bottom. The band now keeps every
+   complete preview (box inside the frame) down to the frame height; detached UI icons
+   below a column are removed by the existing spacing trim.
+2. **Neutral outlined previews on dark panels.** `independent_previews` draws some queue
+   previews as neutral gray outlined cells (luminance about `170`). The small-fragment
+   filter and the dark-panel neutral guard skipped them, so two T slots were missing.
+   Filled near-square cells with luminance `150..215` now enter small-cell assembly and
+   can form a piece by shape; dark neutral UI glyphs (`< 170` luminance on the dark-panel
+   guard) stay out, and the neutral dark UI filter still applies after assembly.
+
 ## Tests and evidence
 
-- `tests/test_clean_read.py` grew from 50 to 61 tests: seven round-1 tests
+- `tests/test_clean_read.py` grew from 50 to 63 tests: seven round-1 tests
   (`test_bottom_frame_ringing_chain_climbs_to_the_inner_floor`,
   `test_pale_bright_ghost_is_accepted_but_flat_empty_cream_is_not`,
   `test_long_preview_limit_reads_i_preview_and_rejects_neutral_header_bar`,
   `test_queue_on_the_left_and_single_hold_on_the_right_are_assigned_by_side`,
   `test_dark_panel_outlined_cells_assemble_into_hold_and_queue`,
   `test_a_detached_queue_icon_is_trimmed_from_the_queue_column`,
-  `test_ringing_floor_pale_ghost_and_garbage_frames_stay_exact`) and four round-2 tests
+  `test_ringing_floor_pale_ghost_and_garbage_frames_stay_exact`), four round-2 tests
   (`test_video_match_r3_side_crops_read_full_state`,
   `test_hollow_gray_combo_glyph_is_not_garbage_but_textured_garbage_is`,
   `test_dim_gray_hold_piece_below_the_old_neutral_floor_is_read`,
-  `test_short_cell_i_split_from_a_header_word_is_not_an_i_preview`).
+  `test_short_cell_i_split_from_a_header_word_is_not_an_i_preview`) and two panel
+  follow-up tests (`test_tall_queue_strip_below_the_board_bottom_is_read_fully`,
+  `test_neutral_outlined_preview_cells_on_a_dark_panel_assemble`).
 - Evidence directory [docs/evidence/clean-gaps-r1](evidence/clean-gaps-r1/) holds the
   baseline reports for the nine baseline fixtures and `video-match-r3`, the baseline
-  calibration and r3 receipts/logs, the round-1 `after-*` reports/log, the final
+  calibration and r3 receipts/logs, the round-1 `after-*` reports/log, the first final
   `final-*` reports/summary/job/log and the unit receipt/log. The r3 evidence is also
-  linked from [docs/evidence/video-match-r3](evidence/video-match-r3/). The intermediate
-  `93f76ee` reports and the failed launch attempts stay under `runs/clean-gaps-r1/`
-  where they were produced.
+  linked from [docs/evidence/video-match-r3](evidence/video-match-r3/). The closing re-run
+  at `5853e34` is frozen separately in
+  [docs/evidence/clean-gaps-r1-fix](evidence/clean-gaps-r1-fix/) (twelve `final-*`
+  reports, `final-summary.json`, `final-job.json`, `final.log`, `unit-job.json`,
+  `unit.log`). The intermediate `93f76ee` reports and the failed launch attempts stay
+  under `runs/clean-gaps-r1/` where they were produced.
 - Limits: holdout-r2 and calibration-r2 still have board, active and ghost failures on
   blur, JPEG, occlusion and theme-crop transforms; holdout-r1's two known residual
-  frames and independent-r2's two residual frames are unchanged. The final audit was
+  frames and independent-r2's two residual frames are unchanged. The closing audit was
   launched unpriced (new argv, no earlier measured receipt) and passed at clean
-  `df583df` with `git_dirty: false`. No release statement is made beyond the measured
+  `5853e34` with `git_dirty: false`. No release statement is made beyond the measured
   fixture results.

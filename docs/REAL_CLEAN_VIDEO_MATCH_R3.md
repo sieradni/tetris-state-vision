@@ -59,19 +59,22 @@ The gap pass and the other fixtures are in [REAL_CLEAN_GAPS_R1.md](REAL_CLEAN_GA
 | Reading | Commit | clean.py SHA-256 | Report | Runner receipt |
 |---|---|---|---|---|
 | Corrected baseline (frozen parser) | `239587b` (clean) | `626e3878e7...` | [baseline-video-match-r3.json](evidence/video-match-r3/baseline-video-match-r3.json) | [baseline-video-match-r3-job.json](evidence/video-match-r3/baseline-video-match-r3-job.json) |
-| After general fixes (final) | `df583df` (clean) | `6c79b4fcef...` | [final-video-match-r3.json](evidence/video-match-r3/final-video-match-r3.json) | [final-job.json](evidence/clean-gaps-r1/final-job.json) |
+| After general fixes (closing reading) | `5853e34` (clean) | `f5037e6196...` | [final-video-match-r3.json](evidence/clean-gaps-r1-fix/final-video-match-r3.json) | [final-job.json](evidence/clean-gaps-r1-fix/final-job.json) |
 
 The baseline receipt reports `passed`, exit `0`, `14.041` s, peak job commit
 `342,904,832` B under the declared `1,024` MiB, `git_dirty: false` at `239587b` (the
-report itself records `11.061` s). The final reading is the `video-match-r3` line of
-the full gap-audit report at clean HEAD `df583df`: `37.84` s for this fixture inside the
-`1,107.892` s / `4000`-item / `3072` MiB run (`final-job.json`, `git_dirty: false`).
-Logs: [baseline-video-match-r3.log](evidence/video-match-r3/baseline-video-match-r3.log)
-and [final.log](evidence/clean-gaps-r1/final.log).
+report itself records `11.061` s). The closing reading is the `video-match-r3` line of
+the full gap-audit report at clean HEAD `5853e34`: `33.68` s for this fixture inside the
+`1,048.683` s / `4000`-item / `3072` MiB run (`final-job.json`, `git_dirty: false`).
+The earlier `df583df` reading is identical (`9/9`, report
+[final-video-match-r3.json](evidence/video-match-r3/final-video-match-r3.json), `37.84` s
+inside `1,107.892` s). Logs:
+[baseline-video-match-r3.log](evidence/video-match-r3/baseline-video-match-r3.log) and
+[final.log](evidence/clean-gaps-r1-fix/final.log).
 
 ### Aggregate metrics
 
-| Field | Corrected baseline (`239587b`) | After general fixes (`df583df`) |
+| Field | Corrected baseline (`239587b`) | After general fixes (`5853e34`) |
 |---|---:|---:|
 | Exact frames | 0 / 9 (0.0000) | 9 / 9 (1.0000) |
 | Board TP / FP / FN / TN | 567 / 19 / 69 / 1145 | 636 / 0 / 0 / 1164 |
@@ -123,7 +126,8 @@ empty and `a015_L`'s hold was read as the wrong piece.
 
 All adopted changes are image-generic rules in the existing structural clean reader,
 `src/tetris_vision/clean.py`; no per-frame code, learned weights or label overrides were
-added. The round-1 commit is `a27029e` and the final refined commit is `df583df`.
+added. The round-1 commit is `a27029e`, the round-2 refined commit is `df583df`, and
+the panel follow-up is `5853e34` (V-483; no r3 reading changed).
 
 1. **Short-height side-crop playfields.** `_detect_lattice_array` now accepts a
    short-height playfield winner down to `0.55` of frame height (was `0.60`), keeping a
@@ -155,18 +159,20 @@ condition; those changes are in `df583df`. The superseded run is retained under
 
 ## Regression guards and limits
 
-- `tests/test_clean_read.py` now has 61 tests, including the r3 fixture test
+- `tests/test_clean_read.py` now has 63 tests, including the r3 fixture test
   `test_video_match_r3_side_crops_read_full_state`, tests for hollow gray glyphs versus
-  textured garbage, dim gray holds below the old floor, and short-cell I strips versus a
-  header word. The bounded clean unit run at `df583df`
-  ([final-unit.log](evidence/clean-gaps-r1/final-unit.log),
-  [final-unit-job.json](evidence/clean-gaps-r1/final-unit-job.json)) passed `61/61` in
-  `364.093` s.
-- Clean-HEAD regression checks at `df583df` (`git_dirty: false`, full audit
-  [final-job.json](evidence/clean-gaps-r1/final-job.json), `1,107.892` s): all twelve
+  textured garbage, dim gray holds below the old floor, short-cell I strips versus a
+  header word, and two synthetic panel tests for tall queue strips and neutral outlined
+  previews. The closing bounded clean unit run at `5853e34`
+  ([unit.log](evidence/clean-gaps-r1-fix/unit.log),
+  [unit-job.json](evidence/clean-gaps-r1-fix/unit-job.json)) passed `63/63` in
+  `208.345` s (the earlier 61-test run at `df583df` passed `61/61` in `364.093` s,
+  [final-unit.log](evidence/clean-gaps-r1/final-unit.log)).
+- Clean-HEAD regression checks at `5853e34` (`git_dirty: false`, full audit
+  [final-job.json](evidence/clean-gaps-r1-fix/final-job.json), `1,048.683` s): all twelve
   fixture report sets, including calibration-r2 `104/151`, corpus `166/166`, holdout-r1
   `27/32`, holdout-r2 `22/36` and video-match-r1/r2 `20/20` and `32/32`, with zero
-  frame regressions against the round-1 reports. See
+  frame regressions against the round-1 reports and the `df583df` final reports. See
   [REAL_CLEAN_GAPS_R1.md](REAL_CLEAN_GAPS_R1.md).
 - Limits: 9 frames from two 1280x720 compressed clip videos, side crops with no rotation
   or scaling; labels are agent-read with one correction recorded. The confidence envelope
