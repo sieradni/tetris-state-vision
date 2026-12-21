@@ -10,6 +10,22 @@ release does not promise a complete screenshot parser.
 
 ## [Unreleased]
 
+### Changed
+
+- Improved the clean structural read on real event/scenery screenshots and frameless
+  solver board diagrams: a bare 10x20 diagram is recovered from its full cell-line
+  support, snow-capped and frosted garbage/previews stay occupied, active and ghost
+  cells read at their visible landing cells, and a separated weak inner floor line
+  bridges thick bottom frames without climbing a full-cell grid line. On the frozen
+  fixtures the new `event-r2` set reads `3/3` exact and the new `diagram-r1` card
+  reads `1/1` exact (board, queue, hold, active and ghost all `1.0000`), with
+  corpus `166/166`, robustness-r1 `30/30`, independent `9/9`, video-match-r1/r2/r3
+  and independent-r3 exact; calibration-r2 improves to `107/151` and piece-types-r1
+  to `1,427/1,431` typed cells (`26/30` typed-exact, `1` wrong, `3` unknown) in
+  [docs/REAL_CLEAN_EVENT_R2.md](docs/REAL_CLEAN_EVENT_R2.md). Every read remains a
+  review request. No API or schema change: `api 1.0`, document schema `1.4`, state
+  schema `1.1`.
+
 ## [0.5.8] - 2026-12-21
 
 ### Changed

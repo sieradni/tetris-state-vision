@@ -1,0 +1,77 @@
+{
+  "corpus": {
+    "name": "corpus",
+    "returncode": 0,
+    "seconds": 330.19,
+    "git": {
+      "head": "33ee629912a2402b8c40b62dc76f4263ac9b4a56",
+      "dirty": false
+    },
+    "exact": [
+      166,
+      166
+    ],
+    "board_f1": 1.0,
+    "queue": 166,
+    "hold": 166,
+    "active_exact_rate": 1.0,
+    "ghost_exact_rate": 1.0,
+    "taxonomy": {}
+  },
+  "piece-types-r1": {
+    "name": "piece-types-r1",
+    "returncode": 0,
+    "seconds": 61.29,
+    "git": {
+      "head": "33ee629912a2402b8c40b62dc76f4263ac9b4a56",
+      "dirty": false
+    },
+    "exact_frames": 26,
+    "typed": [
+      1427,
+      1431
+    ],
+    "garbage": [
+      783,
+      783
+    ]
+  },
+  "video-match-r2": {
+    "name": "video-match-r2",
+    "returncode": 0,
+    "seconds": 51.37,
+    "git": {
+      "head": "33ee629912a2402b8c40b62dc76f4263ac9b4a56",
+      "dirty": false
+    },
+    "exact": [
+      32,
+      32
+    ],
+    "board_f1": 1.0,
+    "queue": 32,
+    "hold": 32,
+    "active_exact_rate": 1.0,
+    "ghost_exact_rate": 1.0,
+    "taxonomy": {}
+  },
+  "event-r2": {
+    "name": "event-r2",
+    "returncode": 0,
+    "seconds": 9.14,
+    "git": {
+      "head": "33ee629912a2402b8c40b62dc76f4263ac9b4a56",
+      "dirty": false
+    },
+    "exact": [
+      3,
+      3
+    ],
+    "board_f1": 1.0,
+    "queue": 3,
+    "hold": 3,
+    "active_exact_rate": 1.0,
+    "ghost_exact_rate": 1.0,
+    "taxonomy": {}
+  }
+}

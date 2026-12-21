@@ -1,0 +1,770 @@
+{"supervisor_pid": 11056, "command": ["C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe", "runs/evidence-r2/run_group.py", "B"], "git_head": "33ee629912a2402b8c40b62dc76f4263ac9b4a56", "git_dirty": false, "git_worktree": "C:\\Users\\micha\\Code\\tetris-state-vision", "memory_bytes": 2147483648, "wall_seconds": 1800.0, "work_items": 1000, "cpu_library_threads": {"OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "OPENBLAS_DEFAULT_NUM_THREADS": "1", "GOTO_NUM_THREADS": "1"}, "thread_policy": {"threads": 1, "mode": "single"}, "accelerator": {"gpu_mib": null}, "launch_budget": {"verdict": "launch-budget-admitted", "declaration": {"memory_mib": 2048.0, "memory_bytes": 2147483648, "wall_seconds": 1800.0}, "memory": {"verdict": "launch-budget-admitted", "declared_bytes": 2147483648, "required_bytes": 1027148800, "headroom_bytes": 1120334848, "reason": "memory: 2,048.0 MiB (2,147,483,648 B) clears the 979.6 MiB this record requires, with 1,120,334,848 B spare over the 783.7 MiB peak (821,719,040 B at runs/evidence-r2-1f567ab/group-B-job.json); the pass that was admitted peaked at 821,719,040 B (783.7 MiB, runs/evidence-r2-1f567ab/group-B-job.json)."}, "wall": {"verdict": "launch-budget-admitted", "required_seconds": 804.4, "headroom_seconds": 995.6, "reason": "wall: 1,800.000 s clears the 804.400 s this record requires - 1.25x the 643.520 s the passing pass took (runs/evidence-r2-1f567ab/group-B-job.json) - with 995.600 s spare."}, "reasons": ["memory: 2,048.0 MiB (2,147,483,648 B) clears the 979.6 MiB this record requires, with 1,120,334,848 B spare over the 783.7 MiB peak (821,719,040 B at runs/evidence-r2-1f567ab/group-B-job.json); the pass that was admitted peaked at 821,719,040 B (783.7 MiB, runs/evidence-r2-1f567ab/group-B-job.json).", "wall: 1,800.000 s clears the 804.400 s this record requires - 1.25x the 643.520 s the passing pass took (runs/evidence-r2-1f567ab/group-B-job.json) - with 995.600 s spare."]}, "child_executable": "C:\\Users\\micha\\Code\\tetris-state-vision\\.venv\\Scripts\\python.exe", "job_name": "Local\\TetrisStateVision-00c33faa301149d688fe599ec00b9969", "guard": "readback-verified Windows aggregate Job commit + kill-on-close", "supervisor_script_sha256": "412ed16232b6a8b6dfd359fb835fba267b325f5bf57dd537ef150ac5cd40ddb5", "system_pressure_guard": "GetPerformanceInfo/0.2s", "system_at_admission": {"commit_bytes": 24579026944, "commit_limit_bytes": 35663319040, "physical_bytes": 33515835392, "available_physical_bytes": 16090066944, "counter_source": "GetPerformanceInfo"}, "system_pressure": {"reason": null, "stop_commit_bytes": 32096987136, "minimum_available_physical_bytes": 2147483648, "reserved_job_bytes": 2147483648}, "status": "admitted", "exit_code": null, "elapsed_seconds": 0.218}
+{
+ "frames": 151,
+ "exact_frames": 107,
+ "exact_rate": 0.7086092715231788,
+ "board": {
+  "tp": 5176,
+  "fp": 240,
+  "fn": 285,
+  "tn": 24499,
+  "precision": 0.9556868537666174,
+  "recall": 0.9478117560886284,
+  "f1": 0.9517330146180013,
+  "accuracy": 0.9826158940397351,
+  "exact_boards": 117,
+  "exact_rate": 0.7748344370860927,
+  "visible_accuracy": 0.9841519801648462,
+  "visible_exact_boards": 119,
+  "refused_cells": 0
+ },
+ "queue": {
+  "slot_accuracy": 0.9491525423728814,
+  "exact_boards": 141,
+  "exact_rate": 0.9337748344370861
+ },
+ "hold": {
+  "exact_boards": 147,
+  "exact_rate": 0.9735099337748344
+ },
+ "active": {
+  "scored_boards": 151,
+  "identity_rate": 0.8940397350993378,
+  "cells_rate": 0.847682119205298,
+  "exact_rate": 0.847682119205298
+ },
+ "ghost": {
+  "scored_boards": 151,
+  "identity_rate": 0.8874172185430463,
+  "cells_rate": 0.8609271523178808,
+  "exact_rate": 0.8609271523178808
+ },
+ "frame": {
+  "mean_error_cells": 0.7487024304164615,
+  "registered": 67
+ },
+ "confidence": {
+  "frames": 151,
+  "verdicts": {
+   "in_envelope": {
+    "frames": 66,
+    "exact": 62,
+    "sample_ids": [
+     "cal2_clean_0_44935b03",
+     "cal2_clean_1_36b5460e",
+     "cal2_clean_2_47b11850",
+     "cal2_clean_3_08c7b83d",
+     "cal2_clean_4_3661eda9",
+     "cal2_clean_5_000b7e18",
+     "cal2_clean_6_4493ee52",
+     "cal2_clean_7_57daef9b",
+     "cal2_clean_8_108fe9e3",
+     "cal2_clean_9_679e5923",
+     "cal2_clean_11_c4c09439",
+     "cal2_clean_12_e41359ef",
+     "cal2_clean_13_f6a034d7",
+     "cal2_clean_16_d4bee842",
+     "cal2_clean_17_62e5e16b",
+     "cal2_clean_19_862a2f9d",
+     "cal2_0_935b03_rot",
+     "cal2_0_935b03_down",
+     "cal2_0_935b03_per",
+     "cal2_0_935b03_occ",
+     "cal2_1_b5460e_rot",
+     "cal2_1_b5460e_down",
+     "cal2_1_b5460e_jpeg",
+     "cal2_1_b5460e_occ",
+     "cal2_2_b11850_rot",
+     "cal2_2_b11850_down",
+     "cal2_3_c7b83d_rot",
+     "cal2_3_c7b83d_down",
+     "cal2_3_c7b83d_jpeg",
+     "cal2_4_61eda9_rot",
+     "cal2_4_61eda9_down",
+     "cal2_5_0b7e18_down",
+     "cal2_5_0b7e18_jpeg",
+     "cal2_6_93ee52_rot",
+     "cal2_6_93ee52_down",
+     "cal2_6_93ee52_occ",
+     "cal2_7_daef9b_rot",
+     "cal2_7_daef9b_jpeg",
+     "cal2_8_8fe9e3_rot",
+     "cal2_pad_0_935b03",
+     "cal2_pad_1_b5460e",
+     "cal2_pad_2_b11850",
+     "cal2_c_0_c66e67_jpeg",
+     "cal2_c_0_c66e67_blur",
+     "cal2_c_0_c66e67_down",
+     "cal2_c_0_c66e67_pad",
+     "cal2_c_2_42bdc4_rot",
+     "cal2_c_2_42bdc4_jpeg",
+     "cal2_c_2_42bdc4_down",
+     "cal2_c_2_42bdc4_pad",
+     "cal2_c_3_547ce4_rot",
+     "cal2_c_3_547ce4_jpeg",
+     "cal2_c_3_547ce4_down",
+     "cal2_c_3_547ce4_pad",
+     "cal2_c_4_4e41f6_jpeg",
+     "cal2_c_4_4e41f6_down",
+     "cal2_c_4_4e41f6_pad",
+     "cal2_c_7_5420d4_rot",
+     "cal2_c_7_5420d4_jpeg",
+     "cal2_c_7_5420d4_pad",
+     "cal2_c_8_94d362_rot",
+     "cal2_c_8_94d362_jpeg",
+     "cal2_c_8_94d362_per",
+     "cal2_c_8_94d362_pad",
+     "cal2_c_10_5c8186_jpeg",
+     "cal2_c_10_5c8186_pad"
+    ]
+   },
+   "refused": {
+    "frames": 85,
+    "exact": 45,
+    "sample_ids": [
+     "cal2_clean_10_1fcd150a",
+     "cal2_clean_14_fc059542",
+     "cal2_clean_15_8f116d36",
+     "cal2_clean_18_1ed687f8",
+     "cal2_clean_20_a76e5aca",
+     "cal2_0_935b03_jpeg",
+     "cal2_0_935b03_blur",
+     "cal2_1_b5460e_blur",
+     "cal2_1_b5460e_per",
+     "cal2_2_b11850_jpeg",
+     "cal2_2_b11850_blur",
+     "cal2_2_b11850_per",
+     "cal2_2_b11850_occ",
+     "cal2_3_c7b83d_blur",
+     "cal2_3_c7b83d_per",
+     "cal2_3_c7b83d_occ",
+     "cal2_4_61eda9_jpeg",
+     "cal2_4_61eda9_blur",
+     "cal2_4_61eda9_per",
+     "cal2_4_61eda9_occ",
+     "cal2_5_0b7e18_rot",
+     "cal2_5_0b7e18_blur",
+     "cal2_5_0b7e18_per",
+     "cal2_5_0b7e18_occ",
+     "cal2_6_93ee52_jpeg",
+     "cal2_6_93ee52_blur",
+     "cal2_6_93ee52_per",
+     "cal2_7_daef9b_down",
+     "cal2_7_daef9b_blur",
+     "cal2_7_daef9b_per",
+     "cal2_7_daef9b_occ",
+     "cal2_8_8fe9e3_down",
+     "cal2_8_8fe9e3_jpeg",
+     "cal2_8_8fe9e3_blur",
+     "cal2_8_8fe9e3_per",
+     "cal2_8_8fe9e3_occ",
+     "cal2_pad_3_c7b83d",
+     "cal2_c_0_c66e67_rot",
+     "cal2_c_0_c66e67_per",
+     "cal2_c_1_89671f_rot",
+     "cal2_c_1_89671f_jpeg",
+     "cal2_c_1_89671f_blur",
+     "cal2_c_1_89671f_per",
+     "cal2_c_1_89671f_down",
+     "cal2_c_1_89671f_pad",
+     "cal2_c_2_42bdc4_blur",
+     "cal2_c_2_42bdc4_per",
+     "cal2_c_3_547ce4_blur",
+     "cal2_c_3_547ce4_per",
+     "cal2_c_4_4e41f6_rot",
+     "cal2_c_4_4e41f6_blur",
+     "cal2_c_4_4e41f6_per",
+     "cal2_c_5_6bf4fc_rot",
+     "cal2_c_5_6bf4fc_jpeg",
+     "cal2_c_5_6bf4fc_blur",
+     "cal2_c_5_6bf4fc_per",
+     "cal2_c_5_6bf4fc_down",
+     "cal2_c_5_6bf4fc_pad",
+     "cal2_c_6_262c8f_rot",
+     "cal2_c_6_262c8f_jpeg",
+     "cal2_c_6_262c8f_blur",
+     "cal2_c_6_262c8f_per",
+     "cal2_c_6_262c8f_down",
+     "cal2_c_6_262c8f_pad",
+     "cal2_c_7_5420d4_blur",
+     "cal2_c_7_5420d4_per",
+     "cal2_c_7_5420d4_down",
+     "cal2_c_8_94d362_blur",
+     "cal2_c_8_94d362_down",
+     "cal2_c_9_6af11e_rot",
+     "cal2_c_9_6af11e_jpeg",
+     "cal2_c_9_6af11e_blur",
+     "cal2_c_9_6af11e_per",
+     "cal2_c_9_6af11e_down",
+     "cal2_c_9_6af11e_pad",
+     "cal2_c_10_5c8186_rot",
+     "cal2_c_10_5c8186_blur",
+     "cal2_c_10_5c8186_per",
+     "cal2_c_10_5c8186_down",
+     "cal2_c_11_11f4a7_rot",
+     "cal2_c_11_11f4a7_jpeg",
+     "cal2_c_11_11f4a7_blur",
+     "cal2_c_11_11f4a7_per",
+     "cal2_c_11_11f4a7_down",
+     "cal2_c_11_11f4a7_pad"
+    ]
+   }
+  },
+  "in_envelope": 66,
+  "in_envelope_exact": 62,
+  "false_confident": [
+   "cal2_0_935b03_occ",
+   "cal2_7_daef9b_rot",
+   "cal2_7_daef9b_jpeg",
+   "cal2_c_3_547ce4_rot"
+  ],
+  "uncertain": 0,
+  "refused": 85,
+  "mean_confidence_in_envelope": 0.8872673181818183
+ }
+}
+{
+ "board_false_positive": {
+  "frames": 19,
+  "sample_ids": [
+   "cal2_0_935b03_jpeg",
+   "cal2_0_935b03_blur",
+   "cal2_2_b11850_per",
+   "cal2_2_b11850_occ",
+   "cal2_3_c7b83d_blur",
+   "cal2_3_c7b83d_per",
+   "cal2_4_61eda9_per",
+   "cal2_4_61eda9_occ",
+   "cal2_7_daef9b_per",
+   "cal2_8_8fe9e3_per",
+   "cal2_8_8fe9e3_occ",
+   "cal2_c_2_42bdc4_blur",
+   "cal2_c_3_547ce4_per",
+   "cal2_c_6_262c8f_blur",
+   "cal2_c_7_5420d4_blur",
+   "cal2_c_7_5420d4_per",
+   "cal2_c_7_5420d4_down",
+   "cal2_c_10_5c8186_per",
+   "cal2_c_11_11f4a7_blur"
+  ]
+ },
+ "ghost_identity": {
+  "frames": 17,
+  "sample_ids": [
+   "cal2_0_935b03_jpeg",
+   "cal2_0_935b03_blur",
+   "cal2_3_c7b83d_per",
+   "cal2_4_61eda9_per",
+   "cal2_6_93ee52_per",
+   "cal2_7_daef9b_per",
+   "cal2_7_daef9b_occ",
+   "cal2_8_8fe9e3_per",
+   "cal2_c_2_42bdc4_blur",
+   "cal2_c_6_262c8f_blur",
+   "cal2_c_6_262c8f_down",
+   "cal2_c_7_5420d4_blur",
+   "cal2_c_7_5420d4_per",
+   "cal2_c_9_6af11e_blur",
+   "cal2_c_9_6af11e_down",
+   "cal2_c_11_11f4a7_blur",
+   "cal2_c_11_11f4a7_per"
+  ]
+ },
+ "ghost_cells": {
+  "frames": 21,
+  "sample_ids": [
+   "cal2_0_935b03_jpeg",
+   "cal2_0_935b03_blur",
+   "cal2_0_935b03_occ",
+   "cal2_2_b11850_occ",
+   "cal2_3_c7b83d_per",
+   "cal2_3_c7b83d_occ",
+   "cal2_4_61eda9_per",
+   "cal2_6_93ee52_per",
+   "cal2_7_daef9b_per",
+   "cal2_7_daef9b_occ",
+   "cal2_8_8fe9e3_per",
+   "cal2_c_2_42bdc4_blur",
+   "cal2_c_6_262c8f_blur",
+   "cal2_c_6_262c8f_down",
+   "cal2_c_7_5420d4_blur",
+   "cal2_c_7_5420d4_per",
+   "cal2_c_7_5420d4_down",
+   "cal2_c_9_6af11e_blur",
+   "cal2_c_9_6af11e_down",
+   "cal2_c_11_11f4a7_blur",
+   "cal2_c_11_11f4a7_per"
+  ]
+ },
+ "frame_inexact": {
+  "frames": 44,
+  "sample_ids": [
+   "cal2_0_935b03_jpeg",
+   "cal2_0_935b03_blur",
+   "cal2_0_935b03_occ",
+   "cal2_1_b5460e_per",
+   "cal2_2_b11850_per",
+   "cal2_2_b11850_occ",
+   "cal2_3_c7b83d_blur",
+   "cal2_3_c7b83d_per",
+   "cal2_3_c7b83d_occ",
+   "cal2_4_61eda9_per",
+   "cal2_4_61eda9_occ",
+   "cal2_5_0b7e18_rot",
+   "cal2_5_0b7e18_occ",
+   "cal2_6_93ee52_per",
+   "cal2_7_daef9b_rot",
+   "cal2_7_daef9b_down",
+   "cal2_7_daef9b_jpeg",
+   "cal2_7_daef9b_per",
+   "cal2_7_daef9b_occ",
+   "cal2_8_8fe9e3_per",
+   "cal2_8_8fe9e3_occ",
+   "cal2_pad_3_c7b83d",
+   "cal2_c_0_c66e67_rot",
+   "cal2_c_1_89671f_jpeg",
+   "cal2_c_1_89671f_blur",
+   "cal2_c_2_42bdc4_blur",
+   "cal2_c_2_42bdc4_per",
+   "cal2_c_3_547ce4_rot",
+   "cal2_c_3_547ce4_per",
+   "cal2_c_4_4e41f6_rot",
+   "cal2_c_4_4e41f6_blur",
+   "cal2_c_5_6bf4fc_rot",
+   "cal2_c_5_6bf4fc_per",
+   "cal2_c_5_6bf4fc_pad",
+   "cal2_c_6_262c8f_blur",
+   "cal2_c_6_262c8f_down",
+   "cal2_c_7_5420d4_blur",
+   "cal2_c_7_5420d4_per",
+   "cal2_c_7_5420d4_down",
+   "cal2_c_9_6af11e_blur",
+   "cal2_c_9_6af11e_down",
+   "cal2_c_10_5c8186_per",
+   "cal2_c_11_11f4a7_blur",
+   "cal2_c_11_11f4a7_per"
+  ]
+ },
+ "board_false_negative": {
+  "frames": 28,
+  "sample_ids": [
+   "cal2_0_935b03_blur",
+   "cal2_0_935b03_occ",
+   "cal2_3_c7b83d_per",
+   "cal2_3_c7b83d_occ",
+   "cal2_5_0b7e18_rot",
+   "cal2_5_0b7e18_occ",
+   "cal2_6_93ee52_per",
+   "cal2_7_daef9b_rot",
+   "cal2_7_daef9b_down",
+   "cal2_7_daef9b_jpeg",
+   "cal2_7_daef9b_per",
+   "cal2_7_daef9b_occ",
+   "cal2_8_8fe9e3_per",
+   "cal2_8_8fe9e3_occ",
+   "cal2_c_1_89671f_jpeg",
+   "cal2_c_1_89671f_blur",
+   "cal2_c_2_42bdc4_blur",
+   "cal2_c_2_42bdc4_per",
+   "cal2_c_3_547ce4_per",
+   "cal2_c_4_4e41f6_rot",
+   "cal2_c_4_4e41f6_blur",
+   "cal2_c_6_262c8f_blur",
+   "cal2_c_7_5420d4_blur",
+   "cal2_c_7_5420d4_per",
+   "cal2_c_7_5420d4_down",
+   "cal2_c_10_5c8186_per",
+   "cal2_c_11_11f4a7_blur",
+   "cal2_c_11_11f4a7_per"
+  ]
+ },
+ "active_cells": {
+  "frames": 23,
+  "sample_ids": [
+   "cal2_1_b5460e_per",
+   "cal2_2_b11850_per",
+   "cal2_3_c7b83d_blur",
+   "cal2_3_c7b83d_per",
+   "cal2_4_61eda9_per",
+   "cal2_4_61eda9_occ",
+   "cal2_6_93ee52_per",
+   "cal2_7_daef9b_down",
+   "cal2_7_daef9b_per",
+   "cal2_7_daef9b_occ",
+   "cal2_8_8fe9e3_per",
+   "cal2_c_2_42bdc4_blur",
+   "cal2_c_2_42bdc4_per",
+   "cal2_c_5_6bf4fc_rot",
+   "cal2_c_5_6bf4fc_per",
+   "cal2_c_5_6bf4fc_pad",
+   "cal2_c_6_262c8f_blur",
+   "cal2_c_7_5420d4_blur",
+   "cal2_c_7_5420d4_per",
+   "cal2_c_7_5420d4_down",
+   "cal2_c_10_5c8186_per",
+   "cal2_c_11_11f4a7_blur",
+   "cal2_c_11_11f4a7_per"
+  ]
+ },
+ "queue_length": {
+  "frames": 9,
+  "sample_ids": [
+   "cal2_3_c7b83d_blur",
+   "cal2_3_c7b83d_per",
+   "cal2_7_daef9b_down",
+   "cal2_c_3_547ce4_rot",
+   "cal2_c_3_547ce4_per",
+   "cal2_c_6_262c8f_blur",
+   "cal2_c_7_5420d4_per",
+   "cal2_c_10_5c8186_per",
+   "cal2_c_11_11f4a7_per"
+  ]
+ },
+ "queue_piece": {
+  "frames": 10,
+  "sample_ids": [
+   "cal2_3_c7b83d_blur",
+   "cal2_3_c7b83d_per",
+   "cal2_7_daef9b_down",
+   "cal2_pad_3_c7b83d",
+   "cal2_c_3_547ce4_rot",
+   "cal2_c_3_547ce4_per",
+   "cal2_c_6_262c8f_blur",
+   "cal2_c_7_5420d4_per",
+   "cal2_c_10_5c8186_per",
+   "cal2_c_11_11f4a7_per"
+  ]
+ },
+ "active_identity": {
+  "frames": 16,
+  "sample_ids": [
+   "cal2_3_c7b83d_per",
+   "cal2_4_61eda9_per",
+   "cal2_4_61eda9_occ",
+   "cal2_6_93ee52_per",
+   "cal2_7_daef9b_per",
+   "cal2_7_daef9b_occ",
+   "cal2_c_2_42bdc4_blur",
+   "cal2_c_5_6bf4fc_rot",
+   "cal2_c_5_6bf4fc_per",
+   "cal2_c_5_6bf4fc_pad",
+   "cal2_c_6_262c8f_blur",
+   "cal2_c_7_5420d4_blur",
+   "cal2_c_7_5420d4_per",
+   "cal2_c_10_5c8186_per",
+   "cal2_c_11_11f4a7_blur",
+   "cal2_c_11_11f4a7_per"
+  ]
+ },
+ "board_occluded_cell_error": {
+  "frames": 3,
+  "sample_ids": [
+   "cal2_3_c7b83d_occ",
+   "cal2_5_0b7e18_occ",
+   "cal2_8_8fe9e3_occ"
+  ]
+ },
+ "hold_status": {
+  "frames": 2,
+  "sample_ids": [
+   "cal2_6_93ee52_per",
+   "cal2_c_11_11f4a7_blur"
+  ]
+ },
+ "hold_piece": {
+  "frames": 2,
+  "sample_ids": [
+   "cal2_c_0_c66e67_rot",
+   "cal2_c_6_262c8f_blur"
+  ]
+ }
+}
+{"calibration-r2": {"name": "calibration-r2", "returncode": 0, "seconds": 529.9, "git": {"head": "33ee629912a2402b8c40b62dc76f4263ac9b4a56", "dirty": false}, "exact": [107, 151], "board_f1": 0.9517330146180013, "queue": 141, "hold": 147, "active_exact_rate": 0.847682119205298, "ghost_exact_rate": 0.8609271523178808, "taxonomy": {"board_false_positive": {"frames": 19, "sample_ids": ["cal2_0_935b03_jpeg", "cal2_0_935b03_blur", "cal2_2_b11850_per", "cal2_2_b11850_occ", "cal2_3_c7b83d_blur", "cal2_3_c7b83d_per", "cal2_4_61eda9_per", "cal2_4_61eda9_occ", "cal2_7_daef9b_per", "cal2_8_8fe9e3_per", "cal2_8_8fe9e3_occ", "cal2_c_2_42bdc4_blur", "cal2_c_3_547ce4_per", "cal2_c_6_262c8f_blur", "cal2_c_7_5420d4_blur", "cal2_c_7_5420d4_per", "cal2_c_7_5420d4_down", "cal2_c_10_5c8186_per", "cal2_c_11_11f4a7_blur"]}, "ghost_identity": {"frames": 17, "sample_ids": ["cal2_0_935b03_jpeg", "cal2_0_935b03_blur", "cal2_3_c7b83d_per", "cal2_4_61eda9_per", "cal2_6_93ee52_per", "cal2_7_daef9b_per", "cal2_7_daef9b_occ", "cal2_8_8fe9e3_per", "cal2_c_2_42bdc4_blur", "cal2_c_6_262c8f_blur", "cal2_c_6_262c8f_down", "cal2_c_7_5420d4_blur", "cal2_c_7_5420d4_per", "cal2_c_9_6af11e_blur", "cal2_c_9_6af11e_down", "cal2_c_11_11f4a7_blur", "cal2_c_11_11f4a7_per"]}, "ghost_cells": {"frames": 21, "sample_ids": ["cal2_0_935b03_jpeg", "cal2_0_935b03_blur", "cal2_0_935b03_occ", "cal2_2_b11850_occ", "cal2_3_c7b83d_per", "cal2_3_c7b83d_occ", "cal2_4_61eda9_per", "cal2_6_93ee52_per", "cal2_7_daef9b_per", "cal2_7_daef9b_occ", "cal2_8_8fe9e3_per", "cal2_c_2_42bdc4_blur", "cal2_c_6_262c8f_blur", "cal2_c_6_262c8f_down", "cal2_c_7_5420d4_blur", "cal2_c_7_5420d4_per", "cal2_c_7_5420d4_down", "cal2_c_9_6af11e_blur", "cal2_c_9_6af11e_down", "cal2_c_11_11f4a7_blur", "cal2_c_11_11f4a7_per"]}, "frame_inexact": {"frames": 44, "sample_ids": ["cal2_0_935b03_jpeg", "cal2_0_935b03_blur", "cal2_0_935b03_occ", "cal2_1_b5460e_per", "cal2_2_b11850_per", "cal2_2_b11850_occ", "cal2_3_c7b83d_blur", "cal2_3_c7b83d_per", "cal2_3_c7b83d_occ", "cal2_4_61eda9_per", "cal2_4_61eda9_occ", "cal2_5_0b7e18_rot", "cal2_5_0b7e18_occ", "cal2_6_93ee52_per", "cal2_7_daef9b_rot", "cal2_7_daef9b_down", "cal2_7_daef9b_jpeg", "cal2_7_daef9b_per", "cal2_7_daef9b_occ", "cal2_8_8fe9e3_per", "cal2_8_8fe9e3_occ", "cal2_pad_3_c7b83d", "cal2_c_0_c66e67_rot", "cal2_c_1_89671f_jpeg", "cal2_c_1_89671f_blur", "cal2_c_2_42bdc4_blur", "cal2_c_2_42bdc4_per", "cal2_c_3_547ce4_rot", "cal2_c_3_547ce4_per", "cal2_c_4_4e41f6_rot", "cal2_c_4_4e41f6_blur", "cal2_c_5_6bf4fc_rot", "cal2_c_5_6bf4fc_per", "cal2_c_5_6bf4fc_pad", "cal2_c_6_262c8f_blur", "cal2_c_6_262c8f_down", "cal2_c_7_5420d4_blur", "cal2_c_7_5420d4_per", "cal2_c_7_5420d4_down", "cal2_c_9_6af11e_blur", "cal2_c_9_6af11e_down", "cal2_c_10_5c8186_per", "cal2_c_11_11f4a7_blur", "cal2_c_11_11f4a7_per"]}, "board_false_negative": {"frames": 28, "sample_ids": ["cal2_0_935b03_blur", "cal2_0_935b03_occ", "cal2_3_c7b83d_per", "cal2_3_c7b83d_occ", "cal2_5_0b7e18_rot", "cal2_5_0b7e18_occ", "cal2_6_93ee52_per", "cal2_7_daef9b_rot", "cal2_7_daef9b_down", "cal2_7_daef9b_jpeg", "cal2_7_daef9b_per", "cal2_7_daef9b_occ", "cal2_8_8fe9e3_per", "cal2_8_8fe9e3_occ", "cal2_c_1_89671f_jpeg", "cal2_c_1_89671f_blur", "cal2_c_2_42bdc4_blur", "cal2_c_2_42bdc4_per", "cal2_c_3_547ce4_per", "cal2_c_4_4e41f6_rot", "cal2_c_4_4e41f6_blur", "cal2_c_6_262c8f_blur", "cal2_c_7_5420d4_blur", "cal2_c_7_5420d4_per", "cal2_c_7_5420d4_down", "cal2_c_10_5c8186_per", "cal2_c_11_11f4a7_blur", "cal2_c_11_11f4a7_per"]}, "active_cells": {"frames": 23, "sample_ids": ["cal2_1_b5460e_per", "cal2_2_b11850_per", "cal2_3_c7b83d_blur", "cal2_3_c7b83d_per", "cal2_4_61eda9_per", "cal2_4_61eda9_occ", "cal2_6_93ee52_per", "cal2_7_daef9b_down", "cal2_7_daef9b_per", "cal2_7_daef9b_occ", "cal2_8_8fe9e3_per", "cal2_c_2_42bdc4_blur", "cal2_c_2_42bdc4_per", "cal2_c_5_6bf4fc_rot", "cal2_c_5_6bf4fc_per", "cal2_c_5_6bf4fc_pad", "cal2_c_6_262c8f_blur", "cal2_c_7_5420d4_blur", "cal2_c_7_5420d4_per", "cal2_c_7_5420d4_down", "cal2_c_10_5c8186_per", "cal2_c_11_11f4a7_blur", "cal2_c_11_11f4a7_per"]}, "queue_length": {"frames": 9, "sample_ids": ["cal2_3_c7b83d_blur", "cal2_3_c7b83d_per", "cal2_7_daef9b_down", "cal2_c_3_547ce4_rot", "cal2_c_3_547ce4_per", "cal2_c_6_262c8f_blur", "cal2_c_7_5420d4_per", "cal2_c_10_5c8186_per", "cal2_c_11_11f4a7_per"]}, "queue_piece": {"frames": 10, "sample_ids": ["cal2_3_c7b83d_blur", "cal2_3_c7b83d_per", "cal2_7_daef9b_down", "cal2_pad_3_c7b83d", "cal2_c_3_547ce4_rot", "cal2_c_3_547ce4_per", "cal2_c_6_262c8f_blur", "cal2_c_7_5420d4_per", "cal2_c_10_5c8186_per", "cal2_c_11_11f4a7_per"]}, "active_identity": {"frames": 16, "sample_ids": ["cal2_3_c7b83d_per", "cal2_4_61eda9_per", "cal2_4_61eda9_occ", "cal2_6_93ee52_per", "cal2_7_daef9b_per", "cal2_7_daef9b_occ", "cal2_c_2_42bdc4_blur", "cal2_c_5_6bf4fc_rot", "cal2_c_5_6bf4fc_per", "cal2_c_5_6bf4fc_pad", "cal2_c_6_262c8f_blur", "cal2_c_7_5420d4_blur", "cal2_c_7_5420d4_per", "cal2_c_10_5c8186_per", "cal2_c_11_11f4a7_blur", "cal2_c_11_11f4a7_per"]}, "board_occluded_cell_error": {"frames": 3, "sample_ids": ["cal2_3_c7b83d_occ", "cal2_5_0b7e18_occ", "cal2_8_8fe9e3_occ"]}, "hold_status": {"frames": 2, "sample_ids": ["cal2_6_93ee52_per", "cal2_c_11_11f4a7_blur"]}, "hold_piece": {"frames": 2, "sample_ids": ["cal2_c_0_c66e67_rot", "cal2_c_6_262c8f_blur"]}}}}
+{
+ "frames": 32,
+ "exact_frames": 27,
+ "exact_rate": 0.84375,
+ "board": {
+  "tp": 981,
+  "fp": 41,
+  "fn": 20,
+  "tn": 5358,
+  "precision": 0.9598825831702544,
+  "recall": 0.98001998001998,
+  "f1": 0.9698467622343055,
+  "accuracy": 0.99046875,
+  "exact_boards": 28,
+  "exact_rate": 0.875,
+  "visible_accuracy": 0.9959839357429718,
+  "visible_exact_boards": 29,
+  "refused_cells": 0
+ },
+ "queue": {
+  "slot_accuracy": 1.0,
+  "exact_boards": 32,
+  "exact_rate": 1.0
+ },
+ "hold": {
+  "exact_boards": 32,
+  "exact_rate": 1.0
+ },
+ "active": {
+  "scored_boards": 32,
+  "identity_rate": 1.0,
+  "cells_rate": 0.9375,
+  "exact_rate": 0.9375
+ },
+ "ghost": {
+  "scored_boards": 32,
+  "identity_rate": 1.0,
+  "cells_rate": 0.9375,
+  "exact_rate": 0.9375
+ },
+ "frame": {
+  "mean_error_cells": 0.1150855313504287,
+  "registered": 24
+ },
+ "confidence": {
+  "frames": 32,
+  "verdicts": {
+   "refused": {
+    "frames": 20,
+    "exact": 15,
+    "sample_ids": [
+     "hold_per_172011",
+     "hold_per_201529",
+     "hold_per_165427",
+     "hold_per_050612",
+     "hold_rot_173951",
+     "hold_rot_050646",
+     "hold_s040_172011",
+     "hold_s035_165540",
+     "hold_jpeg45_173951",
+     "hold_blur16_172011",
+     "hold_blur30_202229",
+     "hold_blur40_050612",
+     "hold_occ_a_165427",
+     "hold_occ_b_165540",
+     "hold_occ_c_232802",
+     "hold_occ_d_201529",
+     "hold_occ_e_203721",
+     "hold_occ_f_050646",
+     "hold_pad_square_173951",
+     "hold_crop_nonext_pad_031520"
+    ]
+   },
+   "in_envelope": {
+    "frames": 12,
+    "exact": 12,
+    "sample_ids": [
+     "hold_rot_202229",
+     "hold_rot_031520",
+     "hold_s030_203401",
+     "hold_s025_050722",
+     "hold_jpeg35_204535",
+     "hold_jpeg25_232614",
+     "hold_jpeg18_202229",
+     "hold_blur22_203547",
+     "hold_pad_dark_to_light_232614",
+     "hold_pad_light_to_dark_230432",
+     "hold_pad_wide_202229",
+     "hold_crop_nohold_pad_203547"
+    ]
+   }
+  },
+  "in_envelope": 12,
+  "in_envelope_exact": 12,
+  "false_confident": [],
+  "uncertain": 0,
+  "refused": 20,
+  "mean_confidence_in_envelope": 0.9261058333333333
+ }
+}
+{
+ "active_cells": {
+  "frames": 2,
+  "sample_ids": [
+   "hold_per_201529",
+   "hold_blur40_050612"
+  ]
+ },
+ "ghost_cells": {
+  "frames": 2,
+  "sample_ids": [
+   "hold_per_201529",
+   "hold_blur40_050612"
+  ]
+ },
+ "frame_inexact": {
+  "frames": 5,
+  "sample_ids": [
+   "hold_per_201529",
+   "hold_per_165427",
+   "hold_blur40_050612",
+   "hold_occ_e_203721",
+   "hold_occ_f_050646"
+  ]
+ },
+ "board_false_positive": {
+  "frames": 3,
+  "sample_ids": [
+   "hold_per_165427",
+   "hold_blur40_050612",
+   "hold_occ_e_203721"
+  ]
+ },
+ "board_false_negative": {
+  "frames": 2,
+  "sample_ids": [
+   "hold_blur40_050612",
+   "hold_occ_f_050646"
+  ]
+ },
+ "board_occluded_cell_error": {
+  "frames": 2,
+  "sample_ids": [
+   "hold_occ_e_203721",
+   "hold_occ_f_050646"
+  ]
+ }
+}
+{"holdout-r1": {"name": "holdout-r1", "returncode": 0, "seconds": 74.59, "git": {"head": "33ee629912a2402b8c40b62dc76f4263ac9b4a56", "dirty": false}, "exact": [27, 32], "board_f1": 0.9698467622343055, "queue": 32, "hold": 32, "active_exact_rate": 0.9375, "ghost_exact_rate": 0.9375, "taxonomy": {"active_cells": {"frames": 2, "sample_ids": ["hold_per_201529", "hold_blur40_050612"]}, "ghost_cells": {"frames": 2, "sample_ids": ["hold_per_201529", "hold_blur40_050612"]}, "frame_inexact": {"frames": 5, "sample_ids": ["hold_per_201529", "hold_per_165427", "hold_blur40_050612", "hold_occ_e_203721", "hold_occ_f_050646"]}, "board_false_positive": {"frames": 3, "sample_ids": ["hold_per_165427", "hold_blur40_050612", "hold_occ_e_203721"]}, "board_false_negative": {"frames": 2, "sample_ids": ["hold_blur40_050612", "hold_occ_f_050646"]}, "board_occluded_cell_error": {"frames": 2, "sample_ids": ["hold_occ_e_203721", "hold_occ_f_050646"]}}}}
+{
+ "frames": 9,
+ "exact_frames": 9,
+ "exact_rate": 1.0,
+ "board": {
+  "tp": 297,
+  "fp": 0,
+  "fn": 0,
+  "tn": 1503,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "accuracy": 1.0,
+  "exact_boards": 9,
+  "exact_rate": 1.0,
+  "visible_accuracy": 1.0,
+  "visible_exact_boards": 9,
+  "refused_cells": 0
+ },
+ "queue": {
+  "slot_accuracy": 1.0,
+  "exact_boards": 9,
+  "exact_rate": 1.0
+ },
+ "hold": {
+  "exact_boards": 9,
+  "exact_rate": 1.0
+ },
+ "active": {
+  "scored_boards": 9,
+  "identity_rate": 1.0,
+  "cells_rate": 1.0,
+  "exact_rate": 1.0
+ },
+ "ghost": {
+  "scored_boards": 9,
+  "identity_rate": 1.0,
+  "cells_rate": 1.0,
+  "exact_rate": 1.0
+ },
+ "frame": {
+  "mean_error_cells": 0.1151837544747648,
+  "registered": 9
+ },
+ "confidence": {
+  "frames": 9,
+  "verdicts": {
+   "in_envelope": {
+    "frames": 9,
+    "exact": 9,
+    "sample_ids": [
+     "20260828_233144_935b03",
+     "20260910_174836_b5460e",
+     "20260910_175047_b11850",
+     "20260910_175308_c7b83d",
+     "20260910_175436_61eda9",
+     "20260910_180000_0b7e18",
+     "20260910_180144_93ee52",
+     "20260910_180257_daef9b",
+     "20260910_180710_8fe9e3"
+    ]
+   }
+  },
+  "in_envelope": 9,
+  "in_envelope_exact": 9,
+  "false_confident": [],
+  "uncertain": 0,
+  "refused": 0,
+  "mean_confidence_in_envelope": 0.8832797777777778
+ }
+}
+{}
+{"independent": {"name": "independent", "returncode": 0, "seconds": 21.9, "git": {"head": "33ee629912a2402b8c40b62dc76f4263ac9b4a56", "dirty": false}, "exact": [9, 9], "board_f1": 1.0, "queue": 9, "hold": 9, "active_exact_rate": 1.0, "ghost_exact_rate": 1.0, "taxonomy": {}}}
+{
+ "frames": 1,
+ "exact_frames": 1,
+ "exact_rate": 1.0,
+ "board": {
+  "tp": 96,
+  "fp": 0,
+  "fn": 0,
+  "tn": 104,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "accuracy": 1.0,
+  "exact_boards": 1,
+  "exact_rate": 1.0,
+  "visible_accuracy": 1.0,
+  "visible_exact_boards": 1,
+  "refused_cells": 0
+ },
+ "queue": {
+  "slot_accuracy": 0.0,
+  "exact_boards": 1,
+  "exact_rate": 1.0
+ },
+ "hold": {
+  "exact_boards": 1,
+  "exact_rate": 1.0
+ },
+ "active": {
+  "scored_boards": 1,
+  "identity_rate": 1.0,
+  "cells_rate": 1.0,
+  "exact_rate": 1.0
+ },
+ "ghost": {
+  "scored_boards": 1,
+  "identity_rate": 1.0,
+  "cells_rate": 1.0,
+  "exact_rate": 1.0
+ },
+ "frame": {
+  "mean_error_cells": 0.07776192433715383,
+  "registered": 1
+ },
+ "confidence": {
+  "frames": 1,
+  "verdicts": {
+   "refused": {
+    "frames": 1,
+    "exact": 1,
+    "sample_ids": [
+     "solver_card_board_diagram"
+    ]
+   }
+  },
+  "in_envelope": 0,
+  "in_envelope_exact": 0,
+  "false_confident": [],
+  "uncertain": 0,
+  "refused": 1,
+  "mean_confidence_in_envelope": 0.0
+ }
+}
+{}
+{"diagram-r1": {"name": "diagram-r1", "returncode": 0, "seconds": 3.68, "git": {"head": "33ee629912a2402b8c40b62dc76f4263ac9b4a56", "dirty": false}, "exact": [1, 1], "board_f1": 1.0, "queue": 1, "hold": 1, "active_exact_rate": 1.0, "ghost_exact_rate": 1.0, "taxonomy": {}}}
+{"supervisor_pid": 11056, "command": ["C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe", "runs/evidence-r2/run_group.py", "B"], "git_head": "33ee629912a2402b8c40b62dc76f4263ac9b4a56", "git_dirty": false, "git_worktree": "C:\\Users\\micha\\Code\\tetris-state-vision", "memory_bytes": 2147483648, "wall_seconds": 1800.0, "work_items": 1000, "cpu_library_threads": {"OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "OPENBLAS_DEFAULT_NUM_THREADS": "1", "GOTO_NUM_THREADS": "1"}, "thread_policy": {"threads": 1, "mode": "single"}, "accelerator": {"gpu_mib": null}, "launch_budget": {"verdict": "launch-budget-admitted", "declaration": {"memory_mib": 2048.0, "memory_bytes": 2147483648, "wall_seconds": 1800.0}, "memory": {"verdict": "launch-budget-admitted", "declared_bytes": 2147483648, "required_bytes": 1027148800, "headroom_bytes": 1120334848, "reason": "memory: 2,048.0 MiB (2,147,483,648 B) clears the 979.6 MiB this record requires, with 1,120,334,848 B spare over the 783.7 MiB peak (821,719,040 B at runs/evidence-r2-1f567ab/group-B-job.json); the pass that was admitted peaked at 821,719,040 B (783.7 MiB, runs/evidence-r2-1f567ab/group-B-job.json)."}, "wall": {"verdict": "launch-budget-admitted", "required_seconds": 804.4, "headroom_seconds": 995.6, "reason": "wall: 1,800.000 s clears the 804.400 s this record requires - 1.25x the 643.520 s the passing pass took (runs/evidence-r2-1f567ab/group-B-job.json) - with 995.600 s spare."}, "reasons": ["memory: 2,048.0 MiB (2,147,483,648 B) clears the 979.6 MiB this record requires, with 1,120,334,848 B spare over the 783.7 MiB peak (821,719,040 B at runs/evidence-r2-1f567ab/group-B-job.json); the pass that was admitted peaked at 821,719,040 B (783.7 MiB, runs/evidence-r2-1f567ab/group-B-job.json).", "wall: 1,800.000 s clears the 804.400 s this record requires - 1.25x the 643.520 s the passing pass took (runs/evidence-r2-1f567ab/group-B-job.json) - with 995.600 s spare."]}, "child_executable": "C:\\Users\\micha\\Code\\tetris-state-vision\\.venv\\Scripts\\python.exe", "job_name": "Local\\TetrisStateVision-00c33faa301149d688fe599ec00b9969", "guard": "readback-verified Windows aggregate Job commit + kill-on-close", "supervisor_script_sha256": "412ed16232b6a8b6dfd359fb835fba267b325f5bf57dd537ef150ac5cd40ddb5", "system_pressure_guard": "GetPerformanceInfo/0.2s", "system_at_admission": {"commit_bytes": 24579026944, "commit_limit_bytes": 35663319040, "physical_bytes": 33515835392, "available_physical_bytes": 16090066944, "counter_source": "GetPerformanceInfo"}, "system_pressure": {"reason": null, "stop_commit_bytes": 32096987136, "minimum_available_physical_bytes": 2147483648, "reserved_job_bytes": 0}, "status": "passed", "exit_code": 0, "elapsed_seconds": 630.444, "child_pid": 11820, "last_system_memory": {"commit_bytes": 24701108224, "commit_limit_bytes": 35663319040, "physical_bytes": 33515835392, "available_physical_bytes": 16194981888, "counter_source": "GetPerformanceInfo"}, "peak_job_commit_bytes": 829038592}

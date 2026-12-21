@@ -1,0 +1,264 @@
+{
+  "holdout-r2": {
+    "name": "holdout-r2",
+    "returncode": 0,
+    "seconds": 143.77,
+    "git": {
+      "head": "33ee629912a2402b8c40b62dc76f4263ac9b4a56",
+      "dirty": false
+    },
+    "exact": [
+      22,
+      36
+    ],
+    "board_f1": 0.8912009512485137,
+    "queue": 32,
+    "hold": 30,
+    "active_exact_rate": 0.8611111111111112,
+    "ghost_exact_rate": 0.7777777777777778,
+    "taxonomy": {
+      "board_false_negative": {
+        "frames": 10,
+        "sample_ids": [
+          "h2_clean_3_09215858",
+          "h2_perspective_0_10172708",
+          "h2_perspective_2_26223710",
+          "h2_perspective_4_29193736",
+          "h2_jpeg_2_09215858",
+          "h2_blur_2_13211305",
+          "h2_blur_3_29193736",
+          "h2_occlude_0_18164258",
+          "h2_occlude_3_09215858",
+          "h2_occlude_5_19001841"
+        ]
+      },
+      "frame_inexact": {
+        "frames": 14,
+        "sample_ids": [
+          "h2_clean_3_09215858",
+          "h2_perspective_0_10172708",
+          "h2_perspective_2_26223710",
+          "h2_perspective_3_13211305",
+          "h2_perspective_4_29193736",
+          "h2_rotate_0_ed4cfd70",
+          "h2_jpeg_2_09215858",
+          "h2_blur_2_13211305",
+          "h2_blur_3_29193736",
+          "h2_occlude_0_18164258",
+          "h2_occlude_3_09215858",
+          "h2_occlude_4_10172708",
+          "h2_occlude_5_19001841",
+          "h2_theme_pad_square"
+        ]
+      },
+      "board_false_positive": {
+        "frames": 6,
+        "sample_ids": [
+          "h2_perspective_0_10172708",
+          "h2_perspective_2_26223710",
+          "h2_perspective_4_29193736",
+          "h2_blur_2_13211305",
+          "h2_blur_3_29193736",
+          "h2_occlude_4_10172708"
+        ]
+      },
+      "queue_length": {
+        "frames": 4,
+        "sample_ids": [
+          "h2_perspective_0_10172708",
+          "h2_perspective_4_29193736",
+          "h2_blur_2_13211305",
+          "h2_blur_3_29193736"
+        ]
+      },
+      "queue_piece": {
+        "frames": 4,
+        "sample_ids": [
+          "h2_perspective_0_10172708",
+          "h2_perspective_4_29193736",
+          "h2_blur_2_13211305",
+          "h2_blur_3_29193736"
+        ]
+      },
+      "active_identity": {
+        "frames": 5,
+        "sample_ids": [
+          "h2_perspective_0_10172708",
+          "h2_perspective_2_26223710",
+          "h2_perspective_4_29193736",
+          "h2_blur_3_29193736",
+          "h2_occlude_4_10172708"
+        ]
+      },
+      "active_cells": {
+        "frames": 5,
+        "sample_ids": [
+          "h2_perspective_0_10172708",
+          "h2_perspective_2_26223710",
+          "h2_perspective_4_29193736",
+          "h2_blur_3_29193736",
+          "h2_occlude_4_10172708"
+        ]
+      },
+      "ghost_identity": {
+        "frames": 6,
+        "sample_ids": [
+          "h2_perspective_0_10172708",
+          "h2_perspective_2_26223710",
+          "h2_perspective_4_29193736",
+          "h2_blur_3_29193736",
+          "h2_occlude_0_18164258",
+          "h2_occlude_4_10172708"
+        ]
+      },
+      "ghost_cells": {
+        "frames": 8,
+        "sample_ids": [
+          "h2_perspective_0_10172708",
+          "h2_perspective_2_26223710",
+          "h2_perspective_4_29193736",
+          "h2_blur_2_13211305",
+          "h2_blur_3_29193736",
+          "h2_occlude_0_18164258",
+          "h2_occlude_3_09215858",
+          "h2_occlude_4_10172708"
+        ]
+      },
+      "hold_status": {
+        "frames": 6,
+        "sample_ids": [
+          "h2_perspective_3_13211305",
+          "h2_perspective_4_29193736",
+          "h2_rotate_0_ed4cfd70",
+          "h2_blur_2_13211305",
+          "h2_blur_3_29193736",
+          "h2_theme_pad_square"
+        ]
+      },
+      "board_occluded_cell_error": {
+        "frames": 4,
+        "sample_ids": [
+          "h2_occlude_0_18164258",
+          "h2_occlude_3_09215858",
+          "h2_occlude_4_10172708",
+          "h2_occlude_5_19001841"
+        ]
+      }
+    }
+  },
+  "video-match-r1": {
+    "name": "video-match-r1",
+    "returncode": 0,
+    "seconds": 35.47,
+    "git": {
+      "head": "33ee629912a2402b8c40b62dc76f4263ac9b4a56",
+      "dirty": false
+    },
+    "exact": [
+      20,
+      20
+    ],
+    "board_f1": 1.0,
+    "queue": 20,
+    "hold": 20,
+    "active_exact_rate": 1.0,
+    "ghost_exact_rate": 1.0,
+    "taxonomy": {}
+  },
+  "video-match-r3": {
+    "name": "video-match-r3",
+    "returncode": 0,
+    "seconds": 51.57,
+    "git": {
+      "head": "33ee629912a2402b8c40b62dc76f4263ac9b4a56",
+      "dirty": false
+    },
+    "exact": [
+      9,
+      9
+    ],
+    "board_f1": 1.0,
+    "queue": 9,
+    "hold": 9,
+    "active_exact_rate": 1.0,
+    "ghost_exact_rate": 1.0,
+    "taxonomy": {}
+  },
+  "robustness-r1": {
+    "name": "robustness-r1",
+    "returncode": 0,
+    "seconds": 64.33,
+    "git": {
+      "head": "33ee629912a2402b8c40b62dc76f4263ac9b4a56",
+      "dirty": false
+    },
+    "exact": [
+      30,
+      30
+    ],
+    "board_f1": 1.0,
+    "queue": 30,
+    "hold": 30,
+    "active_exact_rate": 1.0,
+    "ghost_exact_rate": 1.0,
+    "taxonomy": {}
+  },
+  "independent-r2": {
+    "name": "independent-r2",
+    "returncode": 0,
+    "seconds": 68.35,
+    "git": {
+      "head": "33ee629912a2402b8c40b62dc76f4263ac9b4a56",
+      "dirty": false
+    },
+    "exact": [
+      28,
+      30
+    ],
+    "board_f1": 0.9995906672124437,
+    "queue": 30,
+    "hold": 29,
+    "active_exact_rate": 1.0,
+    "ghost_exact_rate": 1.0,
+    "taxonomy": {
+      "board_false_negative": {
+        "frames": 1,
+        "sample_ids": [
+          "20260909_215858"
+        ]
+      },
+      "frame_inexact": {
+        "frames": 2,
+        "sample_ids": [
+          "20260909_215858",
+          "20261013_211305"
+        ]
+      },
+      "hold_status": {
+        "frames": 1,
+        "sample_ids": [
+          "20261013_211305"
+        ]
+      }
+    }
+  },
+  "independent-r3": {
+    "name": "independent-r3",
+    "returncode": 0,
+    "seconds": 19.15,
+    "git": {
+      "head": "33ee629912a2402b8c40b62dc76f4263ac9b4a56",
+      "dirty": false
+    },
+    "exact": [
+      10,
+      10
+    ],
+    "board_f1": 1.0,
+    "queue": 10,
+    "hold": 10,
+    "active_exact_rate": 1.0,
+    "ghost_exact_rate": 1.0,
+    "taxonomy": {}
+  }
+}

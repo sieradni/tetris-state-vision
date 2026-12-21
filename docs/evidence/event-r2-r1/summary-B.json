@@ -1,0 +1,380 @@
+{
+  "calibration-r2": {
+    "name": "calibration-r2",
+    "returncode": 0,
+    "seconds": 529.9,
+    "git": {
+      "head": "33ee629912a2402b8c40b62dc76f4263ac9b4a56",
+      "dirty": false
+    },
+    "exact": [
+      107,
+      151
+    ],
+    "board_f1": 0.9517330146180013,
+    "queue": 141,
+    "hold": 147,
+    "active_exact_rate": 0.847682119205298,
+    "ghost_exact_rate": 0.8609271523178808,
+    "taxonomy": {
+      "board_false_positive": {
+        "frames": 19,
+        "sample_ids": [
+          "cal2_0_935b03_jpeg",
+          "cal2_0_935b03_blur",
+          "cal2_2_b11850_per",
+          "cal2_2_b11850_occ",
+          "cal2_3_c7b83d_blur",
+          "cal2_3_c7b83d_per",
+          "cal2_4_61eda9_per",
+          "cal2_4_61eda9_occ",
+          "cal2_7_daef9b_per",
+          "cal2_8_8fe9e3_per",
+          "cal2_8_8fe9e3_occ",
+          "cal2_c_2_42bdc4_blur",
+          "cal2_c_3_547ce4_per",
+          "cal2_c_6_262c8f_blur",
+          "cal2_c_7_5420d4_blur",
+          "cal2_c_7_5420d4_per",
+          "cal2_c_7_5420d4_down",
+          "cal2_c_10_5c8186_per",
+          "cal2_c_11_11f4a7_blur"
+        ]
+      },
+      "ghost_identity": {
+        "frames": 17,
+        "sample_ids": [
+          "cal2_0_935b03_jpeg",
+          "cal2_0_935b03_blur",
+          "cal2_3_c7b83d_per",
+          "cal2_4_61eda9_per",
+          "cal2_6_93ee52_per",
+          "cal2_7_daef9b_per",
+          "cal2_7_daef9b_occ",
+          "cal2_8_8fe9e3_per",
+          "cal2_c_2_42bdc4_blur",
+          "cal2_c_6_262c8f_blur",
+          "cal2_c_6_262c8f_down",
+          "cal2_c_7_5420d4_blur",
+          "cal2_c_7_5420d4_per",
+          "cal2_c_9_6af11e_blur",
+          "cal2_c_9_6af11e_down",
+          "cal2_c_11_11f4a7_blur",
+          "cal2_c_11_11f4a7_per"
+        ]
+      },
+      "ghost_cells": {
+        "frames": 21,
+        "sample_ids": [
+          "cal2_0_935b03_jpeg",
+          "cal2_0_935b03_blur",
+          "cal2_0_935b03_occ",
+          "cal2_2_b11850_occ",
+          "cal2_3_c7b83d_per",
+          "cal2_3_c7b83d_occ",
+          "cal2_4_61eda9_per",
+          "cal2_6_93ee52_per",
+          "cal2_7_daef9b_per",
+          "cal2_7_daef9b_occ",
+          "cal2_8_8fe9e3_per",
+          "cal2_c_2_42bdc4_blur",
+          "cal2_c_6_262c8f_blur",
+          "cal2_c_6_262c8f_down",
+          "cal2_c_7_5420d4_blur",
+          "cal2_c_7_5420d4_per",
+          "cal2_c_7_5420d4_down",
+          "cal2_c_9_6af11e_blur",
+          "cal2_c_9_6af11e_down",
+          "cal2_c_11_11f4a7_blur",
+          "cal2_c_11_11f4a7_per"
+        ]
+      },
+      "frame_inexact": {
+        "frames": 44,
+        "sample_ids": [
+          "cal2_0_935b03_jpeg",
+          "cal2_0_935b03_blur",
+          "cal2_0_935b03_occ",
+          "cal2_1_b5460e_per",
+          "cal2_2_b11850_per",
+          "cal2_2_b11850_occ",
+          "cal2_3_c7b83d_blur",
+          "cal2_3_c7b83d_per",
+          "cal2_3_c7b83d_occ",
+          "cal2_4_61eda9_per",
+          "cal2_4_61eda9_occ",
+          "cal2_5_0b7e18_rot",
+          "cal2_5_0b7e18_occ",
+          "cal2_6_93ee52_per",
+          "cal2_7_daef9b_rot",
+          "cal2_7_daef9b_down",
+          "cal2_7_daef9b_jpeg",
+          "cal2_7_daef9b_per",
+          "cal2_7_daef9b_occ",
+          "cal2_8_8fe9e3_per",
+          "cal2_8_8fe9e3_occ",
+          "cal2_pad_3_c7b83d",
+          "cal2_c_0_c66e67_rot",
+          "cal2_c_1_89671f_jpeg",
+          "cal2_c_1_89671f_blur",
+          "cal2_c_2_42bdc4_blur",
+          "cal2_c_2_42bdc4_per",
+          "cal2_c_3_547ce4_rot",
+          "cal2_c_3_547ce4_per",
+          "cal2_c_4_4e41f6_rot",
+          "cal2_c_4_4e41f6_blur",
+          "cal2_c_5_6bf4fc_rot",
+          "cal2_c_5_6bf4fc_per",
+          "cal2_c_5_6bf4fc_pad",
+          "cal2_c_6_262c8f_blur",
+          "cal2_c_6_262c8f_down",
+          "cal2_c_7_5420d4_blur",
+          "cal2_c_7_5420d4_per",
+          "cal2_c_7_5420d4_down",
+          "cal2_c_9_6af11e_blur",
+          "cal2_c_9_6af11e_down",
+          "cal2_c_10_5c8186_per",
+          "cal2_c_11_11f4a7_blur",
+          "cal2_c_11_11f4a7_per"
+        ]
+      },
+      "board_false_negative": {
+        "frames": 28,
+        "sample_ids": [
+          "cal2_0_935b03_blur",
+          "cal2_0_935b03_occ",
+          "cal2_3_c7b83d_per",
+          "cal2_3_c7b83d_occ",
+          "cal2_5_0b7e18_rot",
+          "cal2_5_0b7e18_occ",
+          "cal2_6_93ee52_per",
+          "cal2_7_daef9b_rot",
+          "cal2_7_daef9b_down",
+          "cal2_7_daef9b_jpeg",
+          "cal2_7_daef9b_per",
+          "cal2_7_daef9b_occ",
+          "cal2_8_8fe9e3_per",
+          "cal2_8_8fe9e3_occ",
+          "cal2_c_1_89671f_jpeg",
+          "cal2_c_1_89671f_blur",
+          "cal2_c_2_42bdc4_blur",
+          "cal2_c_2_42bdc4_per",
+          "cal2_c_3_547ce4_per",
+          "cal2_c_4_4e41f6_rot",
+          "cal2_c_4_4e41f6_blur",
+          "cal2_c_6_262c8f_blur",
+          "cal2_c_7_5420d4_blur",
+          "cal2_c_7_5420d4_per",
+          "cal2_c_7_5420d4_down",
+          "cal2_c_10_5c8186_per",
+          "cal2_c_11_11f4a7_blur",
+          "cal2_c_11_11f4a7_per"
+        ]
+      },
+      "active_cells": {
+        "frames": 23,
+        "sample_ids": [
+          "cal2_1_b5460e_per",
+          "cal2_2_b11850_per",
+          "cal2_3_c7b83d_blur",
+          "cal2_3_c7b83d_per",
+          "cal2_4_61eda9_per",
+          "cal2_4_61eda9_occ",
+          "cal2_6_93ee52_per",
+          "cal2_7_daef9b_down",
+          "cal2_7_daef9b_per",
+          "cal2_7_daef9b_occ",
+          "cal2_8_8fe9e3_per",
+          "cal2_c_2_42bdc4_blur",
+          "cal2_c_2_42bdc4_per",
+          "cal2_c_5_6bf4fc_rot",
+          "cal2_c_5_6bf4fc_per",
+          "cal2_c_5_6bf4fc_pad",
+          "cal2_c_6_262c8f_blur",
+          "cal2_c_7_5420d4_blur",
+          "cal2_c_7_5420d4_per",
+          "cal2_c_7_5420d4_down",
+          "cal2_c_10_5c8186_per",
+          "cal2_c_11_11f4a7_blur",
+          "cal2_c_11_11f4a7_per"
+        ]
+      },
+      "queue_length": {
+        "frames": 9,
+        "sample_ids": [
+          "cal2_3_c7b83d_blur",
+          "cal2_3_c7b83d_per",
+          "cal2_7_daef9b_down",
+          "cal2_c_3_547ce4_rot",
+          "cal2_c_3_547ce4_per",
+          "cal2_c_6_262c8f_blur",
+          "cal2_c_7_5420d4_per",
+          "cal2_c_10_5c8186_per",
+          "cal2_c_11_11f4a7_per"
+        ]
+      },
+      "queue_piece": {
+        "frames": 10,
+        "sample_ids": [
+          "cal2_3_c7b83d_blur",
+          "cal2_3_c7b83d_per",
+          "cal2_7_daef9b_down",
+          "cal2_pad_3_c7b83d",
+          "cal2_c_3_547ce4_rot",
+          "cal2_c_3_547ce4_per",
+          "cal2_c_6_262c8f_blur",
+          "cal2_c_7_5420d4_per",
+          "cal2_c_10_5c8186_per",
+          "cal2_c_11_11f4a7_per"
+        ]
+      },
+      "active_identity": {
+        "frames": 16,
+        "sample_ids": [
+          "cal2_3_c7b83d_per",
+          "cal2_4_61eda9_per",
+          "cal2_4_61eda9_occ",
+          "cal2_6_93ee52_per",
+          "cal2_7_daef9b_per",
+          "cal2_7_daef9b_occ",
+          "cal2_c_2_42bdc4_blur",
+          "cal2_c_5_6bf4fc_rot",
+          "cal2_c_5_6bf4fc_per",
+          "cal2_c_5_6bf4fc_pad",
+          "cal2_c_6_262c8f_blur",
+          "cal2_c_7_5420d4_blur",
+          "cal2_c_7_5420d4_per",
+          "cal2_c_10_5c8186_per",
+          "cal2_c_11_11f4a7_blur",
+          "cal2_c_11_11f4a7_per"
+        ]
+      },
+      "board_occluded_cell_error": {
+        "frames": 3,
+        "sample_ids": [
+          "cal2_3_c7b83d_occ",
+          "cal2_5_0b7e18_occ",
+          "cal2_8_8fe9e3_occ"
+        ]
+      },
+      "hold_status": {
+        "frames": 2,
+        "sample_ids": [
+          "cal2_6_93ee52_per",
+          "cal2_c_11_11f4a7_blur"
+        ]
+      },
+      "hold_piece": {
+        "frames": 2,
+        "sample_ids": [
+          "cal2_c_0_c66e67_rot",
+          "cal2_c_6_262c8f_blur"
+        ]
+      }
+    }
+  },
+  "holdout-r1": {
+    "name": "holdout-r1",
+    "returncode": 0,
+    "seconds": 74.59,
+    "git": {
+      "head": "33ee629912a2402b8c40b62dc76f4263ac9b4a56",
+      "dirty": false
+    },
+    "exact": [
+      27,
+      32
+    ],
+    "board_f1": 0.9698467622343055,
+    "queue": 32,
+    "hold": 32,
+    "active_exact_rate": 0.9375,
+    "ghost_exact_rate": 0.9375,
+    "taxonomy": {
+      "active_cells": {
+        "frames": 2,
+        "sample_ids": [
+          "hold_per_201529",
+          "hold_blur40_050612"
+        ]
+      },
+      "ghost_cells": {
+        "frames": 2,
+        "sample_ids": [
+          "hold_per_201529",
+          "hold_blur40_050612"
+        ]
+      },
+      "frame_inexact": {
+        "frames": 5,
+        "sample_ids": [
+          "hold_per_201529",
+          "hold_per_165427",
+          "hold_blur40_050612",
+          "hold_occ_e_203721",
+          "hold_occ_f_050646"
+        ]
+      },
+      "board_false_positive": {
+        "frames": 3,
+        "sample_ids": [
+          "hold_per_165427",
+          "hold_blur40_050612",
+          "hold_occ_e_203721"
+        ]
+      },
+      "board_false_negative": {
+        "frames": 2,
+        "sample_ids": [
+          "hold_blur40_050612",
+          "hold_occ_f_050646"
+        ]
+      },
+      "board_occluded_cell_error": {
+        "frames": 2,
+        "sample_ids": [
+          "hold_occ_e_203721",
+          "hold_occ_f_050646"
+        ]
+      }
+    }
+  },
+  "independent": {
+    "name": "independent",
+    "returncode": 0,
+    "seconds": 21.9,
+    "git": {
+      "head": "33ee629912a2402b8c40b62dc76f4263ac9b4a56",
+      "dirty": false
+    },
+    "exact": [
+      9,
+      9
+    ],
+    "board_f1": 1.0,
+    "queue": 9,
+    "hold": 9,
+    "active_exact_rate": 1.0,
+    "ghost_exact_rate": 1.0,
+    "taxonomy": {}
+  },
+  "diagram-r1": {
+    "name": "diagram-r1",
+    "returncode": 0,
+    "seconds": 3.68,
+    "git": {
+      "head": "33ee629912a2402b8c40b62dc76f4263ac9b4a56",
+      "dirty": false
+    },
+    "exact": [
+      1,
+      1
+    ],
+    "board_f1": 1.0,
+    "queue": 1,
+    "hold": 1,
+    "active_exact_rate": 1.0,
+    "ghost_exact_rate": 1.0,
+    "taxonomy": {}
+  }
+}
