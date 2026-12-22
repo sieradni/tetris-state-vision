@@ -1789,7 +1789,7 @@ def _find_active(kinds, features, preferred_piece=None):
                         continue
                     strong_visible = [cell for cell in visible if kinds.get(cell) == "colored"]
                     partial = [cell for cell in visible if kinds.get(cell) != "colored"]
-                    if (strong_visible
+                    if (preferred_piece is None and strong_visible
                             and all(cell[1] >= ROWS for cell in strong_visible)
                             and all(features.get(cell, {}).get("center", 0.0) < ACTIVE_BRIGHT_CENTRE
                                     for cell in strong_visible)):
@@ -1810,9 +1810,11 @@ def _find_active(kinds, features, preferred_piece=None):
                         # cell and three partial cells that still match its colour.  When a
                         # visible ghost shape fixes the piece type, a hidden cell above the
                         # top border completes the same shape.
+                        highest_solid = max(r for _, r in strong_visible)
                         hidden_above = {cell for cell in partial
                                         if clipped_top and preferred_piece is not None
-                                        and cell[1] >= ROWS and kinds.get(cell) == "empty"}
+                                        and cell[1] >= ROWS and cell[1] > highest_solid
+                                        and kinds.get(cell) == "empty"}
                         partial_visible = [cell for cell in partial if cell not in hidden_above]
                         if partial_visible:
                             partial_features = [features.get(cell) for cell in partial_visible]
@@ -3718,7 +3720,9 @@ def _overlay_present(work, lattice):
                 run_max = max(run_max, cells)
                 if cells >= 0.8:
                     runs += 1
-    return runs >= 10 and run_max >= 5.0 and float(offgrid) / max(1, total) < 0.35
+    if float(offgrid) / max(1, total) >= 0.35:
+        return False
+    return run_max >= 5.0 or (runs >= 20 and run_max >= 2.5)
 
 
 def read_clean(image, _sharpen=True, _soft=False):

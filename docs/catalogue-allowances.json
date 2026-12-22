@@ -1,10 +1,10 @@
 {
   "format": "tetris-vision-catalogue-allowance",
   "version": 1,
-  "live": "3affbb3cd6aa5dd6d00cd1be0ed6a6dc418a6bb6ea439cbd27b41f7a799dcce2",
+  "live": "0c5f9101abc339179084e3c599c4dc2df26702e832f02854e1d6e225d15b815f",
   "covers": [
     "EXP-022",
     "EXP-028"
   ],
-  "reason": "The EXP-234 ghost/active pass changes src/tetris_vision/clean.py (dim-coloured ghost separation, clipped/floating active completion, dim background active rejection, faint dark ghost-group floor and overlay edge-run guard); the 0.5.9 release moved the package version in src/tetris_vision/__init__.py and pyproject.toml from 0.5.8 to 0.5.9."
+  "reason": "The EXP-234/EXP-235 ghost/active pass changes src/tetris_vision/clean.py (dim-coloured ghost separation, clipped/floating active completion, dim background active rejection only without a ghost-fixed piece type, hidden cell completion above the highest solid cell, faint dark ghost-group floor and overlay long-run/many-run guard); the 0.5.9 release moved the package version in src/tetris_vision/__init__.py and pyproject.toml from 0.5.8 to 0.5.9."
 }

@@ -278,6 +278,32 @@ class CleanReadTests(unittest.TestCase):
         piece, full, visible = _find_active(kinds, features, preferred_piece="J")
         self.assertEqual(piece, "J")
         self.assertEqual(full, {(3, 19), (4, 19), (5, 19), (3, 20)})
+        kinds = {(3, 21): "colored", (4, 21): "colored", (5, 21): "colored", (3, 20): "empty"}
+        features = {cell: _features(colored=1.0, fill=1.0, strong=0.0, center=50.0,
+                                   center_std=2.0, color=np.array([83.0, 45.0, 22.0]))
+                    for cell in ((3, 21), (4, 21), (5, 21))}
+        features[(3, 20)] = _features()
+        self.assertIsNone(_find_active(kinds, features)[0])
+        piece, full, visible = _find_active(kinds, features, preferred_piece="L")
+        self.assertEqual(piece, "L")
+        self.assertEqual(full, {(3, 21), (4, 21), (5, 21), (5, 22)})
+        self.assertEqual(visible, {(3, 21), (4, 21), (5, 21)})
+        self.assertNotIn((3, 20), full)
+
+    def test_a_short_bar_overlay_needs_many_offgrid_runs(self):
+        from tetris_vision.clean import _overlay_present, _skew_search, _detect_work_lattice
+        def present(lines):
+            image, draw = empty_board_scene()
+            for col in range(lines):
+                x = int(round(LEFT + (col + 0.5) * CELL))
+                y0 = int(round(TOP + 2 * CELL))
+                draw.line((x, y0, x, int(round(y0 + 2.8 * CELL))), fill=(230, 80, 220), width=3)
+            array = _rgb(image)
+            skew = _skew_search(array)["angle"]
+            work, lattice, _, _, _ = _detect_work_lattice(array, skew)
+            return _overlay_present(work, lattice)
+        self.assertFalse(present(5))
+        self.assertTrue(present(10))
 
     def test_faint_dark_ghost_groups_are_not_a_ghost_piece(self):
         kinds = {(c, 18): "ghost" for c in range(6, 10)}
