@@ -4,9 +4,10 @@ import unittest
 import numpy as np
 from PIL import Image, ImageDraw
 
-from tetris_vision.clean import (_classify, _edge_support, _find_active, _find_embedded_ghost,
-                                 _ghost_evidence, _inner_floor, _is_bright_ghost,
-                                 _is_dim_colored, _is_translucent_ghost, _panel_piece,
+from tetris_vision.clean import (_classify, _edge_support, _find_active, _find_dim_ghost_pixels,
+                                 _find_embedded_ghost, _find_ghost_pixels, _ghost_evidence,
+                                 _inner_floor, _is_bright_ghost, _is_dim_colored,
+                                 _is_dim_colour_ghost, _is_translucent_ghost, _panel_piece,
                                  _panel_read, _repair_overlay_cells, _rgb, _row_pitch,
                                  detect_lattice, read_clean, piece_from_cells)
 from tetris_vision.state import Lattice
@@ -240,6 +241,55 @@ class CleanReadTests(unittest.TestCase):
         features = {cell: _features(colored=1.0, color=np.array([200.0, 60.0, 60.0]))
                     for cell in kinds}
         self.assertIsNone(_find_active(kinds, features)[0])
+
+    def test_dim_coloured_ghost_and_background_active_are_separated(self):
+        active = _features(colored=1.0, fill=1.0, strong=1.0, center=150.0, center_std=0.5,
+                           color=np.array([254.0, 192.0, 43.0]))
+        ghost = _features(colored=1.0, fill=1.0, strong=1.0, center=80.0, center_std=0.2,
+                          color=np.array([127.0, 94.0, 20.0]))
+        self.assertTrue(_is_dim_colour_ghost(ghost))
+        self.assertTrue(_is_dim_colour_ghost(ghost, active))
+        scenery = _features(colored=1.0, fill=1.0, strong=0.0, center=54.0, center_std=0.4,
+                            color=np.array([9.0, 73.0, 78.0]))
+        self.assertFalse(_is_dim_colour_ghost(scenery, active))
+        kinds = {(4, 7): "colored", (4, 8): "colored", (5, 8): "colored", (5, 9): "colored"}
+        features = {cell: dict(ghost) for cell in kinds}
+        piece, cells = _find_dim_ghost_pixels(kinds, features)
+        self.assertEqual(piece, "Z")
+        self.assertEqual(cells, set(kinds))
+        dim_kinds = {(0, r): "colored" for r in range(21, 25)}
+        dim_features = {cell: dict(scenery) for cell in dim_kinds}
+        self.assertIsNone(_find_active(dim_kinds, dim_features)[0])
+        kinds = {(4, 15): "colored", (4, 16): "colored", (5, 16): "colored", (5, 17): "colored",
+                 (0, 0): "colored", (1, 0): "colored"}
+        features = {cell: dict(active) for cell in kinds}
+        for cell in ((0, 0), (1, 0)):
+            features[cell] = _features(colored=1.0, fill=1.0, strong=1.0, center=220.0,
+                                       center_std=1.0, color=np.array([200.0, 60.0, 60.0]))
+        piece, full, visible = _find_active(kinds, features)
+        self.assertEqual(piece, "Z")
+        self.assertEqual(full, {(4, 15), (4, 16), (5, 16), (5, 17)})
+        kinds = {(3, 19): "colored", (4, 19): "colored", (5, 19): "colored", (3, 20): "empty"}
+        features = {cell: dict(active) for cell in kinds}
+        features[(3, 20)] = _features()
+        for cell in ((3, 19), (4, 19), (5, 19)):
+            features[cell] = _features(colored=1.0, fill=1.0, strong=1.0, center=100.0,
+                                       center_std=1.0, color=np.array([28.0, 68.0, 203.0]))
+        piece, full, visible = _find_active(kinds, features, preferred_piece="J")
+        self.assertEqual(piece, "J")
+        self.assertEqual(full, {(3, 19), (4, 19), (5, 19), (3, 20)})
+
+    def test_faint_dark_ghost_groups_are_not_a_ghost_piece(self):
+        kinds = {(c, 18): "ghost" for c in range(6, 10)}
+        faint = {cell: _features(fill=0.26, center=14.6, center_std=8.0, colored=0.24)
+                 for cell in kinds}
+        self.assertEqual(_find_ghost_pixels(kinds, faint), (None, set()))
+        dark = {cell: _features(fill=0.55, center=15.1, strong=0.39, center_std=0.9,
+                                colored=0.13, color=np.array([26.9, 18.3, 0.0]))
+                for cell in kinds}
+        piece, cells = _find_ghost_pixels(kinds, dark)
+        self.assertEqual(piece, "I")
+        self.assertEqual(cells, set(kinds))
 
     def test_a_thick_bottom_frame_anchors_on_its_inner_floor_edge(self):
         image = Image.new("RGB", (500, 300), (0, 0, 0))

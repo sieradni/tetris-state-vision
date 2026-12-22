@@ -1,10 +1,10 @@
 {
   "format": "tetris-vision-catalogue-allowance",
   "version": 1,
-  "live": "6acbe4e7aea590df24fb7172532cb9e06ea3a06d14230e46135a78b1203a3ac5",
+  "live": "3affbb3cd6aa5dd6d00cd1be0ed6a6dc418a6bb6ea439cbd27b41f7a799dcce2",
   "covers": [
     "EXP-022",
     "EXP-028"
   ],
-  "reason": "The EXP-233 clean-hold pass changes src/tetris_vision/clean.py (dim-retry hold-band ceiling and out-of-band left UI bar guard); the 0.5.9 release moved the package version in src/tetris_vision/__init__.py and pyproject.toml from 0.5.8 to 0.5.9."
+  "reason": "The EXP-234 ghost/active pass changes src/tetris_vision/clean.py (dim-coloured ghost separation, clipped/floating active completion, dim background active rejection, faint dark ghost-group floor and overlay edge-run guard); the 0.5.9 release moved the package version in src/tetris_vision/__init__.py and pyproject.toml from 0.5.8 to 0.5.9."
 }

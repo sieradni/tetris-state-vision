@@ -37,6 +37,9 @@ GARBAGE_STRONG_FILL = 0.40
 GARBAGE_TOP_FILL = 0.05
 GHOST_CENTRE = 25.0
 GHOST_STRONG = 0.25
+GHOST_GROUP_FILL = 0.40
+DIM_GHOST_CENTRE_MAX = 95.0
+ACTIVE_BRIGHT_CENTRE = 90.0
 EDGE_BRIGHT = 0.08
 # Panel piece cells are bright saturated fills.  Dark outline and anti-aliased edge pixels also
 # have saturation, so a brightness floor is needed to keep them from joining adjacent cells or a
@@ -1473,6 +1476,36 @@ def _is_dim_colored(features):
             and spread > 0.30 and peak >= 30.0 and float(np.ptp(color)) >= 18.0)
 
 
+def _is_dim_colour_ghost(features, reference=None):
+    """A flat saturated full-cell fill at half the active piece's brightness (dim ghost style)."""
+    color = features.get("color") if features is not None else None
+    if color is None or len(color) == 0:
+        return False
+    peak = float(np.max(color))
+    if peak <= 1.0:
+        return False
+    spread = float(np.ptp(color)) / peak
+    if not (features["fill"] > 0.90 and features["center_std"] < 10.0
+            and features.get("colored", 0.0) > 0.85
+            and features.get("neutral", 0.0) < 0.15
+            and features.get("grayish", 0.0) < 0.20
+            and 30.0 < features["center"] < DIM_GHOST_CENTRE_MAX
+            and peak >= 40.0 and spread > 0.45):
+        return False
+    if reference is None:
+        return True
+    ref_color = np.asarray(reference.get("color", []), dtype=np.float32)
+    if ref_color.size != 3:
+        return False
+    color_array = np.asarray(color, dtype=np.float32)
+    norm = float(np.linalg.norm(color_array) * np.linalg.norm(ref_color))
+    if norm <= 0.0:
+        return False
+    if float(np.dot(color_array, ref_color)) / norm < 0.97:
+        return False
+    return features["center"] <= 0.80 * max(float(reference.get("center", 0.0)), 1.0)
+
+
 def _is_translucent_ghost(features, background):
     """A translucent ghost cell at the landing, brighter than the board background.
 
@@ -1664,6 +1697,11 @@ def _find_ghost_pixels(kinds, features=None):
         piece = piece_from_cells(group)
         if piece is None:
             continue
+        if features is not None:
+            mean_fill = float(np.mean([features.get(cell, {}).get("fill", 0.0)
+                                       for cell in group]))
+            if mean_fill < GHOST_GROUP_FILL:
+                continue
         top = max(r for _, r in group)
         evidence = 0.0
         if features is not None:
@@ -1677,6 +1715,31 @@ def _find_ghost_pixels(kinds, features=None):
     if best is None:
         return None, set()
     return best[1], best[2]
+
+
+def _find_dim_ghost_pixels(kinds, features):
+    """Find a floating tetromino of flat, saturated half-brightness cells (dim ghost style)."""
+    cells = {cell for cell, kind in kinds.items()
+             if kind == "colored" and 0 <= cell[0] < COLUMNS and 0 <= cell[1] < ROWS
+             and cell in features and _is_dim_colour_ghost(features[cell])}
+    best = None
+    for group in _components(cells):
+        if len(group) != 4:
+            continue
+        piece = piece_from_cells(group)
+        if piece is None:
+            continue
+        colors = [np.asarray(features[cell]["color"], dtype=np.float32) for cell in group]
+        if max(float(np.linalg.norm(a - b)) for a in colors for b in colors) > 60.0:
+            continue
+        evidence = float(np.mean([features[cell]["fill"] + features[cell]["colored"]
+                                  for cell in group]))
+        key = (round(evidence, 3), max(r for _, r in group))
+        if best is None or key > best[0]:
+            best = (key, piece, group)
+    if best is None:
+        return None, set()
+    return best[1], set(best[2])
 
 
 def _find_active(kinds, features, preferred_piece=None):
@@ -1726,6 +1789,11 @@ def _find_active(kinds, features, preferred_piece=None):
                         continue
                     strong_visible = [cell for cell in visible if kinds.get(cell) == "colored"]
                     partial = [cell for cell in visible if kinds.get(cell) != "colored"]
+                    if (strong_visible
+                            and all(cell[1] >= ROWS for cell in strong_visible)
+                            and all(features.get(cell, {}).get("center", 0.0) < ACTIVE_BRIGHT_CENTRE
+                                    for cell in strong_visible)):
+                        continue
                     top_visible = max(r for _, r in visible)
                     clipped_top = top_visible >= ROWS - 1
                     min_strong = 1 if clipped_top else 2
@@ -1739,27 +1807,34 @@ def _find_active(kinds, features, preferred_piece=None):
                         # palette; a dim saturated cell behind a translucent top header bar is
                         # also accepted, and up to two such dim cells can belong to one piece.
                         # A piece clipped by the top screenshot edge can keep only one solid
-                        # cell and three partial cells that still match its colour.
-                        partial_features = [features.get(cell) for cell in partial]
-                        if any(feature is None for feature in partial_features):
-                            continue
-                        dims = [_is_dim_colored(feature) for feature in partial_features]
-                        if len(partial) > 1 and not all(dims) and not clipped_top:
-                            continue
-                        if not all(dims):
-                            ok = True
-                            for feature in partial_features:
-                                if not _is_partial_colored(feature):
-                                    ok = False
-                                    break
-                                partial_color = feature["color"]
-                                if not any(float(np.dot(partial_color - features[cell]["color"],
-                                                       partial_color - features[cell]["color"])) ** 0.5 < 48.0
-                                           for cell in strong_visible):
-                                    ok = False
-                                    break
-                            if not ok:
+                        # cell and three partial cells that still match its colour.  When a
+                        # visible ghost shape fixes the piece type, a hidden cell above the
+                        # top border completes the same shape.
+                        hidden_above = {cell for cell in partial
+                                        if clipped_top and preferred_piece is not None
+                                        and cell[1] >= ROWS and kinds.get(cell) == "empty"}
+                        partial_visible = [cell for cell in partial if cell not in hidden_above]
+                        if partial_visible:
+                            partial_features = [features.get(cell) for cell in partial_visible]
+                            if any(feature is None for feature in partial_features):
                                 continue
+                            dims = [_is_dim_colored(feature) for feature in partial_features]
+                            if len(partial_visible) > 1 and not all(dims) and not clipped_top:
+                                continue
+                            if not all(dims):
+                                ok = True
+                                for feature in partial_features:
+                                    if not _is_partial_colored(feature):
+                                        ok = False
+                                        break
+                                    partial_color = feature["color"]
+                                    if not any(float(np.dot(partial_color - features[cell]["color"],
+                                                           partial_color - features[cell]["color"])) ** 0.5 < 48.0
+                                               for cell in strong_visible):
+                                        ok = False
+                                        break
+                                if not ok:
+                                    continue
                     group_ids = {group_of.get(cell) for cell in strong_visible}
                     if None in group_ids:
                         continue
@@ -1817,6 +1892,11 @@ def _find_active(kinds, features, preferred_piece=None):
                         if background_cell:
                             continue
                     solo = whole == set(strong_visible) and other_colored <= len(visible) + 1
+                    stack_top = max((r for (c, r) in solid if (c, r) not in candidate), default=-1)
+                    above_stack_bright = (
+                        min(r for _, r in candidate) > stack_top
+                        and any(features.get(cell, {}).get("center", 0.0) >= ACTIVE_BRIGHT_CENTRE
+                                for cell in strong_visible))
                     highlighted = False
                     if not solo:
                         # A bright active piece can rest on or beside a dimmer coloured stack.
@@ -1844,7 +1924,7 @@ def _find_active(kinds, features, preferred_piece=None):
                         continue
                     top = max(r for _, r in visible)
                     in_zone = top >= top_zone
-                    if not in_zone and not solo:
+                    if not in_zone and not solo and not above_stack_bright:
                         projected = _project_ghost(piece, candidate, solid - candidate)
                         if projected == candidate:
                             if not highlighted:
@@ -3638,7 +3718,7 @@ def _overlay_present(work, lattice):
                 run_max = max(run_max, cells)
                 if cells >= 0.8:
                     runs += 1
-    return runs >= 10 and run_max >= 2.5 and float(offgrid) / max(1, total) < 0.35
+    return runs >= 10 and run_max >= 5.0 and float(offgrid) / max(1, total) < 0.35
 
 
 def read_clean(image, _sharpen=True, _soft=False):
@@ -3770,26 +3850,47 @@ def read_clean(image, _sharpen=True, _soft=False):
                 continue
             kinds[cell] = "empty"
     pixel_ghost_piece, pixel_ghost_cells = _find_ghost_pixels(kinds, features)
+    dim_ghost_piece, dim_ghost_cells = _find_dim_ghost_pixels(kinds, features)
     if frameless:
         # A solver/analysis card shows only a locked board grid: every coloured mino is a
         # locked cell, not a falling piece or its projection, and there is no HUD panel.
         pixel_ghost_piece, pixel_ghost_cells = None, set()
+        dim_ghost_piece, dim_ghost_cells = None, set()
         active_piece, active_full, active_visible = None, set(), set()
     else:
+        preferred_ghost = pixel_ghost_piece or dim_ghost_piece
         active_piece, active_full, active_visible = _find_active(kinds, features,
-                                                                 pixel_ghost_piece)
-        if active_piece is None and pixel_ghost_piece is not None:
+                                                                 preferred_ghost)
+        if active_piece is None and preferred_ghost is not None:
             # Retry without the ghost shape when no candidate matches it (for example a ghost
             # pixel shape that is only a partial fragment of the real active piece).
             active_piece, active_full, active_visible = _find_active(kinds, features)
     solid = {cell for cell, kind in kinds.items()
              if kind in ("colored", "garbage") and 0 <= cell[1] < ROWS}
+    dim_ghost = set()
+    if (dim_ghost_piece is not None and dim_ghost_cells
+            and active_piece == dim_ghost_piece and active_full):
+        active_features = [features[cell] for cell in active_visible
+                           if cell in features and kinds.get(cell) == "colored"]
+        if active_features:
+            reference = {
+                "color": np.median(np.stack([f["color"] for f in active_features]), axis=0),
+                "center": float(np.median([f["center"] for f in active_features])),
+            }
+            landing = _project_ghost(active_piece, active_full,
+                                     solid - active_full - dim_ghost_cells)
+            if (landing == dim_ghost_cells
+                    and all(_is_dim_colour_ghost(features.get(cell), reference)
+                            for cell in dim_ghost_cells)):
+                dim_ghost = set(dim_ghost_cells)
+    solid_for_ghost = solid - dim_ghost
     translucent_ghost = (None if frameless else
-                         _find_translucent_ghost(active_piece, active_full, solid, features,
-                                                 background))
+                         _find_translucent_ghost(active_piece, active_full, solid_for_ghost,
+                                                 features, background))
     embedded_ghost = (None if frameless else
-                      _find_embedded_ghost(active_piece, active_full, solid, kinds, features))
-    found_ghost = translucent_ghost or embedded_ghost
+                      _find_embedded_ghost(active_piece, active_full, solid_for_ghost,
+                                           kinds, features))
+    found_ghost = translucent_ghost or embedded_ghost or dim_ghost
     if found_ghost:
         for cell in found_ghost:
             kinds[cell] = "ghost"
