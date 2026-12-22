@@ -1,0 +1,125 @@
+{
+ "format": "real-screenshot-hold-guard-1",
+ "baseline_dir": "docs/evidence/event-r2-r1",
+ "fixtures": {
+  "calibration-r2": {
+   "frames": 151,
+   "exact": 107,
+   "hold_exact": 148,
+   "parser_errors": 0,
+   "fixture_sha256": "54f2700be5d9fd207682f5373794e77d9dcf58d8094ce7a38c0cda595a015b4b",
+   "clean_py_sha256": "14508606ee87d07a350dec2fcc0f50dfdb01c5709190fe36b6fda6f3b202506f",
+   "git": {
+    "head": "c9475a9b46a1651149f089381c2f106a54390c8e",
+    "dirty": false
+   },
+   "report": "runs/exp237-guard/calibration-r2.json",
+   "baseline_report": "docs/evidence/event-r2-r1/calibration-r2.json",
+   "baseline_fixture_sha256": "54f2700be5d9fd207682f5373794e77d9dcf58d8094ce7a38c0cda595a015b4b",
+   "baseline_exact": 107,
+   "baseline_hold_exact": 147,
+   "changed_frames": [
+    {
+     "sample_id": "cal2_6_93ee52_per",
+     "fields": {
+      "hold_exact": {
+       "before": false,
+       "after": true
+      },
+      "hold_predicted": {
+       "before": "O",
+       "after": null
+      }
+     }
+    }
+   ],
+   "exact_regressions": [],
+   "exact_gains": [],
+   "hold_regressions": [],
+   "hold_gains": [
+    "cal2_6_93ee52_per"
+   ]
+  },
+  "holdout-r1": {
+   "frames": 32,
+   "exact": 27,
+   "hold_exact": 32,
+   "parser_errors": 0,
+   "fixture_sha256": "a412100c0714848df05f47912a1a0a5f1a82060a7160a635e45f91cfe6643db1",
+   "clean_py_sha256": "14508606ee87d07a350dec2fcc0f50dfdb01c5709190fe36b6fda6f3b202506f",
+   "git": {
+    "head": "c9475a9b46a1651149f089381c2f106a54390c8e",
+    "dirty": false
+   },
+   "report": "runs/exp237-guard/holdout-r1.json",
+   "baseline_report": "docs/evidence/event-r2-r1/holdout-r1.json",
+   "baseline_fixture_sha256": "a412100c0714848df05f47912a1a0a5f1a82060a7160a635e45f91cfe6643db1",
+   "baseline_exact": 27,
+   "baseline_hold_exact": 32,
+   "changed_frames": [],
+   "exact_regressions": [],
+   "exact_gains": [],
+   "hold_regressions": [],
+   "hold_gains": []
+  },
+  "holdout-r2": {
+   "frames": 36,
+   "exact": 22,
+   "hold_exact": 30,
+   "parser_errors": 0,
+   "fixture_sha256": "32ffb1add21c6361352245f3285b6d3fde9769f36fa61389e583b87d318a6afc",
+   "clean_py_sha256": "14508606ee87d07a350dec2fcc0f50dfdb01c5709190fe36b6fda6f3b202506f",
+   "git": {
+    "head": "c9475a9b46a1651149f089381c2f106a54390c8e",
+    "dirty": false
+   },
+   "report": "runs/exp237-guard/holdout-r2.json",
+   "baseline_report": "docs/evidence/event-r2-r1/holdout-r2.json",
+   "baseline_fixture_sha256": "32ffb1add21c6361352245f3285b6d3fde9769f36fa61389e583b87d318a6afc",
+   "baseline_exact": 22,
+   "baseline_hold_exact": 30,
+   "changed_frames": [],
+   "exact_regressions": [],
+   "exact_gains": [],
+   "hold_regressions": [],
+   "hold_gains": []
+  },
+  "robustness-r1": {
+   "frames": 30,
+   "exact": 30,
+   "hold_exact": 30,
+   "parser_errors": 0,
+   "fixture_sha256": "aefbee109591a828984c4949dde11af5e6a38980dc58d9c41e6ad3aef1674d0b",
+   "clean_py_sha256": "14508606ee87d07a350dec2fcc0f50dfdb01c5709190fe36b6fda6f3b202506f",
+   "git": {
+    "head": "c9475a9b46a1651149f089381c2f106a54390c8e",
+    "dirty": false
+   },
+   "report": "runs/exp237-guard/robustness-r1.json",
+   "baseline_report": "docs/evidence/event-r2-r1/robustness-r1.json",
+   "baseline_fixture_sha256": "aefbee109591a828984c4949dde11af5e6a38980dc58d9c41e6ad3aef1674d0b",
+   "baseline_exact": 30,
+   "baseline_hold_exact": 30,
+   "changed_frames": [],
+   "exact_regressions": [],
+   "exact_gains": [],
+   "hold_regressions": [],
+   "hold_gains": []
+  }
+ },
+ "provenance_errors": [],
+ "totals": {
+  "frames": 249,
+  "exact": 186,
+  "hold_exact": 240,
+  "exact_regressions": 0,
+  "exact_gains": 0,
+  "hold_regressions": 0,
+  "hold_gains": 1,
+  "parser_errors": 0
+ },
+ "git": {
+  "head": "c9475a9b46a1651149f089381c2f106a54390c8e",
+  "dirty": false
+ }
+}
