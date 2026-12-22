@@ -1,10 +1,10 @@
 {
   "format": "tetris-vision-catalogue-allowance",
   "version": 1,
-  "live": "2f528a5fe714724f9c1e3ffa52ce2ac5d42e44225f988db655535673180c8016",
+  "live": "5ebb6aa0ffe93a9b907b9f28d9973ee5fcdead3f41d85a398c115270525a4b7a",
   "covers": [
     "EXP-022",
     "EXP-028"
   ],
-  "reason": "The EXP-239 clean real-screenshot pass changes src/tetris_vision/clean.py (short-board lattice height gate with near-complete border, inner-floor climb guard, pale solid mino acceptance, flat saturated dark UI-bar rejection, outline/merged panel preview splitting, hold-band selection, queue trim runs, dim-ghost relative brightness bounds and flat-dim fallback, above-board background active rejection, pixel-ghost edge gating and sharpen gate); the 0.5.10 release moved the package version in src/tetris_vision/__init__.py and pyproject.toml from 0.5.9 to 0.5.10."
+  "reason": "The EXP-239 clean real-screenshot pass changes src/tetris_vision/clean.py (short-board lattice height gate with near-complete border, inner-floor climb guard, pale solid mino acceptance, flat saturated dark UI-bar rejection, outline/merged panel preview splitting, hold-band selection, queue trim runs, dim-ghost relative brightness bounds and flat-dim fallback, above-board background active rejection, pixel-ghost edge gating and sharpen gate), and the EXP-240 guard repair moves the short-board lattice gate to 0.45 with a frame-centre requirement, filters panel previews by column clusters instead of one global late area filter, drops small extra panel icons relative to nearby main previews in the same column, and counts bright partial clipped active cells in the active score; the 0.5.10 release moved the package version in src/tetris_vision/__init__.py and pyproject.toml from 0.5.9 to 0.5.10."
 }

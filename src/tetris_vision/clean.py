@@ -784,7 +784,7 @@ def _detect_lattice_array(array, use_strength=False, deskewed=False):
                 continue  # a tightly cropped board-only frame can fill almost the full width
             pitch = span / 10.0
             height_ratio = 20 * pitch / height
-            if height_ratio < 0.40 or height_ratio > 1.15:
+            if height_ratio < 0.45 or height_ratio > 1.15:
                 continue
             short_board = height_ratio < 0.60
             for mode, yt_arr, yb_arr in (
@@ -794,10 +794,13 @@ def _detect_lattice_array(array, use_strength=False, deskewed=False):
                 candidate = evaluate(xl, xr, span, yt_arr, yb_arr, mode)
                 if candidate is None:
                     continue
-                if short_board and candidate[1] < 0.96:
+                center_ratio = (xl + xr) / (2.0 * width)
+                if short_board and (candidate[1] < 0.96
+                                    or not 0.30 <= center_ratio <= 0.70):
                     # A playfield spanning about half the frame height is admitted only
-                    # with a near-complete frame border; a panel or preview column can
-                    # otherwise form a high-scoring grid-like rectangle inside the frame.
+                    # with a near-complete frame border near the frame centre; a side
+                    # panel or preview column can otherwise form a high-scoring grid-like
+                    # rectangle inside the frame.
                     continue
                 if mode == "edge":
                     if best_edge is None or candidate[0] > best_edge[0]:
@@ -1976,8 +1979,10 @@ def _find_active(kinds, features, preferred_piece=None):
                                 break
                         if not detached and not highlighted:
                             continue
-                    score = sum(features[cell]["colored"] for cell in strong_visible
-                                if cell in features)
+                    score = sum(features[cell]["colored"] for cell in visible
+                                if cell in features and cell not in above_background_cells
+                                and (kinds.get(cell) == "colored"
+                                     or features[cell].get("strong", 0.0) > 0.20))
                     if score < 1.5:
                         continue
                     top = max(r for _, r in visible)
@@ -3055,8 +3060,34 @@ def _panel_read(array, lattice, soft=False, return_palette=False):
                     continue  # neutral dark UI header/footer is not a coloured preview
             kept.append((box, piece))
         return kept
+    def area_filter_columns(items):
+        # A side panel can hold the queue column, a hold card and stray UI icons in the
+        # same side; filter by area inside each column so a large icon elsewhere does not
+        # erase smaller previews of the same queue.
+        groups = []
+        for item in items:
+            box = item[0]
+            cx = (box[0] + box[2]) / 2.0
+            matched = None
+            for group in groups:
+                if abs(cx - group["cx"]) <= 1.6 * pitch:
+                    matched = group
+                    break
+            if matched is None:
+                matched = {"items": [], "cx": cx}
+                groups.append(matched)
+            matched["items"].append(item)
+            n = len(matched["items"])
+            matched["cx"] = (matched["cx"] * (n - 1) + cx) / n
+        kept = []
+        for group in groups:
+            kept.extend(area_filter(group["items"]))
+        return kept
+
     whole_right = non_text(whole_right)
     assembled_right = non_text(assembled_right)
+    whole_right = area_filter_columns(whole_right)
+    assembled_right = area_filter_columns(assembled_right)
     # Solid icons and outlined icons can appear in the same queue (for example a blurred
     # preview merges one piece while another stays assembled).  Keep both sets and dedupe.
     main_right = whole_right + assembled_right
@@ -3079,7 +3110,25 @@ def _panel_read(array, lattice, soft=False, return_palette=False):
                 kept.append((box, piece))
         return kept
 
+    def drop_small_extras(extras, main_items):
+        # A small UI icon above a queue column is not a preview slot even when it sits
+        # close to the column; compare it with the full-size previews in that column.
+        if not main_items:
+            return extras
+        kept = []
+        for box, piece in extras:
+            cx = (box[0] + box[2]) / 2.0
+            area = (box[2] - box[0]) * (box[3] - box[1])
+            near = [(mbox[2] - mbox[0]) * (mbox[3] - mbox[1])
+                    for mbox, _ in main_items
+                    if abs(cx - (mbox[0] + mbox[2]) / 2.0) <= 2.5 * pitch]
+            if near and area < 0.35 * max(near):
+                continue
+            kept.append((box, piece))
+        return kept
+
     extra_right = drop_contained_extras(extra_right, main_right)
+    extra_right = drop_small_extras(extra_right, main_right)
     extra_left = drop_contained_extras(extra_left, whole_left + assembled_left)
     right_pieces = main_right + extra_right
     left_pieces = whole_left + assembled_left + extra_left
@@ -3274,8 +3323,6 @@ def _panel_read(array, lattice, soft=False, return_palette=False):
                 right_pieces = groups[0]
             else:
                 right_pieces = [item for group in groups for item in group]
-    if len(right_pieces) >= 2:
-        right_pieces = area_filter(right_pieces)
     right_pieces.sort(key=lambda item: (item[0][1] + item[0][3]) / 2.0)
     queue = [piece for _, piece in right_pieces]
     if return_palette:
