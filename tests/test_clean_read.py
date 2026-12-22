@@ -307,6 +307,18 @@ class CleanReadTests(unittest.TestCase):
             return _overlay_present(work, lattice)
         self.assertFalse(present(15))
         self.assertTrue(present(20))
+        def long_present(lines):
+            image, draw = empty_board_scene()
+            for col in range(lines):
+                x = int(round(LEFT + (col + 0.5) * CELL))
+                y0 = int(round(TOP + 2 * CELL))
+                draw.line((x, y0, x, int(round(y0 + 8.0 * CELL))), fill=(230, 80, 220), width=3)
+            array = _rgb(image)
+            skew = _skew_search(array)["angle"]
+            work, lattice, _, _, _ = _detect_work_lattice(array, skew)
+            return _overlay_present(work, lattice)
+        self.assertFalse(long_present(4))
+        self.assertTrue(long_present(5))
 
     def test_faint_dark_ghost_groups_are_not_a_ghost_piece(self):
         kinds = {(c, 18): "ghost" for c in range(6, 10)}
