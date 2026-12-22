@@ -1,10 +1,10 @@
 {
   "format": "tetris-vision-catalogue-allowance",
   "version": 1,
-  "live": "980239ecb6a3afaf11dfb94d0aa0b89120bf3316b43514018af8061e4d75d21a",
+  "live": "6acbe4e7aea590df24fb7172532cb9e06ea3a06d14230e46135a78b1203a3ac5",
   "covers": [
     "EXP-022",
     "EXP-028"
   ],
-  "reason": "The EXP-232 clean-hold pass changes src/tetris_vision/clean.py (neutral four-square empty-hold placeholder guard, dim-retry hold-band ceiling and out-of-band left UI bar guard); the 0.5.9 release moved the package version in src/tetris_vision/__init__.py and pyproject.toml from 0.5.8 to 0.5.9."
+  "reason": "The EXP-233 clean-hold pass changes src/tetris_vision/clean.py (dim-retry hold-band ceiling and out-of-band left UI bar guard); the 0.5.9 release moved the package version in src/tetris_vision/__init__.py and pyproject.toml from 0.5.8 to 0.5.9."
 }
