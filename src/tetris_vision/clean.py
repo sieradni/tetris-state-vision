@@ -3722,7 +3722,7 @@ def _overlay_present(work, lattice):
                     runs += 1
     if float(offgrid) / max(1, total) >= 0.35:
         return False
-    return run_max >= 5.0 or (runs >= 20 and run_max >= 2.5)
+    return run_max >= 5.0 or (runs >= 30 and run_max >= 2.5)
 
 
 def read_clean(image, _sharpen=True, _soft=False):
