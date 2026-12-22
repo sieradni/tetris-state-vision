@@ -1,0 +1,347 @@
+{
+ "format": "gray-hold-bars-1",
+ "method": "bar boxes read from the committed images; statistics over each full bar box; correlations over zero-mean grayscale bars resampled bilinearly to 160 x 40",
+ "frames": {
+  "20261013_211305": {
+   "fixture": "data/real-clean-benchmark/independent-r2-expected.json",
+   "image": "data/real-clean-benchmark/independent-r2/20261013_211305.png",
+   "image_sha256": "fd8fc95519c0c2e168bc24c3cfb040aa5cd22d8d83d226b1645abcff4b774c29",
+   "expected_hold": "empty",
+   "bar_box_xyxy": [
+    69,
+    162,
+    215,
+    199
+   ],
+   "bar_size_wh": [
+    146,
+    37
+   ],
+   "mean_rgb": [
+    41.01,
+    41.02,
+    41.01
+   ],
+   "std_rgb": 6.92,
+   "gray_mean": 41.01,
+   "gray_std": 6.92,
+   "gray_min": 18,
+   "gray_max": 61
+  },
+  "Nzm3tagr68s_t067.00": {
+   "fixture": "data/real-clean-benchmark/video-varied-r1-expected.json",
+   "image": "data/real-clean-benchmark/video-varied-r1/Nzm3tagr68s_t067.00.png",
+   "image_sha256": "98c834020e6e289fd22d15c0c0316ef5801372e81a686b2cb7bcc7402206c288",
+   "expected_hold": "empty",
+   "bar_box_xyxy": [
+    451,
+    183,
+    531,
+    204
+   ],
+   "bar_size_wh": [
+    80,
+    21
+   ],
+   "mean_rgb": [
+    38.09,
+    38.09,
+    38.09
+   ],
+   "std_rgb": 9.83,
+   "gray_mean": 38.09,
+   "gray_std": 9.83,
+   "gray_min": 1,
+   "gray_max": 54
+  },
+  "Wi_vR69GveQ_t073.00": {
+   "fixture": "data/real-clean-benchmark/video-varied-r1-expected.json",
+   "image": "data/real-clean-benchmark/video-varied-r1/Wi_vR69GveQ_t073.00.png",
+   "image_sha256": "0478aea51f78479b12e851cbcc1738e427fce9d7eb316c305a5649f8d53630ce",
+   "expected_hold": "empty",
+   "bar_box_xyxy": [
+    455,
+    405,
+    559,
+    430
+   ],
+   "bar_size_wh": [
+    104,
+    25
+   ],
+   "mean_rgb": [
+    26.33,
+    24.07,
+    23.97
+   ],
+   "std_rgb": 5.83,
+   "gray_mean": 24.79,
+   "gray_std": 5.66,
+   "gray_min": 6,
+   "gray_max": 44
+  },
+  "cgOp7-Mty34_t259.00": {
+   "fixture": "data/real-clean-benchmark/video-varied-r1-expected.json",
+   "image": "data/real-clean-benchmark/video-varied-r1/cgOp7-Mty34_t259.00.png",
+   "image_sha256": "d249e7efb2b1666fdb9fc1e35aefe92245caaae4b02c327a6d476f9a79a63f91",
+   "expected_hold": "empty",
+   "bar_box_xyxy": [
+    231,
+    179,
+    323,
+    201
+   ],
+   "bar_size_wh": [
+    92,
+    22
+   ],
+   "mean_rgb": [
+    37.46,
+    39.78,
+    49.61
+   ],
+   "std_rgb": 8.18,
+   "gray_mean": 42.29,
+   "gray_std": 6.1,
+   "gray_min": 29,
+   "gray_max": 63
+  },
+  "yuBlGORFLmo_t242.00_L": {
+   "fixture": "data/real-clean-benchmark/video-varied-r1-expected.json",
+   "image": "data/real-clean-benchmark/video-varied-r1/yuBlGORFLmo_t242.00_L.png",
+   "image_sha256": "eefe0928c89e1a6ae4bb21f26e7582c6f5783dd8ec0b548fc24d6d7ebf620d61",
+   "expected_hold": "I",
+   "bar_box_xyxy": [
+    163,
+    173,
+    320,
+    213
+   ],
+   "bar_size_wh": [
+    157,
+    40
+   ],
+   "mean_rgb": [
+    40.25,
+    40.25,
+    40.26
+   ],
+   "std_rgb": 8.31,
+   "gray_mean": 40.25,
+   "gray_std": 8.31,
+   "gray_min": 4,
+   "gray_max": 58
+  },
+  "b250_L": {
+   "fixture": "data/real-clean-benchmark/video-match-r3-expected.json",
+   "image": "data/real-clean-benchmark/video-match-r3/tb250_L.png",
+   "image_sha256": "134b08ac3df60e852d76f6a608cad292714d7f2148c49fe4518f65b58c409e96",
+   "expected_hold": "I",
+   "bar_box_xyxy": [
+    209,
+    194,
+    292,
+    215
+   ],
+   "bar_size_wh": [
+    83,
+    21
+   ],
+   "mean_rgb": [
+    39.18,
+    39.18,
+    39.18
+   ],
+   "std_rgb": 8.45,
+   "gray_mean": 39.18,
+   "gray_std": 8.45,
+   "gray_min": 3,
+   "gray_max": 57
+  }
+ },
+ "pairwise_correlation": [
+  {
+   "a": "20261013_211305",
+   "b": "Nzm3tagr68s_t067.00",
+   "labels": [
+    "empty",
+    "empty"
+   ],
+   "correlation": 0.423
+  },
+  {
+   "a": "20261013_211305",
+   "b": "Wi_vR69GveQ_t073.00",
+   "labels": [
+    "empty",
+    "empty"
+   ],
+   "correlation": 0.585
+  },
+  {
+   "a": "20261013_211305",
+   "b": "cgOp7-Mty34_t259.00",
+   "labels": [
+    "empty",
+    "empty"
+   ],
+   "correlation": 0.553
+  },
+  {
+   "a": "20261013_211305",
+   "b": "yuBlGORFLmo_t242.00_L",
+   "labels": [
+    "empty",
+    "I"
+   ],
+   "correlation": 0.806
+  },
+  {
+   "a": "20261013_211305",
+   "b": "b250_L",
+   "labels": [
+    "empty",
+    "I"
+   ],
+   "correlation": 0.532
+  },
+  {
+   "a": "Nzm3tagr68s_t067.00",
+   "b": "Wi_vR69GveQ_t073.00",
+   "labels": [
+    "empty",
+    "empty"
+   ],
+   "correlation": 0.253
+  },
+  {
+   "a": "Nzm3tagr68s_t067.00",
+   "b": "cgOp7-Mty34_t259.00",
+   "labels": [
+    "empty",
+    "empty"
+   ],
+   "correlation": -0.007
+  },
+  {
+   "a": "Nzm3tagr68s_t067.00",
+   "b": "yuBlGORFLmo_t242.00_L",
+   "labels": [
+    "empty",
+    "I"
+   ],
+   "correlation": 0.742
+  },
+  {
+   "a": "Nzm3tagr68s_t067.00",
+   "b": "b250_L",
+   "labels": [
+    "empty",
+    "I"
+   ],
+   "correlation": 0.823
+  },
+  {
+   "a": "Wi_vR69GveQ_t073.00",
+   "b": "cgOp7-Mty34_t259.00",
+   "labels": [
+    "empty",
+    "empty"
+   ],
+   "correlation": 0.662
+  },
+  {
+   "a": "Wi_vR69GveQ_t073.00",
+   "b": "yuBlGORFLmo_t242.00_L",
+   "labels": [
+    "empty",
+    "I"
+   ],
+   "correlation": 0.581
+  },
+  {
+   "a": "Wi_vR69GveQ_t073.00",
+   "b": "b250_L",
+   "labels": [
+    "empty",
+    "I"
+   ],
+   "correlation": 0.538
+  },
+  {
+   "a": "cgOp7-Mty34_t259.00",
+   "b": "yuBlGORFLmo_t242.00_L",
+   "labels": [
+    "empty",
+    "I"
+   ],
+   "correlation": 0.339
+  },
+  {
+   "a": "cgOp7-Mty34_t259.00",
+   "b": "b250_L",
+   "labels": [
+    "empty",
+    "I"
+   ],
+   "correlation": 0.396
+  },
+  {
+   "a": "yuBlGORFLmo_t242.00_L",
+   "b": "b250_L",
+   "labels": [
+    "I",
+    "I"
+   ],
+   "correlation": 0.798
+  }
+ ],
+ "by_label": {
+  "empty": {
+   "frames": 4,
+   "gray_mean_range": [
+    24.79,
+    42.29
+   ],
+   "bar_size_wh": [
+    [
+     146,
+     37
+    ],
+    [
+     80,
+     21
+    ],
+    [
+     104,
+     25
+    ],
+    [
+     92,
+     22
+    ]
+   ]
+  },
+  "I": {
+   "frames": 2,
+   "gray_mean_range": [
+    39.18,
+    40.25
+   ],
+   "bar_size_wh": [
+    [
+     157,
+     40
+    ],
+    [
+     83,
+     21
+    ]
+   ]
+  }
+ },
+ "correlation_range": [
+  -0.007,
+  0.823
+ ]
+}
