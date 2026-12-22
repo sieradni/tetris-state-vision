@@ -4,7 +4,7 @@ The supported Python surface is `tetris_vision.api`; it is importable without
 the optional `train` extra and its version policy is in docs/RELEASES.md.
 """
 
-__version__ = "0.5.9"
+__version__ = "0.5.10"
 
 from . import api
 from .api import API_VERSION, draw, read, read_many, version_info

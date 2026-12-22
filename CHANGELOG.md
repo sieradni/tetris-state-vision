@@ -10,6 +10,20 @@ release does not promise a complete screenshot parser.
 
 ## [Unreleased]
 
+## [0.5.10] - 2026-12-22
+
+### Changed
+
+- Improved the clean structural read on real screenshots and varied video frames:
+  short playfields are admitted by the lattice search only with a near-complete
+  frame border, the side-panel reader separates merged preview columns and chooses
+  the hold card by area in its band, flat dark saturated UI bars are rejected while
+  gray held bars and outlined small holds stay pieces, the queue trimming keeps the
+  main preview run and drops detached preview boxes, and the active/ghost pass treats
+  dim-coloured ghosts and flat background patches as separate from the active piece.
+  Every read remains a review request. No API or schema change: `api 1.0`, document
+  schema `1.4`, state schema `1.1`.
+
 ## [0.5.9] - 2026-12-21
 
 ### Changed

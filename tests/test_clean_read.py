@@ -1540,5 +1540,59 @@ class EventR2CleanReadTests(unittest.TestCase):
         self._check_event_fixture("diagram-r1")
 
 
+class Exp239CleanReadTests(unittest.TestCase):
+    def test_flat_dark_ui_bar_is_rejected_but_flat_bright_previews_are_kept(self):
+        from tetris_vision.clean import _panel_piece
+        pitch = 24.0
+
+        def canvas(width, height, color):
+            array = np.full((height + 8, width + 8, 3), (10, 10, 10), dtype=np.float32)
+            array[4:4 + height, 4:4 + width] = color
+            return array
+
+        dark_bar = canvas(96, 24, (50, 100, 131))
+        self.assertIsNone(_panel_piece(dark_bar, [4, 4, 100, 28], pitch))
+        bright_i = canvas(96, 24, (15, 155, 215))
+        self.assertEqual(_panel_piece(bright_i, [4, 4, 100, 28], pitch), "I")
+        bright_o = canvas(48, 48, (255, 224, 32))
+        self.assertEqual(_panel_piece(bright_o, [4, 4, 52, 52], pitch), "O")
+
+    def test_dim_colour_ghost_has_a_lower_brightness_bound(self):
+        reference = {"center": 100.0, "color": np.array([120.0, 60.0, 20.0])}
+        base = dict(fill=1.0, strong=1.0, colored=0.95, neutral=0.0, grayish=0.0,
+                    center_std=1.0, edge_bright=0.20, color=np.array([60.0, 30.0, 10.0]))
+        too_dark = _features(center=35.0, **base)
+        ghost = _features(center=60.0, **base)
+        too_bright = _features(center=90.0, **base)
+        self.assertFalse(_is_dim_colour_ghost(too_dark, reference))
+        self.assertTrue(_is_dim_colour_ghost(ghost, reference))
+        self.assertFalse(_is_dim_colour_ghost(too_bright, reference))
+
+    def test_pale_solid_mino_needs_a_soft_edge(self):
+        from tetris_vision.clean import _is_colored
+        pale = _features(fill=0.92, colored=0.50, strong=0.80, center=140.0,
+                         neutral=0.0, grayish=0.0, edge_bright=0.30)
+        self.assertTrue(_is_colored(pale))
+        self.assertFalse(_is_colored(dict(pale, edge_bright=0.50)))
+
+    def test_textured_cell_needs_a_clean_neighbour_to_be_repaired(self):
+        textured = _features(fill=0.90, colored=0.74, strong=0.67, center=106.0,
+                             center_std=37.0, color=np.array([18.0, 132.0, 189.0]))
+        neighbour = _features(fill=1.0, colored=0.77, strong=0.73, center=108.0,
+                              center_std=20.0, color=np.array([30.0, 122.0, 174.0]))
+        kinds = {(2, 2): "empty", (3, 2): "colored"}
+        features = {(2, 2): textured, (3, 2): neighbour}
+        _repair_overlay_cells(kinds, features)
+        self.assertEqual(kinds[(2, 2)], "empty")
+        soft = _features(fill=0.95, colored=0.80, strong=0.75, center=130.0,
+                         center_std=20.5, color=np.array([245.0, 68.0, 76.0]))
+        soft_neighbour = _features(fill=0.95, colored=0.82, strong=0.75, center=130.0,
+                                   center_std=20.8, color=np.array([245.0, 69.0, 76.0]))
+        kinds = {(5, 19): "colored", (6, 19): "colored"}
+        features = {(5, 19): soft, (6, 19): soft_neighbour}
+        _repair_overlay_cells(kinds, features)
+        self.assertEqual(kinds[(5, 19)], "colored")
+
+
 if __name__ == "__main__":
     unittest.main()
