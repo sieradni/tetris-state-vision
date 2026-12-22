@@ -16,11 +16,20 @@ release does not promise a complete screenshot parser.
 
 - Improved the clean structural read on real screenshots and varied video frames:
   short playfields are admitted by the lattice search only with a near-complete
-  frame border, the side-panel reader separates merged preview columns and chooses
-  the hold card by area in its band, flat dark saturated UI bars are rejected while
-  gray held bars and outlined small holds stay pieces, the queue trimming keeps the
-  main preview run and drops detached preview boxes, and the active/ghost pass treats
-  dim-coloured ghosts and flat background patches as separate from the active piece.
+  frame border and a frame-centred playfield, the side-panel reader separates
+  merged preview columns, chooses the hold card by area in its band, filters
+  previews by column cluster and drops small extra icons near the main queue,
+  flat dark saturated UI bars are rejected while gray held bars and outlined small
+  holds stay pieces, the queue trimming keeps the main preview run and drops
+  detached preview boxes, and the active/ghost pass treats dim-coloured ghosts
+  and flat background patches as separate from the active piece while counting
+  bright partially clipped visible cells. On the frozen fixtures the clean read
+  reads `137/154` whole-frame exact (`124/154` baseline, thirteen gains, zero
+  exact regressions), clean-PNG `47/49` (hold `48/49`), video-match `61/61`,
+  event/diagram `4/4` and varied `25/40` (hold `34/40`), with board F1 `0.9595`,
+  ghost exact `146/154`, and the four guard fixtures at `107/151`, `27/32`,
+  `22/36` and `30/30` exact with zero exact regressions
+  ([docs/REAL_SCREENSHOT_SCORECARD_R5.md](docs/REAL_SCREENSHOT_SCORECARD_R5.md)).
   Every read remains a review request. No API or schema change: `api 1.0`, document
   schema `1.4`, state schema `1.1`.
 
