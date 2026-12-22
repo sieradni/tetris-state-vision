@@ -803,6 +803,23 @@ The server is local, and the certificate is a test CA.
 
 ### The published release, checked from the real address
 
+`v0.5.10` was published 2026-12-22 at
+<https://github.com/sieradni/tetris-state-vision/releases/tag/v0.5.10> (tag from commit
+`9eb6041`; `feed.json` and wheels `0.5.0` to `0.5.10` attached) after `main` was pushed to
+`origin` and checked from the public address. Receipt `runs/release-feed-check-r5-job.json`
+(`passed`, exit `0`, `31.245` s, peak job commit `644,448,256` B under the declared
+`4,096` MiB, `git_dirty: false` at `9eb6041`) and report
+[release-feed-check-r5.json](release-feed-check-r5.json):
+
+| fact | value |
+|---|---|
+| feed | `.../releases/latest/download/feed.json`, format `tetris-vision-feed`, lists `0.5.0` to `0.5.10` |
+| wheel served | `tetris_state_vision-0.5.10-py3-none-any.whl`, `3,408,386` B, `sha256 d882f5c0...91d8d56`, the digest `feed.json` names |
+| install | `uv pip install "tetris-state-vision[train] @ https://.../releases/download/v0.5.10/..."`, exit `0` |
+| update | `update --feed <the https URL> --save --check`, exit `0`, `available 0.5.10`, `status up-to-date` |
+| versions | `tool_version 0.5.10`, `api 1.0`, `document 1.4`, `state 1.1` |
+| read | exit `0`, `needs_review`, run from the install |
+
 `v0.5.6` was published 2026-12-20 at
 <https://github.com/sieradni/tetris-state-vision/releases/tag/v0.5.6> (tag from commit
 `c269b19`; `feed.json` and wheels `0.5.0` to `0.5.6` attached) and checked from the public
