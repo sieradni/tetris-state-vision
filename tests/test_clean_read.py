@@ -1217,6 +1217,28 @@ class CleanReadTests(unittest.TestCase):
         self.assertEqual(hold, "L")
         self.assertEqual(queue, [])
 
+    def test_neutral_hold_placeholder_bar_is_empty_and_colored_i_is_read(self):
+        def panel_hold(color):
+            image = Image.new("RGB", (640, 640), (0, 0, 0))
+            draw = ImageDraw.Draw(image)
+            for g in range(4):
+                x = 60 + 24 * g
+                draw.rectangle((x, 160, x + 23, 183), fill=color)
+            return _panel_read(_rgb(image), Lattice((200, 600), (CELL, 0), (0, -CELL)))
+
+        self.assertEqual(panel_hold((41, 41, 41)), ([], "empty"))
+        self.assertEqual(panel_hold(tuple(int(v) for v in COLORS["I"]))[1], "I")
+
+    def test_left_ui_bar_below_the_hold_band_is_not_a_held_piece(self):
+        image = Image.new("RGB", (640, 640), (0, 0, 0))
+        draw = ImageDraw.Draw(image)
+        for g in range(4):
+            x = 60 + 24 * g
+            draw.rectangle((x, 540, x + 23, 563), fill=tuple(int(v) for v in COLORS["I"]))
+        queue, hold = _panel_read(_rgb(image), Lattice((200, 600), (CELL, 0), (0, -CELL)))
+        self.assertEqual(hold, "empty")
+        self.assertEqual(queue, [])
+
     def test_short_cell_i_split_from_a_header_word_is_not_an_i_preview(self):
         image = Image.new("RGB", (300, 240), (0, 0, 0))
         draw = ImageDraw.Draw(image)

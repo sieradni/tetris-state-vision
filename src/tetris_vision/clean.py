@@ -2400,6 +2400,26 @@ def _assign_missing_clusters(missing, unmatched):
     return {cluster_index: piece for _, piece, cluster_index in best[0][1]}
 
 
+def _neutral_hold_placeholder(array, box, piece):
+    """A neutral dark four-square bar is an empty-hold placeholder, not a held I piece."""
+    if piece != "I":
+        return False
+    x0, y0, x1, y1 = box
+    box_w, box_h = x1 - x0, y1 - y0
+    if box_h <= 0 or box_w < 2.5 * box_h:
+        return False
+    patch = array[y0:y1, x0:x1].astype(np.float32)
+    if patch.size == 0:
+        return False
+    high = patch.max(2)
+    low = patch.min(2)
+    sat = (high - low) / np.maximum(high, 1.0)
+    lum = patch.mean(2)
+    return (float(np.median(sat)) < 0.05
+            and float(np.median(lum)) < 90.0
+            and float((sat > 0.20).mean()) < 0.05)
+
+
 def _panel_read(array, lattice, soft=False, return_palette=False):
     height, width, _ = array.shape
     ox, oy = lattice.origin
@@ -2790,6 +2810,8 @@ def _panel_read(array, lattice, soft=False, return_palette=False):
     # Whichever side carries a multi-slot column is the queue panel.
     if len(left_pieces) >= 2 and len(right_pieces) <= 1:
         left_pieces, right_pieces = right_pieces, left_pieces
+    left_pieces = [item for item in left_pieces
+                   if not _neutral_hold_placeholder(array, item[0], item[1])]
     hold = "empty"
     hold_box = None
 
@@ -2829,13 +2851,17 @@ def _panel_read(array, lattice, soft=False, return_palette=False):
                     continue
                 if max(bw, bh) < 1.8 * pitch or min(bw, bh) < 0.8 * pitch:
                     continue
+                if (by0 + by1) / 2.0 < top - 1.0 * pitch:
+                    continue  # background/header above the hold band
                 candidate = _panel_piece(array, box, pitch,
                                          neutral_floor=PANEL_DIM_NEUTRAL_FLOOR)
-                if candidate is not None:
+                if candidate is not None and not _neutral_hold_placeholder(array, box, candidate):
                     dim_candidates.append((list(box), candidate))
             if dim_candidates:
                 hold_item = min(dim_candidates, key=_hold_key)
                 hold, hold_box = hold_item[1], hold_item[0]
+    if hold_box is not None and (hold_box[1] + hold_box[3]) / 2.0 > top + 5.5 * pitch:
+        hold, hold_box = "empty", None
     right_pieces.sort(key=lambda item: (item[0][1] + item[0][3]) / 2.0)
     deduped = []
     for box, piece in right_pieces:
