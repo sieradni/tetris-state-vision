@@ -3862,13 +3862,18 @@ def read_clean(image, _sharpen=True, _soft=False):
         dim_ghost_piece, dim_ghost_cells = None, set()
         active_piece, active_full, active_visible = None, set(), set()
     else:
-        preferred_ghost = pixel_ghost_piece or dim_ghost_piece
+        # A pixel ghost fixes the active piece type first.  A dim ghost is only a last-resort
+        # prior: four dim locked cells can look like a dim ghost, so it must not override an
+        # active piece that the unconstrained search already finds.
         active_piece, active_full, active_visible = _find_active(kinds, features,
-                                                                 preferred_ghost)
-        if active_piece is None and preferred_ghost is not None:
+                                                                 pixel_ghost_piece)
+        if active_piece is None and pixel_ghost_piece is not None:
             # Retry without the ghost shape when no candidate matches it (for example a ghost
             # pixel shape that is only a partial fragment of the real active piece).
             active_piece, active_full, active_visible = _find_active(kinds, features)
+        if active_piece is None and dim_ghost_piece is not None:
+            active_piece, active_full, active_visible = _find_active(kinds, features,
+                                                                     dim_ghost_piece)
     solid = {cell for cell, kind in kinds.items()
              if kind in ("colored", "garbage") and 0 <= cell[1] < ROWS}
     dim_ghost = set()
