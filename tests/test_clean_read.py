@@ -292,33 +292,34 @@ class CleanReadTests(unittest.TestCase):
 
     def test_a_short_bar_overlay_needs_many_offgrid_runs(self):
         from tetris_vision.clean import _overlay_present, _skew_search, _detect_work_lattice
-        def present(lines):
+        def present(draw_lines):
             image, draw = empty_board_scene()
-            xs = []
-            for col in range(10):
-                for offset in (0.35, 0.65):
-                    xs.append(int(round(LEFT + (col + offset) * CELL)))
-            for x in xs[:lines]:
-                y0 = int(round(TOP + 2 * CELL))
-                draw.line((x, y0, x, int(round(y0 + 2.8 * CELL))), fill=(230, 80, 220), width=3)
+            draw_lines(draw)
             array = _rgb(image)
             skew = _skew_search(array)["angle"]
             work, lattice, _, _, _ = _detect_work_lattice(array, skew)
             return _overlay_present(work, lattice)
-        self.assertFalse(present(15))
-        self.assertTrue(present(20))
-        def long_present(lines):
-            image, draw = empty_board_scene()
-            for col in range(lines):
-                x = int(round(LEFT + (col + 0.5) * CELL))
+        def short_bar(lines):
+            def draw_lines(draw):
+                xs = [int(round(LEFT + (col + offset) * CELL))
+                      for col in range(10) for offset in (0.35, 0.65)]
                 y0 = int(round(TOP + 2 * CELL))
-                draw.line((x, y0, x, int(round(y0 + 8.0 * CELL))), fill=(230, 80, 220), width=3)
-            array = _rgb(image)
-            skew = _skew_search(array)["angle"]
-            work, lattice, _, _, _ = _detect_work_lattice(array, skew)
-            return _overlay_present(work, lattice)
-        self.assertFalse(long_present(4))
-        self.assertTrue(long_present(5))
+                for x in xs[:lines]:
+                    draw.line((x, y0, x, int(round(y0 + 2.8 * CELL))),
+                              fill=(230, 80, 220), width=3)
+            return present(draw_lines)
+        def long_bar(lines):
+            def draw_lines(draw):
+                y0 = int(round(TOP + 2 * CELL))
+                for col in range(lines):
+                    x = int(round(LEFT + (col + 0.5) * CELL))
+                    draw.line((x, y0, x, int(round(y0 + 8.0 * CELL))),
+                              fill=(230, 80, 220), width=3)
+            return present(draw_lines)
+        self.assertFalse(short_bar(15))
+        self.assertTrue(short_bar(20))
+        self.assertFalse(long_bar(4))
+        self.assertTrue(long_bar(5))
 
     def test_faint_dark_ghost_groups_are_not_a_ghost_piece(self):
         kinds = {(c, 18): "ghost" for c in range(6, 10)}
