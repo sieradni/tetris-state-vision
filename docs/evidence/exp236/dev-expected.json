@@ -1,0 +1,140 @@
+{
+ "format": "real-clean-independent-fixture-1",
+ "dataset": "exp234-dev-real-video",
+ "image_root": "runs/exp234-dev",
+ "provenance": {
+  "kind": "development-frames-new-times-from-same-clips",
+  "note": "Five frames from four clips at times not used by the frozen varied-r1 set. Labels read from the image with board grid crops and cell-centre colour samples; not blind (the reader had seen parser diagnostics on frozen frames). Not a frozen test set: development validation only."
+ },
+ "frames": [
+  {
+   "sample_id": "dev_JqxkocEfoVc_t34.00",
+   "image": "dev_JqxkocEfoVc_t34.00.png",
+   "client_family": "jstris-desktop",
+   "group_id": "JqxkocEfoVc",
+   "source_video_id": "JqxkocEfoVc",
+   "source_time_seconds": 34.0,
+   "relative_time_in_clip_seconds": 7.0,
+   "section_start_seconds": 27.0,
+   "board_rect": [737.0, 185.0, 331.0, 659.0],
+   "board_rows_bottom_first": [
+    "######.###", "######..##", "###.######", "###..#####", "###...####",
+    "##........", "#####.....", "..........", "..........", "..........",
+    "..........", "..........", "..........", "..........", "..........",
+    "..........", "..........", "..........", "..........", ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": ["I", "O", "L", "S", "J"],
+   "hold": "O",
+   "active": {"piece": "Z", "cells": [[4, 15], [4, 16], [5, 16], [5, 17]]},
+   "ghost": {"piece": "Z", "cells": [[4, 7], [4, 8], [5, 8], [5, 9]]},
+   "occluded_cells": [],
+   "reading_notes": "Jstris desktop replay. Hold yellow O. NEXT top-to-bottom I,O,L,S,J. Locked stack rows0-6. Active red Z at (4,15),(4,16),(5,16),(5,17); dark dim red Z ghost at (4,7),(4,8),(5,8),(5,9)."
+  },
+  {
+   "sample_id": "dev_UtNpwYFV14g_t58.00",
+   "image": "dev_UtNpwYFV14g_t58.00.png",
+   "client_family": "jstris-replay",
+   "group_id": "UtNpwYFV14g",
+   "source_video_id": "UtNpwYFV14g",
+   "source_time_seconds": 58.0,
+   "relative_time_in_clip_seconds": 3.0,
+   "section_start_seconds": 55.0,
+   "board_rect": [100.0, 29.0, 226.0, 448.0],
+   "board_rows_bottom_first": [
+    "#######.##", "#######..#", "#######.##", "#######...", "########..",
+    "#.#####...", "#..#####..", "#..###.#..", "....##....", "..........",
+    "..........", "..........", "..........", "..........", "..........",
+    "..........", "..........", "..........", "..........", ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": ["L", "T", "Z", "O", "Z"],
+   "hold": "S",
+   "active": {"piece": "J", "cells": [[3, 19], [4, 19], [5, 19], [3, 20]]},
+   "ghost": {"piece": "J", "cells": [[3, 9], [4, 9], [5, 9], [3, 10]]},
+   "occluded_cells": [],
+   "reading_notes": "Jstris replay. Hold green S. NEXT top-to-bottom L,T,Z,O,Z. Active blue J: lower row (c3,c4,c5 row19) visible; upper cell (c3,row20) clipped above top border, inferred from matching dark-blue ghost J at (3,9),(4,9),(5,9),(3,10). Locked rows0-8; ghost and active excluded from rows."
+  },
+  {
+   "sample_id": "dev_UtNpwYFV14g_t62.00",
+   "image": "dev_UtNpwYFV14g_t62.00.png",
+   "client_family": "jstris-replay",
+   "group_id": "UtNpwYFV14g",
+   "source_video_id": "UtNpwYFV14g",
+   "source_time_seconds": 62.0,
+   "relative_time_in_clip_seconds": 7.0,
+   "section_start_seconds": 55.0,
+   "board_rect": [100.0, 29.0, 226.0, 448.0],
+   "board_rows_bottom_first": [
+    "#######.##", "########.#", "#######..#", "########.#", "########.#",
+    "#######..#", "########.#", "##..##....", "##..##....", ".#........",
+    "..........", "..........", "..........", "..........", "..........",
+    "..........", "..........", "..........", "..........", ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": ["Z", "S", "I", "T", "L"],
+   "hold": "T",
+   "active": {"piece": "L", "cells": [[3, 18], [4, 18], [3, 19], [3, 20]]},
+   "ghost": {"piece": "L", "cells": [[3, 9], [4, 9], [3, 10], [3, 11]]},
+   "occluded_cells": [],
+   "reading_notes": "Jstris replay. Hold magenta T. NEXT top-to-bottom Z,S,I,T,L. Active orange L: visible cells (3,18),(4,18),(3,19); cell (3,20) clipped above top border, inferred from matching dark-orange ghost L at (3,9),(4,9),(3,10),(3,11). Locked rows0-8; ghost and active excluded from rows."
+  },
+  {
+   "sample_id": "dev_aT0fAYapGyU_t271.00",
+   "image": "dev_aT0fAYapGyU_t271.00.png",
+   "client_family": "tetr-io-desktop",
+   "group_id": "aT0fAYapGyU",
+   "source_video_id": "aT0fAYapGyU",
+   "source_time_seconds": 271.0,
+   "relative_time_in_clip_seconds": 1.0,
+   "section_start_seconds": 270.0,
+   "board_rect": [797.0, 169.0, 323.0, 650.0],
+   "board_rows_bottom_first": [
+    "GGGGGG..GG", "GGGGGG..GG", "##.#######", "##.#..####", "...##.###.",
+    "....#.....", "....##....", "....#.....", "....#.....", "..........",
+    "..........", "..........", "..........", "..........", "..........",
+    "..........", "..........", "..........", "..........", ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [8, 0], [9, 0],
+                      [0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [8, 1], [9, 1]],
+   "queue": ["I"],
+   "hold": "empty",
+   "active": {"piece": "J", "cells": [[0, 11], [1, 11], [1, 12], [1, 13]]},
+   "ghost": {"piece": null, "cells": []},
+   "occluded_cells": [],
+   "reading_notes": "TETR.IO replay custom theme. Hold empty; one visible NEXT piece is green I. Active purple J at (0,11),(1,11),(1,12),(1,13). No ghost visible. Gray garbage rows0-1; stack rows2-8; no floating locked cells."
+  },
+  {
+   "sample_id": "dev_aT0fAYapGyU_t274.00",
+   "image": "dev_aT0fAYapGyU_t274.00.png",
+   "client_family": "tetr-io-desktop",
+   "group_id": "aT0fAYapGyU",
+   "source_video_id": "aT0fAYapGyU",
+   "source_time_seconds": 274.0,
+   "relative_time_in_clip_seconds": 4.0,
+   "section_start_seconds": 270.0,
+   "board_rect": [797.0, 169.0, 323.0, 650.0],
+   "board_rows_bottom_first": [
+    "GGGGGGGG..", "GGGGGGGG..", "GGGGGG..GG", "GGGGGG..GG", "####..####",
+    "#####.####", "#####..###", "#####..#.#", "##.#.....#", "..........",
+    "..........", "..........", "..........", "..........", "..........",
+    "..........", "..........", "..........", "..........", ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+                      [0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [6, 1], [7, 1],
+                      [0, 2], [1, 2], [2, 2], [3, 2], [4, 2], [5, 2], [8, 2], [9, 2],
+                      [0, 3], [1, 3], [2, 3], [3, 3], [4, 3], [5, 3], [8, 3], [9, 3]],
+   "queue": ["T"],
+   "hold": "empty",
+   "active": {"piece": "S", "cells": [[4, 19], [5, 19], [5, 20], [6, 20]]},
+   "ghost": {"piece": null, "cells": []},
+   "occluded_cells": [],
+   "reading_notes": "TETR.IO replay custom theme. Hold empty; one visible NEXT piece is magenta T. Active bright green S at (4,19),(5,19),(5,20),(6,20); row20 drawn above the board top border. No ghost visible. Gray garbage rows0-3; stack rows4-8."
+  }
+ ]
+}
