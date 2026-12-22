@@ -1,0 +1,53 @@
+{
+ "format": "exp233-hold-guard-1",
+ "fixtures": {
+  "calibration-r2": {
+   "frames": 151,
+   "exact": 107,
+   "hold_exact": 148,
+   "parser_errors": 0,
+   "fixture_sha256": "54f2700be5d9fd207682f5373794e77d9dcf58d8094ce7a38c0cda595a015b4b",
+   "clean_py_sha256": "ff3b1cdb196384a60696e81e222175c152453491c1623f55b658a71f267ef22a",
+   "git": {
+    "head": "7cce8d786a9fbd747b6b7436ab0106e04a06e31a",
+    "dirty": false
+   }
+  },
+  "holdout-r1": {
+   "frames": 32,
+   "exact": 27,
+   "hold_exact": 32,
+   "parser_errors": 0,
+   "fixture_sha256": "a412100c0714848df05f47912a1a0a5f1a82060a7160a635e45f91cfe6643db1",
+   "clean_py_sha256": "ff3b1cdb196384a60696e81e222175c152453491c1623f55b658a71f267ef22a",
+   "git": {
+    "head": "7cce8d786a9fbd747b6b7436ab0106e04a06e31a",
+    "dirty": false
+   }
+  },
+  "holdout-r2": {
+   "frames": 36,
+   "exact": 22,
+   "hold_exact": 30,
+   "parser_errors": 0,
+   "fixture_sha256": "32ffb1add21c6361352245f3285b6d3fde9769f36fa61389e583b87d318a6afc",
+   "clean_py_sha256": "ff3b1cdb196384a60696e81e222175c152453491c1623f55b658a71f267ef22a",
+   "git": {
+    "head": "7cce8d786a9fbd747b6b7436ab0106e04a06e31a",
+    "dirty": false
+   }
+  },
+  "robustness-r1": {
+   "frames": 30,
+   "exact": 30,
+   "hold_exact": 30,
+   "parser_errors": 0,
+   "fixture_sha256": "aefbee109591a828984c4949dde11af5e6a38980dc58d9c41e6ad3aef1674d0b",
+   "clean_py_sha256": "ff3b1cdb196384a60696e81e222175c152453491c1623f55b658a71f267ef22a",
+   "git": {
+    "head": "7cce8d786a9fbd747b6b7436ab0106e04a06e31a",
+    "dirty": false
+   }
+  }
+ }
+}

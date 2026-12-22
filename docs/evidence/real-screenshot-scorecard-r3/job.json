@@ -1,0 +1,74 @@
+{
+  "supervisor_pid": 6384,
+  "command": [
+    "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe",
+    "-X",
+    "utf8",
+    "scripts/real_screenshot_scorecard.py",
+    "--report",
+    "runs/exp233-real-screenshot-scorecard.json"
+  ],
+  "git_head": "7cce8d786a9fbd747b6b7436ab0106e04a06e31a",
+  "git_dirty": false,
+  "git_worktree": "C:\\Users\\micha\\Code\\tetris-state-vision",
+  "memory_bytes": 2147483648,
+  "wall_seconds": 1200.0,
+  "work_items": 200,
+  "cpu_library_threads": {
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OPENBLAS_DEFAULT_NUM_THREADS": "1",
+    "GOTO_NUM_THREADS": "1"
+  },
+  "thread_policy": {
+    "threads": 1,
+    "mode": "single"
+  },
+  "accelerator": {
+    "gpu_mib": null
+  },
+  "launch_budget": {
+    "verdict": "launch-budget-unpriced",
+    "command": [
+      "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe",
+      "-X",
+      "utf8",
+      "scripts/real_screenshot_scorecard.py",
+      "--report",
+      "runs/exp233-real-screenshot-scorecard.json"
+    ],
+    "searched": "runs",
+    "reason": "no measured record for this command: no runner receipt under runs/ carries the same argv, so the declaration could not be priced; the launch is admitted unpriced and this verdict is in the receipt"
+  },
+  "child_executable": "C:\\Users\\micha\\Code\\tetris-state-vision\\.venv\\Scripts\\python.exe",
+  "job_name": "Local\\TetrisStateVision-a52f7054671047eaa778e36beaf43db7",
+  "guard": "readback-verified Windows aggregate Job commit + kill-on-close",
+  "supervisor_script_sha256": "412ed16232b6a8b6dfd359fb835fba267b325f5bf57dd537ef150ac5cd40ddb5",
+  "system_pressure_guard": "GetPerformanceInfo/0.2s",
+  "system_at_admission": {
+    "commit_bytes": 23154245632,
+    "commit_limit_bytes": 35663319040,
+    "physical_bytes": 33515835392,
+    "available_physical_bytes": 17538826240,
+    "counter_source": "GetPerformanceInfo"
+  },
+  "system_pressure": {
+    "reason": null,
+    "stop_commit_bytes": 32096987136,
+    "minimum_available_physical_bytes": 2147483648,
+    "reserved_job_bytes": 0
+  },
+  "status": "passed",
+  "exit_code": 0,
+  "elapsed_seconds": 239.119,
+  "child_pid": 24456,
+  "last_system_memory": {
+    "commit_bytes": 23360561152,
+    "commit_limit_bytes": 35663319040,
+    "physical_bytes": 33515835392,
+    "available_physical_bytes": 17376370688,
+    "counter_source": "GetPerformanceInfo"
+  },
+  "peak_job_commit_bytes": 635482112
+}
