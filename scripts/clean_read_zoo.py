@@ -38,10 +38,15 @@ def clients(split):
 
 
 def undistorted(client):
-    """The client's own look at a desktop cell size, with every capture and screen effect removed."""
+    """The client's own look at a desktop cell size, with every capture and screen effect removed.
+
+    The picture keeps the size it is drawn at.  A client may declare at most 1,024 pixels, which
+    bounds training captures; a wide layout is larger, and shrinking it would blur a clean frame.
+    """
     plain = replace(client, rotate=0.0, perspective=0.0, blur=0.0, noise=0.0, jpeg=None, gamma=1.0,
                     contrast=1.0, crop=False, crop_fraction=0.0, effects=(), cell=CELL)
-    return replace(plain, capture=max(render_v4._layout(plain).canvas))
+    object.__setattr__(plain, "capture", max(render_v4._layout(plain).canvas))
+    return plain
 
 
 def draw(split, name, index):

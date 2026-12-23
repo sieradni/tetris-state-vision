@@ -123,6 +123,14 @@ class ZooTests(unittest.TestCase):
         self.assertEqual(set(fields) <= set(zoo.FIELDS), True)
         self.assertEqual(fields["board"], not wrong)
 
+    def test_every_client_of_every_split_can_be_drawn_without_resampling(self):
+        for split in ("training", "development", "audit"):
+            for name, client in zoo.clients(split).items():
+                with self.subTest(client=name):
+                    image = zoo.draw(split, name, 0)[2].image
+                    self.assertEqual(image.size,
+                                     tuple(zoo.render_v4._layout(zoo.undistorted(client)).canvas))
+
     def test_the_scored_only_splits_share_no_client_with_training(self):
         seen = set(zoo.clients("training"))
         for split in ("development", "audit"):
