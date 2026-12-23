@@ -67,7 +67,7 @@ def run_case(case):
     record = {"key": f"{entry['fixture']}/{frame['sample_id']}/{name}", "split": entry["split"],
               "family": frame["client_family"], "transform": name}
     try:
-        image = module.TRANSFORMS[name](Image.open(entry["path"]).convert("RGB"))
+        image = {**module.TRANSFORMS, **module.DESKTOPS}[name](Image.open(entry["path"]).convert("RGB"))
         started = time.perf_counter()
         document = read_image(_STATE["parser"], image)
         record["seconds"] = time.perf_counter() - started
@@ -155,7 +155,8 @@ def held_summary(report, opened=()):
     skipped = set(opened)
     rows = [row for row in report["records"] if row["split"] == "held"
             and row["key"].split("/")[0] in VARIANT_FIXTURES and row["key"].split("/")[1] not in skipped]
-    registered = [row for row in rows if row["transform"] not in ("identity", *metamorphic_real.DIAGNOSTICS)]
+    registered = [row for row in rows if row["transform"] not in ("identity", *metamorphic_real.DIAGNOSTICS,
+                                                                       *metamorphic_real.DESKTOPS)]
     admitted = [row for row in registered if row.get("read", {}).get("confidence", {}).get("in_envelope")]
     transforms = {}
     for row in rows:

@@ -25,7 +25,7 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 
 import real_screenshot_scorecard as scorecard
 
@@ -64,6 +64,80 @@ def _wallpaper(image):
     canvas.paste(image, (round((width - image.width) * 0.7),
                          round((height - 44 - image.height) * 0.5)))
     return canvas
+
+
+def _desk(image, name, wide=(1.25, 1.9), tall=(1.15, 1.5)):
+    """A random source and a desktop size fixed by the picture and the desktop's name."""
+    seed = hashlib.sha256(name.encode() + image.resize((8, 8)).tobytes()).digest()[:8]
+    rng = np.random.default_rng(int.from_bytes(seed, "little"))
+    return rng, round(image.width * rng.uniform(*wide)), round(image.height * rng.uniform(*tall))
+
+
+def _place(canvas, image, rng):
+    canvas.paste(image, (int(rng.uniform(0.04, 0.96) * (canvas.width - image.width)),
+                         int(rng.uniform(0.05, 0.90) * (canvas.height - image.height))))
+    return canvas
+
+
+def _desk_gradient(image):
+    rng, width, height = _desk(image, "gradient")
+    first, second, third = rng.integers(20, 236, (3, 3)).astype(float)
+    yy, xx = np.mgrid[0:height, 0:width]
+    across, down = (xx / width)[..., None], (yy / height)[..., None]
+    canvas = first * (1 - across) + second * across + (third - first) * down * 0.6
+    return _place(Image.fromarray(np.clip(canvas, 0, 255).astype(np.uint8)), image, rng)
+
+
+def _desk_landscape(image):
+    """Cloud-like colour noise at six sizes, sky above and ground below: a photograph's look."""
+    rng, width, height = _desk(image, "landscape")
+    canvas = np.zeros((height, width, 3))
+    for size in (4, 8, 16, 32, 64, 128):
+        shape = (size, size * width // height + 1)
+        noise = rng.normal(0, 0.6, (*shape, 3)) + rng.normal(0, 1, (*shape, 1))
+        for channel in range(3):
+            layer = Image.fromarray(noise[..., channel].astype(np.float32))
+            canvas[..., channel] += (np.asarray(layer.resize((width, height), Image.BICUBIC))
+                                     * 38 / np.sqrt(size / 4))
+    down = np.linspace(0, 1, height)[:, None, None]
+    canvas += np.array([150, 170, 200]) * (1 - down) + np.array([60, 80, 45]) * down
+    return _place(Image.fromarray(np.clip(canvas, 0, 255).astype(np.uint8)), image, rng)
+
+
+def _desk_windows(image):
+    """Other windows with lines of text behind the game's window."""
+    rng, width, height = _desk(image, "windows")
+    canvas = Image.new("RGB", (width, height), tuple(int(v) for v in rng.integers(20, 200, 3)))
+    draw = ImageDraw.Draw(canvas)
+    for _ in range(5):
+        x, y = int(rng.uniform(-0.1, 0.7) * width), int(rng.uniform(-0.1, 0.7) * height)
+        wide, tall = int(rng.uniform(0.3, 0.7) * width), int(rng.uniform(0.3, 0.7) * height)
+        light = rng.random() < 0.6
+        draw.rectangle((x, y, x + wide, y + tall), outline=(120, 120, 125),
+                       fill=(248, 248, 250) if light else (30, 31, 36))
+        draw.rectangle((x, y, x + wide, y + 28), fill=(220, 222, 228) if light else (50, 52, 60))
+        for line in range(y + 44, y + tall - 12, 18):
+            end = x + 16 + int(rng.uniform(0.2, 0.9) * (wide - 32))
+            draw.rectangle((x + 16, line, end, line + 7),
+                           fill=(90, 92, 98) if light else (170, 172, 178))
+    return _place(canvas, image, rng)
+
+
+def _desk_soft(image):
+    """The landscape desktop resized as a whole, so the window's own edges are blurred."""
+    canvas = _desk_landscape(image)
+    return canvas.resize((round(canvas.width * 0.83), round(canvas.height * 0.83)), Image.LANCZOS)
+
+
+def _desk_stripes(image):
+    """Slanted colour bands with thin lines.  Never looked at during development (EXP-246)."""
+    rng, width, height = _desk(image, "stripes")
+    colours = rng.integers(20, 236, (5, 3))
+    yy, xx = np.mgrid[0:height, 0:width]
+    slant = xx * rng.uniform(0.4, 1.2) + yy * rng.uniform(-1.0, 1.0)
+    canvas = colours[(slant // rng.uniform(30, 90)).astype(int) % 5].astype(np.uint8)
+    canvas[(slant % rng.uniform(17, 41)) < 2] = colours[0] // 2
+    return _place(Image.fromarray(canvas), image, rng)
 
 
 def _trim(share):
@@ -107,6 +181,10 @@ TRANSFORMS = {
 # Added after registration as diagnostics; never part of the deciding `all-variants` count.
 DIAGNOSTICS = {"window-wallpaper": _wallpaper}
 TRANSFORMS.update(DIAGNOSTICS)
+# The game's window on five unlike desktops, seeded by the picture (EXP-246).  Reported apart from
+# the registered changes, so older counts keep their population.
+DESKTOPS = {"desk-gradient": _desk_gradient, "desk-landscape": _desk_landscape,
+            "desk-windows": _desk_windows, "desk-soft": _desk_soft, "desk-stripes": _desk_stripes}
 _PARSER = None
 
 

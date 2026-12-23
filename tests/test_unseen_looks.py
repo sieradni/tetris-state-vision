@@ -155,6 +155,77 @@ class ClippedPieceTests(unittest.TestCase):
         self.assertEqual(clean._find_clipped_active(kinds, features), (None, set(), set()))
 
 
+class PictureWindowTests(unittest.TestCase):
+    """A game window lying on a picture is found by its edges; a panel of the game is not one."""
+
+    @staticmethod
+    def picture(width, height):
+        yy, xx = np.mgrid[0:height, 0:width]
+        waves = np.sin(xx / 97.0 + yy / 61.0) + np.sin(xx / 41.0 - yy / 133.0)
+        return Image.fromarray(np.stack([90 + 40 * waves, 110 + 30 * waves, 150 + 40 * waves],
+                                        axis=2).astype(np.uint8))
+
+    def test_the_box_is_exact_and_the_read_is_that_of_the_window(self):
+        _, _, render = zoo.draw("training", "web_clean_v4", 0)
+        image, truth = render.image.convert("RGB"), render.state
+        desk = self.picture(round(image.width * 1.6), round(image.height * 1.4))
+        desk.paste(image, (211, 97))
+        self.assertEqual(clean._picture_window_box(clean._rgb(desk)),
+                         ((211, 97, 211 + image.width, 97 + image.height), True))
+        state, info = clean.read_clean(desk)
+        self.assertEqual(info["window"], (211, 97, 211 + image.width, 97 + image.height))
+        self.assertEqual(occupied(state), occupied(truth))
+        self.assertEqual(state.active.cells, truth.active.cells)
+        self.assertEqual([item.piece for item in state.queue.items],
+                         [item.piece for item in truth.queue.items])
+        self.assertAlmostEqual(state.board.lattice.origin[0],
+                               truth.board.lattice.origin[0] + 211, delta=2.0)
+
+    def test_a_picture_without_a_window_has_none(self):
+        self.assertIsNone(clean._picture_window_box(clean._rgb(self.picture(900, 700))))
+
+    def test_edges_of_the_game_never_cost_a_complete_read(self):
+        # The playfield's own frame makes a box with the frame's edge in each of these.
+        for client, index in (("web_glass_v4", 5), ("web_flat_v4", 0), ("custom_tile_v4", 0)):
+            _, _, render = zoo.draw("training", client, index)
+            with self.subTest(client=client):
+                image = render.image.convert("RGB")
+                self.assertIsNotNone(clean._picture_window_box(clean._rgb(image)))
+                state, _ = clean.read_clean(image)
+                self.assertEqual(occupied(state), occupied(render.state))
+                self.assertEqual(state.active.cells, render.state.active.cells)
+
+
+class FieldGlowTests(unittest.TestCase):
+    BASE = {"fill": 0.0, "strong": 0.0, "center": 13.0, "center_std": 0.2, "quarter_fill": 0.0,
+            "neutral": 0.0, "colored": 0.0}
+
+    def cells(self, **changed):
+        features = {(column, row): dict(self.BASE) for column in range(10) for row in range(20)}
+        features[4, 4].update(changed)
+        return features, {cell: "empty" for cell in features}
+
+    def test_a_glow_is_empty_an_outline_a_ghost_and_a_lit_face_a_block(self):
+        for strong, center, expected in ((0.0, 23.0, "empty"), (0.25, 22.0, "ghost"),
+                                         (0.9, 60.0, "colored")):
+            features, kinds = self.cells(fill=1.0, strong=strong, center=center, colored=0.9)
+            kinds[4, 4] = "colored"
+            clean._drop_field_glow(kinds, features)
+            self.assertEqual(kinds[4, 4], expected)
+
+    def test_a_dark_flat_marker_counts_on_black_only_and_a_large_cover_never(self):
+        flat = dict(fill=1.0, quarter_fill=1.0, neutral=1.0, center=19.0)
+        for level, size, expected in ((0.0, 4, "garbage"), (13.0, 4, "empty"), (0.0, 12, "empty")):
+            features, kinds = self.cells()
+            for feature in features.values():
+                feature["center"] = level
+            marked = [(column, row) for row in range(3) for column in range(4)][:size]
+            for cell in marked:
+                features[cell].update(flat)
+            clean._lift_flat_cells(kinds, features)
+            self.assertEqual({kinds[cell] for cell in marked}, {expected})
+
+
 class CellShapeTests(unittest.TestCase):
     def test_flat_and_tall_cells_are_read_at_their_own_row_height(self):
         for client in ("web_flat_v4", "web_sticker_v4"):

@@ -86,6 +86,8 @@ INSET_SQUARE = 0.93
 # A thinly painted ghost: its share of the piece colour, and the colour error of that mix.
 LIT_CELL_FIELD = 30.0  # A field darker than this makes an evenly lit cell on it a block.
 LIT_CELL_STEP = 30.0
+# How far above the usual unlit level a flat unlit cell may sit and still be the field.
+FIELD_GLOW = 12.0
 GHOST_BLEND_MIN = 0.20
 GHOST_BLEND_MAX = 0.62
 GHOST_BLEND_ERROR = 20.0
@@ -898,6 +900,111 @@ def _window_box(array):
     if abs((box[2] - box[0]) / (box[3] - box[1]) - 0.50) < 0.03:
         return None
     return tuple(box)
+
+
+# Straight edges of a window on a picture: the step that counts as an edge, how far apart the
+# samples along a line are, the most lines tried per direction, and the size limits of a window
+# as shares of the frame.
+WINDOW_EDGE = 8.0
+WINDOW_STEP = 4
+WINDOW_LINES = 24
+WINDOW_SHARE = (0.12, 0.85)
+
+
+def _edge_lines(view):
+    """Positions of the longest straight edges between lines of `view`, with their running sums."""
+    steps = view[:, ::WINDOW_STEP]
+    edge = np.zeros(steps.shape, dtype=bool)
+    edge[1:] = np.abs(steps[1:] - steps[:-1]) > WINDOW_EDGE
+    exact = edge.sum(1)
+    edge[1:] |= edge[:-1].copy()  # a resized edge is spread over two lines
+    support = edge.sum(1)
+    kept = []
+    for line in np.argsort(-support, kind="stable"):
+        if support[line] < 0.25 * edge.shape[1] or len(kept) >= WINDOW_LINES:
+            break
+        if all(abs(line - other) > 3 for other in kept):
+            kept.append(int(line))
+    kept.sort()
+    places = [line - 1 if line and exact[line - 1] >= exact[line] else line for line in kept]
+    sums = np.zeros((len(kept), edge.shape[1] + 1), dtype=np.int64)
+    np.cumsum(edge[kept], axis=1, out=sums[:, 1:])
+    return [0] + places + [len(view)], sums
+
+
+def _edge_spans(sums, across):
+    """`spans[line, i, j]`: 2 when the edge runs from `across[i]` to `across[j]` and ends at both.
+
+    1 marks an edge seen over most of that length: one side of a window may blend into what is
+    behind it.  The frame's own two sides, first and last, always count as whole.
+    """
+    total = sums.shape[1] - 1
+    marks = [min(total, round(value / WINDOW_STEP)) for value in across]
+    spans = np.full((len(sums) + 2, len(marks), len(marks)), 2, dtype=np.int8)
+
+    def share(first, last):
+        return (sums[:, last] - sums[:, first]) / max(1, last - first)
+
+    for i, start in enumerate(marks):
+        for j, stop in enumerate(marks):
+            low, high = start + 1, stop - 1
+            if high - low < 24:
+                spans[1:-1, i, j] = 0
+                continue
+            end = max(4, (high - low) // 12)
+            seen = share(low, high)
+            good = ((seen >= 0.88) & (share(low, low + end) >= 0.5)
+                    & (share(high - end, high) >= 0.5))
+            if low - 2 - end >= 0:
+                good &= share(low - 2 - end, low - 2) <= 0.6
+            if high + 2 + end <= total:
+                good &= share(high + 2, high + 2 + end) <= 0.6
+            spans[1:-1, i, j] = np.where(good, 2, seen >= 0.60)
+    return spans
+
+
+def _picture_window_box(array):
+    """The box of a window lying on a picture or on other windows and whether all its edges are
+    whole, or `None`.
+
+    The box is made of straight edges that stop at each other's ends; one or two of its sides may
+    be the frame's own.  A tall box is a playfield with its frame, not a game window.
+    """
+    lum = _planes(array).lum
+    height, width = lum.shape
+    columns, column_sums = _edge_lines(lum.T)
+    rows, row_sums = _edge_lines(lum)
+    if len(columns) + len(rows) < 6:
+        return None
+    upright = _edge_spans(column_sums, rows)
+    level = _edge_spans(row_sums, columns)
+    found = []
+    for i, x0 in enumerate(columns):
+        for j in range(i + 1, len(columns)):
+            wide = columns[j] - x0
+            for p, q in np.argwhere(upright[i] + upright[j] >= 3):
+                tall = rows[q] - rows[p]
+                sides = (upright[i, p, q], upright[j, p, q], level[p, i, j], level[q, i, j])
+                if q <= p or sum(sides) < 7:
+                    continue
+                share = wide * tall / (width * height)
+                if (min(wide, tall) < 120 or wide < 0.70 * tall
+                        or not WINDOW_SHARE[0] <= share <= WINDOW_SHARE[1]):
+                    continue
+                beside = (i > 0) + (j < len(columns) - 1)
+                above = int(p > 0) + int(q < len(rows) - 1)
+                # Two lines across the whole frame are a band of the game, and a weak edge beside
+                # the frame's own is a panel's.
+                whole = sum(sides) == 8
+                if beside and above and (whole or beside + above == 4):
+                    found.append(((whole, beside + above), share,
+                                  (x0, rows[p], columns[j], rows[q])))
+    if not found:
+        return None
+    found = [item for item in found if item[0][0]] or found
+    largest = max(share for _, share, _ in found)
+    (whole, _), _, box = max(item for item in found if item[1] >= 0.5 * largest)
+    return box, bool(whole)
 
 
 def detect_lattice(image):
@@ -2172,6 +2279,7 @@ def _drop_background_glyphs(array, lattice, kinds):
 
     glyphs = []
     marks = []
+    fitted = []
     # Visible grid lines join a glyph to the whole grid, so brighter strokes are also traced alone.
     boxes = _run_components(neutral) + _run_components(neutral & (lum > 50.0))
     for bx0, by0, bx1, by1 in boxes:
@@ -2189,6 +2297,14 @@ def _drop_background_glyphs(array, lattice, kinds):
         if (sum(error > 0.14 for error in errors) >= 2
                 or (sum(error > 0.08 for error in errors) >= 3 and extent > 0.30)):
             glyphs.append((bx0 + x0, by0 + y0, bx1 + x0, by1 + y0))
+        else:
+            fitted.append((bx0 + x0, by0 + y0, bx1 + x0, by1 + y0))
+    # A digit can happen to fit the grid; its neighbours on the same line of text do not.
+    glyphs += [box for box in fitted
+               if any(abs(box[1] - glyph[1]) <= 0.08 * pitch_y
+                      and abs(box[3] - glyph[3]) <= 0.08 * pitch_y
+                      and max(box[0] - glyph[2], glyph[0] - box[2]) < 1.5 * pitch_x
+                      for glyph in glyphs)]
     # The dots of a colon belong to the digits they stand between.
     glyphs += [mark for mark in marks
                if any(mark[1] > glyph[1] and mark[3] < glyph[3]
@@ -2196,13 +2312,71 @@ def _drop_background_glyphs(array, lattice, kinds):
                       for glyph in glyphs)]
     for column, row in garbage:
         cx0, cy0, cx1, cy1 = _cell_box(lattice, column, row)
-        if any(min(cx1, gx1) - max(cx0, gx0) > 0 and min(cy1, gy1) - max(cy0, gy0) > 0
-               for gx0, gy0, gx1, gy1 in glyphs):
+        behind = [(gx0, gy0, gx1, gy1) for gx0, gy0, gx1, gy1 in glyphs
+                  if min(cx1, gx1) - max(cx0, gx0) > 0 and min(cy1, gy1) - max(cy0, gy0) > 0]
+        if behind:
             # Keep a cell whose own box is filled edge to edge: a block drawn over the glyph.
             px0, py0 = max(0, int(round(cx0)) - x0), max(0, int(round(cy0)) - y0)
             patch = neutral[py0:max(0, int(round(cy1)) - y0), px0:max(0, int(round(cx1)) - x0)]
-            if patch.size and float(patch.mean()) < 0.93:
+            if not patch.size:
+                continue
+            filled = float(patch.mean())
+            if (0.93 <= filled < 0.985
+                    and kinds.get((column, row - 1)) not in ("colored", "garbage", None)):
+                # A wide stroke nearly fills a cell too, over an open field; it has the ink of
+                # the rest of its glyph.
+                tone = float(np.median(lum[py0:py0 + len(patch), px0:px0 + patch.shape[1]][patch]))
+                for gx0, gy0, gx1, gy1 in behind:
+                    box = (slice(gy0 - y0, gy1 - y0), slice(gx0 - x0, gx1 - x0))
+                    if abs(float(np.median(lum[box][neutral[box]])) - tone) < 2.0:
+                        filled = 0.0
+            if filled < 0.93:
                 kinds[(column, row)] = "empty"
+
+
+def _lift_flat_cells(kinds, features):
+    """Call up to four joined flat gray cells on a black field drawn, however dark they are.
+
+    A flat landing marker can be hardly lighter than black.  A larger even patch is a cover.
+    """
+    centres = [feature["center"] for cell, feature in features.items()
+               if feature is not None and 0 <= cell[1] < ROWS and feature["center"] < LIT_CELL_FIELD]
+    if len(centres) < 0.25 * ROWS * COLUMNS or float(np.median(centres)) > 3.0:
+        return
+    flat = [cell for cell, kind in kinds.items()
+            if kind == "empty" and features.get(cell) is not None and 0 <= cell[1] < ROWS
+            and FIELD_GLOW + 3.0 <= features[cell]["center"] < LIT_CELL_FIELD
+            and features[cell]["center_std"] < 1.0
+            and min(features[cell][name] for name in ("fill", "quarter_fill", "neutral")) >= 0.98]
+    for group in _components(flat):
+        if len(group) <= 4:
+            kinds.update((cell, "garbage") for cell in group)
+
+
+def _drop_field_glow(kinds, features):
+    """Clear "blocks" that are flat and barely lighter than the dark field around them.
+
+    Scenery seen through a dark playfield, or a brightened capture of one, lifts some empty cells
+    just over the unlit level.  A drawn block has a lit face well above its field.  Returns the
+    cells whose only lit part is an outline.
+    """
+    centres = [feature["center"] for cell, feature in features.items()
+               if feature is not None and 0 <= cell[1] < ROWS and feature["center"] < LIT_CELL_FIELD]
+    if len(centres) < 0.25 * ROWS * COLUMNS:
+        return set()
+    level = float(np.median(centres)) + FIELD_GLOW
+    outlined = set()
+    for cell, kind in list(kinds.items()):
+        feature = features.get(cell)
+        if (kind not in ("colored", "garbage") or feature is None or not 0 <= cell[1] < ROWS
+                or feature["center"] >= level):
+            continue
+        if feature["strong"] < 0.02:
+            kinds[cell] = "empty"
+        elif kind == "colored" and feature["strong"] < 0.40:
+            kinds[cell] = "ghost"  # an outline around the field's own dark
+            outlined.add(cell)
+    return outlined
 
 
 def _drop_tinted_strokes(kinds, features):
@@ -5100,18 +5274,79 @@ def read_clean(image, _sharpen=True, _soft=False, _windowed=True):
         _READ.planes = outer
 
 
+def _read_window(array, window):
+    """Read the part of `array` inside `window`, with its lattice in the frame's coordinates."""
+    x0, y0, x1, y1 = window
+    state, info = read_clean(Image.fromarray(array[y0:y1, x0:x1].astype(np.uint8), mode="RGB"),
+                             _windowed=False)
+    if state is None:
+        return state, info
+    lattice = _shift_lattice(info["lattice"], x0, y0)
+    return (replace(state, board=replace(state.board, lattice=lattice)),
+            dict(info, lattice=lattice, window=window))
+
+
+def _cuts_board(window, lattice, slack=0.3):
+    """Whether the playfield of `lattice` reaches out of `window` by more than `slack` cells."""
+    x0, y0, x1, y1 = window
+    pitch = abs(lattice.v[1])
+    left, bottom = lattice.origin
+    return (left < x0 - slack * pitch or left + COLUMNS * lattice.u[0] > x1 + slack * pitch
+            or bottom > y1 + slack * pitch or bottom - ROWS * pitch < y0 - slack * pitch)
+
+
+def _read_framed(array, window, sure, whole):
+    """Choose between the read of the whole frame and that of a box found by its straight edges.
+
+    The edges may belong to the game instead of a window.  They do when the whole frame gives a
+    complete read whose board or previews the box cuts off; a box with a weak edge (`sure` is
+    false) is not trusted over a whole read without a piece either.
+    """
+    state, lattice = whole[0], whole[1].get("lattice")
+    cut = state is not None and _cuts_board(window, lattice)
+    if cut and not sure:
+        return whole
+    x0, y0, x1, y1 = window
+    margin = _window_box(array[y0:y1, x0:x1])  # the window can carry a flat margin of its own
+    if margin is not None:
+        window = (x0 + margin[0], y0 + margin[1], x0 + margin[2], y0 + margin[3])
+    inside = _read_window(array, window)
+    if inside[0] is None or state is None:
+        return whole if inside[0] is None else inside
+    part, own = inside[0], inside[1]["lattice"]
+    height, width = array.shape[:2]
+    leaning = x0 == 0 or y0 == 0 or x1 == width or y1 == height
+    if leaning and part.hold.piece is None and state.hold.piece is not None:
+        return whole  # a box leaning on the frame's own edge has cut the hold panel off
+    if sure and not (state.active.cells and state.ghost.cells):
+        return whole if cut and state.active.cells and not part.active.cells else inside
+    pitch, size = abs(lattice.v[1]), abs(own.v[1])
+    if (part.active.piece == state.active.piece and part.ghost.cells
+            and abs(size - pitch) < 0.03 * pitch and not _cuts_board(window, own)
+            and [item.piece for item in part.queue.items]
+            == [item.piece for item in state.queue.items]):
+        return inside  # both reads find the same game, and the box has less around it
+    if cut:
+        return whole
+    # A falling piece found above the box is the picture behind the window.
+    if any(lattice.origin[1] - pitch * cell[1] < window[1] for cell in state.active.cells):
+        return inside
+    if state.active.cells and state.ghost.cells and (
+            leaning or not (part.active.cells and part.ghost.cells)):
+        return whole
+    # A box without the previews has cut them off; one or two more beside a full row of them are
+    # shapes in the picture.
+    return whole if len(part.queue.items) < min(3, len(state.queue.items)) else inside
+
+
 def _read_clean(image, _sharpen, _soft, _windowed, _retry=()):
     array = _rgb(image)
     window = _window_box(array) if _windowed else None
     if window is not None:
-        x0, y0, x1, y1 = window
-        state, info = read_clean(Image.fromarray(array[y0:y1, x0:x1].astype(np.uint8), mode="RGB"),
-                                 _windowed=False)
-        if state is None:
-            return state, info
-        lattice = _shift_lattice(info["lattice"], x0, y0)
-        return (replace(state, board=replace(state.board, lattice=lattice)),
-                dict(info, lattice=lattice, window=window))
+        return _read_window(array, window)
+    framed = _picture_window_box(array) if _windowed else None
+    if framed is not None:
+        return _read_framed(array, *framed, read_clean(image, _sharpen, _soft, False))
     skew_metrics = _skew_search(array)
     skew = skew_metrics["angle"]
     work, work_lattice, confidence, factor, frameless = _detect_work_lattice(array, skew)
@@ -5231,6 +5466,8 @@ def _read_clean(image, _sharpen, _soft, _windowed, _retry=()):
     _drop_tinted_strokes(kinds, features)
     _drop_flat_cover(field, work_lattice, kinds, features)
     _repair_overlay_cells(kinds, features)
+    _lift_flat_cells(kinds, features)
+    outlined = _drop_field_glow(kinds, features)
     background = _board_background_level(features)
     # A large flat dark field (for example a translucent navy panel over a night sky) can
     # pass the saturated-colour gate on every cell while carrying no mino structure.  When
@@ -5262,7 +5499,7 @@ def _read_clean(image, _sharpen, _soft, _windowed, _retry=()):
             if not (0 <= cell[1] < ROWS) or kind not in ("garbage", "ghost", "colored"):
                 continue
             feature = features.get(cell)
-            if feature is None:
+            if feature is None or cell in outlined:
                 continue
             if kind == "colored":
                 # Dark saturated scenery seen through the translucent playfield can pass the
