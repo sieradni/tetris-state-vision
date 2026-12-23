@@ -578,6 +578,21 @@ Receipt `runs/feed-upgrade-r10-job.json` (`passed`, exit `0`, `42.631` s, peak j
 installed `0.5.10` from `dist/feed`, reported `0.5.10` and repeated the CLI read and console
 round trip.
 
+### The 0.5.11 artifact and feed, proven
+
+All three runs passed with exit `0` and `git_dirty: false` under `2,048` MiB. The wheel is
+`tetris_state_vision-0.5.11-py3-none-any.whl`, `3,412,941` B,
+`sha256 2c0d5c54b3affc76d22acc976d46cc058fa0ab1ead106497e8dd72380c29b982`.
+
+| proof | receipt | head | report |
+|---|---|---|---|
+| wheel, quickstart, exits and base install (`350.374` s) | `runs/artifact-check-r35-job.json` | `189d242` | [artifact-check-r21.json](artifact-check-r21.json) |
+| install from `dist/feed` (`92.441` s) | `runs/feed-install-r12-job.json` | `5380c6d` | [feed-install-r10.json](feed-install-r10.json) |
+| upgrade from `0.5.10` (`43.465` s) | `runs/feed-upgrade-r11-job.json` | `21c18b5` | [feed-upgrade-r11.json](feed-upgrade-r11.json) |
+
+The full suite passed at `189d242` (`runs/suite-checkpoint-r255-job.json`, `4,397` tests). This
+establishes that the release installs and runs; it is not an accuracy claim.
+
 ### The install, upgrade and roll-back cycle, re-run 2026-12-12
 
 One temporary folder and one new environment, on Windows with Python `3.13.5`, using only
