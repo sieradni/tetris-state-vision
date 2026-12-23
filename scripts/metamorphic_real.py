@@ -28,6 +28,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+import audit_ghost_labels
 import real_screenshot_scorecard as scorecard
 
 FIXTURES = ("corpus", "independent", "independent-r2", "independent-r3", "event-r2")
@@ -284,7 +285,9 @@ def split_of(sample_id):
     return "dev" if hashlib.sha256(sample_id.encode()).digest()[0] % 2 == 0 else "held"
 
 
-def load_frames(fixtures):
+def load_frames(fixtures, as_labelled=False):
+    """Frames of the named fixtures.  Known label faults are corrected unless `as_labelled`."""
+    corrections = {} if as_labelled else audit_ghost_labels.load_corrections()
     frames, seen = [], set()
     for fixture in fixtures:
         document = json.loads((ROOT / "data" / "real-clean-benchmark"
@@ -298,9 +301,12 @@ def load_frames(fixtures):
                 continue
             seen.add(digest)
             # The board rectangle is in source pixels; variants score state fields only.
+            frame = audit_ghost_labels.corrected(fixture, frame, corrections)
             frame = {key: value for key, value in frame.items() if key != "board_rect"}
             frames.append({"fixture": fixture, "path": str(path), "sha256": digest,
-                           "split": split_of(frame["sample_id"]), "frame": frame})
+                           # A fixture split by game says so itself; its frames follow their game.
+                           "split": {"development": "dev", "held": "held"}.get(
+                               frame.get("split"), split_of(frame["sample_id"])), "frame": frame})
     return frames
 
 

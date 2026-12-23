@@ -12,7 +12,7 @@ sys.path[:0] = [str(ROOT / "scripts")]
 
 import clean_read_zoo as zoo
 import metamorphic_real
-from tetris_vision import clean
+from tetris_vision import clean, clean_open
 from tetris_vision.state import Lattice
 
 CELL, LEFT, BOTTOM = 30, 210, 640
@@ -248,9 +248,14 @@ class PictureWindowTests(unittest.TestCase):
         read = clean._panel_read
         with mock.patch.object(clean, "_panel_read",
                                lambda *a, **k: (["O"] * 70, *read(*a, **k)[1:])):
-            state, _ = clean.read_clean(render.image.convert("RGB"))
+            with mock.patch.object(clean_open, "second_opinion", lambda array, *first: first):
+                state, _ = clean.read_clean(render.image.convert("RGB"))
+            whole, _ = clean.read_clean(render.image.convert("RGB"))
         self.assertEqual((state.queue.items, state.queue.start_observed), ((), False))
         self.assertEqual(occupied(state), occupied(render.state))
+        # The second reader looks beside the board for itself and finds the drawn queue.
+        self.assertEqual([item.piece for item in whole.queue.items],
+                         [item.piece for item in render.state.queue.items])
 
     def test_a_picture_without_a_window_has_none(self):
         self.assertIsNone(clean._picture_window_box(clean._rgb(self.picture(900, 700))))

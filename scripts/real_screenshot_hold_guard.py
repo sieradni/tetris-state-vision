@@ -91,11 +91,14 @@ def main(argv=None):
     parser.add_argument("--baseline-dir", type=Path, default=ROOT / "docs" / "evidence" / "event-r2-r1")
     parser.add_argument("--work-dir", type=Path, default=ROOT / "runs" / "exp233-hold-guard-r2")
     parser.add_argument("--summary", type=Path, default=ROOT / "runs" / "exp233-hold-guard-r2.json")
+    parser.add_argument("--as-labelled", action="store_true",
+                        help="score the fixtures as first labelled, without label-corrections-r1")
     arguments = parser.parse_args(argv)
 
     summary = {
         "format": "real-screenshot-hold-guard-1",
         "baseline_dir": repo_path(arguments.baseline_dir),
+        "label_corrections": not arguments.as_labelled,
         "fixtures": {},
         "provenance_errors": [],
         "totals": {"frames": 0, "exact": 0, "hold_exact": 0, "exact_regressions": 0,
@@ -107,7 +110,8 @@ def main(argv=None):
     for name, filename in FIXTURES:
         report_path = arguments.work_dir / f"{name}.json"
         code = evaluator.main(["--fixture", str(BASE / filename),
-                               "--report", str(report_path), "--quiet"])
+                               "--report", str(report_path), "--quiet",
+                               *([] if arguments.as_labelled else ["--label-corrections"])])
         if code != 0:
             raise SystemExit(f"{name}: evaluator returned {code}")
         data = json.loads(report_path.read_text(encoding="utf-8"))

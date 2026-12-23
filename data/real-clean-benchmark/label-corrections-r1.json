@@ -1,0 +1,1658 @@
+{
+ "schema": "tetris-label-corrections-1",
+ "rule": "A label that names a falling piece, no ghost, and four locked cells exactly where that piece would land can be a stack of that shape by chance.  It is a mislabelled landing mark when the picture also paints those four cells alike and unlike every other locked cell.  The check uses the label and the pixels alone, never a parser's cells, so it can be applied to held pictures without opening them; the grid is the board place a parser reported, which the label does not carry.",
+ "limits": {
+  "largest_gap_within": 12.0,
+  "least_gap_to_others": 25.0,
+  "faint_largest_gap_within": 3.0,
+  "faint_least_gap_to_others": 6.0
+ },
+ "pictures_checked": 60,
+ "frames": {
+  "corpus/frame-00150-89671fcd150a": {
+   "piece": "S",
+   "cells": [
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     4
+    ]
+   ],
+   "seen_on": "calibration-r2/cal2_c_1_89671f_pad",
+   "mark_colours": [
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ]
+   ],
+   "labelled_as": "locked",
+   "largest_gap_within": 0.0,
+   "least_gap_to_others": 202.0
+  },
+  "corpus/frame-00151-4e41f6a034d7": {
+   "piece": "Z",
+   "cells": [
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     1
+    ]
+   ],
+   "seen_on": "holdout-r2/h2_downscale_1_4d8bb385",
+   "mark_colours": [
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ]
+   ],
+   "labelled_as": "locked",
+   "largest_gap_within": 0.0,
+   "least_gap_to_others": 53.0
+  },
+  "corpus/frame-00152-b8544d8bb385": {
+   "piece": "Z",
+   "cells": [
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     1
+    ]
+   ],
+   "seen_on": "holdout-r2/h2_downscale_1_4d8bb385",
+   "mark_colours": [
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ]
+   ],
+   "labelled_as": "locked",
+   "largest_gap_within": 0.0,
+   "least_gap_to_others": 53.0
+  },
+  "corpus/frame-00155-5c81862a2f9d": {
+   "piece": "J",
+   "cells": [
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     2
+    ]
+   ],
+   "seen_on": "calibration-r2/cal2_c_10_5c8186_pad",
+   "mark_colours": [
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ]
+   ],
+   "labelled_as": "locked",
+   "largest_gap_within": 0.0,
+   "least_gap_to_others": 53.0
+  },
+  "corpus/frame-00156-8e0369a01d26": {
+   "piece": "O",
+   "cells": [
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ]
+   ],
+   "seen_on": "corpus/frame-00156-8e0369a01d26",
+   "mark_colours": [
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ]
+   ],
+   "labelled_as": "locked",
+   "largest_gap_within": 0.0,
+   "least_gap_to_others": 53.0
+  },
+  "corpus/frame-00157-b337e3f7ac9c": {
+   "piece": "L",
+   "cells": [
+    [
+     3,
+     9
+    ],
+    [
+     4,
+     9
+    ],
+    [
+     5,
+     9
+    ],
+    [
+     5,
+     10
+    ]
+   ],
+   "seen_on": "corpus/frame-00157-b337e3f7ac9c",
+   "mark_colours": [
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ]
+   ],
+   "labelled_as": "locked",
+   "largest_gap_within": 0.0,
+   "least_gap_to_others": 53.0
+  },
+  "independent-r2/20260829_021151": {
+   "piece": "J",
+   "cells": [
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     3
+    ]
+   ],
+   "seen_on": "holdout-r2/h2_occlude_1_29021151",
+   "mark_colours": [
+    [
+     128,
+     128,
+     128
+    ],
+    [
+     128,
+     128,
+     128
+    ],
+    [
+     128,
+     128,
+     128
+    ],
+    [
+     128,
+     128,
+     128
+    ]
+   ],
+   "labelled_as": "locked",
+   "largest_gap_within": 0.0,
+   "least_gap_to_others": 64.0
+  },
+  "video-varied-r1/cat9TbAwRWU_t249.00": {
+   "piece": "T",
+   "cells": [
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ]
+   ],
+   "seen_on": "video-varied-r1/cat9TbAwRWU_t249.00",
+   "mark_colours": [
+    [
+     69,
+     17,
+     94
+    ],
+    [
+     76,
+     17,
+     101
+    ],
+    [
+     70,
+     19,
+     96
+    ],
+    [
+     70,
+     19,
+     94
+    ]
+   ],
+   "labelled_as": "locked",
+   "largest_gap_within": 7.2,
+   "least_gap_to_others": 47.0
+  },
+  "calibration-r2/cal2_clean_10_1fcd150a": {
+   "piece": "S",
+   "cells": [
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     4
+    ]
+   ],
+   "seen_on": "calibration-r2/cal2_c_1_89671f_pad",
+   "mark_colours": [
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ]
+   ],
+   "labelled_as": "locked",
+   "largest_gap_within": 0.0,
+   "least_gap_to_others": 202.0
+  },
+  "calibration-r2/cal2_clean_13_f6a034d7": {
+   "piece": "Z",
+   "cells": [
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     1
+    ]
+   ],
+   "seen_on": "holdout-r2/h2_downscale_1_4d8bb385",
+   "mark_colours": [
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ]
+   ],
+   "labelled_as": "locked",
+   "largest_gap_within": 0.0,
+   "least_gap_to_others": 53.0
+  },
+  "calibration-r2/cal2_clean_19_862a2f9d": {
+   "piece": "J",
+   "cells": [
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     2
+    ]
+   ],
+   "seen_on": "calibration-r2/cal2_c_10_5c8186_pad",
+   "mark_colours": [
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ]
+   ],
+   "labelled_as": "locked",
+   "largest_gap_within": 0.0,
+   "least_gap_to_others": 53.0
+  },
+  "calibration-r2/cal2_c_1_89671f_rot": {
+   "piece": "S",
+   "cells": [
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     4
+    ]
+   ],
+   "seen_on": "calibration-r2/cal2_c_1_89671f_pad",
+   "mark_colours": [
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ]
+   ],
+   "labelled_as": "locked",
+   "largest_gap_within": 0.0,
+   "least_gap_to_others": 202.0
+  },
+  "calibration-r2/cal2_c_1_89671f_jpeg": {
+   "piece": "S",
+   "cells": [
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     4
+    ]
+   ],
+   "seen_on": "calibration-r2/cal2_c_1_89671f_pad",
+   "mark_colours": [
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ]
+   ],
+   "labelled_as": "locked",
+   "largest_gap_within": 0.0,
+   "least_gap_to_others": 202.0
+  },
+  "calibration-r2/cal2_c_1_89671f_blur": {
+   "piece": "S",
+   "cells": [
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     4
+    ]
+   ],
+   "seen_on": "calibration-r2/cal2_c_1_89671f_pad",
+   "mark_colours": [
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ]
+   ],
+   "labelled_as": "locked",
+   "largest_gap_within": 0.0,
+   "least_gap_to_others": 202.0
+  },
+  "calibration-r2/cal2_c_1_89671f_per": {
+   "piece": "S",
+   "cells": [
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     4
+    ]
+   ],
+   "seen_on": "calibration-r2/cal2_c_1_89671f_pad",
+   "mark_colours": [
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ]
+   ],
+   "labelled_as": "locked",
+   "largest_gap_within": 0.0,
+   "least_gap_to_others": 202.0
+  },
+  "calibration-r2/cal2_c_1_89671f_down": {
+   "piece": "S",
+   "cells": [
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     4
+    ]
+   ],
+   "seen_on": "calibration-r2/cal2_c_1_89671f_pad",
+   "mark_colours": [
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ]
+   ],
+   "labelled_as": "locked",
+   "largest_gap_within": 0.0,
+   "least_gap_to_others": 202.0
+  },
+  "calibration-r2/cal2_c_1_89671f_pad": {
+   "piece": "S",
+   "cells": [
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     4
+    ]
+   ],
+   "seen_on": "calibration-r2/cal2_c_1_89671f_pad",
+   "mark_colours": [
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ]
+   ],
+   "labelled_as": "locked",
+   "largest_gap_within": 0.0,
+   "least_gap_to_others": 202.0
+  },
+  "calibration-r2/cal2_c_4_4e41f6_rot": {
+   "piece": "Z",
+   "cells": [
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     1
+    ]
+   ],
+   "seen_on": "holdout-r2/h2_downscale_1_4d8bb385",
+   "mark_colours": [
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ]
+   ],
+   "labelled_as": "locked",
+   "largest_gap_within": 0.0,
+   "least_gap_to_others": 53.0
+  },
+  "calibration-r2/cal2_c_4_4e41f6_jpeg": {
+   "piece": "Z",
+   "cells": [
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     1
+    ]
+   ],
+   "seen_on": "holdout-r2/h2_downscale_1_4d8bb385",
+   "mark_colours": [
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ]
+   ],
+   "labelled_as": "locked",
+   "largest_gap_within": 0.0,
+   "least_gap_to_others": 53.0
+  },
+  "calibration-r2/cal2_c_4_4e41f6_blur": {
+   "piece": "Z",
+   "cells": [
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     1
+    ]
+   ],
+   "seen_on": "holdout-r2/h2_downscale_1_4d8bb385",
+   "mark_colours": [
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ]
+   ],
+   "labelled_as": "locked",
+   "largest_gap_within": 0.0,
+   "least_gap_to_others": 53.0
+  },
+  "calibration-r2/cal2_c_4_4e41f6_per": {
+   "piece": "Z",
+   "cells": [
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     1
+    ]
+   ],
+   "seen_on": "holdout-r2/h2_downscale_1_4d8bb385",
+   "mark_colours": [
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ]
+   ],
+   "labelled_as": "locked",
+   "largest_gap_within": 0.0,
+   "least_gap_to_others": 53.0
+  },
+  "calibration-r2/cal2_c_4_4e41f6_down": {
+   "piece": "Z",
+   "cells": [
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     1
+    ]
+   ],
+   "seen_on": "holdout-r2/h2_downscale_1_4d8bb385",
+   "mark_colours": [
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ]
+   ],
+   "labelled_as": "locked",
+   "largest_gap_within": 0.0,
+   "least_gap_to_others": 53.0
+  },
+  "calibration-r2/cal2_c_4_4e41f6_pad": {
+   "piece": "Z",
+   "cells": [
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     1
+    ]
+   ],
+   "seen_on": "holdout-r2/h2_downscale_1_4d8bb385",
+   "mark_colours": [
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ]
+   ],
+   "labelled_as": "locked",
+   "largest_gap_within": 0.0,
+   "least_gap_to_others": 53.0
+  },
+  "calibration-r2/cal2_c_10_5c8186_rot": {
+   "piece": "J",
+   "cells": [
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     2
+    ]
+   ],
+   "seen_on": "calibration-r2/cal2_c_10_5c8186_pad",
+   "mark_colours": [
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ]
+   ],
+   "labelled_as": "locked",
+   "largest_gap_within": 0.0,
+   "least_gap_to_others": 53.0
+  },
+  "calibration-r2/cal2_c_10_5c8186_jpeg": {
+   "piece": "J",
+   "cells": [
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     2
+    ]
+   ],
+   "seen_on": "calibration-r2/cal2_c_10_5c8186_pad",
+   "mark_colours": [
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ]
+   ],
+   "labelled_as": "locked",
+   "largest_gap_within": 0.0,
+   "least_gap_to_others": 53.0
+  },
+  "calibration-r2/cal2_c_10_5c8186_blur": {
+   "piece": "J",
+   "cells": [
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     2
+    ]
+   ],
+   "seen_on": "calibration-r2/cal2_c_10_5c8186_pad",
+   "mark_colours": [
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ]
+   ],
+   "labelled_as": "locked",
+   "largest_gap_within": 0.0,
+   "least_gap_to_others": 53.0
+  },
+  "calibration-r2/cal2_c_10_5c8186_per": {
+   "piece": "J",
+   "cells": [
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     2
+    ]
+   ],
+   "seen_on": "calibration-r2/cal2_c_10_5c8186_pad",
+   "mark_colours": [
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ]
+   ],
+   "labelled_as": "locked",
+   "largest_gap_within": 0.0,
+   "least_gap_to_others": 53.0
+  },
+  "calibration-r2/cal2_c_10_5c8186_down": {
+   "piece": "J",
+   "cells": [
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     2
+    ]
+   ],
+   "seen_on": "calibration-r2/cal2_c_10_5c8186_pad",
+   "mark_colours": [
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ]
+   ],
+   "labelled_as": "locked",
+   "largest_gap_within": 0.0,
+   "least_gap_to_others": 53.0
+  },
+  "calibration-r2/cal2_c_10_5c8186_pad": {
+   "piece": "J",
+   "cells": [
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     2
+    ]
+   ],
+   "seen_on": "calibration-r2/cal2_c_10_5c8186_pad",
+   "mark_colours": [
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ]
+   ],
+   "labelled_as": "locked",
+   "largest_gap_within": 0.0,
+   "least_gap_to_others": 53.0
+  },
+  "holdout-r2/h2_clean_1_29021151": {
+   "piece": "J",
+   "cells": [
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     3
+    ]
+   ],
+   "seen_on": "holdout-r2/h2_occlude_1_29021151",
+   "mark_colours": [
+    [
+     128,
+     128,
+     128
+    ],
+    [
+     128,
+     128,
+     128
+    ],
+    [
+     128,
+     128,
+     128
+    ],
+    [
+     128,
+     128,
+     128
+    ]
+   ],
+   "labelled_as": "locked",
+   "largest_gap_within": 0.0,
+   "least_gap_to_others": 64.0
+  },
+  "holdout-r2/h2_downscale_1_4d8bb385": {
+   "piece": "Z",
+   "cells": [
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     1
+    ]
+   ],
+   "seen_on": "holdout-r2/h2_downscale_1_4d8bb385",
+   "mark_colours": [
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32
+    ]
+   ],
+   "labelled_as": "locked",
+   "largest_gap_within": 0.0,
+   "least_gap_to_others": 53.0
+  },
+  "holdout-r2/h2_jpeg_0_29021151": {
+   "piece": "J",
+   "cells": [
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     3
+    ]
+   ],
+   "seen_on": "holdout-r2/h2_occlude_1_29021151",
+   "mark_colours": [
+    [
+     128,
+     128,
+     128
+    ],
+    [
+     128,
+     128,
+     128
+    ],
+    [
+     128,
+     128,
+     128
+    ],
+    [
+     128,
+     128,
+     128
+    ]
+   ],
+   "labelled_as": "locked",
+   "largest_gap_within": 0.0,
+   "least_gap_to_others": 64.0
+  },
+  "holdout-r2/h2_occlude_1_29021151": {
+   "piece": "J",
+   "cells": [
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     3
+    ]
+   ],
+   "seen_on": "holdout-r2/h2_occlude_1_29021151",
+   "mark_colours": [
+    [
+     128,
+     128,
+     128
+    ],
+    [
+     128,
+     128,
+     128
+    ],
+    [
+     128,
+     128,
+     128
+    ],
+    [
+     128,
+     128,
+     128
+    ]
+   ],
+   "labelled_as": "locked",
+   "largest_gap_within": 0.0,
+   "least_gap_to_others": 64.0
+  },
+  "open-games-r1/justdeax-tetramine-124": {
+   "piece": "T",
+   "cells": [
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     2
+    ]
+   ],
+   "seen_on": "open-games-r1/justdeax-tetramine-124",
+   "mark_colours": [
+    [
+     136,
+     135,
+     136
+    ],
+    [
+     136,
+     135,
+     136
+    ],
+    [
+     136,
+     135,
+     136
+    ],
+    [
+     135,
+     133,
+     135
+    ]
+   ],
+   "labelled_as": "locked",
+   "largest_gap_within": 1.4,
+   "least_gap_to_others": 98.3
+  },
+  "open-games-r1/kattenk-arcade-tetris-272": {
+   "piece": "I",
+   "cells": [
+    [
+     9,
+     0
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     9,
+     2
+    ],
+    [
+     9,
+     3
+    ]
+   ],
+   "seen_on": "open-games-r1/kattenk-arcade-tetris-272",
+   "mark_colours": [
+    [
+     19,
+     19,
+     40
+    ],
+    [
+     19,
+     19,
+     40
+    ],
+    [
+     19,
+     19,
+     40
+    ],
+    [
+     19,
+     19,
+     40
+    ]
+   ],
+   "labelled_as": "empty",
+   "largest_gap_within": 0.0,
+   "least_gap_to_others": 12.0
+  }
+ }
+}

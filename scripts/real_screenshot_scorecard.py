@@ -30,6 +30,8 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from PIL import Image
 
+import audit_ghost_labels
+
 from tetris_vision.runtime import ImageParser
 from tetris_vision.tool import read_image
 
@@ -483,6 +485,8 @@ def main(argv=None):
                         help="comma-separated fixture names subset; default all")
     parser.add_argument("--report", type=Path, default=ROOT / "runs" / "real-screenshot-scorecard.json")
     parser.add_argument("--quiet", action="store_true")
+    parser.add_argument("--as-labelled", action="store_true",
+                        help="score the fixtures as first labelled, without label-corrections-r1")
     arguments = parser.parse_args(argv)
 
     selected = None
@@ -508,6 +512,7 @@ def main(argv=None):
     fixture_sets = {}
     tier_sets = {tier: [] for tier in ("clean-png", "video-match", "video-clear", "video-wild", "event-diagram")}
     parser_errors = 0
+    corrections = {} if args.as_labelled else audit_ghost_labels.load_corrections()
     for spec in specs:
         fixture_path = BENCHMARK_DIR / spec["file"]
         fixture_rel = fixture_path.relative_to(ROOT).as_posix()
@@ -542,6 +547,7 @@ def main(argv=None):
         }
         fixture_meta.append(meta_entry)
         for frame in fixture["frames"]:
+            frame = audit_ghost_labels.corrected(spec["name"], frame, corrections)
             image_path = image_root / frame["image"]
             image_rel = relative_repo_path(image_path)
             actual_sha = sha256(image_path) if image_path.is_file() else None
@@ -614,7 +620,11 @@ def main(argv=None):
         "resolution": resolution,
         "seconds": elapsed,
         "parser_errors": parser_errors,
-        "population": {"fixtures": fixture_meta, "total_frames": len(records)},
+        "population": {"fixtures": fixture_meta, "total_frames": len(records),
+                       "label_corrections": {
+                           "applied": not args.as_labelled,
+                           "sha256": (sha256(audit_ghost_labels.OUTPUT)
+                                      if audit_ghost_labels.OUTPUT.exists() else None)}},
         "summary": {"fixtures": fixture_summaries, "tiers": tier_summaries},
         "failure_taxonomy": {"fixtures": fixture_taxonomy, "tiers": tier_taxonomy},
         "frames": records,

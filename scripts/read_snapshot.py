@@ -27,6 +27,8 @@ ROOT = Path(__file__).resolve().parents[1]
 VARIANT_FIXTURES = ("corpus", "independent", "independent-r2", "independent-r3", "event-r2")
 PLAIN_FIXTURES = ("diagram-r1", "video-match-r1", "video-match-r2", "video-match-r3",
                   "video-varied-r1", "calibration-r2", "holdout-r1", "holdout-r2", "robustness-r1")
+# Real screenshots of games no other fixture holds.  They are their own population (`--games`).
+GAME_FIXTURES = ("open-games-r1",)
 FIELDS = ("board", "queue", "hold", "active", "ghost")
 _STATE = {}
 
@@ -78,30 +80,36 @@ def run_case(case):
     except Exception as error:  # a crash is a failed read, and is kept as one
         return {**record, "error": f"{type(error).__name__}: {error}", "exact": False, "missed": ["error"]}
     scored = module.scorecard.score_frame(frame, document)
-    return {**record, "exact": scored["exact"],
-            "missed": [field for field in FIELDS if not scored[field]["exact"]],
+    # A field the image does not settle is named by its label and is not scored.
+    missed = [field for field in FIELDS
+              if not scored[field]["exact"] and field not in frame.get("unscored_fields", ())]
+    return {**record, "exact": not missed, "missed": missed,
             "fp": scored["board"]["false_positive_cells"], "fn": scored["board"]["false_negative_cells"],
             "read": compact(document)}
 
 
-def population(split, variants):
+def population(split, variants, games=False, as_labelled=False):
     import metamorphic_real
     cases = []
+    if games:
+        return [(entry, name) for entry in metamorphic_real.load_frames(GAME_FIXTURES, as_labelled)
+                if split in (entry["split"], "both") for name in variants]
     places = metamorphic_real.board_places() if set(variants) & set(metamorphic_real.COVERS) else {}
-    for entry in metamorphic_real.load_frames(VARIANT_FIXTURES):
+    for entry in metamorphic_real.load_frames(VARIANT_FIXTURES, as_labelled):
         if split in (entry["split"], "both"):
             place = places.get(f"{entry['fixture']}/{entry['frame']['sample_id']}")
             cases += [({**entry, "place": place} if name in metamorphic_real.COVERS else entry, name)
                       for name in variants if place or name not in metamorphic_real.COVERS]
     if split == "both":
-        cases += [(entry, "identity") for entry in metamorphic_real.load_frames(PLAIN_FIXTURES)]
+        cases += [(entry, "identity") for entry in metamorphic_real.load_frames(PLAIN_FIXTURES, as_labelled)]
     return cases
 
 
 def record(args):
     import metamorphic_real
-    variants = args.transforms.split(",") if args.transforms else list(metamorphic_real.TRANSFORMS)
-    cases = population(args.split, variants)
+    variants = (args.transforms.split(",") if args.transforms
+                else ["identity"] if args.games else list(metamorphic_real.TRANSFORMS))
+    cases = population(args.split, variants, args.games, args.as_labelled)
     source = str(args.source.resolve())
     started = time.perf_counter()
     with ProcessPoolExecutor(args.workers, initializer=_start, initargs=(source,)) as pool:
@@ -256,6 +264,10 @@ def main(argv=None):
     one.add_argument("--source", type=Path, default=ROOT / "src")
     one.add_argument("--split", choices=("dev", "held", "both"), default="both")
     one.add_argument("--transforms", default="")
+    one.add_argument("--games", action="store_true",
+                     help="read the screenshots of unfamiliar games instead")
+    one.add_argument("--as-labelled", action="store_true",
+                     help="score the labels without label-corrections-r1")
     one.add_argument("--workers", type=int, default=1)
     two = commands.add_parser("compare")
     two.add_argument("before", type=Path)

@@ -5473,9 +5473,13 @@ def read_clean(image, _sharpen=True, _soft=False, _windowed=True):
     outer = getattr(_READ, "planes", None)
     _READ.planes = []
     try:
-        return _read_clean(image, _sharpen, _soft, _windowed)
+        state, info = _read_clean(image, _sharpen, _soft, _windowed)
     finally:
         _READ.planes = outer
+    if outer is not None:
+        return state, info  # a read made on the way to another one
+    from .clean_open import second_opinion
+    return second_opinion(np.asarray(image.convert("RGB")), state, info)
 
 
 def _read_window(array, window):

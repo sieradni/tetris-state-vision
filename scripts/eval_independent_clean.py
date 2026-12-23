@@ -325,6 +325,8 @@ def main(argv=None):
     parser.add_argument("--image-root", type=Path, default=None)
     parser.add_argument("--report", type=Path, default=None)
     parser.add_argument("--quiet", action="store_true")
+    parser.add_argument("--label-corrections", action="store_true",
+                        help="move the landing marks named by label-corrections-r1 to the ghost")
     arguments = parser.parse_args(argv)
 
     fixture = json.loads(arguments.fixture.read_text(encoding="utf-8"))
@@ -336,7 +338,14 @@ def main(argv=None):
     read = ImageParser.from_checkpoint(arguments.checkpoint)
     started = time.perf_counter()
     records = []
+    corrections = {}
+    if arguments.label_corrections:
+        import audit_ghost_labels
+        corrections = audit_ghost_labels.load_corrections()
+    name = arguments.fixture.name.removesuffix("-expected.json")
     for frame in fixture["frames"]:
+        if corrections:
+            frame = audit_ghost_labels.corrected(name, frame, corrections)
         image = Image.open(image_root / frame["image"]).convert("RGB")
         try:
             document = read_image(read, image, threads=1)
@@ -380,6 +389,7 @@ def main(argv=None):
         "git": git_state(),
         "fixture": str(arguments.fixture.relative_to(ROOT)) if arguments.fixture.is_relative_to(ROOT) else str(arguments.fixture),
         "fixture_sha256": sha256(arguments.fixture),
+        "label_corrections": bool(corrections),
         "frozen_parser": fixture.get("frozen_parser"),
         "current_parser": {
             "clean_py_sha256": sha256(ROOT / "src" / "tetris_vision" / "clean.py"),

@@ -1,0 +1,192 @@
+"""The second reader for unfamiliar games, its fixture, and the corrected landing-mark labels."""
+import json
+import sys
+import unittest
+from collections import Counter
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT / "scripts")]
+
+import audit_ghost_labels
+import metamorphic_real
+import read_snapshot
+from tetris_vision import clean, clean_open
+
+FIXTURE = ROOT / "data" / "real-clean-benchmark" / "open-games-r1-expected.json"
+CELL, LEFT, TOP = 26, 180, 40
+PREVIEWS = {"T": ((0, 0), (1, 0), (2, 0), (1, 1)), "O": ((0, 0), (1, 0), (0, 1), (1, 1)),
+            "L": ((0, 0), (1, 0), (2, 0), (2, 1)), "S": ((0, 0), (1, 0), (1, 1), (2, 1))}
+STACK = [(x, 0) for x in range(10) if x != 4] + [(x, 1) for x in range(3, 9) if x != 4] + [(8, 2)]
+PIECE = [(4, 15), (5, 15), (5, 14), (6, 14)]
+
+
+def drawn_game(field, grid, block, piece, mark, paper):
+    """A game with one paint for every locked block, which no rule about colour names."""
+    image = Image.new("RGB", (640, 600), paper)
+    draw = ImageDraw.Draw(image)
+
+    def box(x, y, colour, size=CELL, left=LEFT, bottom=TOP + 20 * CELL, inset=1):
+        draw.rectangle((left + x * size + inset, bottom - (y + 1) * size + inset,
+                        left + (x + 1) * size - 1 - inset, bottom - y * size - 1 - inset), fill=colour)
+
+    draw.rectangle((LEFT, TOP, LEFT + 10 * CELL - 1, TOP + 20 * CELL - 1), fill=grid)
+    for x in range(10):
+        for y in range(20):
+            box(x, y, field)
+    for x, y in STACK:
+        box(x, y, block)
+    drop = clean_open._fall(PIECE, set(STACK))
+    ghost = sorted(clean_open._lower(PIECE, drop))
+    for x, y in ghost:
+        box(x, y, mark)
+    for x, y in PIECE:
+        box(x, y, piece)
+    for index, name in enumerate("TOL"):
+        for x, y in PREVIEWS[name]:
+            box(x, y, piece, 20, 490, 150 + 90 * index, 0)
+    return image, ghost
+
+
+class SecondReaderTests(unittest.TestCase):
+    def test_a_light_game_with_grey_blocks_is_read_whole(self):
+        image, ghost = drawn_game((250, 250, 248), (226, 226, 224), (110, 110, 112), (40, 40, 44),
+                                  (205, 205, 210), (240, 238, 230))
+        read = clean_open.read_open(np.asarray(image))
+        self.assertLess(max(abs(a - b) for a, b in zip(
+            read["frame"], (LEFT, TOP + 20 * CELL, CELL, CELL))), 0.4 * CELL)
+        self.assertEqual(sorted(read["locked"]), sorted(STACK))
+        self.assertEqual(sorted(read["active"]), sorted(PIECE))
+        self.assertEqual(sorted(read["ghost"]), ghost)
+        self.assertEqual(read["queue"], list("TOL"))
+        self.assertIsNone(read["hold"])
+
+    def test_no_playfield_gives_no_read(self):
+        self.assertIsNone(clean_open.read_open(np.full((300, 400, 3), 90, np.uint8)))
+
+    def test_a_whole_familiar_read_is_not_doubted(self):
+        frame = next(item for item in metamorphic_real.load_frames(("independent",))
+                     if item["split"] == "dev" and item["frame"]["ghost"]["piece"])
+        image = Image.open(frame["path"]).convert("RGB")
+        state, info = clean.read_clean(image)
+        self.assertEqual(clean_open.doubts(np.asarray(image), state, info), [])
+        self.assertNotIn("open_read", info)
+
+    def test_a_weak_second_read_does_not_replace_the_first(self):
+        image, _ = drawn_game((250, 250, 248), (226, 226, 224), (110, 110, 112), (40, 40, 44),
+                              (205, 205, 210), (240, 238, 230))
+        weak = dict(clean_open.read_open(np.asarray(image)), score=0.0, queue=[])
+        kept, clean_open.read_open = clean_open.read_open, lambda *_: weak
+        try:
+            state, info = clean_open.second_opinion(np.asarray(image), None, {"lattice": None})
+        finally:
+            clean_open.read_open = kept
+        self.assertIsNone(state)
+        self.assertNotIn("open_read", info)
+
+    def test_real_unfamiliar_games_read_exactly(self):
+        import real_screenshot_scorecard as scorecard
+        from tetris_vision.runtime import ImageParser
+        from tetris_vision.tool import read_image
+        names = {"michaelhoste-tetris-react-142", "arsenic-atg-tetris-69", "spypunk-tetris-116",
+                 "marcin-chwedczuk-tetris-js-273"}
+        parser = ImageParser.from_checkpoint(scorecard.DEFAULT_CHECKPOINT)
+        frames = [item for item in metamorphic_real.load_frames(("open-games-r1",))
+                  if item["frame"]["sample_id"] in names]
+        self.assertEqual(len(frames), len(names))
+        for item in frames:
+            with self.subTest(item["frame"]["sample_id"]):
+                self.assertEqual(item["split"], "dev")
+                document = read_image(parser, Image.open(item["path"]).convert("RGB"))
+                scored = scorecard.score_frame(item["frame"], document)
+                missed = [name for name in ("board", "queue", "hold", "active", "ghost")
+                          if not scored[name]["exact"]
+                          and name not in item["frame"].get("unscored_fields", ())]
+                self.assertEqual(missed, [])
+
+
+class FrameWeightTests(unittest.TestCase):
+    def test_every_weight_belongs_to_a_measured_property(self):
+        image, _ = drawn_game((250, 250, 248), (226, 226, 224), (110, 110, 112), (40, 40, 44),
+                              (205, 205, 210), (240, 238, 230))
+        frames = clean_open._Frames(np.asarray(image).astype(np.float32))
+        frame = (LEFT, TOP + 20 * CELL, CELL, CELL)
+        measured = {**frames.edges(frame), **frames.cells(frame)}
+        self.assertEqual(set(measured), set(clean_open.FRAME_WEIGHTS))
+        self.assertLessEqual(set(clean_open.EDGE_WEIGHTS), set(frames.edges(frame)))
+        # The true frame ranks above one that is a cell aside or a cell too high.
+        self.assertGreater(frames.rank(frame), frames.rank((LEFT + CELL, *frame[1:])))
+        self.assertGreater(frames.rank(frame), frames.rank((LEFT, frame[1] - CELL, CELL, CELL)))
+
+
+class FixtureTests(unittest.TestCase):
+    def test_the_split_follows_the_game_and_no_game_is_on_both_sides(self):
+        frames = json.loads(FIXTURE.read_text(encoding="utf-8"))["frames"]
+        self.assertEqual(Counter(frame["split"] for frame in frames), {"development": 43, "held": 27})
+        sides = {}
+        for frame in frames:
+            sides.setdefault(frame["source_repository"], set()).add(frame["split"])
+        self.assertEqual({len(split) for split in sides.values()}, {1})
+
+
+class LabelCorrectionTests(unittest.TestCase):
+    FRAME = {"sample_id": "x", "board_rows_bottom_first": ["###.######", "##.......#"] + ["." * 10] * 18,
+             "active": {"piece": "O", "cells": [[0, 10], [1, 10], [0, 11], [1, 11]]},
+             "ghost": {"piece": None, "cells": []}, "garbage_cells": [[0, 1]]}
+
+    def test_a_mark_is_moved_out_of_the_locked_cells(self):
+        change = {"f/x": {"piece": "O", "cells": [[0, 1], [1, 1]]}}
+        fixed = audit_ghost_labels.corrected("f", self.FRAME, change)
+        self.assertEqual(fixed["board_rows_bottom_first"][1], ".........#")
+        self.assertEqual(fixed["ghost"], change["f/x"])
+        self.assertEqual(fixed["garbage_cells"], [])
+        self.assertEqual(self.FRAME["board_rows_bottom_first"][1], "##.......#")
+        self.assertIs(audit_ghost_labels.corrected("g", self.FRAME, change), self.FRAME)
+
+    def test_a_stack_of_the_same_shape_in_the_same_paint_is_no_mark(self):
+        frame = dict(self.FRAME, board_rows_bottom_first=["##..######", "##........", "##........"]
+                     + ["." * 10] * 17)
+        lattice = dict(origin=(0, 200), u=(10, 0), v=(0, -10))
+        picture = np.zeros((200, 100, 3))
+        for row, line in enumerate(frame["board_rows_bottom_first"]):
+            for column, kind in enumerate(line):
+                if kind == "#":
+                    picture[190 - 10 * row:200 - 10 * row, 10 * column:10 * column + 10] = 90
+        (mark, rest), = [item for item in audit_ghost_labels.landings(frame)]
+        _, spread, apart = audit_ghost_labels.painted_apart(picture, lattice, mark, rest)
+        self.assertLess(spread, 1)
+        self.assertLess(apart, 1)
+        for column, row in mark:
+            picture[190 - 10 * row:200 - 10 * row, 10 * column:10 * column + 10] = 30
+        _, spread, apart = audit_ghost_labels.painted_apart(picture, lattice, mark, rest)
+        self.assertLess(spread, 1)
+        self.assertGreater(apart, audit_ghost_labels.UNLIKE)
+
+    def test_every_correction_names_a_landing_place_and_the_fixtures_stay_as_labelled(self):
+        corrections = audit_ghost_labels.load_corrections()
+        self.assertEqual(len(corrections), 35)
+        for key, change in corrections.items():
+            fixture, sample = key.split("/")
+            document = json.loads((audit_ghost_labels.DATA / f"{fixture}-expected.json").read_text("utf-8"))
+            frame, = [item for item in document["frames"] if item["sample_id"] == sample]
+            self.assertIsNone(frame["ghost"].get("piece"), key)
+            places = audit_ghost_labels.landings(frame) + audit_ghost_labels.landing_on_empty(frame)
+            self.assertIn({tuple(cell) for cell in change["cells"]}, [mark for mark, _ in places], key)
+
+    def test_a_snapshot_can_score_the_labels_as_written(self):
+        name = "corpus/frame-00151-4e41f6a034d7"
+        fixture, sample = name.split("/")
+        ghosts = []
+        for as_labelled in (False, True):
+            frame, = [item for item in metamorphic_real.load_frames((fixture,), as_labelled)
+                      if item["frame"]["sample_id"] == sample]
+            ghosts.append(frame["frame"]["ghost"]["piece"])
+        self.assertEqual(ghosts, ["Z", None])
+        self.assertIn("open-games-r1", read_snapshot.GAME_FIXTURES)
+
+
+if __name__ == "__main__":
+    unittest.main()
