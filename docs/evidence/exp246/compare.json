@@ -1,0 +1,4069 @@
+{
+ "format": "read-snapshot-difference-1",
+ "clean_py_sha256": [
+  "a0adf29a3234fc9eb13ae1c52e6049dfa017b923337f4cf1e2efeda613549c6f",
+  "d757938d8ce9a0b9fa3e46860e3488691329245086129ed192638e68a3a6d96c"
+ ],
+ "cases": 3185,
+ "changed": 235,
+ "exact": [
+  2797,
+  2887
+ ],
+ "gained": [
+  "corpus/frame-00001-6bf4fc059542/window-wallpaper",
+  "corpus/frame-00002-bd2181c2014f/window-wallpaper",
+  "corpus/frame-00005-eb0df2d680ca/gamma-0.80",
+  "corpus/frame-00006-ef8057aed325/gamma-0.80",
+  "corpus/frame-00010-6900022c8b77/gamma-0.80",
+  "corpus/frame-00011-4523e5771357/gamma-0.80",
+  "corpus/frame-00013-76fbf9328eba/gamma-0.80",
+  "corpus/frame-00013-76fbf9328eba/window-wallpaper",
+  "corpus/frame-00017-63500d15d910/gamma-0.80",
+  "corpus/frame-00018-ebdd301eae0e/gamma-0.80",
+  "corpus/frame-00025-c906e534d594/window-wallpaper",
+  "corpus/frame-00029-bf962c97b8e4/window-wallpaper",
+  "corpus/frame-00040-97442651d74b/window-wallpaper",
+  "corpus/frame-00041-998e39bce2e8/window-wallpaper",
+  "corpus/frame-00050-ea2870278d04/window-wallpaper",
+  "corpus/frame-00051-2a34d639d11c/window-wallpaper",
+  "corpus/frame-00057-b7e390b0e6eb/window-wallpaper",
+  "corpus/frame-00061-0c9de3d0b8d7/window-wallpaper",
+  "corpus/frame-00062-5236f8c9893f/window-wallpaper",
+  "corpus/frame-00065-e4aa61d44deb/gamma-0.80",
+  "corpus/frame-00066-b108a92cb13a/window-wallpaper",
+  "corpus/frame-00068-b321d6f07b15/window-wallpaper",
+  "corpus/frame-00069-da5eef800ee5/window-wallpaper",
+  "corpus/frame-00070-46258d086500/window-wallpaper",
+  "corpus/frame-00073-1ac5bd53271e/gamma-0.80",
+  "corpus/frame-00074-4e765d328ad9/window-wallpaper",
+  "corpus/frame-00078-70023b6ec186/window-wallpaper",
+  "corpus/frame-00081-e1c243c4ad7b/gamma-0.80",
+  "corpus/frame-00084-e322012ac41d/window-wallpaper",
+  "corpus/frame-00086-370828df9005/window-wallpaper",
+  "corpus/frame-00087-add6694a9923/window-wallpaper",
+  "corpus/frame-00088-ecb53760a768/window-wallpaper",
+  "corpus/frame-00093-8df950c8b23c/window-wallpaper",
+  "corpus/frame-00096-e9feb90d9d38/window-wallpaper",
+  "corpus/frame-00097-d88f734d9283/window-wallpaper",
+  "corpus/frame-00103-c3c589e36b5b/window-wallpaper",
+  "corpus/frame-00109-c33804fa4ad6/window-wallpaper",
+  "corpus/frame-00110-080c85434ff8/window-wallpaper",
+  "corpus/frame-00114-788e02c820ac/gamma-0.80",
+  "corpus/frame-00115-01668bfaefea/window-wallpaper",
+  "corpus/frame-00118-bcf44fcf6c10/window-wallpaper",
+  "corpus/frame-00120-742413adbba6/window-wallpaper",
+  "corpus/frame-00123-90355e2c3159/window-wallpaper",
+  "corpus/frame-00124-4db0b4a828bd/window-wallpaper",
+  "corpus/frame-00126-1bccdae06bef/window-wallpaper",
+  "corpus/frame-00127-d8e3b76d9699/window-wallpaper",
+  "corpus/frame-00129-acd0808a204b/window-wallpaper",
+  "corpus/frame-00130-271c1a615b79/window-wallpaper",
+  "corpus/frame-00135-2b35e43ece40/window-wallpaper",
+  "corpus/frame-00136-0d63c7d7702b/scale-0.40",
+  "corpus/frame-00136-0d63c7d7702b/window-wallpaper",
+  "corpus/frame-00138-75cc6a562c77/window-wallpaper",
+  "corpus/frame-00140-42e8a45d8f7a/window-wallpaper",
+  "corpus/frame-00142-62a1ed4cfd70/window-wallpaper",
+  "corpus/frame-00143-432ede443cfa/window-wallpaper",
+  "corpus/frame-00145-d99f8d0af962/window-wallpaper",
+  "corpus/frame-00150-89671fcd150a/gamma-1.25",
+  "corpus/frame-00151-4e41f6a034d7/gamma-1.25",
+  "corpus/frame-00152-b8544d8bb385/gamma-1.25",
+  "corpus/frame-00153-547ce41359ef/window-wallpaper",
+  "corpus/frame-00155-5c81862a2f9d/gamma-1.25",
+  "corpus/frame-00156-8e0369a01d26/gamma-1.25",
+  "corpus/frame-00157-b337e3f7ac9c/gamma-1.25",
+  "corpus/frame-00158-6af11ed687f8/window-wallpaper",
+  "corpus/frame-00159-e36b6490fdbb/window-wallpaper",
+  "corpus/frame-00161-7f2362c16fc9/window-wallpaper",
+  "corpus/frame-00163-a928a8bc67ec/window-wallpaper",
+  "corpus/frame-00164-826f9760ae3d/window-wallpaper",
+  "corpus/frame-00165-252ec0b00e1c/window-wallpaper",
+  "independent/20260910_174836_b5460e/window-wallpaper",
+  "independent/20260910_175047_b11850/window-wallpaper",
+  "independent/20260910_175308_c7b83d/window-wallpaper",
+  "independent/20260910_175436_61eda9/window-wallpaper",
+  "independent/20260910_180000_0b7e18/window-wallpaper",
+  "independent/20260910_180144_93ee52/window-wallpaper",
+  "independent/20260910_180710_8fe9e3/window-wallpaper",
+  "independent-r2/20260910_165540/window-wallpaper",
+  "independent-r2/20260910_172708/window-wallpaper",
+  "independent-r2/20260910_232802/window-wallpaper",
+  "independent-r2/20260919_001841/window-wallpaper",
+  "independent-r2/20260526_230510/window-wallpaper",
+  "independent-r2/20260625_012144/window-wallpaper",
+  "independent-r2/20260629_031520/window-wallpaper",
+  "independent-r2/20260904_230432/window-wallpaper",
+  "independent-r2/20260910_204535/window-wallpaper",
+  "independent-r2/20260926_223710/window-wallpaper",
+  "independent-r2/20261029_193736/window-wallpaper",
+  "independent-r2/20261211_050612/scale-0.60",
+  "independent-r3/20260910_204416/window-wallpaper",
+  "independent-r3/20260910_175003/window-wallpaper",
+  "independent-r3/20260926_222731/window-wallpaper",
+  "event-r2/event_winter_bridge/window-wallpaper",
+  "event-r2/replay_scenery_teesa/gamma-1.25"
+ ],
+ "lost": [
+  "corpus/frame-00016-99894851fd2b/window-wallpaper",
+  "independent/20260828_233144_935b03/gamma-1.25",
+  "independent-r2/20261211_050612/scale-0.80"
+ ],
+ "groups": {
+  "calibration-r2": {
+   "cases": 151,
+   "before": 111,
+   "after": 111
+  },
+  "channels-gbr": {
+   "cases": 218,
+   "before": 211,
+   "after": 211
+  },
+  "corpus": {
+   "cases": 166,
+   "before": 161,
+   "after": 161
+  },
+  "diagram-r1": {
+   "cases": 1,
+   "before": true,
+   "after": true
+  },
+  "event-r2": {
+   "cases": 3,
+   "before": 3,
+   "after": 3
+  },
+  "gamma-0.80": {
+   "cases": 218,
+   "before": 178,
+   "after": 189
+  },
+  "gamma-1.25": {
+   "cases": 218,
+   "before": 184,
+   "after": 190
+  },
+  "holdout-r1": {
+   "cases": 32,
+   "before": 27,
+   "after": 27
+  },
+  "holdout-r2": {
+   "cases": 36,
+   "before": 22,
+   "after": 22
+  },
+  "independent": {
+   "cases": 9,
+   "before": 9,
+   "after": 9
+  },
+  "independent-r2": {
+   "cases": 30,
+   "before": 28,
+   "after": 28
+  },
+  "independent-r3": {
+   "cases": 10,
+   "before": 10,
+   "after": 10
+  },
+  "jpeg-85": {
+   "cases": 218,
+   "before": 203,
+   "after": 203
+  },
+  "robustness-r1": {
+   "cases": 30,
+   "before": 30,
+   "after": 30
+  },
+  "scale-0.40": {
+   "cases": 218,
+   "before": 178,
+   "after": 179
+  },
+  "scale-0.60": {
+   "cases": 218,
+   "before": 194,
+   "after": 195
+  },
+  "scale-0.80": {
+   "cases": 218,
+   "before": 202,
+   "after": 201
+  },
+  "scale-1.30": {
+   "cases": 218,
+   "before": 204,
+   "after": 204
+  },
+  "trim-1pct": {
+   "cases": 218,
+   "before": 202,
+   "after": 202
+  },
+  "video-match-r1": {
+   "cases": 20,
+   "before": 20,
+   "after": 20
+  },
+  "video-match-r2": {
+   "cases": 32,
+   "before": 32,
+   "after": 32
+  },
+  "video-match-r3": {
+   "cases": 9,
+   "before": 9,
+   "after": 9
+  },
+  "video-varied-r1": {
+   "cases": 40,
+   "before": 27,
+   "after": 27
+  },
+  "window-dark-left": {
+   "cases": 218,
+   "before": 211,
+   "after": 211
+  },
+  "window-light-right": {
+   "cases": 218,
+   "before": 211,
+   "after": 211
+  },
+  "window-wallpaper": {
+   "cases": 218,
+   "before": 129,
+   "after": 201
+  }
+ },
+ "changes": [
+  {
+   "key": "corpus/frame-00000-42bdc4c09439/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00001-6bf4fc059542/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "active",
+    "confidence",
+    "lattice"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "active"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00002-bd2181c2014f/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "active",
+    "confidence",
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "active",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00003-e33aa5f5be95/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00004-5420d4bee842/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence",
+    "lattice"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00005-eb0df2d680ca/gamma-0.80",
+   "split": "dev",
+   "fields": [
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00006-ef8057aed325/gamma-0.80",
+   "split": "held",
+   "fields": [
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00006-ef8057aed325/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00008-6cd637b0fed1/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "active",
+     "ghost"
+    ],
+    [
+     "active",
+     "ghost"
+    ]
+   ]
+  },
+  {
+   "key": "corpus/frame-00009-a8b1510b15a6/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00010-6900022c8b77/gamma-0.80",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "occupied"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00011-4523e5771357/gamma-0.80",
+   "split": "dev",
+   "fields": [
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00012-a16c0c5c665b/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence",
+    "lattice"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "active"
+    ],
+    [
+     "active"
+    ]
+   ]
+  },
+  {
+   "key": "corpus/frame-00013-76fbf9328eba/gamma-0.80",
+   "split": "held",
+   "fields": [
+    "confidence",
+    "ghost",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00013-76fbf9328eba/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "active",
+    "confidence",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "active"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00014-3c968c419c86/gamma-0.80",
+   "split": "dev",
+   "fields": [
+    "occupied"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    [
+     "board",
+     "ghost"
+    ]
+   ]
+  },
+  {
+   "key": "corpus/frame-00014-3c968c419c86/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00015-22e06460d592/gamma-0.80",
+   "split": "dev",
+   "fields": [
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board"
+    ],
+    [
+     "board"
+    ]
+   ]
+  },
+  {
+   "key": "corpus/frame-00015-22e06460d592/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00016-99894851fd2b/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence",
+    "hold",
+    "lattice"
+   ],
+   "before": true,
+   "after": false,
+   "missed": [
+    [],
+    [
+     "hold"
+    ]
+   ]
+  },
+  {
+   "key": "corpus/frame-00017-63500d15d910/gamma-0.80",
+   "split": "held",
+   "fields": [
+    "confidence",
+    "ghost",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00017-63500d15d910/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00018-ebdd301eae0e/gamma-0.80",
+   "split": "dev",
+   "fields": [
+    "ghost",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00018-ebdd301eae0e/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00019-fa506841fe5a/gamma-0.80",
+   "split": "dev",
+   "fields": [
+    "ghost",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board",
+     "queue",
+     "ghost"
+    ],
+    [
+     "queue"
+    ]
+   ]
+  },
+  {
+   "key": "corpus/frame-00019-fa506841fe5a/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "queue"
+    ],
+    [
+     "queue"
+    ]
+   ]
+  },
+  {
+   "key": "corpus/frame-00020-0e6ab05d96ed/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00021-b9493a55d269/gamma-0.80",
+   "split": "dev",
+   "fields": [
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board"
+    ],
+    [
+     "board"
+    ]
+   ]
+  },
+  {
+   "key": "corpus/frame-00021-b9493a55d269/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00023-01394bed45ad/gamma-0.80",
+   "split": "held",
+   "fields": [
+    "occupied"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board",
+     "active",
+     "ghost"
+    ],
+    [
+     "board",
+     "active",
+     "ghost"
+    ]
+   ]
+  },
+  {
+   "key": "corpus/frame-00024-d54deb398a67/gamma-0.80",
+   "split": "dev",
+   "fields": [
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    [
+     "ghost"
+    ]
+   ]
+  },
+  {
+   "key": "corpus/frame-00025-c906e534d594/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "active",
+    "confidence",
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "active",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00026-a35d683461d6/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00028-a1a3429cd2a8/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00029-bf962c97b8e4/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "active",
+    "confidence",
+    "ghost",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "active",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00030-a5f7374f3ae1/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00031-6d7e8612f21b/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00032-2e39a688fe6d/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00033-88dd11e2934d/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00034-804bb0813c99/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00035-b2c7a6f8a207/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00036-29379a17d53d/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00037-2d1f9e289839/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00038-d465a1c85033/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00039-ad30d3693367/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00040-97442651d74b/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence",
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00041-998e39bce2e8/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "active",
+    "confidence",
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "active",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00042-0d277d0fe3f3/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00043-de884a585f43/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00044-ddb9738f0965/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00045-ee3c55869376/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence",
+    "lattice"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00046-8729caa5c440/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00047-cd1fe1ca8f60/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00048-f1509d868cfb/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00049-134954b3b7ff/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence",
+    "lattice"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00050-ea2870278d04/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "active",
+    "confidence",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "active"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00051-2a34d639d11c/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence",
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00052-0e242b795574/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00053-e97122d51d3e/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00054-63959f2f5aaa/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00055-73740fce237f/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00056-301e382f9874/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00057-b7e390b0e6eb/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "active",
+    "confidence",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "active"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00058-0afdf546d777/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00059-619e5155f3c4/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00060-0ad7a3179adb/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00061-0c9de3d0b8d7/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "active",
+    "confidence",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "active"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00062-5236f8c9893f/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "active",
+    "confidence",
+    "ghost",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "active",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00063-6f1fc539bbaa/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00064-a0ef65ec824f/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00065-e4aa61d44deb/gamma-0.80",
+   "split": "held",
+   "fields": [
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00065-e4aa61d44deb/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00066-b108a92cb13a/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "active",
+    "confidence",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "active"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00067-a6b11f4a153e/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00068-b321d6f07b15/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "active",
+    "confidence",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "active"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00069-da5eef800ee5/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "active",
+    "confidence",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "active"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00070-46258d086500/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "active",
+    "confidence",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "active"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00071-61e62fc55208/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00072-904871368845/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00073-1ac5bd53271e/gamma-0.80",
+   "split": "held",
+   "fields": [
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00073-1ac5bd53271e/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00074-4e765d328ad9/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "active",
+    "confidence",
+    "ghost",
+    "hold",
+    "lattice",
+    "occupied",
+    "queue",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "queue",
+     "hold",
+     "active",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00075-d895c400272f/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00077-fda6284cb2de/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00078-70023b6ec186/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence",
+    "hold"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "hold"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00079-1af60b19437e/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00080-03886a0caedf/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00081-e1c243c4ad7b/gamma-0.80",
+   "split": "held",
+   "fields": [
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00081-e1c243c4ad7b/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00082-8e4d9bb805eb/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00083-8739496c58b9/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00084-e322012ac41d/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "active",
+    "confidence",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "active"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00085-d1921c2e8a2b/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00086-370828df9005/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "active",
+    "confidence",
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "active",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00087-add6694a9923/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "active",
+    "confidence",
+    "ghost",
+    "hold",
+    "lattice",
+    "occupied",
+    "queue",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "queue",
+     "hold",
+     "active",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00088-ecb53760a768/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "active",
+    "confidence"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "active"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00089-ec21ec097547/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00090-cf0da790083e/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00091-2059e5a78e0d/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00092-5c802a4cb5f0/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00093-8df950c8b23c/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "active",
+    "confidence",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "active"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00094-f352628029b2/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00095-249784bd86e5/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00096-e9feb90d9d38/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "active",
+    "confidence",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "active"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00097-d88f734d9283/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "active",
+    "confidence",
+    "hold",
+    "lattice",
+    "occupied",
+    "queue",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "queue",
+     "hold",
+     "active"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00098-f862354deee9/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00099-adfe8b05138a/gamma-0.80",
+   "split": "held",
+   "fields": [
+    "active",
+    "confidence",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board",
+     "active",
+     "ghost"
+    ],
+    [
+     "board",
+     "active",
+     "ghost"
+    ]
+   ]
+  },
+  {
+   "key": "corpus/frame-00099-adfe8b05138a/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence",
+    "lattice"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00100-c4e6d0bda6e3/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00101-361049571627/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00102-b96c21064cf3/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00103-c3c589e36b5b/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "active",
+    "confidence",
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "active",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00104-6953727d3265/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00105-123ce5aa3a4c/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00106-aa5d1d565ea5/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00107-b853faf2d637/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence",
+    "lattice"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00108-a26d4047e657/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00109-c33804fa4ad6/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "active",
+    "confidence",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "active"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00110-080c85434ff8/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "active",
+    "confidence",
+    "ghost",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "active",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00111-2ce3289960cc/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00112-18e554ff438c/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00113-d5b34713b9ae/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00114-788e02c820ac/gamma-0.80",
+   "split": "dev",
+   "fields": [
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00114-788e02c820ac/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00115-01668bfaefea/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "active",
+    "confidence",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "active"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00116-dc7d3de2c6f2/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00117-f3201900f174/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence",
+    "lattice"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00118-bcf44fcf6c10/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "active",
+    "confidence",
+    "ghost",
+    "hold",
+    "lattice",
+    "occupied",
+    "queue",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "queue",
+     "hold",
+     "active",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00119-e318728c1e09/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00120-742413adbba6/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "active",
+    "confidence",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "active"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00121-f855b27a0381/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence",
+    "types"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00122-8473c1350024/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00123-90355e2c3159/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "active",
+    "confidence",
+    "ghost"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "active",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00124-4db0b4a828bd/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "active",
+    "confidence"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "active"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00125-11f4a76e5aca/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence",
+    "lattice"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00126-1bccdae06bef/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "active",
+    "confidence",
+    "ghost",
+    "hold",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "hold",
+     "active",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00127-d8e3b76d9699/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "active",
+    "confidence",
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "active",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00128-9e416f5dba4c/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence",
+    "lattice"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00129-acd0808a204b/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "active",
+    "confidence",
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "active",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00130-271c1a615b79/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "active",
+    "confidence",
+    "ghost",
+    "hold",
+    "lattice",
+    "occupied",
+    "queue",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "queue",
+     "hold",
+     "active",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00131-3587d4391808/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00132-4d3bf69aeac4/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00133-8e9e6b9cf88d/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00134-e23736b9ad1e/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00135-2b35e43ece40/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "active",
+    "confidence",
+    "ghost",
+    "hold",
+    "lattice",
+    "occupied",
+    "queue",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "queue",
+     "hold",
+     "active",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00136-0d63c7d7702b/scale-0.40",
+   "split": "dev",
+   "fields": [
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00136-0d63c7d7702b/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "active",
+    "confidence",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "active"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00137-deeca8365ef6/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00138-75cc6a562c77/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "active",
+    "confidence",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "active"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00139-bbe46344d7e4/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00140-42e8a45d8f7a/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "active",
+    "confidence",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "active"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00141-a5bb61b9455b/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00142-62a1ed4cfd70/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "active",
+    "confidence",
+    "ghost",
+    "hold",
+    "lattice",
+    "occupied",
+    "queue",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "queue",
+     "hold",
+     "active",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00143-432ede443cfa/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "active",
+    "confidence",
+    "ghost",
+    "lattice",
+    "occupied",
+    "queue",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "queue",
+     "active",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00144-8f813ac8c1df/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00145-d99f8d0af962/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "active",
+    "confidence",
+    "lattice",
+    "occupied"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "active"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00146-3f80e781f7ab/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00147-8cc3ca015e35/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00148-d6789fdf4906/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00149-c66e679e5923/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence",
+    "lattice"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00150-89671fcd150a/gamma-1.25",
+   "split": "held",
+   "fields": [
+    "confidence",
+    "ghost",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00151-4e41f6a034d7/gamma-1.25",
+   "split": "dev",
+   "fields": [
+    "confidence",
+    "ghost",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00151-4e41f6a034d7/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence",
+    "lattice"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00152-b8544d8bb385/gamma-1.25",
+   "split": "held",
+   "fields": [
+    "confidence",
+    "ghost",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00153-547ce41359ef/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "active",
+    "confidence",
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "active",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00154-262c8f116d36/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence",
+    "lattice"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00155-5c81862a2f9d/gamma-1.25",
+   "split": "dev",
+   "fields": [
+    "confidence",
+    "ghost",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00155-5c81862a2f9d/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence",
+    "lattice"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00156-8e0369a01d26/gamma-1.25",
+   "split": "held",
+   "fields": [
+    "confidence",
+    "ghost",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00156-8e0369a01d26/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence",
+    "lattice"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00157-b337e3f7ac9c/gamma-1.25",
+   "split": "dev",
+   "fields": [
+    "confidence",
+    "ghost",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00157-b337e3f7ac9c/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence",
+    "lattice"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00158-6af11ed687f8/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "active",
+    "confidence",
+    "ghost",
+    "hold",
+    "lattice",
+    "occupied",
+    "queue",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "queue",
+     "hold",
+     "active",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00159-e36b6490fdbb/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "active",
+    "confidence",
+    "ghost",
+    "hold",
+    "lattice",
+    "occupied",
+    "queue",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "queue",
+     "hold",
+     "active",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00161-7f2362c16fc9/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence",
+    "hold",
+    "lattice"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "hold"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00162-5504bfcc6d72/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence",
+    "lattice"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00163-a928a8bc67ec/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence",
+    "queue",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "queue"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00164-826f9760ae3d/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "active",
+    "confidence",
+    "ghost",
+    "lattice",
+    "occupied",
+    "queue",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "queue",
+     "active",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00165-252ec0b00e1c/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "active",
+    "confidence",
+    "ghost",
+    "hold",
+    "lattice",
+    "occupied",
+    "queue",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "queue",
+     "hold",
+     "active",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "independent/20260828_233144_935b03/gamma-1.25",
+   "split": "held",
+   "fields": [
+    "confidence",
+    "ghost",
+    "occupied",
+    "types"
+   ],
+   "before": true,
+   "after": false,
+   "missed": [
+    [],
+    [
+     "board",
+     "ghost"
+    ]
+   ]
+  },
+  {
+   "key": "independent/20260910_174836_b5460e/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence",
+    "lattice",
+    "queue"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "queue"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "independent/20260910_175047_b11850/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence",
+    "lattice",
+    "queue"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "queue"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "independent/20260910_175308_c7b83d/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence",
+    "queue",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "queue"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "independent/20260910_175436_61eda9/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence",
+    "queue"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "queue"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "independent/20260910_180000_0b7e18/trim-1pct",
+   "split": "held",
+   "fields": [
+    "confidence",
+    "lattice",
+    "occupied",
+    "queue",
+    "types"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board",
+     "active",
+     "ghost"
+    ],
+    [
+     "board",
+     "queue",
+     "active",
+     "ghost"
+    ]
+   ]
+  },
+  {
+   "key": "independent/20260910_180000_0b7e18/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence",
+    "queue"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "queue"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "independent/20260910_180144_93ee52/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence",
+    "hold",
+    "queue"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "queue",
+     "hold"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "independent/20260910_180257_daef9b/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence",
+    "lattice"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "independent/20260910_180710_8fe9e3/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence",
+    "queue"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "queue"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "independent-r2/20260910_165427/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "independent-r2/20260910_165540/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence",
+    "queue"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "queue"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "independent-r2/20260910_172708/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence",
+    "hold",
+    "queue"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "queue",
+     "hold"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "independent-r2/20260910_232614/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence",
+    "lattice"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "independent-r2/20260910_232802/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence",
+    "queue"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "queue"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "independent-r2/20260919_001841/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence",
+    "queue"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "queue"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "independent-r2/20260526_230510/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "active",
+    "confidence",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "active"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "independent-r2/20260625_012144/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "active",
+    "confidence",
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "active",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "independent-r2/20260629_031520/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "active",
+    "confidence",
+    "ghost",
+    "lattice",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "active",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "independent-r2/20260818_164258/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "independent-r2/20260821_021509/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "independent-r2/20260829_021151/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "independent-r2/20260904_230432/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence",
+    "hold",
+    "lattice",
+    "queue"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "queue",
+     "hold"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "independent-r2/20260904_232601/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence",
+    "lattice"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "independent-r2/20260909_215858/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "active",
+    "confidence",
+    "ghost",
+    "hold",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board",
+     "hold",
+     "active",
+     "ghost"
+    ],
+    [
+     "board"
+    ]
+   ]
+  },
+  {
+   "key": "independent-r2/20260910_201529/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "independent-r2/20260910_202229/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "independent-r2/20260910_203154/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "independent-r2/20260910_203401/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "independent-r2/20260910_203547/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "independent-r2/20260910_203721/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "independent-r2/20260910_204535/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "active",
+    "confidence"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "active"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "independent-r2/20260926_223710/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "active",
+    "confidence",
+    "ghost"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "active",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "independent-r2/20260928_233801/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence",
+    "lattice"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "independent-r2/20261013_211305/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence",
+    "lattice"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "hold"
+    ],
+    [
+     "hold"
+    ]
+   ]
+  },
+  {
+   "key": "independent-r2/20261025_203620/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "independent-r2/20261029_193736/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence",
+    "lattice",
+    "occupied",
+    "queue",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "queue"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "independent-r2/20261211_050612/scale-0.40",
+   "split": "held",
+   "fields": [
+    "confidence",
+    "lattice"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "independent-r2/20261211_050612/scale-0.60",
+   "split": "held",
+   "fields": [
+    "confidence",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "independent-r2/20261211_050612/scale-0.80",
+   "split": "held",
+   "fields": [
+    "confidence",
+    "hold",
+    "lattice"
+   ],
+   "before": true,
+   "after": false,
+   "missed": [
+    [],
+    [
+     "hold"
+    ]
+   ]
+  },
+  {
+   "key": "independent-r2/20261211_050612/gamma-0.80",
+   "split": "held",
+   "fields": [
+    "confidence",
+    "lattice"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "independent-r2/20261211_050646/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence",
+    "lattice"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "independent-r2/20261211_050722/scale-0.40",
+   "split": "dev",
+   "fields": [
+    "confidence",
+    "lattice"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "independent-r2/20261211_050722/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence",
+    "lattice"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "independent-r3/20260910_204416/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "active",
+    "confidence",
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "active",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "independent-r3/20260910_175003/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence",
+    "lattice",
+    "queue"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "queue"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "independent-r3/20260919_000637/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "independent-r3/20260926_222731/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "active",
+    "confidence",
+    "ghost",
+    "hold",
+    "lattice",
+    "occupied",
+    "queue",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "queue",
+     "hold",
+     "active",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "event-r2/event_winter_kite/gamma-0.80",
+   "split": "held",
+   "fields": [
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    [
+     "board",
+     "ghost"
+    ]
+   ]
+  },
+  {
+   "key": "event-r2/event_winter_kite/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence",
+    "lattice"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "event-r2/event_winter_bridge/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "active",
+    "confidence",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "active"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "event-r2/replay_scenery_teesa/gamma-1.25",
+   "split": "held",
+   "fields": [
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "event-r2/replay_scenery_teesa/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence",
+    "types"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "calibration-r2/cal2_4_61eda9_per/identity",
+   "split": "held",
+   "fields": [
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board",
+     "active",
+     "ghost"
+    ],
+    [
+     "board",
+     "active",
+     "ghost"
+    ]
+   ]
+  },
+  {
+   "key": "calibration-r2/cal2_7_daef9b_per/identity",
+   "split": "dev",
+   "fields": [
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board",
+     "active",
+     "ghost"
+    ],
+    [
+     "board",
+     "active",
+     "ghost"
+    ]
+   ]
+  },
+  {
+   "key": "holdout-r1/hold_s025_050722/identity",
+   "split": "dev",
+   "fields": [
+    "confidence",
+    "lattice"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  }
+ ]
+}

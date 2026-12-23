@@ -140,6 +140,19 @@ def _desk_stripes(image):
     return _place(Image.fromarray(canvas), image, rng)
 
 
+def _desk_mosaic(image):
+    """A wall of unlike flat tiles.  Written for EXP-247 after its rules were fixed; never viewed."""
+    rng, width, height = _desk(image, "mosaic")
+    canvas = Image.new("RGB", (width, height), tuple(int(v) for v in rng.integers(0, 256, 3)))
+    draw = ImageDraw.Draw(canvas)
+    step = int(rng.uniform(24, 80))
+    for top in range(0, height, step):
+        for left in range(-int(rng.uniform(0, step)), width, step):
+            draw.rectangle((left, top, left + step - 3, top + step - 3),
+                           fill=tuple(int(v) for v in rng.integers(0, 256, 3)))
+    return _place(canvas, image, rng)
+
+
 def _trim(share):
     def apply(image):
         dx, dy = round(image.width * share), round(image.height * share)
@@ -181,10 +194,11 @@ TRANSFORMS = {
 # Added after registration as diagnostics; never part of the deciding `all-variants` count.
 DIAGNOSTICS = {"window-wallpaper": _wallpaper}
 TRANSFORMS.update(DIAGNOSTICS)
-# The game's window on five unlike desktops, seeded by the picture (EXP-246).  Reported apart from
+# The game's window on six unlike desktops, seeded by the picture (EXP-246, EXP-247).  Reported apart from
 # the registered changes, so older counts keep their population.
 DESKTOPS = {"desk-gradient": _desk_gradient, "desk-landscape": _desk_landscape,
-            "desk-windows": _desk_windows, "desk-soft": _desk_soft, "desk-stripes": _desk_stripes}
+            "desk-windows": _desk_windows, "desk-soft": _desk_soft, "desk-stripes": _desk_stripes,
+            "desk-mosaic": _desk_mosaic}
 _PARSER = None
 
 

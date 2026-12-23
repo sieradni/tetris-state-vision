@@ -902,6 +902,8 @@ def _window_box(array):
     return tuple(box)
 
 
+# Two bags: no game shows more previews, and a longer row of shapes is a pattern in the picture.
+MAX_PREVIEWS = 14
 # Straight edges of a window on a picture: the step that counts as an edge, how far apart the
 # samples along a line are, the most lines tried per direction, and the size limits of a window
 # as shares of the frame.
@@ -913,7 +915,7 @@ WINDOW_SHARE = (0.12, 0.85)
 
 def _edge_lines(view):
     """Positions of the longest straight edges between lines of `view`, with their running sums."""
-    steps = view[:, ::WINDOW_STEP]
+    steps = np.ascontiguousarray(view[:, ::WINDOW_STEP])
     edge = np.zeros(steps.shape, dtype=bool)
     edge[1:] = np.abs(steps[1:] - steps[:-1]) > WINDOW_EDGE
     exact = edge.sum(1)
@@ -941,25 +943,26 @@ def _edge_spans(sums, across):
     total = sums.shape[1] - 1
     marks = [min(total, round(value / WINDOW_STEP)) for value in across]
     spans = np.full((len(sums) + 2, len(marks), len(marks)), 2, dtype=np.int8)
+    spans[1:-1] = 0
+    first, second = np.nonzero(np.subtract.outer(marks, marks).T >= 26)
+    if not len(sums) or not len(first):
+        return spans
+    marks = np.asarray(marks)
+    low, high = marks[first] + 1, marks[second] - 1
+    end = np.maximum(4, (high - low) // 12)
 
-    def share(first, last):
-        return (sums[:, last] - sums[:, first]) / max(1, last - first)
+    def share(start, stop):
+        return (sums[:, stop] - sums[:, start]) / (stop - start)
 
-    for i, start in enumerate(marks):
-        for j, stop in enumerate(marks):
-            low, high = start + 1, stop - 1
-            if high - low < 24:
-                spans[1:-1, i, j] = 0
-                continue
-            end = max(4, (high - low) // 12)
-            seen = share(low, high)
-            good = ((seen >= 0.88) & (share(low, low + end) >= 0.5)
-                    & (share(high - end, high) >= 0.5))
-            if low - 2 - end >= 0:
-                good &= share(low - 2 - end, low - 2) <= 0.6
-            if high + 2 + end <= total:
-                good &= share(high + 2, high + 2 + end) <= 0.6
-            spans[1:-1, i, j] = np.where(good, 2, seen >= 0.60)
+    def beyond(start, stop):
+        """The edge does not run on past its end, where the frame leaves room to see that."""
+        room = (start >= 0) & (stop <= total)
+        return ~room | (share(np.where(room, start, 0), np.where(room, stop, 1)) <= 0.6)
+
+    seen = share(low, high)
+    good = ((seen >= 0.88) & (share(low, low + end) >= 0.5) & (share(high - end, high) >= 0.5)
+            & beyond(low - 2 - end, low - 2) & beyond(high + 2, high + 2 + end))
+    spans[1:-1, first, second] = np.where(good, 2, seen >= 0.60)
     return spans
 
 
@@ -5295,44 +5298,59 @@ def _cuts_board(window, lattice, slack=0.3):
             or bottom > y1 + slack * pitch or bottom - ROWS * pitch < y0 - slack * pitch)
 
 
-def _read_framed(array, window, sure, whole):
+def _read_framed(array, window, sure, read_whole):
     """Choose between the read of the whole frame and that of a box found by its straight edges.
 
     The edges may belong to the game instead of a window.  They do when the whole frame gives a
     complete read whose board or previews the box cuts off; a box with a weak edge (`sure` is
-    false) is not trusted over a whole read without a piece either.
+    false) is not trusted over a whole read without a piece either.  One read is made where one
+    settles it.
     """
+    def complete(state):
+        return bool(state.active.cells and state.ghost.cells)
+
+    def in_window(state, lattice):
+        # A falling piece found above the box is the picture behind the window.
+        return all(lattice.origin[1] + lattice.v[1] * cell[1] >= y0 for cell in state.active.cells)
+
+    x0, y0, x1, y1 = window
+    height, width = array.shape[:2]
+    leaning = x0 == 0 or y0 == 0 or x1 == width or y1 == height
+    margin = _window_box(array[y0:y1, x0:x1])  # the window can carry a flat margin of its own
+    inner = window if margin is None else (x0 + margin[0], y0 + margin[1],
+                                           x0 + margin[2], y0 + margin[3])
+    inside = None
+    if sure and not leaning:
+        inside = _read_window(array, inner)
+        if (inside[0] is not None and complete(inside[0]) and len(inside[0].queue.items) >= 3
+                and not _cuts_board(inner, inside[1]["lattice"])):
+            return inside
+    whole = read_whole()
     state, lattice = whole[0], whole[1].get("lattice")
     cut = state is not None and _cuts_board(window, lattice)
     if cut and not sure:
         return whole
-    x0, y0, x1, y1 = window
-    margin = _window_box(array[y0:y1, x0:x1])  # the window can carry a flat margin of its own
-    if margin is not None:
-        window = (x0 + margin[0], y0 + margin[1], x0 + margin[2], y0 + margin[3])
-    inside = _read_window(array, window)
+    if state is not None and leaning and complete(state) and (cut or in_window(state, lattice)):
+        return whole
+    inside = inside or _read_window(array, inner)
     if inside[0] is None or state is None:
         return whole if inside[0] is None else inside
     part, own = inside[0], inside[1]["lattice"]
-    height, width = array.shape[:2]
-    leaning = x0 == 0 or y0 == 0 or x1 == width or y1 == height
     if leaning and part.hold.piece is None and state.hold.piece is not None:
         return whole  # a box leaning on the frame's own edge has cut the hold panel off
-    if sure and not (state.active.cells and state.ghost.cells):
+    if sure and not complete(state):
         return whole if cut and state.active.cells and not part.active.cells else inside
     pitch, size = abs(lattice.v[1]), abs(own.v[1])
     if (part.active.piece == state.active.piece and part.ghost.cells
-            and abs(size - pitch) < 0.03 * pitch and not _cuts_board(window, own)
+            and abs(size - pitch) < 0.03 * pitch and not _cuts_board(inner, own)
             and [item.piece for item in part.queue.items]
             == [item.piece for item in state.queue.items]):
         return inside  # both reads find the same game, and the box has less around it
     if cut:
         return whole
-    # A falling piece found above the box is the picture behind the window.
-    if any(lattice.origin[1] - pitch * cell[1] < window[1] for cell in state.active.cells):
+    if not in_window(state, lattice):
         return inside
-    if state.active.cells and state.ghost.cells and (
-            leaning or not (part.active.cells and part.ghost.cells)):
+    if complete(state) and (leaning or not complete(part)):
         return whole
     # A box without the previews has cut them off; one or two more beside a full row of them are
     # shapes in the picture.
@@ -5346,7 +5364,7 @@ def _read_clean(image, _sharpen, _soft, _windowed, _retry=()):
         return _read_window(array, window)
     framed = _picture_window_box(array) if _windowed else None
     if framed is not None:
-        return _read_framed(array, *framed, read_clean(image, _sharpen, _soft, False))
+        return _read_framed(array, *framed, lambda: read_clean(image, _sharpen, _soft, False))
     skew_metrics = _skew_search(array)
     skew = skew_metrics["angle"]
     work, work_lattice, confidence, factor, frameless = _detect_work_lattice(array, skew)
@@ -5693,6 +5711,8 @@ def _read_clean(image, _sharpen, _soft, _windowed, _retry=()):
                                                  _slot_panels(work, work_lattice))
     if frameless:
         queue_pieces, hold_piece, panel_palette = [], "empty", []
+    if len(queue_pieces) > MAX_PREVIEWS:
+        queue_pieces = []  # a pattern beside the board, not a queue: nothing is known of it
     pitch = abs(work_lattice.u[0])
     right_margin = work.shape[1] - (work_lattice.origin[0] + COLUMNS * work_lattice.u[0])
     # A tightly cropped board-only frame has no room beside the playfield for a queue panel;

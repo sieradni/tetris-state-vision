@@ -20596,3 +20596,23 @@ Pre-registered 2026-12-23, after development on the `dev` frames, the plain fixt
 - Kill: any parser error; a scorecard frame going from exact to inexact against EXP-245, or fewer than `139/154`; `held` identity below `116/119`; any registered `held` transform below its EXP-245 count by more than `1`; any desktop below the EXP-245 parser; more than `3` registered `held` variants going from exact to inexact; a guard fixture below `111/151`, `27/32`, `22/36` or `30/30`; exact `audit` fields below `142/182`; admitted and inexact `held` variants above `0.1067` of those admitted; or a median read more than `1.10x` the EXP-245 parser's.
 - Cheapest instrument: the box finder alone against the pasted position, then the shipped read on `dev`. Learning-path check: no training, weight, label or `occupancy_*` flag; only the existing structural stage changes.
 - Cost: `6,144` MiB, `2,700` s, `8` one-thread workers. Disk: under `40` MiB of reports under `runs/`.
+
+**Result (2026-12-23): refused by its own kill. Clean `099be3d`.** Every admission bar was met, but one of the `595` desktop reads raised an error, and any parser error is a kill.
+
+- Exact `held` reads on the five desktops: `341` to `532` of `595`; by desktop `97` to `115`, `64` to `106`, `84` to `113`, `57` to `89`, and on `desk-stripes`, never used in development, `39` to `109` of `119`. `window-wallpaper`: `74` to `110` of `119`. Registered `held` variants: `1,187` to `1,197` of `1,309`, with `gamma-0.80` `94` to `101` and `gamma-1.25` `100` to `103`; identity `116/119`. Scorecard, guards and `audit` fields (`142/182`) level. Of all `3,185` reads `93` became exact and `3` stopped being exact.
+- The error: `frame-00086` on `desk-stripes`, `queue capacity exceeded (64)`: the pattern beside the board was read as more than `64` previews. The EXP-245 parser fails on the same picture, so the defect is older than this candidate (V-506).
+- Read time: `1.05x` by the paired median and `1.10x` by the ratio of medians, but `1.30x` by the mean (`315.4` to `408.6` ms), because a box made by the game's own edges cost a second read. The median hid that.
+- Evidence: `docs/evidence/exp246/`. Replaced by EXP-247.
+
+## EXP-247 - the window finder again, without the crash and with one read where one settles it (new card, replaces EXP-246)
+
+Pre-registered 2026-12-23, after EXP-246 was refused and before any `held`, desktop or `audit` read of this candidate.
+
+- Mechanism: that of EXP-246, with two changes. More than `14` previews, two bags, is a pattern in the picture and leaves the queue unread. The window is read first when it stands free of the frame's edge, the whole frame first when it does not, and the second read is made only when the first is incomplete.
+- Information and generalization: as EXP-246. The longest queue in any exact read is `9`. No `held` picture was opened; the failing one was repaired from its error message alone. `desk-mosaic` is new, written after the rules were fixed, and no parser has read it.
+- Population: that of EXP-246 plus `desk-mosaic`, so `714` desktop reads. `595` of them and all the other sets were scored for EXP-246, so only `desk-mosaic` is a first score.
+- Resolution: deterministic rules on fixed enumerations; one desktop read is `0.0014`. No sampling claim is made.
+- Admission: at least `527` of the `595` desktop reads of EXP-246; on `desk-mosaic` at least `10` more exact reads of `119` than the EXP-245 parser; `window-wallpaper` at least `108/119`; registered `held` variants at least `1,195/1,309`.
+- Kill: any parser error; a scorecard frame going from exact to inexact against EXP-245, or fewer than `139/154`; `held` identity below `116/119`; any registered `held` transform more than `1` below its EXP-245 count; any desktop below the EXP-245 parser; more than `3` registered `held` variants going from exact to inexact against EXP-245; a guard fixture below `111/151`, `27/32`, `22/36` or `30/30`; exact `audit` fields below `142/182`; admitted and inexact `held` variants above `0.1067` of those admitted; or a read more than `1.10x` the EXP-245 parser's by the median or by the mean.
+- Cheapest instrument: the shipped read on `dev`, level with EXP-246 there. Learning-path check: no training, weight, label or `occupancy_*` flag; only the existing structural stage changes.
+- Cost: `6,144` MiB, `2,700` s, `8` one-thread workers. Disk: under `40` MiB of reports under `runs/`.

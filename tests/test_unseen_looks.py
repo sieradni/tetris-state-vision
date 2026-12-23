@@ -2,6 +2,7 @@
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import numpy as np
 from PIL import Image, ImageDraw
@@ -180,6 +181,15 @@ class PictureWindowTests(unittest.TestCase):
                          [item.piece for item in truth.queue.items])
         self.assertAlmostEqual(state.board.lattice.origin[0],
                                truth.board.lattice.origin[0] + 211, delta=2.0)
+
+    def test_a_pattern_beside_the_board_is_no_queue_and_no_crash(self):
+        _, _, render = zoo.draw("training", "web_clean_v4", 0)
+        read = clean._panel_read
+        with mock.patch.object(clean, "_panel_read",
+                               lambda *a, **k: (["O"] * 70, *read(*a, **k)[1:])):
+            state, _ = clean.read_clean(render.image.convert("RGB"))
+        self.assertEqual((state.queue.items, state.queue.start_observed), ((), False))
+        self.assertEqual(occupied(state), occupied(render.state))
 
     def test_a_picture_without_a_window_has_none(self):
         self.assertIsNone(clean._picture_window_box(clean._rgb(self.picture(900, 700))))
