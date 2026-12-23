@@ -30,7 +30,7 @@ def png_bytes(size=(64, 64), color=(10, 20, 30)):
     return buffer.getvalue()
 
 
-def oversized_png(width=4000, height=4000):
+def oversized_png(width=6000, height=6000):
     """A one-pixel PNG whose header claims dimensions above the input ceiling."""
     data = bytearray(png_bytes((1, 1)))
     chunk = data.index(b"IHDR")

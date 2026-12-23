@@ -27,10 +27,11 @@ from .reasons import (DecodeError, InputError, READ_REASONS, REASON_DOCUMENTS, R
                        ReadError)
 from .state import VisionState, check
 
-# The read path's declared source budget (mirrors preprocess.prepare_image). It is
-# an input guard, not a product budget: an image above it is refused before any
-# pixel is decoded, with a stated reason.
-MAX_INPUT_PIXELS = 8_000_000
+# The declared input ceiling: an 8K screenshot (7680 x 4320) fits. It is an input
+# guard, not a product budget: an image above it is refused before any pixel is
+# decoded, with a stated reason. The read works on a reduced copy of a frame above
+# `runtime.MAX_WORKING_PIXELS` and reports the board in source pixels.
+MAX_INPUT_PIXELS = 34_000_000
 MAX_INPUT_SIDE = 16_384
 IMAGE_EXTENSIONS = (".png", ".jpg", ".jpeg")
 MANIFEST_NAME = "manifest.jsonl"

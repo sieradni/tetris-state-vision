@@ -176,7 +176,7 @@ invocation returns; no row printed a traceback.
 | truncated image | a PNG cut to 40 bytes | `5` / `decode-failed` | `5` | none |
 | zero-byte file | empty `.png` | `5` / `decode-failed` | `5` | none |
 | text with an image extension | `"not an image"` in `text.png` | `5` / `decode-failed` | `5` | none |
-| oversized dimensions | a PNG header claiming `4000x4000` (16 MP) | `2` / `input-invalid`, `input ceiling` | `2` | none |
+| oversized dimensions | a PNG header claiming `6000x6000` (36 MP) | `2` / `input-invalid`, `input ceiling` | `2` | none |
 | unlocatable board | a fully transparent render | `3` / `no-board-pixels` | `3` | one, `board: null` |
 | unreadable path | `<file>.png/child.png` | `2` / `input-invalid` | `2` | none |
 | directory where an image belongs | the tool's API given a directory | `2` / `input-invalid` | a directory is a batch root; an empty one exits `2` with none | none |

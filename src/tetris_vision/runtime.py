@@ -3,6 +3,7 @@ from dataclasses import replace
 from pathlib import Path
 
 import torch
+from PIL import Image
 from torch.nn import functional as F
 
 from .checkpoint import load_checkpoint
@@ -193,6 +194,15 @@ def decode_partial(output, prepared, *, model_id, components_admitted=False, pan
                        producer="TetrisStateNet-M3-uncalibrated" if "components" in output else "TetrisStateNet-M2-uncalibrated", model_id=model_id)
 
 
+# A frame above this many pixels is reduced to `WORKING_SIDE` before it is read.
+MAX_WORKING_PIXELS = 8_000_000
+WORKING_SIDE = 2560
+
+
+def _rescale_lattice(lattice, sx, sy):
+    return Lattice(*((x*sx, y*sy) for x, y in (lattice.origin, lattice.u, lattice.v)))
+
+
 class ImageParser:
     """One-image API around an owned M2 artifact; never returns accepted."""
     def __init__(self, model, record, path=None):
@@ -227,7 +237,27 @@ class ImageParser:
 
     @torch.no_grad()
     def parse_image_with_confidence(self, image, lattice=None):
-        """Read one image and return `(state, confidence)` with the calibrated clean verdict."""
+        """Read one image and return `(state, confidence)` with the calibrated clean verdict.
+
+        A 4K or larger screenshot is read on a reduced copy, and every lattice stays in the
+        source image's own pixels on the way in and out.
+        """
+        width, height = image.size
+        if width*height > MAX_WORKING_PIXELS:
+            factor = min(1., WORKING_SIDE/max(width, height))
+            size = (max(1, round(width*factor)), max(1, round(height*factor)))
+            sx, sy = size[0]/width, size[1]/height
+            state, confidence = self._parse_working_image(
+                image.resize(size, Image.Resampling.LANCZOS),
+                None if lattice is None else _rescale_lattice(lattice, sx, sy))
+            if state.board is not None and state.board.lattice is not None:
+                state = replace(state, board=replace(
+                    state.board, lattice=_rescale_lattice(state.board.lattice, 1/sx, 1/sy)))
+            return state, confidence
+        return self._parse_working_image(image, lattice)
+
+    @torch.no_grad()
+    def _parse_working_image(self, image, lattice=None):
         fallback_reason = "learned-read-uncalibrated"
         if lattice is None and getattr(self, "clean_read", True):
             # A clean screenshot has a structural read; its calibrated confidence decides whether

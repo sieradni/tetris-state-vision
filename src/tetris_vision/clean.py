@@ -12,6 +12,7 @@ tetromino shape matching (`tetris_vision.shapes`).  There are no per-image const
 from __future__ import annotations
 
 import math
+from dataclasses import replace
 
 import numpy as np
 from PIL import Image, ImageFilter
@@ -47,7 +48,23 @@ EDGE_BRIGHT = 0.08
 PANEL_COLOR_VALUE = 110.0
 PANEL_NEUTRAL_FLOOR = 40.0
 PANEL_DIM_NEUTRAL_FLOOR = 30.0
+PANEL_BLACK_NEUTRAL_FLOOR = 18.0
 PANEL_NEUTRAL_CEIL = 215.0
+# Playfield search.  The usual search expects the board to fill much of the frame, and below 60%
+# of the frame height it needs a near-complete border near the centre.  When that finds nothing,
+# the `anywhere` search accepts a small playfield in any place, with interior grid evidence or a
+# complete border (a queue panel has neither).
+USUAL_BOARD_HEIGHT = 0.45
+USUAL_SHORT_BORDER = 0.96
+MIN_BOARD_HEIGHT = 0.20
+SHORT_BOARD_BORDER = 0.90
+SHORT_BOARD_COMPLETE = 0.97
+SHORT_BOARD_SCORE = 1.40
+FULL_BORDER = 0.95
+LARGER_BOARD_RATIO = 1.60
+LARGER_BOARD_SLACK = 0.50
+# A rectangle scoring this much has its own visible cell grid and is never set aside for size.
+GRID_CONFIRMED_SCORE = 1.70
 SKEW_LIMIT = 15.0
 SKEW_MIN = 0.35
 # Piece-type colour matching: a locked cell is typed only when its sampled colour is close to
@@ -143,13 +160,13 @@ def _upscale_array(array, factor):
     return np.asarray(resized).astype(np.float32)
 
 
-def _detect_work_lattice(array, skew):
+def _detect_work_lattice(array, skew, anywhere=False):
     """Deskew and recover a lattice on small/downscaled frames before cell sampling."""
     base = _rotate_array(array, skew) if skew != 0.0 else array
     work = base
     factor = 1.0
     work_lattice, confidence = _detect_lattice_array(work, use_strength=abs(skew) > 0.15,
-                                             deskewed=abs(skew) > 0.15)
+                                             deskewed=abs(skew) > 0.15, anywhere=anywhere)
     pitch = abs(work_lattice.u[0]) if work_lattice is not None else 0.0
     frameless = False
     if work_lattice is None or pitch < 22.0:
@@ -159,7 +176,8 @@ def _detect_work_lattice(array, skew):
                 break
             scaled = _upscale_array(base, candidate_factor)
             candidate, cconf = _detect_lattice_array(scaled, use_strength=True,
-                                                        deskewed=abs(skew) > 0.15)
+                                                     deskewed=abs(skew) > 0.15,
+                                                     anywhere=anywhere)
             weak = candidate is None
             if candidate is not None:
                 try:
@@ -388,7 +406,7 @@ def _edge_support(array, radius=2):
     return vertical, horizontal
 
 
-def _inner_floor(horizontal, xl, xr, yb, step, height):
+def _inner_floor(horizontal, xl, xr, yb, step, height, vertical=None):
     """Move a chosen floor line from the outside of a thick bottom frame to its inner edge.
 
     A thick bottom frame gives two horizontal lines: the inner line bounds the cells and the
@@ -435,10 +453,47 @@ def _inner_floor(horizontal, xl, xr, yb, step, height):
                 # only compression ringing close to the floor belongs to the frame edge.
                 break
             order -= 1
-        if order < lower:
-            return (groups[order][0] + groups[order][1]) // 2
         floor = groups[lower]
         floor_center = (floor[0] + floor[1]) / 2.0
+
+        def comb(base):
+            # Row lines above a true floor repeat once per cell.  A bevel line drawn inside the
+            # bottom minos is not a floor: the rows counted from it miss the real cell borders.
+            total = 0.0
+            for k in range(1, 13):
+                y = int(round(base - k * step))
+                if y < 2:
+                    break
+                near = np.arange(y - 1, min(height, y + 2))
+                total += float(((horizontal[near, xr] - horizontal[near, xl]) / span).max())
+            return total
+
+        # A badge or banner hanging under the board draws a partial line below the real floor.  A
+        # line that spans the whole board within about one cell above it is that floor, provided the
+        # side frames end there too.
+        def strength(group):
+            return float(support[group[0] - low:group[1] - low + 1].max())
+
+        def sides_continue(y0, y1):
+            if y1 - y0 < 4:
+                return True
+            return max(float((vertical[y1, x] - vertical[y0, x]).max()) / (y1 - y0)
+                       for x in (np.arange(max(0, edge - 2), min(vertical.shape[1], edge + 3))
+                                 for edge in (xl, xr))) > 0.60
+
+        if vertical is not None and strength(floor) <= 0.85:
+            linked = lower
+            while linked > 0 and groups[linked][0] - groups[linked - 1][1] <= int(round(0.50 * step)):
+                linked -= 1
+                if (strength(groups[linked]) >= 0.97
+                        and not sides_continue(groups[linked][1] + 3, floor[0] - 3)):
+                    return (groups[linked][0] + groups[linked][1]) // 2
+
+        needed_comb = 0.90 * comb(floor_center)
+        if order < lower:
+            climbed = (groups[order][0] + groups[order][1]) // 2
+            if comb(climbed) >= needed_comb:
+                return climbed
         limit = max(0, int(round(floor[0] - 0.75 * step)))
         weak = []
         index = len(rows) - 1
@@ -464,9 +519,11 @@ def _inner_floor(horizontal, xl, xr, yb, step, height):
                 values = support[start_idx:end_idx + 1].astype(np.float64)
                 if values.sum() > 0.0:
                     positions = rows[start_idx:end_idx + 1].astype(np.float64)
-                    return int(round(float(np.dot(positions, values) / values.sum())))
-                return int(round(center))
+                    center = float(np.dot(positions, values) / values.sum())
+                if comb(center) >= needed_comb:
+                    return int(round(center))
     return yb
+
 
 def _compression_blockiness(array):
     """Ratio of 8-pixel block-boundary gradients to others (JPEG quantisation cue)."""
@@ -599,6 +656,47 @@ def _row_pitch(array, xl, xr, yb, step, use_comb=False):
     return pitch
 
 
+def _window_box(array):
+    """The box of a window pasted on one flat colour, or `None` when the frame has no such margin.
+
+    A flat strip counts as a margin only when a straight edge ends it: the first line inside must
+    differ from the strip over almost its whole length.  A dark game background fading into its
+    own dark border therefore stays part of the frame.
+    """
+    height, width, _ = array.shape
+    box = [0, 0, width, height]
+    for side in (0, 1, 2, 3):
+        view = array[box[1]:box[3], box[0]:box[2]]
+        view = view if side in (1, 3) else view.transpose(1, 0, 2)
+        view = view if side in (0, 1) else view[::-1]
+        fill = np.median(view[0], axis=0)
+        differs = np.abs(view - fill).max(2) > 6.0
+        content = np.flatnonzero(differs.any(1))
+        if not len(content) or content[0] < 8:
+            continue
+        # The neighbouring sides may still carry their own margins, so measure the edge over
+        # the span the content occupies.
+        inside = np.flatnonzero(differs.any(0))
+        edge = differs[content[0]:content[0] + 3, inside[0]:inside[-1] + 1].any(0)
+        if edge.mean() < 0.95:
+            continue
+        if side < 2:
+            box[side] += int(content[0])
+        else:
+            box[side] -= int(content[0])
+    if box[2] - box[0] < 120 or box[3] - box[1] < 120:
+        return None
+    # A thin flat strip can belong to the game (a plain page below the floor line, whose edge is
+    # needed to find the floor); only a margin that is a real share of the frame is a desktop.
+    if (box[2] - box[0]) * (box[3] - box[1]) > 0.85 * width * height:
+        return None
+    # A bare ten-by-twenty playfield is not a window: its outer frame line is only visible
+    # against what surrounds it, so it is read in place.
+    if abs((box[2] - box[0]) / (box[3] - box[1]) - 0.50) < 0.03:
+        return None
+    return tuple(box)
+
+
 def detect_lattice(image):
     """Detect the playfield rectangle as a bottom-left Lattice.
 
@@ -612,8 +710,20 @@ def detect_lattice(image):
     deskewed first and the detected lattice is mapped back to the original image coordinates.
     """
     array = _rgb(image)
+    window = _window_box(array)
+    if window is not None:
+        x0, y0, x1, y1 = window
+        lattice, confidence = _detect_source_lattice(array[y0:y1, x0:x1])
+        return (None if lattice is None else _shift_lattice(lattice, x0, y0)), confidence
+    return _detect_source_lattice(array)
+
+
+def _detect_source_lattice(array):
     skew = _skew_angle(array)
     work, work_lattice, confidence, factor, _frameless = _detect_work_lattice(array, skew)
+    if work_lattice is None:
+        work, work_lattice, confidence, factor, _frameless = _detect_work_lattice(
+            array, skew, anywhere=True)
     if work_lattice is None:
         return None, 0.0
     if factor != 1.0:
@@ -623,7 +733,7 @@ def detect_lattice(image):
     return work_lattice, confidence
 
 
-def _detect_lattice_array(array, use_strength=False, deskewed=False):
+def _detect_lattice_array(array, use_strength=False, deskewed=False, anywhere=False):
     height, width, _ = array.shape
     vertical, horizontal = _edge_support(array)
     gray = array.mean(2)
@@ -669,13 +779,20 @@ def _detect_lattice_array(array, use_strength=False, deskewed=False):
         return result
 
     def evaluate(xl, xr, span, yt_arr, yb_arr, mode):
-        valid = ((yt_arr >= -0.12 * height) & (yt_arr <= 0.35 * height)
-                 & (yb_arr >= 0.50 * height) & (yb_arr <= 1.02 * height))
+        valid = (yt_arr >= -0.12 * height) & (yb_arr <= 1.02 * height)
         if not valid.any():
             return None
+        # Candidates that fail a hard gate can never win, so they are dropped before the
+        # expensive terms are measured; the order of the survivors (and so every tie) is kept.
+        yt_arr, yb_arr = yt_arr[valid], yb_arr[valid]
         raw_yt = yt_arr
         yt_arr = np.clip(yt_arr, 0, height - 1)
         yb_arr = np.clip(yb_arr, 0, height - 1)
+        if mode == "bottom":
+            floor_ok = (horizontal[yb_arr, xr] - horizontal[yb_arr, xl]) / span > 0.4
+            if not floor_ok.any():
+                return None
+            raw_yt, yt_arr, yb_arr = raw_yt[floor_ok], yt_arr[floor_ok], yb_arr[floor_ok]
         # A thick bottom frame can be detected on its outer line while the cell grid is
         # anchored on the inner line.  Use the inner line for the row comb when a supported
         # horizontal line sits within three quarters of a cell above the candidate floor.
@@ -720,6 +837,16 @@ def _detect_lattice_array(array, use_strength=False, deskewed=False):
         # under it.  This stops text or panel lines above the board from posing as the top edge.
         gate = np.clip((gate - 0.70) / 0.25, 0.0, 1.0)
         top = top * gate
+        if mode == "bottom":
+            keep = (left > 0.4) & (right > 0.4) & (bottom > 0.4)
+        elif mode == "top":
+            keep = (left > 0.4) & (right > 0.4) & (top > 0.4) & (bottom < 0.5) & (raw_yt >= 0)
+        else:
+            keep = (left > 0.7) & (right > 0.7)
+        if not keep.any():
+            return None
+        yt_arr, yb_arr, row_base_arr = yt_arr[keep], yb_arr[keep], row_base_arr[keep]
+        left, right, top, bottom = left[keep], right[keep], top[keep], bottom[keep]
         border = (left + right + bottom) / 3.0
         columns = np.zeros(len(yt_arr), dtype=np.float32)
         for k in range(1, 10):
@@ -743,7 +870,7 @@ def _detect_lattice_array(array, use_strength=False, deskewed=False):
                 row_cont += ((horizontal[yy, xr] - horizontal[yy, xl]) / span).astype(np.float32)
             score = score + 0.40 * (row_cont / 19.0) + 0.10 * (col_cont / 9.0)
         if mode == "bottom":
-            ok = valid & (left > 0.4) & (right > 0.4) & (bottom > 0.4)
+            ok = np.ones(len(yt_arr), dtype=bool)
             lim = np.minimum(height - 1, yb_arr + max(1, int(round(span / 10.0 * 0.5))))
             start = np.minimum(height - 1, yb_arr + 2)
             below = lim > start
@@ -759,23 +886,24 @@ def _detect_lattice_array(array, use_strength=False, deskewed=False):
                 ok = ok & (~below | (drop < 0.85))
             score = np.where(ok, score, -1)
         elif mode == "top":
-            ok = valid & (left > 0.4) & (right > 0.4) & (top > 0.4) & (bottom < 0.5) & (raw_yt >= 0)
-            score = np.where(ok, score, -1)
+            pass  # the gate above already holds for every remaining candidate
         else:
-            ok = valid & (left > 0.7) & (right > 0.7)
-            score = np.where(ok, (left + right) / 2.0 + 0.25 * top + 0.8 * present
-                             + 0.06 * (yb_arr / height), -1)
+            score = ((left + right) / 2.0 + 0.25 * top + 0.8 * present
+                     + 0.06 * (yb_arr / height))
         index = int(np.argmax(score))
         if score[index] <= 0:
             return None
         return (float(score[index]), float(border[index]), xl, xr,
                 int(yb_arr[index]), int(yt_arr[index]))
 
-    yb_bottom = np.arange(int(round(0.50 * height)), height)
-    yt_top = np.arange(0, min(height - 1, int(round(0.35 * height))) + 1)
+    minimum = MIN_BOARD_HEIGHT if anywhere else USUAL_BOARD_HEIGHT
+    yb_bottom = np.arange(int(round(minimum * height)), height)
+    yt_top = np.arange(0, int(round((1.0 - minimum) * height)) + 1)
+
     edge = np.array([height - 1])
     best = None
     best_edge = None
+    framed = []
     for ai in range(len(xpeaks)):
         for bi in range(ai + 1, len(xpeaks)):
             xl, xr = xpeaks[ai], xpeaks[bi]
@@ -784,7 +912,7 @@ def _detect_lattice_array(array, use_strength=False, deskewed=False):
                 continue  # a tightly cropped board-only frame can fill almost the full width
             pitch = span / 10.0
             height_ratio = 20 * pitch / height
-            if height_ratio < 0.45 or height_ratio > 1.15:
+            if height_ratio < minimum or height_ratio > 1.15:
                 continue
             short_board = height_ratio < 0.60
             for mode, yt_arr, yb_arr in (
@@ -794,14 +922,16 @@ def _detect_lattice_array(array, use_strength=False, deskewed=False):
                 candidate = evaluate(xl, xr, span, yt_arr, yb_arr, mode)
                 if candidate is None:
                     continue
-                center_ratio = (xl + xr) / (2.0 * width)
-                if short_board and (candidate[1] < 0.96
-                                    or not 0.30 <= center_ratio <= 0.70):
-                    # A playfield spanning about half the frame height is admitted only
-                    # with a near-complete frame border near the frame centre; a side
-                    # panel or preview column can otherwise form a high-scoring grid-like
-                    # rectangle inside the frame.
+                if short_board and anywhere:
+                    if (candidate[1] < SHORT_BOARD_BORDER
+                            or (candidate[1] < SHORT_BOARD_COMPLETE
+                                and candidate[0] < SHORT_BOARD_SCORE)):
+                        continue
+                elif short_board and (candidate[1] < USUAL_SHORT_BORDER
+                                      or not 0.30 <= (xl + xr) / (2.0 * width) <= 0.70):
                     continue
+                if candidate[1] >= FULL_BORDER:
+                    framed.append(candidate)
                 if mode == "edge":
                     if best_edge is None or candidate[0] > best_edge[0]:
                         best_edge = candidate
@@ -811,6 +941,18 @@ def _detect_lattice_array(array, use_strength=False, deskewed=False):
         best = best_edge
     if best is None:
         return None, 0.0
+    # Panels and sub-grids of a playfield are about half its size or less, and a plain empty
+    # board has few interior lines to outscore them with.  A much larger rectangle with a
+    # complete frame and a comparable score is therefore the playfield.
+    # The step repeats because a frame can nest: a sub-grid, then a panel, then the playfield.
+    floor_score = best[0] - LARGER_BOARD_SLACK
+    while best[0] < GRID_CONFIRMED_SCORE:
+        larger = [candidate for candidate in framed
+                  if candidate[3] - candidate[2] >= LARGER_BOARD_RATIO * (best[3] - best[2])
+                  and candidate[0] >= floor_score]
+        if not larger:
+            break
+        best = max(larger, key=lambda candidate: candidate[0])
     score, border, xl, xr, yb, yt = best
     if border < 0.55:
         return None, 0.0
@@ -861,7 +1003,7 @@ def _detect_lattice_array(array, use_strength=False, deskewed=False):
     snap_y = _snap_line(hy, yb, 0.20 * step, single=True)
     if abs(snap_y - yb) <= 0.20 * step:
         yb = int(round(snap_y))
-    yb = _inner_floor(horizontal, xl, xr, yb, step, height)
+    yb = _inner_floor(horizontal, xl, xr, yb, step, height, vertical)
     prefer_comb = deskewed or _compression_blockiness(array) >= 1.40
     row_step = _row_pitch(array, xl, xr, yb, step, use_comb=prefer_comb)
     snapped_pitch = (snap_xr - snap_xl) / 10.0
@@ -876,7 +1018,7 @@ def _detect_lattice_array(array, use_strength=False, deskewed=False):
         xl, xr = int(round(snap_xl)), int(round(snap_xr))
         span = xr - xl
         step = span / 10.0
-        yb = _inner_floor(horizontal, xl, xr, yb, step, height)
+        yb = _inner_floor(horizontal, xl, xr, yb, step, height, vertical)
     lattice = Lattice((float(xl), float(yb)), (step, 0.0), (0.0, -row_step))
     return lattice, float(border)
 
@@ -1297,6 +1439,14 @@ def _features(array, lattice, column, row, valid_mask=None):
     grayish = float(np.mean(((mx - mn) <= 12.0) & (lum > 18.0)))
     fill = float(np.mean(lum > 18.0))
     strong = float(np.mean(lum > 60.0))
+    # Fill of the emptiest quarter: a drawn block, inset or not, fills all four alike, while
+    # a large glyph crossing the cell leaves some quarter mostly bare.
+    quarter_fill = fill
+    if valid is None and cy1 - cy0 >= 8 and cx1 - cx0 >= 8:
+        lit = lum.reshape(cy1 - cy0, cx1 - cx0) > 18.0
+        half_y, half_x = (cy1 - cy0) // 2, (cx1 - cx0) // 2
+        quarter_fill = float(min(part.mean() for part in (
+            lit[:half_y, :half_x], lit[:half_y, half_x:], lit[half_y:, :half_x], lit[half_y:, half_x:])))
     # A real block fills the cell from its top edge down.  A UI banner lying across a cell can
     # leave the top strip empty even when its lower part has block-like brightness.
     top_rows = min(cy1 - cy0, max(1, (cy1 - cy0) // 4))
@@ -1348,7 +1498,7 @@ def _features(array, lattice, column, row, valid_mask=None):
     return {
         "colored": colored, "neutral": neutral, "grayish": grayish, "fill": fill, "strong": strong,
         "center": center, "center_std": center_std, "edge_bright": edge_bright,
-        "top_fill": top_fill, "color": color, "visible": True,
+        "top_fill": top_fill, "quarter_fill": quarter_fill, "color": color, "visible": True,
     }
 
 
@@ -1463,6 +1613,11 @@ def _is_garbage(features):
     if (features.get("neutral", 0.0) >= 0.30 and features.get("grayish", 0.0) >= 0.30
             and features["fill"] < 0.75 and features["center_std"] > 25.0
             and features.get("strong", 0.0) < 0.45):
+        return False
+    # A flat gray stroke of a large background glyph (for example a sprint timer drawn behind
+    # the stack) reaches garbage brightness but covers the cell unevenly.
+    if (features["fill"] < 0.90 and features["center_std"] < 6.0
+            and features.get("quarter_fill", features["fill"]) < features["fill"] - 0.12):
         return False
     return (features["strong"] > GARBAGE_STRONG
             and features["fill"] > GARBAGE_STRONG_FILL
@@ -1653,6 +1808,114 @@ def piece_from_cells(cells):
             if rotated_shape(piece, rotation) == target:
                 return piece
     return None
+
+
+def _drop_background_glyphs(array, lattice, kinds):
+    """Clear garbage cells that are strokes of a large neutral glyph drawn behind the stack.
+
+    A timer or counter on the playfield background can be as bright as a garbage block, but a
+    block sits on the cell grid and a glyph does not: its bounding box misses the grid lines.
+    """
+    garbage = [cell for cell, kind in kinds.items() if kind == "garbage" and 0 <= cell[1] < ROWS]
+    if not garbage:
+        return
+    height, width, _ = array.shape
+    pitch_x, pitch_y = abs(lattice.u[0]), abs(lattice.v[1])
+    left, floor = lattice.origin
+    x0, x1 = max(0, int(round(left))), min(width, int(round(left + COLUMNS * pitch_x)))
+    y0, y1 = max(0, int(round(floor - ROWS * pitch_y))), min(height, int(round(floor)))
+    if x1 - x0 < COLUMNS or y1 - y0 < ROWS:
+        return
+    board = array[y0:y1, x0:x1]
+    lum = board.mean(2)
+    neutral = (np.ptp(board, axis=2) <= 0.20 * np.maximum(board.max(2), 1.0)) & (lum > 25.0)
+
+    def grid_error(value, pitch):
+        return abs(value / pitch - round(value / pitch))
+
+    glyphs = []
+    marks = []
+    # Visible grid lines join a glyph to the whole grid, so brighter strokes are also traced alone.
+    boxes = _run_components(neutral) + _run_components(neutral & (lum > 50.0))
+    for bx0, by0, bx1, by1 in boxes:
+        if (0.3 * pitch_y < by1 - by0 < 0.9 * pitch_y
+                and 0.3 * pitch_x < bx1 - bx0 < 0.9 * pitch_x):
+            marks.append((bx0 + x0, by0 + y0, bx1 + x0, by1 + y0))
+        if by1 - by0 < 1.3 * pitch_y or by1 - by0 > 6.0 * pitch_y or bx1 - bx0 > 6.0 * pitch_x:
+            continue
+        sides = [bx0 + x0 - left, bx1 + x0 - left]
+        rows = [floor - (by0 + y0), floor - (by1 + y0)]
+        errors = [grid_error(value, pitch_x) for value in sides]
+        errors += [grid_error(value, pitch_y) for value in rows]
+        # Blocks with a small inset miss every line slightly but still span whole cells.
+        extent = max(grid_error(bx1 - bx0, pitch_x), grid_error(by1 - by0, pitch_y))
+        if (sum(error > 0.14 for error in errors) >= 2
+                or (sum(error > 0.08 for error in errors) >= 3 and extent > 0.30)):
+            glyphs.append((bx0 + x0, by0 + y0, bx1 + x0, by1 + y0))
+    # The dots of a colon belong to the digits they stand between.
+    glyphs += [mark for mark in marks
+               if any(mark[1] > glyph[1] and mark[3] < glyph[3]
+                      and max(mark[0] - glyph[2], glyph[0] - mark[2]) < 1.5 * pitch_x
+                      for glyph in glyphs)]
+    for column, row in garbage:
+        cx0, cy0, cx1, cy1 = _cell_box(lattice, column, row)
+        if any(min(cx1, gx1) - max(cx0, gx0) > 0 and min(cy1, gy1) - max(cy0, gy0) > 0
+               for gx0, gy0, gx1, gy1 in glyphs):
+            # Keep a cell whose own box is filled edge to edge: a block drawn over the glyph.
+            px0, py0 = max(0, int(round(cx0)) - x0), max(0, int(round(cy0)) - y0)
+            patch = neutral[py0:max(0, int(round(cy1)) - y0), px0:max(0, int(round(cx1)) - x0)]
+            if patch.size and float(patch.mean()) < 0.93:
+                kinds[(column, row)] = "empty"
+
+
+def _drop_tinted_strokes(kinds, features):
+    """Clear garbage cells that hold less than half a cell of tinted, never neutral, strokes.
+
+    Garbage is gray somewhere in its cell; a coloured caption over an empty cell is not.
+    """
+    for cell, kind in list(kinds.items()):
+        feature = features.get(cell)
+        if kind != "garbage" or feature is None or feature["fill"] >= 0.50:
+            continue
+        color = np.asarray(feature["color"], dtype=np.float32)
+        if feature["neutral"] <= 0.02 and float(np.ptp(color)) > 0.20 * float(color.max()):
+            kinds[cell] = "empty"
+
+
+def _drop_flat_cover(array, lattice, kinds, features):
+    """Clear dark gray cells hidden by one flat patch that shows no cell edge anywhere.
+
+    Garbage blocks have a visible line or bevel between neighbours; a flat patch over several
+    cells has none, so it covers the board instead of filling it.
+    """
+    flat = {cell for cell, kind in kinds.items()
+            if kind == "garbage" and 0 <= cell[1] < ROWS and features.get(cell) is not None
+            and features[cell]["center_std"] < 1.0 and features[cell]["center"] < 80.0
+            and features[cell]["fill"] > 0.95}
+    lum = array.mean(2)
+    left, floor = lattice.origin
+    pitch_x, pitch_y = abs(lattice.u[0]), abs(lattice.v[1])
+
+    def seamless(a, b):
+        x0, x1 = left + (min(a[0], b[0]) + 0.3) * pitch_x, left + (max(a[0], b[0]) + 0.7) * pitch_x
+        y0, y1 = floor - (max(a[1], b[1]) + 0.7) * pitch_y, floor - (min(a[1], b[1]) + 0.3) * pitch_y
+        patch = lum[max(0, int(y0)):int(y1) + 1, max(0, int(x0)):int(x1) + 1]
+        return patch.size > 0 and float(np.ptp(patch)) < 5.0
+
+    remaining = set(flat)
+    while remaining:
+        group, stack = set(), [remaining.pop()]
+        while stack:
+            cell = stack.pop()
+            group.add(cell)
+            for other in ((cell[0] - 1, cell[1]), (cell[0] + 1, cell[1]),
+                          (cell[0], cell[1] - 1), (cell[0], cell[1] + 1)):
+                if other in remaining and seamless(cell, other):
+                    remaining.discard(other)
+                    stack.append(other)
+        if len(group) >= 8:
+            for cell in group:
+                kinds[cell] = "empty"
 
 
 def _repair_overlay_cells(kinds, features):
@@ -3182,26 +3445,33 @@ def _panel_read(array, lattice, soft=False, return_palette=False):
         if hx1 > hx0 and hy1 > hy0:
             dim_zone = np.zeros((height, width), dtype=bool)
             dim_zone[hy0:hy1, hx0:hx1] = True
-            dim_pixels = ((sat < 0.20) & (lum > PANEL_DIM_NEUTRAL_FLOOR)
-                          & (lum < PANEL_NEUTRAL_CEIL))
-            dim_mask = (mask | dim_pixels) & outside & dim_zone
-            dim_mask &= np.linalg.norm(array - border_color, axis=2) > 28.0
-            dim_candidates = []
-            for box in _run_components(dim_mask):
-                bx0, by0, bx1, by1 = box
-                bw, bh = bx1 - bx0, by1 - by0
-                if bw > 4.4 * pitch or bh > 4.4 * pitch:
-                    continue
-                if max(bw, bh) < 1.8 * pitch or min(bw, bh) < 0.8 * pitch:
-                    continue
-                if (by0 + by1) / 2.0 < top - 1.0 * pitch:
-                    continue  # background/header above the hold band
-                if left - bx1 > 7.0 * pitch:
-                    continue  # far-left artwork/text, not the hold panel beside the board
-                candidate = _panel_piece(array, box, pitch,
-                                         neutral_floor=PANEL_DIM_NEUTRAL_FLOOR)
-                if candidate is not None:
-                    dim_candidates.append((list(box), candidate))
+            floors = [PANEL_DIM_NEUTRAL_FLOOR]
+            if float(np.median(lum[hy0:hy1, hx0:hx1])) < 8.0:
+                # On a black panel the same grayed-out piece stays readable on a darker display.
+                floors.append(PANEL_BLACK_NEUTRAL_FLOOR)
+            for dim_floor in floors:
+                dim_pixels = ((sat < 0.20) & (lum > dim_floor)
+                              & (lum < PANEL_NEUTRAL_CEIL))
+                dim_mask = (mask | dim_pixels) & outside & dim_zone
+                dim_mask &= np.linalg.norm(array - border_color, axis=2) > 28.0
+                dim_candidates = []
+                for box in _run_components(dim_mask):
+                    bx0, by0, bx1, by1 = box
+                    bw, bh = bx1 - bx0, by1 - by0
+                    if bw > 4.4 * pitch or bh > 4.4 * pitch:
+                        continue
+                    if max(bw, bh) < 1.8 * pitch or min(bw, bh) < 0.8 * pitch:
+                        continue
+                    if (by0 + by1) / 2.0 < top - 1.0 * pitch:
+                        continue  # background/header above the hold band
+                    if left - bx1 > 7.0 * pitch:
+                        continue  # far-left artwork/text, not the hold panel beside the board
+                    candidate = _panel_piece(array, box, pitch,
+                                             neutral_floor=dim_floor)
+                    if candidate is not None:
+                        dim_candidates.append((list(box), candidate))
+                if dim_candidates:
+                    break
             if dim_candidates:
                 hold_item = min(dim_candidates, key=_hold_key)
                 hold, hold_box = hold_item[1], hold_item[0]
@@ -3388,13 +3658,18 @@ def _board_background_level(features):
     exists (for example pure-black or bright-panel clients), so their own rules stay unchanged.
     """
     samples = []
+    dark = 0
     for (column, row), feature in features.items():
         if not (0 <= row < ROWS) or feature is None:
             continue
+        dark += feature["center"] < 8.0 and feature["fill"] <= 0.40
         if (feature["strong"] < 0.12 and feature["colored"] < 0.10
                 and feature["fill"] > 0.40):
             samples.append(feature["center"])
     if len(samples) < 16:
+        return None
+    if dark > len(samples):
+        # The playfield is plain dark; the gray cells drawn on it are blocks, not its background.
         return None
     level = float(np.median(samples))
     if not 8.0 <= level <= 80.0:
@@ -4033,9 +4308,23 @@ def _overlay_present(work, lattice):
     return (runs >= 10 and run_max >= 5.0) or (runs >= 30 and run_max >= 2.5)
 
 
-def read_clean(image, _sharpen=True, _soft=False):
+def _shift_lattice(lattice, dx, dy):
+    return Lattice((lattice.origin[0] + dx, lattice.origin[1] + dy), lattice.u, lattice.v)
+
+
+def read_clean(image, _sharpen=True, _soft=False, _windowed=True):
     """Return `(VisionState, info)` for a clean screenshot, or `(None, info)` when unclear."""
     array = _rgb(image)
+    window = _window_box(array) if _windowed else None
+    if window is not None:
+        x0, y0, x1, y1 = window
+        state, info = read_clean(Image.fromarray(array[y0:y1, x0:x1].astype(np.uint8), mode="RGB"),
+                                 _windowed=False)
+        if state is None:
+            return state, info
+        lattice = _shift_lattice(info["lattice"], x0, y0)
+        return (replace(state, board=replace(state.board, lattice=lattice)),
+                dict(info, lattice=lattice, window=window))
     skew_metrics = _skew_search(array)
     skew = skew_metrics["angle"]
     work, work_lattice, confidence, factor, frameless = _detect_work_lattice(array, skew)
@@ -4056,7 +4345,7 @@ def read_clean(image, _sharpen=True, _soft=False):
                                                 mode="RGB").filter(
             ImageFilter.UnsharpMask(radius=2, percent=250, threshold=0))).astype(np.float32)
         sstate, sinfo = read_clean(Image.fromarray(sharpened.astype(np.uint8), mode="RGB"),
-                                   _sharpen=False, _soft=True)
+                                   _sharpen=False, _soft=True, _windowed=False)
         if sstate is not None:
             sinfo = dict(sinfo)
             sinfo["blur_normalized"] = True
@@ -4076,6 +4365,9 @@ def read_clean(image, _sharpen=True, _soft=False):
                 work, work_lattice, confidence, factor, frameless = (swork, swl, sconf, sfactor,
                                                                    sframeless)
                 skew_metrics, skew = sharp_skew_metrics, sharp_skew
+    if work_lattice is None and _sharpen:
+        work, work_lattice, confidence, factor, frameless = _detect_work_lattice(
+            array, skew, anywhere=True)
     if work_lattice is not None:
         rectified = _rectify_perspective(work, work_lattice)
         if rectified is not None:
@@ -4135,6 +4427,9 @@ def read_clean(image, _sharpen=True, _soft=False):
         kinds[cell] = "out"
         features.pop(cell, None)
         colors.pop(cell, None)
+    _drop_background_glyphs(work, work_lattice, kinds)
+    _drop_tinted_strokes(kinds, features)
+    _drop_flat_cover(work, work_lattice, kinds, features)
     _repair_overlay_cells(kinds, features)
     background = _board_background_level(features)
     # A large flat dark field (for example a translucent navy panel over a night sky) can
