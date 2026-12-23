@@ -12,13 +12,13 @@ release does not promise a complete screenshot parser.
 
 ### Changed
 
-- A clean read takes under a third of the time: `3.6` times faster at the median on `24` real
+- A clean read takes under a third of the time: `3.5` times faster at the median on `24` real
   screenshots and one thread. The speed change by itself moved no output on `3,185` reads.
 - Boards that look different from the development games read better: light or tinted
   playfields, blocks drawn with a gap, dotted or tinted ghosts, white previews, and
   previews in a row above the board. On three synthetic clients that were never looked at,
   exact fields rose from `63` to `142` of `182`. On real frames the change is small:
-  `1,173` to `1,198` of `1,309` held variants, with unchanged screenshots level at `116/119`
+  `1,173` to `1,200` of `1,309` held variants, with unchanged screenshots level at `116/119`
   ([docs/REAL_SCREENSHOT_CONDITIONS.md](docs/REAL_SCREENSHOT_CONDITIONS.md)).
 - A cell partly under a flat cover is judged on its visible part.
 - Slate and pale tinted blocks on a dark playfield are read as blocks, and the lighter
@@ -30,9 +30,9 @@ release does not promise a complete screenshot parser.
   and read alone. Real frames held back from development, placed on six drawn desktops, read
   exactly `645` times of `714`, against `396` before this change. These are drawn desktops,
   not real desktop captures.
-- A white or black number floating over the stack no longer turns the blocks under it empty:
-  with a drawn counter over the board, `217` of `232` held screenshots read exactly, against
-  `131`. A coloured word over the stack still spoils about half of the reads.
+- A number or an outlined word floating over the stack no longer turns the blocks under it
+  empty. With one drawn over held screenshots, `216` of `232` read exactly under a number,
+  against `131`, and `100` of `116` under a word, against `53`.
 - A faint glow on a dark playfield is no longer read as blocks, and a very dark landing
   marker on black is read.
 

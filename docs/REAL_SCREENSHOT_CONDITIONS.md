@@ -77,7 +77,9 @@ scorecard (`139/154`) are level. The desktops are drawn, not captured.
 
 A fourth pass, EXP-248, draws things over the board itself. With a white or black counter over the
 stack `217/232` held screenshots read exactly, against `131`; with small sparks `111/116`, level; with a
-coloured word `55/116`, against `53`, which is open. The registered changes read `1,198/1,309`. The
+coloured word `55/116`, against `53`. The registered changes read `1,198/1,309`. A fifth pass, EXP-249,
+takes the outlined coloured word to `100/116`, a word without an outline reads `94/116` (`93` before),
+the counters `216/232` and the registered changes `1,200/1,309`. The
 counters are drawn; the two real video frames with a game's own outlined counter are still misread.
 
 ## Evidence
@@ -86,7 +88,7 @@ Card and result: EXP-241 in [EXPERIMENT_CARDS.md](EXPERIMENT_CARDS.md). Reports 
 `docs/evidence/exp241/` (`held-baseline.json` at clean `5c2e39e`; `held-candidate.json`,
 `report.json` and `guard-summary.json` at clean `ae7eb33`). For EXP-244: `docs/evidence/exp244/`. For EXP-245: `docs/evidence/exp245/`.
 For EXP-247: `docs/evidence/exp247/` (`exp246/` is the refused candidate before it).
-For EXP-248: `docs/evidence/exp248/`.
+For EXP-248: `docs/evidence/exp248/`. For EXP-249: `docs/evidence/exp249/`.
 Reproduce the EXP-241 figures:
 
 ```powershell

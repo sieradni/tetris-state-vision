@@ -20695,3 +20695,26 @@ Pre-registered 2026-12-23, before any `held`, `word-plain` or `audit` read of th
 - Refused before the run: moving a grid that drifts off the cell borders (the Puyo Puyo Tetris clip). Over `395` readable pictures the drift of its one repairable frame (`0.14`) is no larger than that of three frames that read exactly (`0.29`, `0.15`, `0.15`), so no threshold separates them, and in the clip's other frame the parser reads the opponent's board. Also a see-through field in the colour of its garbage (two frames; the shades differ by `9` levels and drift by as much down the field).
 - Learning-path check: no training, weight, label or `occupancy_*` flag; only the existing structural stage changes.
 - Cost: `6,144` MiB, `2,700` s, `7` one-thread workers. Disk: under `40` MiB of reports under `runs/`.
+
+**Result (2026-12-23): passed; no kill fired. Clean `a10fccd`.**
+
+| measure | EXP-248 | EXP-249 | bar |
+|---|---|---|---|
+| `word`, of `116` | `55` | `100` | `85` |
+| `word-plain`, first score, of `116` | `93` | `94` | not lower |
+| `number-dark` and `number-light`, of `232` | `217` | `216` | `215` |
+| `sparks`, of `116` | `111` | `111` | not lower |
+| registered `held` variants, of `1,309` | `1,198` | `1,200` | `1,198` |
+| the same, `115` unopened frames, of `1,265` | `1,159` | `1,160` | none |
+| `held` identity, of `119` | `116` | `116` | `116` |
+| scorecard, of `154` | `139` | `139` | `139`, no loss |
+| six desktops, of `714` | `645` | `645` | `642` |
+| exact `audit` fields, of `182` | `142` | `142` | `142` |
+| guard fixtures | `111` / `27` / `22` / `30` | `111` / `27` / `22` / `30` | level |
+| admitted `held` variants that are inexact | `43/492` | `43/492` | share `0.0874` |
+| read time, one thread | median `362.8`, mean `350.0` ms | median `373.1`, mean `350.7` ms | `1.08`; measured `1.03` and `1.00` |
+
+- Over all `3,185` reads `2` became exact and none stopped. In `585` of them the stored confidence record changed, because captions already on the board are now left out of the cells they touch; the number of admitted `held` reads did not change.
+- Of the cover reads `3` of `word` and `1` of `number-dark` stopped being exact.
+- Against `0.5.11`, measured directly: median `347.5` ms against `1,147.7` ms, `3.51` times faster by the paired median.
+- Evidence: `docs/evidence/exp249/`.
