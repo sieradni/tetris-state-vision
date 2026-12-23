@@ -20640,3 +20640,19 @@ Pre-registered 2026-12-23, after EXP-246 was refused and before any `held`, desk
 - Against `0.5.11`, in a separate paired run on a busier machine, the median read is `389.2` ms against `1,401.0` ms, `3.67` times faster.
 - Refused during development: letting a weak edge stand beside the frame's own edge (`17` exact `dev` screenshots lost), and calling every flat lit cell on a dark field a block (a cover over the board became garbage).
 - Evidence: `docs/evidence/exp247/`.
+
+## EXP-248 - judge a cell under a number on the part still in sight (new card)
+
+Pre-registered 2026-12-23, before any `held`, `word` or `audit` read of this candidate.
+
+- Question: the remaining misses on real screenshots were grouped by cause on the `dev` frames and guard fixtures. One shared cause is a number floating over the stack: a stroke through the middle of a cell makes a block read as empty. No instrument measured it.
+- Instrument: four covers drawn over the board of a real screenshot, in `scripts/metamorphic_real.py`: `number-dark` (black, white outline), `number-light` (white, black outline), `sparks` (small bright particles) and `word` (a coloured word). The state under them is unchanged. The board's place comes from the committed EXP-247 reads that were exact, so a frame that EXP-247 misread is not in this population. On `dev` the EXP-247 parser reads `58`, `51` and `90` of `95`; `word` has been read by no parser.
+- Mechanism: white shapes over the board that are at most five cells large, miss the grid lines and fill at most `0.60` of their box are strokes; black that they shut in is their ink. Each cell they touch is judged on its other pixels when at least `0.12` of it is in sight. A lit cell is not opened by this, and gray beside black stays a landing marker.
+- Information and generalization: the visible part of a block has the colour of the block. The rule names no client, font or digit. Drawn numbers are not a game's own counters: the two real video frames with an outlined counter (`yuBlGORFLmo_t242.00_R`, `cgOp7-Mty34_t255.00`) are still misread.
+- Population: `held` frames of the variant fixtures that EXP-247 read exactly, `116` for each cover; and the registered `held` variants, scorecard, guards, desktops and `audit` clients, all scored before.
+- Resolution: deterministic rules on fixed enumerations; one cover read is `0.0043` of the two number sets. No sampling claim is made.
+- Admission: over `number-dark` and `number-light` at least `60` more exact reads of `232` than the EXP-247 parser; registered `held` variants at least `1,196/1,309`.
+- Kill: any parser error; a scorecard frame going from exact to inexact against EXP-247, or fewer than `139/154`; `held` identity below `116/119`; any registered `held` transform more than `1` below its EXP-247 count; `sparks` or `word` below the EXP-247 parser; the six desktops below `642/714`; more than `3` registered `held` variants going from exact to inexact; a guard fixture below `111/151`, `27/32`, `22/36` or `30/30`; exact `audit` fields below `142/182`; admitted and inexact `held` variants above `0.0874` of those admitted; or a read more than `1.05x` the EXP-247 parser's by the median or by the mean.
+- Refused during development: a white level of `140` (two real video frames and one guard frame lost) and cutting the board's own white frame out of the shapes (one video frame and one guard frame lost).
+- Learning-path check: no training, weight, label or `occupancy_*` flag; only the existing structural stage changes.
+- Cost: `6,144` MiB, `2,700` s, `7` one-thread workers. Disk: under `40` MiB of reports under `runs/`.

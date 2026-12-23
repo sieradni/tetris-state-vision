@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "scripts")]
 
 import clean_read_zoo as zoo
+import metamorphic_real
 from tetris_vision import clean
 from tetris_vision.state import Lattice
 
@@ -154,6 +155,46 @@ class ClippedPieceTests(unittest.TestCase):
                 feature = clean._features(clean._rgb(array), lattice, column, row)
                 features[column, row], kinds[column, row] = feature, clean._classify(feature)
         self.assertEqual(clean._find_clipped_active(kinds, features), (None, set(), set()))
+
+
+class NumberOverBoardTests(unittest.TestCase):
+    """A counter floating over the stack hides a part of a cell and never its state."""
+
+    def setUp(self):
+        _, _, render = zoo.draw("training", "web_clean_v4", 0)
+        self.image, self.truth = render.image.convert("RGB"), render.state
+        lattice = self.truth.board.lattice
+        self.place = {"origin": lattice.origin, "u": lattice.u, "v": lattice.v}
+
+    def write(self, ink, outline, seed):
+        return metamorphic_real._write_over(self.image, self.place, np.random.default_rng(seed),
+                                            "28", 1.8, ink, outline, 8.0)
+
+    def test_the_board_reads_the_same_under_a_number(self):
+        for ink, outline in (("white", "black"), ("black", "white")):
+            for seed in range(4):
+                with self.subTest(ink=ink, seed=seed):
+                    state, _ = clean.read_clean(self.write(ink, outline, seed))
+                    self.assertEqual(occupied(state), occupied(self.truth))
+
+    def test_only_the_number_is_masked(self):
+        image = self.write("white", "black", 1)
+        lattice = self.truth.board.lattice
+        mask = clean._stroke_mask(clean._rgb(image), lattice)
+        changed = (np.asarray(image) != np.asarray(self.image)).any(2)
+        self.assertGreater(float(mask[changed].mean()), 0.85)
+        self.assertLess(float((mask & ~changed).sum()), 0.35 * float(changed.sum()))
+
+    def test_a_board_without_a_number_has_no_mask(self):
+        self.assertIsNone(clean._stroke_mask(clean._rgb(self.image), self.truth.board.lattice))
+
+    def test_the_covers_keep_the_picture_size_and_repeat(self):
+        for name, cover in metamorphic_real.COVERS.items():
+            with self.subTest(name):
+                first, second = cover(self.image, self.place), cover(self.image, self.place)
+                self.assertEqual(first.size, self.image.size)
+                self.assertEqual(first.tobytes(), second.tobytes())
+                self.assertNotEqual(first.tobytes(), self.image.tobytes())
 
 
 class PictureWindowTests(unittest.TestCase):

@@ -11,6 +11,7 @@ developed by looking at `dev`; `held` is only ever scored.  No label is created 
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
 import io
 import json
@@ -25,7 +26,7 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 
 import real_screenshot_scorecard as scorecard
 
@@ -200,6 +201,75 @@ DESKTOPS = {"desk-gradient": _desk_gradient, "desk-landscape": _desk_landscape,
             "desk-windows": _desk_windows, "desk-soft": _desk_soft, "desk-stripes": _desk_stripes,
             "desk-mosaic": _desk_mosaic}
 _PARSER = None
+# Where the board lies in each unchanged screenshot, from the committed EXP-247 reads.
+BOARD_PLACES = ROOT / "docs" / "evidence" / "exp247" / "snapshot.json.gz"
+
+
+def _cover_rng(image, name):
+    seed = hashlib.sha256(name.encode() + image.resize((8, 8)).tobytes()).digest()[:8]
+    return np.random.default_rng(int.from_bytes(seed, "little"))
+
+
+def _write_over(image, place, rng, text, size, ink, outline, tilt):
+    """Write `text`, `size` cells tall, over a random place in the lower half of the board."""
+    (left, floor), wide, tall = place["origin"], place["u"][0], abs(place["v"][1])
+    font = ImageFont.load_default(max(8.0, size * tall / 0.72))
+    edge = max(1, round(0.07 * tall))
+    x0, y0, x1, y1 = font.getbbox(text, stroke_width=edge)
+    sign = Image.new("RGBA", (int(x1 - x0) + 4, int(y1 - y0) + 4), (0, 0, 0, 0))
+    ImageDraw.Draw(sign).text((2 - x0, 2 - y0), text, font=font, fill=ink, stroke_width=edge,
+                              stroke_fill=outline)
+    sign = sign.rotate(tilt, expand=True, resample=Image.BICUBIC)
+    result = image.copy()
+    result.paste(sign, (round(left + rng.uniform(0, max(0.0, 10 * wide - sign.width))),
+                        round(floor - rng.uniform(0, 7) * tall - sign.height)), sign)
+    return result
+
+
+def _number(name, ink, outline):
+    """An attack or combo counter: a one or two digit number floating over the stack."""
+    def apply(image, place):
+        rng = _cover_rng(image, name)
+        return _write_over(image, place, rng, str(int(rng.integers(1, 30))), rng.uniform(1.2, 2.6),
+                           ink, outline, rng.uniform(-14, 14))
+    return apply
+
+
+def _cover_word(image, place):
+    """A coloured word over the stack.  Not used in development."""
+    rng = _cover_rng(image, "word")
+    ink = tuple(int(v) for v in rng.integers(90, 256, 3))
+    return _write_over(image, place, rng, ("TETRIS", "DOUBLE", "NICE", "T-SPIN")[int(rng.integers(4))],
+                       rng.uniform(0.8, 1.3), ink, "black", rng.uniform(-6, 6))
+
+
+def _cover_sparks(image, place):
+    """Small bright particles over the board, as after a line clear."""
+    rng = _cover_rng(image, "sparks")
+    (left, floor), wide, tall = place["origin"], place["u"][0], abs(place["v"][1])
+    result = image.copy()
+    draw = ImageDraw.Draw(result)
+    tint = tuple(int(v) for v in rng.integers(150, 256, 3))
+    for _ in range(40):
+        x, y = left + rng.uniform(0, 10) * wide, floor - rng.uniform(0, 12) * tall
+        size = rng.uniform(0.03, 0.11) * tall
+        draw.ellipse((x - size, y - size, x + size, y + size), fill=tint)
+    return result
+
+
+# Things drawn over the board of the unchanged screenshot.  The state under them stays the same, and
+# strokes and particles leave part of each cell in sight.  Reported apart from the registered changes.
+COVERS = {"number-dark": _number("number-dark", "black", "white"),
+          "number-light": _number("number-light", "white", "black"),
+          "sparks": _cover_sparks, "word": _cover_word}
+
+
+def board_places():
+    """The lattice of every unchanged screenshot that EXP-247 read exactly, by fixture and id."""
+    with gzip.open(BOARD_PLACES, "rt", encoding="utf-8") as stream:
+        records = json.load(stream)["records"]
+    return {row["key"].rsplit("/", 1)[0]: row["read"]["lattice"] for row in records
+            if row["transform"] == "identity" and row["exact"]}
 
 
 def split_of(sample_id):

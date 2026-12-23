@@ -902,6 +902,13 @@ def _window_box(array):
     return tuple(box)
 
 
+# Numbers and letters over the board: how white, how black, how wide their soft rim is in cells, and
+# the part of a cell that must stay in sight to judge it.
+STROKE_WHITE = 185.0
+STROKE_BLACK = 45.0
+STROKE_RIM = 0.12
+STROKE_VISIBLE = 0.12
+STROKE_MIN_PITCH = 10.0
 # Two bags: no game shows more previews, and a longer row of shapes is a pattern in the picture.
 MAX_PREVIEWS = 14
 # Straight edges of a window on a picture: the step that counts as an edge, how far apart the
@@ -1890,7 +1897,7 @@ def _features(array, lattice, column, row, valid_mask=None):
     middle = array[my0:my1, mx0:mx1]
     if valid is not None:
         mid_valid = valid[my0 - cy0:my1 - cy0, mx0 - cx0:mx1 - cx0]
-        middle = middle[mid_valid] if mid_valid.any() else middle.reshape(-1, 3)
+        middle = middle[mid_valid] if mid_valid.any() else array[cy0:cy1, cx0:cx1][valid]
     else:
         middle = middle.reshape(-1, 3)
     if middle.size == 0:
@@ -2257,13 +2264,14 @@ def piece_from_cells(cells):
     return None
 
 
-def _drop_background_glyphs(array, lattice, kinds):
+def _drop_background_glyphs(array, lattice, kinds, seen=frozenset()):
     """Clear garbage cells that are strokes of a large neutral glyph drawn behind the stack.
 
     A timer or counter on the playfield background can be as bright as a garbage block, but a
     block sits on the cell grid and a glyph does not: its bounding box misses the grid lines.
     """
-    garbage = [cell for cell, kind in kinds.items() if kind == "garbage" and 0 <= cell[1] < ROWS]
+    garbage = [cell for cell, kind in kinds.items()
+               if kind == "garbage" and 0 <= cell[1] < ROWS and cell not in seen]
     if not garbage:
         return
     height, width, _ = array.shape
@@ -5116,6 +5124,113 @@ def _visible_part(work, lattice, box, column, row):
     return _features(work, lattice, column, row, valid_mask=visible)
 
 
+def _stroke_mask(work, lattice):
+    """Pixels of numbers and letters lying over the board, or None when there are none.
+
+    A counter or caption is written in white, or in black with a white outline.  Its white shape is
+    a few cells large at most, misses the grid lines, and covers a small part of its own box.  Black
+    ink is what that shape shuts in, and a rim round the shape is its soft edge or its dark outline.
+    """
+    height, width, _ = work.shape
+    pitch_x, pitch_y = abs(lattice.u[0]), abs(lattice.v[1])
+    left, floor = lattice.origin
+    if min(pitch_x, pitch_y) < STROKE_MIN_PITCH:
+        return None
+    margin = 2.0
+    x0, x1 = int(max(0, left - margin * pitch_x)), int(min(width, left + (COLUMNS + margin) * pitch_x))
+    y0, y1 = int(max(0, floor - ROWS * pitch_y)), int(min(height, floor + margin * pitch_y))
+    if x1 - x0 < COLUMNS or y1 - y0 < ROWS:
+        return None
+    planes = _planes(work)
+    lum, mx, mn = (plane[y0:y1, x0:x1] for plane in (planes.lum, planes.mx, planes.mn))
+    white = (mn > STROKE_WHITE) & (mx - mn <= 30.0)
+    if not white.any():
+        return None
+    rows, starts, ends, label = _label_runs(white)
+    mask = None
+    rim = max(1, int(round(STROKE_RIM * pitch_y)))
+    order = np.argsort(label, kind="stable")
+    split = np.flatnonzero(np.r_[True, np.diff(label[order]) != 0])
+    lefts, rights = np.minimum.reduceat(starts[order], split), np.maximum.reduceat(ends[order], split)
+    tops, bottoms = np.minimum.reduceat(rows[order], split), np.maximum.reduceat(rows[order], split) + 1
+    areas = np.add.reduceat((ends - starts)[order], split)
+    wide, tall = (rights - lefts) / pitch_x, (bottoms - tops) / pitch_y
+    sized = ((tall >= 0.7) & (tall <= 5.0) & (wide >= 0.15) & (wide <= 5.0)
+             & ((areas <= 0.60 * (rights - lefts) * (bottoms - tops)) | (wide <= 0.6)))
+    sides = np.stack(((lefts + x0 - left) / pitch_x, (rights + x0 - left) / pitch_x,
+                      (floor - tops - y0) / pitch_y, (floor - bottoms - y0) / pitch_y))
+    loose = sized & ((np.abs(sides - np.round(sides)) > 0.14).sum(0) >= 2)
+    # A digit can happen to fit the grid; its neighbour in the same number does not.
+    apart = np.maximum(lefts[:, None] - rights, lefts - rights[:, None]) / pitch_x
+    beside = ((np.abs(tall[:, None] - tall) <= 0.2 * np.maximum(tall[:, None], tall)) & (apart < 0.6)
+              & (np.abs((tops + bottoms)[:, None] - (tops + bottoms)) / (2.0 * pitch_y) < 0.6))
+    for index in np.flatnonzero(sized & (beside & loose).any(1)):
+        bx0, bx1, by0, by1 = (int(v[index]) for v in (lefts, rights, tops, bottoms))
+        members = order[split[index]:split[index + 1] if index + 1 < len(split) else len(order)]
+        shape = np.zeros((by1 - by0 + 2 * rim + 2, bx1 - bx0 + 2 * rim + 2), dtype=bool)
+        for run in members:
+            shape[rows[run] - by0 + rim + 1, starts[run] - bx0 + rim + 1:ends[run] - bx0 + rim + 1] = True
+        # Dark ink: the dark and white regions that the white shape shuts off from the outside.
+        inner = np.zeros_like(shape)
+        ry0, rx0 = by0 - rim - 1, bx0 - rim - 1
+        sy0, sx0, sy1, sx1 = max(0, ry0), max(0, rx0), min(y1 - y0, by1 + rim + 1), min(x1 - x0, bx1 + rim + 1)
+        window = (slice(sy0 - ry0, sy1 - ry0), slice(sx0 - rx0, sx1 - rx0))
+        dark = np.zeros_like(shape)
+        dark[window] = lum[sy0:sy1, sx0:sx1] < STROKE_BLACK
+        closed = shape.copy()  # a thin outline can break by a pixel
+        closed[1:] |= shape[:-1]
+        closed[:, 1:] |= shape[:, :-1]
+        hrow, hstart, hend, hole = _label_runs(~closed)
+        open_runs = ((hrow == 0) | (hrow == shape.shape[0] - 1) | (hstart == 0)
+                     | (hend == shape.shape[1]))
+        for run in np.flatnonzero(~np.isin(hole, hole[open_runs])):
+            inner[hrow[run], hstart[run]:hend[run]] = True
+        inked = dark.copy()  # with the loops of an outlined 8
+        inked[window] |= white[sy0:sy1, sx0:sx1]
+        shape |= inner & inked
+        for step in range(rim):
+            grown = shape.copy()
+            grown[1:] |= shape[:-1]
+            grown[:-1] |= shape[1:]
+            grown[:, 1:] |= shape[:, :-1]
+            grown[:, :-1] |= shape[:, 1:]
+            # The soft edge of the ink is a pixel wide; past it only a dark outline goes on.
+            shape = grown if step == 0 else shape | (grown & dark)
+        if mask is None:
+            mask = np.zeros((height, width), dtype=bool)
+        mask[y0 + sy0:y0 + sy1, x0 + sx0:x0 + sx1] |= shape[window]
+    return mask
+
+
+def _look_past_strokes(work, lattice, kinds, features, colors, **how):
+    """Judge every cell under a number or letter on the part of it that is still in sight.
+
+    Returns the cells that were judged again and hold a block.
+    """
+    mask = _stroke_mask(work, lattice)
+    solid = set()
+    if mask is None:
+        return solid
+    visible = ~mask
+    for cell in list(features):
+        x0, y0, x1, y1 = (int(round(value)) for value in _cell_box(lattice, *cell))
+        patch = visible[max(0, y0):y1 + 1, max(0, x0):x1 + 1]
+        if not patch.size or patch.all() or float(patch.mean()) < STROKE_VISIBLE:
+            continue
+        part = _features(work, lattice, *cell, valid_mask=visible)
+        if part is None:
+            continue
+        kind = _classify(part, **how)
+        if kinds[cell] in ("colored", "garbage") and kind == "empty" and part["fill"] > 0.90:
+            continue  # the part in sight is lit all over: nothing there says that the cell is open
+        features[cell], colors[cell], kinds[cell] = part, part["color"], kind
+        if kinds[cell] == "garbage" and part["fill"] < 0.92 and part["center_std"] > 25.0:
+            kinds[cell] = "ghost"  # gray beside black: the outline of a landing marker
+        if kinds[cell] in ("colored", "garbage"):
+            solid.add(cell)
+    return solid
+
+
 def _overlay_present(work, lattice):
     """Detect a large opaque overlay crossing the board from long off-grid edges."""
     gray = _planes(work).lum
@@ -5480,7 +5595,9 @@ def _read_clean(image, _sharpen, _soft, _windowed, _retry=()):
             features[cell], colors[cell] = part, part["color"]
             kinds[cell] = _classify(part, soft=abs(skew) > 0.15,
                                     cleared=field is not work and cell[1] < ROWS)
-    _drop_background_glyphs(field, work_lattice, kinds)
+    seen = (_look_past_strokes(field, work_lattice, kinds, features, colors, soft=False,
+                               cleared=field is not work) if valid_work is None else set())
+    _drop_background_glyphs(field, work_lattice, kinds, seen)
     _drop_tinted_strokes(kinds, features)
     _drop_flat_cover(field, work_lattice, kinds, features)
     _repair_overlay_cells(kinds, features)

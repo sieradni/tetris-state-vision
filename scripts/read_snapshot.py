@@ -67,7 +67,11 @@ def run_case(case):
     record = {"key": f"{entry['fixture']}/{frame['sample_id']}/{name}", "split": entry["split"],
               "family": frame["client_family"], "transform": name}
     try:
-        image = {**module.TRANSFORMS, **module.DESKTOPS}[name](Image.open(entry["path"]).convert("RGB"))
+        image = Image.open(entry["path"]).convert("RGB")
+        if name in module.COVERS:
+            image = module.COVERS[name](image, entry["place"])
+        else:
+            image = {**module.TRANSFORMS, **module.DESKTOPS}[name](image)
         started = time.perf_counter()
         document = read_image(_STATE["parser"], image)
         record["seconds"] = time.perf_counter() - started
@@ -83,9 +87,12 @@ def run_case(case):
 def population(split, variants):
     import metamorphic_real
     cases = []
+    places = metamorphic_real.board_places() if set(variants) & set(metamorphic_real.COVERS) else {}
     for entry in metamorphic_real.load_frames(VARIANT_FIXTURES):
         if split in (entry["split"], "both"):
-            cases += [(entry, name) for name in variants]
+            place = places.get(f"{entry['fixture']}/{entry['frame']['sample_id']}")
+            cases += [({**entry, "place": place} if name in metamorphic_real.COVERS else entry, name)
+                      for name in variants if place or name not in metamorphic_real.COVERS]
     if split == "both":
         cases += [(entry, "identity") for entry in metamorphic_real.load_frames(PLAIN_FIXTURES)]
     return cases
@@ -156,7 +163,8 @@ def held_summary(report, opened=()):
     rows = [row for row in report["records"] if row["split"] == "held"
             and row["key"].split("/")[0] in VARIANT_FIXTURES and row["key"].split("/")[1] not in skipped]
     registered = [row for row in rows if row["transform"] not in ("identity", *metamorphic_real.DIAGNOSTICS,
-                                                                       *metamorphic_real.DESKTOPS)]
+                                                                       *metamorphic_real.DESKTOPS,
+                                                                       *metamorphic_real.COVERS)]
     admitted = [row for row in registered if row.get("read", {}).get("confidence", {}).get("in_envelope")]
     transforms = {}
     for row in rows:
