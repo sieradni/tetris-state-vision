@@ -20559,3 +20559,26 @@ Pre-registered 2026-12-23, after development on the `dev` frames, `video-varied-
 - Kill: any parser error; a scorecard frame going from exact to inexact against EXP-244; `held` identity below `116/119`; a registered `held` transform more than `1` below its EXP-244 count; a guard fixture below `111/151`, `27/32`, `22/36` or `30/30`; admitted and inexact `held` variants above `0.1067` of those admitted; an `audit` client losing more than `2` exact fields; or a median read more than `1.10x` the EXP-244 parser's.
 - Cheapest instrument: the guard fixtures, then the shipped read on `dev`. Learning-path check: no training, weight, label or `occupancy_*` flag; only the existing structural stage changes.
 - Cost: `6,144` MiB, `5,400` s, `8` one-thread workers. Disk: under `40` MiB of reports under `runs/`.
+
+**Result (2026-12-23): passed; no kill fired. Clean `94be6e6`.**
+
+| measure | EXP-244 | EXP-245 | bar |
+|---|---|---|---|
+| scorecard, of `154` | `137` | `139` | `139`, no loss |
+| `held` variants, `119` frames, of `1,309` | `1,182` | `1,187` | `1,182` |
+| `held` variants, `115` unopened frames, of `1,265` | `1,142` | `1,148` | `1,142` |
+| `held` identity, of `119` | `116` | `116` | `116` |
+| exact `audit` fields, of `182` | `135` | `142` | `135` |
+| exact `audit` renders, of `42` | `16` | `23` | none |
+| `calibration-r2` / `holdout-r1` / `holdout-r2` / `robustness-r1` | `111` / `27` / `22` / `30` | `111` / `27` / `22` / `30` | level |
+| admitted `held` variants that are inexact | `49/490` | `49/491` | share `0.1067` |
+| median read, one thread, paired | `369.2` ms | `380.0` ms | ratio `1.10`, measured `1.01` |
+
+- Over all `3,185` reads `12` became exact and `1` stopped being exact: `frame-00118` at `gamma-0.80`, one empty cell now read as a block. No registered `held` transform and no `audit` client is lower.
+- The two scorecard gains are pieces cut by the top border, `fdQEzQVLaio_t097.00` and `XZktMFpcHtE_t174.00_R`. Every `video-varied-r1` frame counts as development data, so they show a repaired cause and not transfer. Transfer is the `held` figure, `+5` of `1,309`, which is small.
+- Against `0.5.11`, timed in a separate paired run, the median read is `318.7` ms against `1,145.7` ms, `3.64` times faster.
+- On the clients that may be looked at, exact renders rose from `98` to `113` of `160` (`training`) and stayed at `19/32` (`development`); these are development figures.
+- Refused during development, on `dev` and guard frames: taking the row height from the best comb fit, or from any full-width edge, read the top of a garbage row as the top of the board and broke `9` guard frames that had been exact. The rule now needs both side walls to end at that edge.
+- Labels in doubt, none changed and all scored as they stand: `frame-00019` lists six previews (`J L S O I T`) and the picture shows five (`J S O I T`), which is what is read; a dim `I` in the hold box is labelled `empty` in `20261013_211305`, `Nzm3tagr68s_t067.00` and `cgOp7-Mty34_t259.00`, while a dim `T` is labelled `T` in `frame-00019`. The three frames are otherwise exact, so the scorecard would read `142/154` if a dim `I` counted as held. This is the agent's own reading of the pictures, not a claimed score.
+- Still wrong: frames under an explosion or a skewed board (`cat9TbAwRWU`, `YALbig68rpc`, `itiBl4O-Og8`, `jdEIQ17AS6Y`), a board framed in dense scenery (`bkGng6XOUqU`), gray cells under large outlined digits, `console_green_v4` boards (`0/14`), handhelds, and a stretched board on a plain page, where no board is found at all.
+- Evidence: `docs/evidence/exp245/`.

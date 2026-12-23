@@ -1,0 +1,143 @@
+{
+ "all": {
+  "clean_py_sha256": "a0adf29a3234fc9eb13ae1c52e6049dfa017b923337f4cf1e2efeda613549c6f",
+  "opened": [],
+  "frames": 119,
+  "variants": [
+   1187,
+   1309
+  ],
+  "admitted": [
+   49,
+   491
+  ],
+  "errors": 0,
+  "transforms": {
+   "channels-gbr": [
+    116,
+    119
+   ],
+   "gamma-0.80": [
+    94,
+    119
+   ],
+   "gamma-1.25": [
+    100,
+    119
+   ],
+   "identity": [
+    116,
+    119
+   ],
+   "jpeg-85": [
+    112,
+    119
+   ],
+   "scale-0.40": [
+    94,
+    119
+   ],
+   "scale-0.60": [
+    104,
+    119
+   ],
+   "scale-0.80": [
+    111,
+    119
+   ],
+   "scale-1.30": [
+    113,
+    119
+   ],
+   "trim-1pct": [
+    111,
+    119
+   ],
+   "window-dark-left": [
+    116,
+    119
+   ],
+   "window-light-right": [
+    116,
+    119
+   ],
+   "window-wallpaper": [
+    74,
+    119
+   ]
+  }
+ },
+ "unopened": {
+  "clean_py_sha256": "a0adf29a3234fc9eb13ae1c52e6049dfa017b923337f4cf1e2efeda613549c6f",
+  "opened": [
+   "frame-00059-619e5155f3c4",
+   "frame-00079-1af60b19437e",
+   "frame-00118-bcf44fcf6c10",
+   "frame-00141-a5bb61b9455b"
+  ],
+  "frames": 115,
+  "variants": [
+   1148,
+   1265
+  ],
+  "admitted": [
+   49,
+   491
+  ],
+  "errors": 0,
+  "transforms": {
+   "channels-gbr": [
+    112,
+    115
+   ],
+   "gamma-0.80": [
+    93,
+    115
+   ],
+   "gamma-1.25": [
+    96,
+    115
+   ],
+   "identity": [
+    112,
+    115
+   ],
+   "jpeg-85": [
+    109,
+    115
+   ],
+   "scale-0.40": [
+    90,
+    115
+   ],
+   "scale-0.60": [
+    100,
+    115
+   ],
+   "scale-0.80": [
+    108,
+    115
+   ],
+   "scale-1.30": [
+    109,
+    115
+   ],
+   "trim-1pct": [
+    107,
+    115
+   ],
+   "window-dark-left": [
+    112,
+    115
+   ],
+   "window-light-right": [
+    112,
+    115
+   ],
+   "window-wallpaper": [
+    71,
+    115
+   ]
+  }
+ }
+}
