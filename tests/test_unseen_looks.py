@@ -98,6 +98,83 @@ class BackgroundLevelTests(unittest.TestCase):
         self.assertEqual(clean._board_background_level(self.features(21.0)), 21.0)
 
 
+class LitCellTests(unittest.TestCase):
+    SLATE = {(0, 1), (4, 3), (7, 1)}
+
+    def test_a_slate_block_standing_alone_is_a_block_on_a_dark_field(self):
+        image = board((8, 9, 14), (20, 22, 26))
+        draw = ImageDraw.Draw(image)
+        for column, row in self.SLATE:
+            x, y = LEFT + column * CELL, BOTTOM - (row + 1) * CELL
+            draw.rectangle((x, y, x + CELL - 1, y + CELL - 1), fill=(56, 61, 80))
+        state, _ = clean.read_clean(image)
+        self.assertEqual(occupied(state), STACK | self.SLATE)
+
+    def test_the_lighter_squares_of_a_checkered_field_are_empty(self):
+        image = board((8, 8, 12), (20, 22, 26), stack=set(), active=set())
+        draw = ImageDraw.Draw(image)
+        for column in range(10):
+            for row in range(20):
+                x, y = LEFT + column * CELL, BOTTOM - (row + 1) * CELL
+                if (column + row) % 2 and (column, row) not in STACK:
+                    draw.rectangle((x, y, x + CELL - 1, y + CELL - 1), fill=(17, 16, 28))
+                if (column, row) in STACK | ACTIVE:
+                    draw.rectangle((x, y, x + CELL - 1, y + CELL - 1),
+                                   fill=BLUE if row == 0 else PURPLE)
+        state, _ = clean.read_clean(image)
+        self.assertEqual(occupied(state), STACK)
+
+
+class ClippedPieceTests(unittest.TestCase):
+    CELLS, GHOST = {(8, 18), (9, 18), (9, 19), (9, 20)}, {(8, 1), (9, 1), (9, 2), (9, 3)}
+    FULL = {(column, 0) for column in range(10)}
+
+    def image(self, ghost):
+        image = board((0, 0, 0), (20, 22, 26), stack=self.FULL,
+                      active={cell for cell in self.CELLS if cell[1] < 20})
+        draw = ImageDraw.Draw(image)
+        for column, row in ghost:
+            x, y = LEFT + column * CELL, BOTTOM - (row + 1) * CELL
+            draw.rectangle((x, y, x + CELL - 1, y + CELL - 1), fill=(84, 32, 104))
+        return image
+
+    def test_the_darker_copy_below_names_a_piece_cut_by_the_top_border(self):
+        state, _ = clean.read_clean(self.image(self.GHOST))
+        self.assertEqual((state.active.piece, set(state.active.cells)), ("J", self.CELLS))
+        self.assertEqual(set(state.ghost.cells), self.GHOST)
+        self.assertEqual(occupied(state), self.FULL)
+
+    def test_without_the_copy_no_hidden_cell_is_invented_by_this_rule(self):
+        array = self.image(set())
+        kinds, features = {}, {}
+        lattice = Lattice((LEFT, BOTTOM), (CELL, 0.0), (0.0, -CELL))
+        for column in range(10):
+            for row in range(20):
+                feature = clean._features(clean._rgb(array), lattice, column, row)
+                features[column, row], kinds[column, row] = feature, clean._classify(feature)
+        self.assertEqual(clean._find_clipped_active(kinds, features), (None, set(), set()))
+
+
+class CellShapeTests(unittest.TestCase):
+    def test_flat_and_tall_cells_are_read_at_their_own_row_height(self):
+        for client in ("web_flat_v4", "web_sticker_v4"):
+            _, _, render = zoo.draw("training", client, 0)
+            truth = render.state
+            with self.subTest(client=client):
+                state, _ = clean.read_clean(render.image.convert("RGB"))
+                self.assertNotAlmostEqual(truth.board.lattice.u[0], -truth.board.lattice.v[1], delta=2.0)
+                self.assertAlmostEqual(state.board.lattice.v[1], truth.board.lattice.v[1], delta=0.3)
+                self.assertEqual(occupied(state), occupied(truth))
+                self.assertEqual(state.active.cells, truth.active.cells)
+                self.assertEqual(state.ghost.cells, truth.ghost.cells)
+
+    def test_a_square_board_keeps_its_rows_and_a_full_garbage_row_is_not_the_top(self):
+        rows = {(column, row) for column in range(10) for row in range(16)}
+        array = clean._rgb(board((0, 0, 0), (20, 22, 26), stack=rows, active=set()))
+        lattice = Lattice((LEFT, BOTTOM), (CELL, 0.0), (0.0, -CELL))
+        self.assertEqual(clean._refit_rows(array, lattice), lattice)
+
+
 class PreviewSlotTests(unittest.TestCase):
     LATTICE = Lattice((60.0, 640.0), (30.0, 0.0), (0.0, -30.0))
 

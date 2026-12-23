@@ -20545,3 +20545,17 @@ Pre-registered 2026-12-23, before any `held` or `audit` read of this candidate. 
 - The two latency runs differ in absolute time (`1,193.9` ms and `1,982.1` ms for the same `0.5.11` parser) because the host was busier in the second. Only the ratio within one run is used.
 - The `0.5.11` read record was made while the new instrument was not yet committed, so its receipt says `git_dirty: true`. The report names the parser by digest, `9a59a147...`, which is the released `clean.py`.
 - Evidence: `docs/evidence/exp244/` (per-case records are the `.json.gz` files; `held-summary.json` comes from `scripts/read_snapshot.py summary`).
+
+## EXP-245 - blocks of any tint, pieces cut by the top border, cells that are not square (new card)
+
+Pre-registered 2026-12-23, after development on the `dev` frames, `video-varied-r1`, the guard fixtures and the generator's `training` and `development` clients, and before any `held` variant or `audit` read of this candidate.
+
+- Mechanism: (1) on a dark field a cell lit from edge to edge is a block, whatever its tint, and a square only slightly lighter than the field is empty; (2) a falling piece cut by the top border is named by the darker copy of itself at its landing; (3) when no piece in the air is found, the row height may come from a full-width edge at which both side walls end, and a grid at least `0.15` cell off is refitted when the refitted read shows the same piece; (4) a header letter no longer stands in for a dim hold piece, and a shape above the playfield counts as a preview only at the queue's spacing or cell size.
+- Information: all of it is in the picture. (1) was counted first: of the edge-to-edge lit cells called empty on a dark field, `43` real and `10` generated ones were blocks and `3` were not.
+- Generalization: no rule names a game, client or colour. `audit` clients have not been looked at; their totals were seen in EXP-243 and EXP-244, and nothing here was chosen from them.
+- Population: `42` `audit` renders with `182` fields; the `119` `held` frames x `11` registered variants, `115` of them unopened; the `154`-frame scorecard; the four guard fixtures; `24` frames for latency. All were scored for earlier cards, so this is a repeated score on fixed sets.
+- Resolution: deterministic rules on fixed enumerations; one field is `0.0055`, one held case `0.00079`. No sampling claim is made.
+- Admission: scorecard at least `139/154`; `held` variants at least `1,182/1,309` and unopened ones at least `1,142/1,265`; exact `audit` fields at least `135/182`.
+- Kill: any parser error; a scorecard frame going from exact to inexact against EXP-244; `held` identity below `116/119`; a registered `held` transform more than `1` below its EXP-244 count; a guard fixture below `111/151`, `27/32`, `22/36` or `30/30`; admitted and inexact `held` variants above `0.1067` of those admitted; an `audit` client losing more than `2` exact fields; or a median read more than `1.10x` the EXP-244 parser's.
+- Cheapest instrument: the guard fixtures, then the shipped read on `dev`. Learning-path check: no training, weight, label or `occupancy_*` flag; only the existing structural stage changes.
+- Cost: `6,144` MiB, `5,400` s, `8` one-thread workers. Disk: under `40` MiB of reports under `runs/`.
