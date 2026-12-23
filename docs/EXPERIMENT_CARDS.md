@@ -20465,3 +20465,19 @@ Pre-registered 2026-12-22 before any measurement. The clean read scores `47/49` 
 - A twelfth, unregistered `window-wallpaper` diagnostic (a textured desktop) was added after registration and is outside every figure above. It read `76/119` before and `74/119` after, so a window on a detailed wallpaper is not improved.
 - Runs used `4,096` MiB and `5` workers, below the declared `6,144` MiB and `8`, because the host refused the larger commit (`runs/exp241-dev-baseline-refused-pressure-job.json`). Evidence: `docs/evidence/exp241/`. A multi-view vote was tried on `dev` and dropped: `+8` of `288` cases for five times the cost.
 - The first candidate, clean `7650947`, gave the same figures on every bar (`docs/evidence/exp241/r1-7650947/`), and then the full suite `runs/suite-checkpoint-r254-job.json` found that it cropped a frame at a lone queue panel (V-500). The repair needs two straight window edges; the figures above are the rerun at `ae7eb33`.
+
+## EXP-242 - faster clean read, and rules for boards the fixtures do not show (new card)
+
+Pre-registered 2026-12-23, after development on the `dev` frames, `video-varied-r1` and the generator's `training` clients, and before any candidate read of the `held` frames or of the `development` and `audit` clients. Two changes land as two commits, so each is judged alone.
+
+- **Speed.** Pixel planes are computed once per read, pixel loops become array operations, and the rotation sweep stops early on an upright frame. The claim is that no output moves.
+- **Accuracy.** The cell rules measure brightness from black, so a light, grey or tinted playfield breaks them; the field colour is now found and painted black first. Blocks drawn with a gap, ghosts drawn as marks or as a tint of the piece, faint board borders, white or grey previews, and grids a few pixels off get rules in units of the measured cell.
+- Mechanism: a rule written on a few dark games reads absolute levels; measuring from the frame's own field, cell pitch and repeated tile removes the dependency.
+- Information: the state is visible in every scored case. A client that covers the board or its previews is scored but cannot be fully right.
+- Generalization: `held` frames share games with `dev`. The new instrument `scripts/clean_read_zoo.py` draws clients no rule was written on, with every capture effect removed. It is synthetic: it tests whether a rule is tied to a game, not real-screenshot accuracy.
+- Population: `held` as in EXP-241 (`1,309` variants and `119` originals); `7` clients of the `development` and `audit` splits x `14` states = `98` renders; the `154`-frame scorecard; the four guard fixtures; for speed, all `3,185` reads of `scripts/read_snapshot.py`.
+- Resolution: deterministic rules on fixed enumerations; one held case is `0.000764`, one render `0.0102`. States of one client are correlated, so results are listed by client and no sampling claim is made.
+- Admission: for speed, `0` of `3,185` cases differ in any kept field, confidence included, and the median of per-frame time ratios is at least `1.5` on one thread. For accuracy, exact renders on the `98` rise by at least `10` over the speed commit, and `held` variants are not below `1,173/1,309`.
+- Kill: any parser error; a scorecard frame going from exact to inexact; `held` identity below `116/119`; a registered `held` transform below its 0.5.11 count by more than `1`; a guard fixture below `107/151`, `27/32`, `22/36` or `30/30`; the share of confidence-admitted `held` variants that are inexact above its 0.5.11 value (`47/486 = 0.0967`) by more than `0.010`; or a `development`/`audit` client below its baseline by more than `1` render.
+- Cheapest instrument: the shipped read on `dev`. Learning-path check: no training, weight, label or `occupancy_*` flag; only the existing structural stage changes.
+- Cost: `6,144` MiB, `5,400` s, `8` one-thread workers. Disk: under `40` MiB of reports under `runs/`.

@@ -12,6 +12,7 @@ tetromino shape matching (`tetris_vision.shapes`).  There are no per-image const
 from __future__ import annotations
 
 import math
+import threading
 from dataclasses import replace
 
 import numpy as np
@@ -67,6 +68,7 @@ LARGER_BOARD_SLACK = 0.50
 GRID_CONFIRMED_SCORE = 1.70
 SKEW_LIMIT = 15.0
 SKEW_MIN = 0.35
+SKEW_UPRIGHT = 0.5
 # Piece-type colour matching: a locked cell is typed only when its sampled colour is close to
 # one panel/active palette colour and clearly closer than to any other palette colour.  An
 # unknown type stays None; it is never guessed from a close second colour or from shape.
@@ -93,12 +95,124 @@ PIECE_PRIOR_RGB = {
 }
 
 
+class _Planes:
+    """Per-pixel planes of one image, each computed at most once.
+
+    Every stage of the read looks at the same brightness, chroma and edge planes.  Arrays hold
+    integer pixel values, so summing three channels is exact in any order.
+    """
+
+    def __init__(self, array):
+        self.array = array
+        self.memo = {}
+
+    def _get(self, name, build):
+        value = self.memo.get(name)
+        if value is None:
+            value = self.memo[name] = build()
+        return value
+
+    def _channels(self):
+        return self._get("rgb", lambda: tuple(self.array[..., k].copy() for k in range(3)))
+
+    def _lum(self):
+        if self.array.dtype != np.float32:
+            return self.array.mean(2)
+        red, green, blue = self._channels()
+        total = red + green
+        total += blue
+        total /= np.float32(3.0)
+        return total
+
+    def _extreme(self, function):
+        red, green, blue = self._channels()
+        value = function(red, green)
+        return function(value, blue, out=value)
+
+    def _sat(self):
+        value = self.mx - self.mn
+        value /= np.maximum(self.mx, np.float32(1.0))
+        return value
+
+    def _step(self, axis):
+        value = np.zeros(self.lum.shape, dtype=np.float32)
+        inner = value[:, :-1] if axis == 1 else value[:-1]
+        if inner.size:
+            first, second = ((self.lum[:, :-1], self.lum[:, 1:]) if axis == 1
+                             else (self.lum[:-1], self.lum[1:]))
+            np.subtract(second, first, out=inner)
+            np.abs(inner, out=inner)
+        return value
+
+    @property
+    def lum(self):
+        return self._get("lum", self._lum)
+
+    @property
+    def mx(self):
+        return self._get("mx", lambda: self._extreme(np.maximum))
+
+    @property
+    def mn(self):
+        return self._get("mn", lambda: self._extreme(np.minimum))
+
+    @property
+    def sat(self):
+        return self._get("sat", self._sat)
+
+    @property
+    def dx(self):
+        """Brightness step to the next column; the last column is zero."""
+        return self._get("dx", lambda: self._step(1))
+
+    @property
+    def dy(self):
+        """Brightness step to the next row; the last row is zero."""
+        return self._get("dy", lambda: self._step(0))
+
+    @property
+    def fill(self):
+        return self._get("fill", lambda: _measure_fill_color(self.array))
+
+    def distance(self, color):
+        """Euclidean RGB distance of every pixel to one colour."""
+        total = None
+        for plane, level in zip(self._channels(), np.asarray(color, dtype=np.float32)):
+            step = plane - level
+            step *= step
+            total = step if total is None else np.add(total, step, out=total)
+        return np.sqrt(total, out=total)
+
+
+_READ = threading.local()
+_KEPT_PLANES = 3
+
+
+def _planes(array):
+    """The planes of `array`, shared inside one `read_clean` call and never kept after it."""
+    kept = getattr(_READ, "planes", None)
+    if kept is None:
+        return _Planes(array)
+    for index, planes in enumerate(kept):
+        if planes.array is array:
+            kept.append(kept.pop(index))
+            return planes
+    kept.append(_Planes(array))
+    if len(kept) > _KEPT_PLANES:
+        kept.pop(0)
+    return kept[-1]
+
+
 def _rgb(image):
     array = np.asarray(image.convert("RGB")).astype(np.float32)
     return array
 
 
 def _fill_color(array):
+    return _planes(array).fill
+
+
+def _measure_fill_color(array):
     border = np.concatenate((array[0], array[-1], array[:, 0], array[:, -1]), axis=0)
     median = np.median(border, axis=0)
     return tuple(int(round(float(v))) for v in median)
@@ -114,7 +228,7 @@ def _rotate_array(array, angle, fill=None):
 
 def _skew_search(array):
     """Estimate the deskew angle plus measurable sharpness diagnostics."""
-    gray = np.clip(array.mean(2), 0, 255).astype(np.uint8)
+    gray = np.clip(_planes(array).lum, 0, 255).astype(np.uint8)
     height, width = gray.shape
     scale = min(1.0, 520.0 / max(1, height, width))
     image = Image.fromarray(gray, mode="L")
@@ -135,6 +249,11 @@ def _skew_search(array):
 
     best_angle = 0.0
     initial = sharpness(0.0)
+    # An upright screenshot stacks each straight edge into one row or column, and a turn of one
+    # degree either way smears it.  When both neighbours keep less than half of the sharpness, no
+    # farther angle has ever come close to it, so the full sweep would only return zero again.
+    if max(sharpness(-1.0), sharpness(1.0)) < SKEW_UPRIGHT * initial:
+        return {"angle": 0.0, "raw_angle": 0.0, "peak_ratio": 0.0, "clamped": False}
     best_score = initial
     for angle in np.arange(-SKEW_LIMIT, SKEW_LIMIT + 0.01, 1.0):
         score = sharpness(angle)
@@ -245,12 +364,12 @@ def _map_lattice_back(lattice, skew, width, height):
 
 
 def _line_profiles(array):
-    gray = array.mean(2)
-    ex = np.abs(np.diff(gray, axis=1))
-    vx = np.maximum(np.pad(ex, ((0, 0), (1, 0))), np.pad(ex, ((0, 0), (0, 1)))).sum(0)
-    ey = np.abs(np.diff(gray, axis=0))
-    hy = np.maximum(np.pad(ey, ((1, 0), (0, 0))), np.pad(ey, ((0, 1), (0, 0)))).sum(1)
-    return vx, hy
+    planes = _planes(array)
+    wide = planes.dx.copy()
+    np.maximum(wide[:, 1:], planes.dx[:, :-1], out=wide[:, 1:])
+    tall = planes.dy.copy()
+    np.maximum(tall[1:], planes.dy[:-1], out=tall[1:])
+    return wide.sum(0), tall.sum(1)
 
 
 def _peaks(profile, count, separation=3):
@@ -387,22 +506,18 @@ def _edge_support(array, radius=2):
     and text outside the span and survives a playfield whose top or bottom frame is cropped.
     """
     height, width, _ = array.shape
-    gray = array.mean(2)
-    dx = np.zeros((height, width), dtype=np.float32)
-    dy = np.zeros((height, width), dtype=np.float32)
-    dx[:, :-1] = np.abs(np.diff(gray, axis=1))
-    dy[:-1, :] = np.abs(np.diff(gray, axis=0))
-    base_dx = dx.copy()
-    base_dy = dy.copy()
+    planes = _planes(array)
+    dx, dy = planes.dx > EDGE_THRESHOLD, planes.dy > EDGE_THRESHOLD
+    near_x, near_y = dx.copy(), dy.copy()
     for shift in range(1, radius + 1):
-        dx[:, shift:] = np.maximum(dx[:, shift:], base_dx[:, :-shift])
-        dx[:, :-shift] = np.maximum(dx[:, :-shift], base_dx[:, shift:])
-        dy[shift:, :] = np.maximum(dy[shift:, :], base_dy[:-shift, :])
-        dy[:-shift, :] = np.maximum(dy[:-shift, :], base_dy[shift:, :])
+        near_x[:, shift:] |= dx[:, :-shift]
+        near_x[:, :-shift] |= dx[:, shift:]
+        near_y[shift:] |= dy[:-shift]
+        near_y[:-shift] |= dy[shift:]
     vertical = np.zeros((height + 1, width), dtype=np.int32)
-    vertical[1:] = np.cumsum(dx > EDGE_THRESHOLD, axis=0)
+    np.cumsum(near_x, axis=0, dtype=np.int32, out=vertical[1:])
     horizontal = np.zeros((height, width + 1), dtype=np.int32)
-    horizontal[:, 1:] = np.cumsum(dy > EDGE_THRESHOLD, axis=1)
+    np.cumsum(near_y, axis=1, dtype=np.int32, out=horizontal[:, 1:])
     return vertical, horizontal
 
 
@@ -530,9 +645,8 @@ def _compression_blockiness(array):
     height, width, _ = array.shape
     if height <= 16 or width <= 16:
         return 1.0
-    gray = array.mean(2)
-    dx = np.abs(np.diff(gray, axis=1))
-    dy = np.abs(np.diff(gray, axis=0))
+    planes = _planes(array)
+    dx, dy = planes.dx[:, :-1], planes.dy[:-1]
     boundary_x = dx[:, 7::8].mean()
     other_x = np.delete(dx, np.s_[7::8], axis=1).mean()
     boundary_y = dy[7::8, :].mean()
@@ -549,8 +663,8 @@ def _row_pitch(array, xl, xr, yb, step, use_comb=False):
     (between 0.92 and 1.07 of the column pitch), the square fallback `step` is returned.
     """
     height, width, _ = array.shape
-    gray = array.mean(2)
-    gx_raw = np.abs(np.diff(gray, axis=1))
+    planes = _planes(array)
+    gx_raw, gy_raw = planes.dx[:, :-1], planes.dy[:-1]
 
     def border_extent(xc):
         lo, hi = max(0, xc - 5), min(width - 1, xc + 6)
@@ -605,7 +719,7 @@ def _row_pitch(array, xl, xr, yb, step, use_comb=False):
         high = min(height - 2, int(math.ceil(predicted_top + 0.5 * step)))
         x0, x1 = max(0, int(math.ceil(xl))), min(width, int(math.ceil(xr)))
         if high >= low and x1 - x0 >= 4:
-            edge_rows = np.abs(np.diff(gray, axis=0))[:, x0:x1]
+            edge_rows = gy_raw[:, x0:x1]
             support = (edge_rows > EDGE_THRESHOLD).mean(1)
             candidate = support[low:high + 1]
             if len(candidate) and float(candidate.max()) > 0.60:
@@ -624,25 +738,22 @@ def _row_pitch(array, xl, xr, yb, step, use_comb=False):
     x0, x1 = max(0, int(math.ceil(xl + 0.15 * (xr - xl)))), min(
         width, int(math.floor(xr - 0.15 * (xr - xl))))
     if x1 - x0 >= 4:
-        profile = np.abs(np.diff(gray, axis=0))[:, x0:x1].mean(1)
+        profile = gy_raw[:, x0:x1].mean(1)
         median = float(np.median(profile)) if len(profile) else 0.0
-        best_pitch, best_score = None, -1.0
-        for candidate in np.linspace(0.90 * step, 1.08 * step, 181):
-            values = []
-            for k in range(0, 21):
-                yy = int(round(yb - k * candidate)) - 1
-                if 0 <= yy < len(profile):
-                    values.append(float(profile[max(0, yy - 1):min(len(profile), yy + 2)].max()))
-            if len(values) < 15:
-                continue
-            hits = sum(1 for v in values if v > max(3.0, 2.0 * median))
-            if hits < 8:
-                continue
-            score = sum(values) / len(values)
-            if score > best_score:
-                best_score, best_pitch = score, float(candidate)
-        if best_pitch is not None and best_score > max(2.0, 1.5 * median):
-            comb_pitch = best_pitch
+        candidates = np.linspace(0.90 * step, 1.08 * step, 181)
+        near = profile.astype(np.float64)
+        near[1:] = np.maximum(near[1:], profile[:-1])
+        near[:-1] = np.maximum(near[:-1], profile[1:])
+        lines = np.rint(yb - np.arange(21)[None, :] * candidates[:, None]).astype(int) - 1
+        inside = (lines >= 0) & (lines < len(profile))
+        values = np.where(inside, near[np.clip(lines, 0, len(profile) - 1)], 0.0)
+        counts = inside.sum(1)
+        usable = (counts >= 15) & ((values > max(3.0, 2.0 * median)).sum(1) >= 8)
+        if usable.any():
+            scores = np.where(usable, values.sum(1) / np.maximum(counts, 1), -1.0)
+            best = int(np.argmax(scores))
+            if scores[best] > max(2.0, 1.5 * median):
+                comb_pitch = float(candidates[best])
     if comb_pitch is not None:
         # Two agreeing side-frame runs that match the square column pitch are authoritative;
         # a single or non-square frame run that disagrees strongly loses to the comb.
@@ -654,6 +765,15 @@ def _row_pitch(array, xl, xr, yb, step, use_comb=False):
                     and abs(comb_pitch - pitch) > max(0.03 * step, 0.60))):
             pitch = comb_pitch
     return pitch
+
+
+def _first_content(view, fill):
+    """Index of the first line of `view` with a pixel off the flat colour `fill`."""
+    for start in range(0, len(view), 32):
+        lines = (np.abs(view[start:start + 32] - fill) > 6.0).any((1, 2))
+        if lines.any():
+            return start + int(np.argmax(lines))
+    return None
 
 
 def _window_box(array):
@@ -670,20 +790,24 @@ def _window_box(array):
         view = view if side in (1, 3) else view.transpose(1, 0, 2)
         view = view if side in (0, 1) else view[::-1]
         fill = np.median(view[0], axis=0)
-        differs = np.abs(view - fill).max(2) > 6.0
-        content = np.flatnonzero(differs.any(1))
-        if not len(content) or content[0] < 8:
+        first = _first_content(view, fill)
+        if first is None or first < 8:
             continue
+        # The content spans at least what its first lines span, so a broken edge there is final.
+        edge = (np.abs(view[first:first + 3] - fill).max(2) > 6.0).any(0)
+        seen = np.flatnonzero(edge)
+        if len(seen) < 0.95 * (seen[-1] - seen[0] + 1):
+            continue
+        differs = np.abs(view - fill).max(2) > 6.0
         # The neighbouring sides may still carry their own margins, so measure the edge over
         # the span the content occupies.
         inside = np.flatnonzero(differs.any(0))
-        edge = differs[content[0]:content[0] + 3, inside[0]:inside[-1] + 1].any(0)
-        if edge.mean() < 0.95:
+        if edge[inside[0]:inside[-1] + 1].mean() < 0.95:
             continue
         if side < 2:
-            box[side] += int(content[0])
+            box[side] += first
         else:
-            box[side] -= int(content[0])
+            box[side] -= first
     if box[2] - box[0] < 120 or box[3] - box[1] < 120:
         return None
     # One straight edge alone can be a tall side panel of the game; a window shows at least two.
@@ -739,30 +863,31 @@ def _detect_source_lattice(array):
 def _detect_lattice_array(array, use_strength=False, deskewed=False, anywhere=False):
     height, width, _ = array.shape
     vertical, horizontal = _edge_support(array)
-    gray = array.mean(2)
-    gx = np.abs(np.diff(gray, axis=1))
-    gy = np.abs(np.diff(gray, axis=0))
-    gx_local = gx.copy()
-    for shift in range(1, 3):
-        gx_local[:, shift:] = np.maximum(gx_local[:, shift:], gx[:, :-shift])
-        gx_local[:, :-shift] = np.maximum(gx_local[:, :-shift], gx[:, shift:])
-    gy_local = gy.copy()
-    for shift in range(1, 3):
-        gy_local[shift:, :] = np.maximum(gy_local[shift:, :], gy[:-shift, :])
-        gy_local[:-shift, :] = np.maximum(gy_local[:-shift, :], gy[shift:, :])
-    v_str = np.zeros((height + 1, gx.shape[1]), dtype=np.float32)
-    v_str[1:] = np.cumsum(gx_local, axis=0)
-    h_str = np.zeros((gy.shape[0], width + 1), dtype=np.float32)
-    h_str[:, 1:] = np.cumsum(gy_local, axis=1)
+    if use_strength:
+        planes = _planes(array)
+        gx, gy = planes.dx[:, :-1], planes.dy[:-1]
+        gx_local = gx.copy()
+        for shift in range(1, 3):
+            gx_local[:, shift:] = np.maximum(gx_local[:, shift:], gx[:, :-shift])
+            gx_local[:, :-shift] = np.maximum(gx_local[:, :-shift], gx[:, shift:])
+        gy_local = gy.copy()
+        for shift in range(1, 3):
+            gy_local[shift:, :] = np.maximum(gy_local[shift:, :], gy[:-shift, :])
+            gy_local[:-shift, :] = np.maximum(gy_local[:-shift, :], gy[shift:, :])
+        v_str = np.zeros((height + 1, gx.shape[1]), dtype=np.float32)
+        v_str[1:] = np.cumsum(gx_local, axis=0)
+        h_str = np.zeros((gy.shape[0], width + 1), dtype=np.float32)
+        h_str[:, 1:] = np.cumsum(gy_local, axis=1)
     vx, hy = _line_profiles(array)
     xpeaks = _peaks(vx, 36)
+    # The search reads whole columns of both tables, so keep them contiguous by column.
+    column_edges = np.ascontiguousarray(vertical.T)
+    row_edges = np.ascontiguousarray(horizontal.T)
 
     def col_support(x, y0, y1):
-        best = None
-        for xx in range(max(0, x - 2), min(width, x + 3)):
-            value = (vertical[y1, xx] - vertical[y0, xx]) / np.maximum(1, y1 - y0)
-            best = value if best is None else np.maximum(best, value)
-        return best.astype(np.float32)
+        near = column_edges[max(0, x - 2):min(width, x + 3)]
+        count = (near.take(y1, axis=1) - near.take(y0, axis=1)).max(0)
+        return (count / np.maximum(1, y1 - y0)).astype(np.float32)
 
     def col_strength(x, y0, y1):
         length = np.maximum(1, y1 - y0 + 1)
@@ -781,7 +906,8 @@ def _detect_lattice_array(array, use_strength=False, deskewed=False, anywhere=Fa
             result = np.maximum(result, values[np.clip(base + shift, 0, gy.shape[0] - 1)].astype(np.float32))
         return result
 
-    def evaluate(xl, xr, span, yt_arr, yb_arr, mode):
+    def evaluate(xl, xr, span, line, yt_arr, yb_arr, mode):
+        # `line` is the share of the span that each image row covers with a horizontal edge.
         valid = (yt_arr >= -0.12 * height) & (yb_arr <= 1.02 * height)
         if not valid.any():
             return None
@@ -792,10 +918,15 @@ def _detect_lattice_array(array, use_strength=False, deskewed=False, anywhere=Fa
         yt_arr = np.clip(yt_arr, 0, height - 1)
         yb_arr = np.clip(yb_arr, 0, height - 1)
         if mode == "bottom":
-            floor_ok = (horizontal[yb_arr, xr] - horizontal[yb_arr, xl]) / span > 0.4
-            if not floor_ok.any():
+            line_ok = line[yb_arr] > 0.4
+        elif mode == "top":
+            line_ok = (line[yt_arr] > 0.4) & (line[yb_arr] < 0.5) & (raw_yt >= 0)
+        else:
+            line_ok = None
+        if line_ok is not None:
+            if not line_ok.any():
                 return None
-            raw_yt, yt_arr, yb_arr = raw_yt[floor_ok], yt_arr[floor_ok], yb_arr[floor_ok]
+            raw_yt, yt_arr, yb_arr = raw_yt[line_ok], yt_arr[line_ok], yb_arr[line_ok]
         # A thick bottom frame can be detected on its outer line while the cell grid is
         # anchored on the inner line.  Use the inner line for the row comb when a supported
         # horizontal line sits within three quarters of a cell above the candidate floor.
@@ -804,23 +935,18 @@ def _detect_lattice_array(array, use_strength=False, deskewed=False, anywhere=Fa
             step_guess = span / 10.0
             reach = max(2, int(round(0.75 * step_guess)))
             min_shift = max(2, int(round(0.30 * step_guess)))
-            best_line = np.zeros(len(yb_arr), dtype=np.float32)
-            best_shift = np.zeros(len(yb_arr), dtype=np.int32)
-            for shift in range(min_shift, reach + 1):
-                yy = np.clip(yb_arr - shift, 0, height - 1)
-                support = (horizontal[yy, xr] - horizontal[yy, xl]) / span
-                better = support > best_line
-                best_line = np.where(better, support, best_line)
-                best_shift = np.where(better, shift, best_shift)
-            floor_line = (horizontal[yb_arr, xr] - horizontal[yb_arr, xl]) / span
-            mid_y = np.clip(yb_arr - best_shift // 2, 0, height - 1)
-            mid_line = (horizontal[mid_y, xr] - horizontal[mid_y, xl]) / span
+            shifts = np.arange(min_shift, reach + 1)
+            support = line[np.clip(yb_arr[None, :] - shifts[:, None], 0, height - 1)]
+            best_line = support.max(0)
+            best_shift = np.where(best_line > 0.0, shifts[support.argmax(0)], 0)
+            floor_line = line[yb_arr]
+            mid_line = line[np.clip(yb_arr - best_shift // 2, 0, height - 1)]
             use_inner = ((floor_line >= 0.85) & (best_line >= 0.30)
                          & (best_line <= 0.60) & (best_shift >= min_shift)
                          & (mid_line < 0.30))
             row_base_arr = yb_arr - np.where(use_inner, best_shift, 0)
-        bottom = (horizontal[yb_arr, xr] - horizontal[yb_arr, xl]) / span
-        top = (horizontal[yt_arr, xr] - horizontal[yt_arr, xl]) / span
+        bottom = line[yb_arr]
+        top = line[yt_arr]
         band = max(4, int(round(0.10 * span)))
         y_end = np.minimum(height - 1, yt_arr + band)
         if use_strength:
@@ -854,10 +980,9 @@ def _detect_lattice_array(array, use_strength=False, deskewed=False, anywhere=Fa
         columns = np.zeros(len(yt_arr), dtype=np.float32)
         for k in range(1, 10):
             columns += (col_support(int(round(xl + k * span / 10.0)), yt_arr, yb_arr) > 0.25)
-        rows = np.zeros(len(yt_arr), dtype=np.float32)
-        for k in range(1, 20):
-            yy = np.clip(np.round(row_base_arr - k * span / 10.0).astype(int), 0, height - 1)
-            rows += ((horizontal[yy, xr] - horizontal[yy, xl]) / span > 0.25)
+        comb = np.arange(1, 20) * span / 10.0
+        comb = line[np.clip(np.round(row_base_arr[None, :] - comb[:, None]).astype(int), 0, height - 1)]
+        rows = (comb > 0.25).sum(0).astype(np.float32)
         present = (columns / 9.0 + rows / 19.0) / 2.0
         score = border + 0.25 * top + 0.8 * present + 0.06 * (yb_arr / height)
         if use_strength:
@@ -868,9 +993,8 @@ def _detect_lattice_array(array, use_strength=False, deskewed=False, anywhere=Fa
             for k in range(1, 10):
                 col_cont += col_support(int(round(xl + k * span / 10.0)), yt_arr, yb_arr)
             row_cont = np.zeros(len(yt_arr), dtype=np.float32)
-            for k in range(1, 20):
-                yy = np.clip(np.round(row_base_arr - k * span / 10.0).astype(int), 0, height - 1)
-                row_cont += ((horizontal[yy, xr] - horizontal[yy, xl]) / span).astype(np.float32)
+            for values in comb:
+                row_cont += values.astype(np.float32)
             score = score + 0.40 * (row_cont / 19.0) + 0.10 * (col_cont / 9.0)
         if mode == "bottom":
             ok = np.ones(len(yt_arr), dtype=bool)
@@ -878,11 +1002,9 @@ def _detect_lattice_array(array, use_strength=False, deskewed=False, anywhere=Fa
             start = np.minimum(height - 1, yb_arr + 2)
             below = lim > start
             for xx in (xl, xr):
-                drop = None
-                for dx in range(-2, 3):
-                    x2 = min(width - 1, max(0, xx + dx))
-                    value = (vertical[lim, x2] - vertical[start, x2]) / np.maximum(1, lim - start)
-                    drop = value if drop is None else np.maximum(drop, value)
+                near = column_edges[max(0, xx - 2):min(width, xx + 3)]
+                drop = ((near.take(lim, axis=1) - near.take(start, axis=1)).max(0)
+                        / np.maximum(1, lim - start))
                 # A real floor line can sit against a decorative side frame or health bar that
                 # continues just below it, which lifts the vertical support after the floor
                 # slightly; an interior grid line keeps stronger vertical support below it.
@@ -918,11 +1040,12 @@ def _detect_lattice_array(array, use_strength=False, deskewed=False, anywhere=Fa
             if height_ratio < minimum or height_ratio > 1.15:
                 continue
             short_board = height_ratio < 0.60
+            line = (row_edges[xr] - row_edges[xl]) / span
             for mode, yt_arr, yb_arr in (
                     ("bottom", yb_bottom - 2 * span, yb_bottom),
                     ("top", yt_top, yt_top + 2 * span),
                     ("edge", edge - 2 * span, edge)):
-                candidate = evaluate(xl, xr, span, yt_arr, yb_arr, mode)
+                candidate = evaluate(xl, xr, span, line, yt_arr, yb_arr, mode)
                 if candidate is None:
                     continue
                 if short_board and anywhere:
@@ -1120,9 +1243,8 @@ def _fit_grid_homography(work, lattice):
     ox, oy = lattice.origin
     ux, uy = lattice.u
     vx, vy = lattice.v
-    gray = work.mean(2)
-    gx = np.abs(np.diff(gray, axis=1))
-    gy = np.abs(np.diff(gray, axis=0))
+    planes = _planes(work)
+    gx, gy = planes.dx[:, :-1], planes.dy[:-1]
     gx_pad = np.pad(gx, ((0, 0), (1, 1)), mode="edge")
     gx_max = np.maximum(np.maximum(gx_pad[:, :-2], gx_pad[:, 1:-1]), gx_pad[:, 2:])
     gy_pad = np.pad(gy, ((1, 1), (0, 0)), mode="edge")
@@ -1198,15 +1320,20 @@ def _fit_grid_homography(work, lattice):
 
 
 def _sample_gradient(gx, gy, x, y):
+    """Bilinear samples of both gradient planes at many points."""
     height, width = gx.shape
-    x = float(np.clip(x, 0.0, width - 1.001))
-    y = float(np.clip(y, 0.0, height - 1.001))
-    x0, y0 = int(x), int(y)
+    x = np.clip(x, 0.0, width - 1.001)
+    y = np.clip(y, 0.0, height - 1.001)
+    x0, y0 = x.astype(int), y.astype(int)
     fx, fy = x - x0, y - y0
-    def bil(arr):
-        return ((arr[y0, x0] * (1 - fx) + arr[y0, x0 + 1] * fx) * (1 - fy)
-                + (arr[y0 + 1, x0] * (1 - fx) + arr[y0 + 1, x0 + 1] * fx) * fy)
-    return bil(gx), bil(gy)
+    left, right = (1 - fx).astype(np.float32), fx.astype(np.float32)
+    upper, lower = (1 - fy).astype(np.float32), fy.astype(np.float32)
+
+    def bilinear(plane):
+        return ((plane[y0, x0] * left + plane[y0, x0 + 1] * right) * upper
+                + (plane[y0 + 1, x0] * left + plane[y0 + 1, x0 + 1] * right) * lower)
+
+    return bilinear(gx), bilinear(gy)
 
 
 def _fit_border_line(gx, gy, p0, p1, pitch):
@@ -1222,15 +1349,9 @@ def _fit_border_line(gx, gy, p0, p1, pitch):
     span = 0.42 * pitch
     steps = np.linspace(-span, span, 25)
     points = []
-    for t in np.linspace(0.10, 0.90, 41):
-        base = p0 + t * delta
-        vals = []
-        for off in steps:
-            x = base[0] + off * normal[0]
-            y = base[1] + off * normal[1]
-            vx, vy = _sample_gradient(gx, gy, x, y)
-            vals.append(abs(vx * normal[0] + vy * normal[1]))
-        vals = np.asarray(vals)
+    bases = p0 + np.linspace(0.10, 0.90, 41)[:, None] * delta
+    vx, vy = _sample_gradient(gx, gy, bases[:, :1] + steps * normal[0], bases[:, 1:] + steps * normal[1])
+    for base, vals in zip(bases, np.abs(vx * normal[0] + vy * normal[1])):
         k = int(np.argmax(vals))
         if vals[k] < 8.0:
             continue
@@ -1282,8 +1403,7 @@ def _detect_quad_corners(work, lattice):
     br = np.array([ox + 10.0 * ux, oy + 10.0 * uy], float)
     tr = np.array([ox + 10.0 * ux + 20.0 * vx, oy + 10.0 * uy + 20.0 * vy], float)
     tl = np.array([ox + 20.0 * vx, oy + 20.0 * vy], float)
-    gray = work.mean(2)
-    gy, gx = np.gradient(gray)
+    gy, gx = np.gradient(_planes(work).lum)
     bottom = _fit_border_line(gx, gy, bl, br, pitch)
     right = _fit_border_line(gx, gy, br, tr, pitch)
     top = _fit_border_line(gx, gy, tr, tl, pitch)
@@ -1342,12 +1462,9 @@ def _rectify_perspective(work, lattice):
     H_approx = _homography_matrix(canon, [tuple(c) for c in approx])
     if H_approx is None:
         return None
-    start_score = _grid_alignment_score(H_approx, np.abs(np.gradient(work.mean(2), axis=1)),
-                                        np.abs(np.gradient(work.mean(2), axis=0)),
-                                        height, width)
-    best_score = _grid_alignment_score(H_canon_work, np.abs(np.gradient(work.mean(2), axis=1)),
-                                       np.abs(np.gradient(work.mean(2), axis=0)),
-                                       height, width)
+    slope_y, slope_x = (np.abs(slope) for slope in np.gradient(_planes(work).lum))
+    start_score = _grid_alignment_score(H_approx, slope_x, slope_y, height, width)
+    best_score = _grid_alignment_score(H_canon_work, slope_x, slope_y, height, width)
     if start_score <= 0.0 or best_score / start_score < 1.55:
         return None
     bl, br, tr, tl = corners
@@ -1428,38 +1545,39 @@ def _features(array, lattice, column, row, valid_mask=None):
     valid = None
     if valid_mask is not None:
         valid = valid_mask[cy0:cy1, cx0:cx1]
-    patch = array[cy0:cy1, cx0:cx1].reshape(-1, 3)
-    if valid is not None:
-        patch = patch[valid.reshape(-1)]
-    if len(patch) < 0.05 * max(1, (ix1 - ix0 + 1) * (iy1 - iy0 + 1)):
+    planes = _planes(array)
+
+    def pixels(plane):
+        patch = plane[cy0:cy1, cx0:cx1].reshape(-1)
+        return patch if valid is None else patch[valid.reshape(-1)]
+
+    def share(condition):
+        return float(np.count_nonzero(condition) / condition.size)
+
+    lum = pixels(planes.lum)
+    if len(lum) < 0.05 * max(1, (ix1 - ix0 + 1) * (iy1 - iy0 + 1)):
         return None
-    lum = patch.mean(1)
-    mx = patch.max(1)
-    mn = patch.min(1)
-    sat = (mx - mn) / np.maximum(mx, 1.0)
-    colored = float(np.mean((sat > COLOR_SAT) & (mx > COLOR_VALUE)))
-    neutral = float(np.mean((sat < 0.20) & (lum > 18.0) & (lum < 170.0)))
-    grayish = float(np.mean(((mx - mn) <= 12.0) & (lum > 18.0)))
-    fill = float(np.mean(lum > 18.0))
-    strong = float(np.mean(lum > 60.0))
+    mx, mn, sat = pixels(planes.mx), pixels(planes.mn), pixels(planes.sat)
+    colored = share((sat > COLOR_SAT) & (mx > COLOR_VALUE))
+    neutral = share((sat < 0.20) & (lum > 18.0) & (lum < 170.0))
+    grayish = share(((mx - mn) <= 12.0) & (lum > 18.0))
+    fill = share(lum > 18.0)
+    strong = share(lum > 60.0)
     # Fill of the emptiest quarter: a drawn block, inset or not, fills all four alike, while
     # a large glyph crossing the cell leaves some quarter mostly bare.
     quarter_fill = fill
     if valid is None and cy1 - cy0 >= 8 and cx1 - cx0 >= 8:
         lit = lum.reshape(cy1 - cy0, cx1 - cx0) > 18.0
         half_y, half_x = (cy1 - cy0) // 2, (cx1 - cx0) // 2
-        quarter_fill = float(min(part.mean() for part in (
+        quarter_fill = float(min(share(part) for part in (
             lit[:half_y, :half_x], lit[:half_y, half_x:], lit[half_y:, :half_x], lit[half_y:, half_x:])))
     # A real block fills the cell from its top edge down.  A UI banner lying across a cell can
     # leave the top strip empty even when its lower part has block-like brightness.
     top_rows = min(cy1 - cy0, max(1, (cy1 - cy0) // 4))
-    top_region = array[cy0:cy0 + top_rows, cx0:cx1]
-    if valid is not None:
-        top_valid = valid[:top_rows]
-        top_region = top_region[top_valid] if top_valid.any() else top_region.reshape(-1, 3)
-    else:
-        top_region = top_region.reshape(-1, 3)
-    top_fill = float(np.mean(top_region.mean(1) > 18.0)) if len(top_region) else 0.0
+    top_region = planes.lum[cy0:cy0 + top_rows, cx0:cx1]
+    if valid is not None and valid[:top_rows].any():
+        top_region = top_region[valid[:top_rows]]
+    top_fill = share(top_region > 18.0) if top_region.size else 0.0
     my0 = max(0, cy0 + int(0.30 * (cy1 - cy0)))
     my1 = min(cy1, max(cy0 + 1, cy1 - int(0.30 * (cy1 - cy0))))
     mx0 = max(0, cx0 + int(0.30 * (cx1 - cx0)))
@@ -1478,7 +1596,9 @@ def _features(array, lattice, column, row, valid_mask=None):
         flat = middle
         center = float(flat.mean())
         center_std = float(flat.mean(1).std())
-        strong_px = flat[(flat.max(1) > 70) & ((flat.max(1) - flat.min(1)) / np.maximum(flat.max(1), 1.0) > 0.25)]
+        peak = np.maximum(np.maximum(flat[:, 0], flat[:, 1]), flat[:, 2])
+        low = np.minimum(np.minimum(flat[:, 0], flat[:, 1]), flat[:, 2])
+        strong_px = flat[(peak > 70) & ((peak - low) / np.maximum(peak, 1.0) > 0.25)]
         color = strong_px.mean(0) if len(strong_px) else flat.mean(0)
     # Thin bright outline near the cell border (for clients that draw the ghost as an outline).
     ox, oy = lattice.origin
@@ -1493,11 +1613,11 @@ def _features(array, lattice, column, row, valid_mask=None):
     ry1 = int(min(height - 1, np.ceil(cy + 0.48 * py)))
     edge_bright = 0.0
     if rx1 >= rx0 and ry1 >= ry0:
-        yy, xx = np.mgrid[ry0:ry1 + 1, rx0:rx1 + 1]
-        band = (np.abs(xx - cx) > 0.42 * px) | (np.abs(yy - cy) > 0.42 * py)
-        if band.any():
-            ring = array[ry0:ry1 + 1, rx0:rx1 + 1][band]
-            edge_bright = float(np.mean(ring.max(1) > 170.0))
+        band = ((np.abs(np.arange(rx0, rx1 + 1) - cx) > 0.42 * px)
+                | (np.abs(np.arange(ry0, ry1 + 1) - cy) > 0.42 * py)[:, None])
+        ring = planes.mx[ry0:ry1 + 1, rx0:rx1 + 1][band]
+        if ring.size:
+            edge_bright = share(ring > 170.0)
     return {
         "colored": colored, "neutral": neutral, "grayish": grayish, "fill": fill, "strong": strong,
         "center": center, "center_std": center_std, "edge_bright": edge_bright,
@@ -1829,9 +1949,9 @@ def _drop_background_glyphs(array, lattice, kinds):
     y0, y1 = max(0, int(round(floor - ROWS * pitch_y))), min(height, int(round(floor)))
     if x1 - x0 < COLUMNS or y1 - y0 < ROWS:
         return
-    board = array[y0:y1, x0:x1]
-    lum = board.mean(2)
-    neutral = (np.ptp(board, axis=2) <= 0.20 * np.maximum(board.max(2), 1.0)) & (lum > 25.0)
+    planes = _planes(array)
+    lum, mx, mn = (plane[y0:y1, x0:x1] for plane in (planes.lum, planes.mx, planes.mn))
+    neutral = (mx - mn <= 0.20 * np.maximum(mx, 1.0)) & (lum > 25.0)
 
     def grid_error(value, pitch):
         return abs(value / pitch - round(value / pitch))
@@ -1895,7 +2015,9 @@ def _drop_flat_cover(array, lattice, kinds, features):
             if kind == "garbage" and 0 <= cell[1] < ROWS and features.get(cell) is not None
             and features[cell]["center_std"] < 1.0 and features[cell]["center"] < 80.0
             and features[cell]["fill"] > 0.95}
-    lum = array.mean(2)
+    if len(flat) < 8:
+        return
+    lum = _planes(array).lum
     left, floor = lattice.origin
     pitch_x, pitch_y = abs(lattice.u[0]), abs(lattice.v[1])
 
@@ -2320,48 +2442,48 @@ def _ghost_evidence(ghost_cells, features, background=None):
     return count
 
 
-def _run_components(mask):
-    """Connected components of a boolean mask by row run-length union-find."""
+def _label_runs(mask):
+    """Row runs of a boolean mask and the first run of the 4-connected component each is in."""
     height, width = mask.shape
-    parent = []
-    boxes = []
-    runs_previous = []
-    for y in range(height):
-        row = mask[y]
-        if not row.any():
-            runs_previous = []
-            continue
-        padded = np.concatenate(([False], row, [False]))
-        starts = np.where(~padded[:-1] & padded[1:])[0]
-        ends = np.where(padded[:-1] & ~padded[1:])[0]
-        runs = []
-        for x0, x1 in zip(starts.tolist(), ends.tolist()):
-            idx = len(parent)
-            parent.append(idx)
-            boxes.append([x0, y, x1, y + 1])
-            for pidx, px0, px1 in runs_previous:
-                if x0 < px1 and px0 < x1:
-                    root_a = _find(parent, idx)
-                    root_b = _find(parent, pidx)
-                    if root_a != root_b:
-                        parent[root_b] = root_a
-                        a, b = boxes[root_a], boxes[root_b]
-                        a[0], a[1] = min(a[0], b[0]), min(a[1], b[1])
-                        a[2], a[3] = max(a[2], b[2]), max(a[3], b[3])
-            runs.append((idx, x0, x1))
-        runs_previous = runs
-    groups = {}
-    for idx in range(len(parent)):
-        root = _find(parent, idx)
-        groups.setdefault(root, []).append(idx)
-    return [boxes[root] for root in groups]
+    stride = width + 1
+    flat = np.zeros(height * stride + 1, dtype=bool)
+    flat[1:].reshape(height, stride)[:, :width] = mask
+    changes = np.flatnonzero(flat[1:] != flat[:-1])
+    starts, ends = changes[0::2], changes[1::2]
+    rows = starts // stride
+    label = np.arange(len(starts))
+    # A run touches the runs of the row above that overlap it once they are moved down one row.
+    first = np.searchsorted(ends + stride, starts, side="right")
+    count = np.maximum(np.searchsorted(starts + stride, ends, side="left") - first, 0)
+    lower = np.repeat(label, count)
+    upper = np.repeat(first - (np.cumsum(count) - count), count) + np.arange(len(lower))
+    joined = count > 0
+    label[joined] = first[joined]
+    while True:
+        while True:
+            jumped = label[label]
+            if np.array_equal(jumped, label):
+                break
+            label = jumped
+        a, b = label[lower], label[upper]
+        apart = a != b
+        if not apart.any():
+            break
+        lower, upper, a, b = lower[apart], upper[apart], a[apart], b[apart]
+        np.minimum.at(label, np.maximum(a, b), np.minimum(a, b))
+    return rows, starts - rows * stride, ends - rows * stride, label
 
 
-def _find(parent, index):
-    while parent[index] != index:
-        parent[index] = parent[parent[index]]
-        index = parent[index]
-    return index
+def _run_components(mask):
+    """Bounding boxes of the 4-connected components of a boolean mask, in reading order."""
+    rows, x0, x1, label = _label_runs(mask)
+    if not len(rows):
+        return []
+    order = np.argsort(label, kind="stable")
+    split = np.flatnonzero(np.r_[True, np.diff(label[order]) != 0])
+    return np.stack((np.minimum.reduceat(x0[order], split), np.minimum.reduceat(rows[order], split),
+                     np.maximum.reduceat(x1[order], split), np.maximum.reduceat(rows[order], split) + 1),
+                    axis=1).tolist()
 
 
 def _panel_grid(aspect):
@@ -2395,14 +2517,12 @@ def _panel_piece(array, box, pitch, neutral_floor=PANEL_NEUTRAL_FLOOR):
     if box_w > size_limit or box_h > size_limit:
         return None
     patch = array[y0:y1, x0:x1]
-    lum = patch.mean(2)
-    mx = patch.max(2)
-    mn = patch.min(2)
-    sat = (mx - mn) / np.maximum(mx, 1.0)
+    planes = _planes(array)
+    lum, mx, mn, sat = (plane[y0:y1, x0:x1] for plane in (planes.lum, planes.mx, planes.mn, planes.sat))
     # A flat dark saturated bar is UI chrome; a flat dark neutral bar can be a gray
     # held-I preview, and bright flat fills are real flat-skin minos.
-    if (float(patch.std(axis=(0, 1)).mean()) < 3.0 and float(patch.max()) < 180.0
-            and float(np.mean(sat)) > 0.25):
+    if (float(mx.max()) < 180.0 and float(np.mean(sat)) > 0.25
+            and float(patch.std(axis=(0, 1)).mean()) < 3.0):
         return None
     mask = ((sat > COLOR_SAT) & (mx > PANEL_COLOR_VALUE)) | ((sat < 0.20) & (lum > neutral_floor) & (lum < PANEL_NEUTRAL_CEIL))
     # The page/panel fill can be saturated (for example a yellow theme).  Remove it before
@@ -2416,10 +2536,7 @@ def _panel_piece(array, box, pitch, neutral_floor=PANEL_NEUTRAL_FLOOR):
         mask &= np.linalg.norm(patch - border_color, axis=2) > 40.0
     mask_colored_fraction = 0.0
     if mask.any():
-        mask_pixels = patch[mask]
-        mask_sat = ((mask_pixels.max(1) - mask_pixels.min(1))
-                    / np.maximum(mask_pixels.max(1), 1.0))
-        mask_colored_fraction = float((mask_sat > 0.25).mean())
+        mask_colored_fraction = float((sat[mask] > 0.25).mean())
     # A thin particle streak or UI line can touch an icon and stretch its component box.
     # Trim edge rows/columns with only sparse coverage before measuring the grid.
     trimmed = False
@@ -2747,12 +2864,16 @@ def _cluster_board_colors(cells, features, distance=PIECE_CLUSTER_DISTANCE):
             cell = parent[cell]
         return cell
 
-    for i, cell in enumerate(ordered):
-        for other in ordered[i + 1:]:
-            if _color_distance(colors[cell], colors[other]) <= distance:
-                root_a, root_b = find(cell), find(other)
-                if root_a != root_b:
-                    parent[root_b] = root_a
+    if ordered:
+        shades = np.stack([colors[cell] for cell in ordered])
+        shades = shades / np.maximum(shades.max(1, keepdims=True), np.float32(1.0))
+        steps = shades[:, None] - shades[None, :]
+        steps *= steps
+        near = np.sqrt(steps.sum(2)).astype(np.float64) * 255.0 <= distance
+        for i, j in np.argwhere(np.triu(near, 1)).tolist():
+            root_a, root_b = find(ordered[i]), find(ordered[j])
+            if root_a != root_b:
+                parent[root_b] = root_a
     groups = {}
     for cell in ordered:
         groups.setdefault(find(cell), set()).add(cell)
@@ -2843,9 +2964,8 @@ def _panel_colour_split(array, box, pitch, neutral_floor=PANEL_NEUTRAL_FLOOR, ma
     if min(bw, bh) < 1.2 * pitch or max(bw, bh) < 1.8 * pitch:
         return []
     patch = array[y0:y1, x0:x1]
-    mx = patch.max(2)
-    mn = patch.min(2)
-    sat = (mx - mn) / np.maximum(mx, 1.0)
+    planes = _planes(array)
+    mx, sat = planes.mx[y0:y1, x0:x1], planes.sat[y0:y1, x0:x1]
     vivid = (sat > 0.35) & (mx > PANEL_COLOR_VALUE + 10.0)
     if mask is not None:
         vivid &= mask[y0:y1, x0:x1]
@@ -2901,15 +3021,13 @@ def _panel_read(array, lattice, soft=False, return_palette=False):
     left = ox
     right = ox + COLUMNS * lattice.u[0]
     top = oy + ROWS * lattice.v[1]
-    lum = array.mean(2)
-    mx = array.max(2)
-    mn = array.min(2)
-    sat = (mx - mn) / np.maximum(mx, 1.0)
+    planes = _planes(array)
+    lum, mx, sat = planes.lum, planes.mx, planes.sat
     base_ceiling = min(PANEL_NEUTRAL_CEIL, 170.0)
     # Remove the page background colour (sampled from the image border) so a saturated
     # theme background cannot bridge panel icons into one large component.
     border_color = np.asarray(_fill_color(array), dtype=np.float32)
-    border_distance = np.linalg.norm(array - border_color, axis=2)
+    border_distance = planes.distance(border_color)
     outside = np.ones((height, width), dtype=bool)
     x0, x1 = int(max(0, np.floor(left))), int(min(width, np.ceil(right)))
     y0, y1 = int(max(0, np.floor(top - 0.02 * pitch))), int(min(height, np.ceil(oy)))
@@ -2932,9 +3050,7 @@ def _panel_read(array, lattice, soft=False, return_palette=False):
                 and 2.5 * pitch <= bh <= 26.0 * pitch
                 and (bx1 <= left + 0.55 * pitch or bx0 >= right - 0.55 * pitch)):
             sub = mask[by0:by1, bx0:bx1]
-            patch = array[by0:by1, bx0:bx1]
-            p_lum = patch.mean(2)
-            p_sat = ((patch.max(2) - patch.min(2)) / np.maximum(patch.max(2), 1.0))
+            p_lum, p_sat = lum[by0:by1, bx0:bx1], sat[by0:by1, bx0:bx1]
             neutral_sub = sub & (p_sat < 0.20) & (p_lum < 120.0)
             if int(neutral_sub.sum()) >= 0.25 * bw * bh:
                 values = p_lum[neutral_sub]
@@ -3456,7 +3572,7 @@ def _panel_read(array, lattice, soft=False, return_palette=False):
                 dim_pixels = ((sat < 0.20) & (lum > dim_floor)
                               & (lum < PANEL_NEUTRAL_CEIL))
                 dim_mask = (mask | dim_pixels) & outside & dim_zone
-                dim_mask &= np.linalg.norm(array - border_color, axis=2) > 28.0
+                dim_mask &= border_distance > 28.0
                 dim_candidates = []
                 for box in _run_components(dim_mask):
                     bx0, by0, bx1, by1 = box
@@ -3741,8 +3857,16 @@ def _class_margin(feature):
 
 def _grid_diagnostics(array, lattice):
     """Measurable frame-strength and compression/blur diagnostics around a lattice."""
+    memo = _planes(array).memo
+    if ("grid", lattice) not in memo:
+        memo[("grid", lattice)] = _measure_grid_diagnostics(array, lattice)
+    return memo[("grid", lattice)]
+
+
+def _measure_grid_diagnostics(array, lattice):
     height, width, _ = array.shape
-    gray = array.mean(2)
+    planes = _planes(array)
+    gray, dx, dy = planes.lum, planes.dx, planes.dy
     ox, oy = lattice.origin
     ux, uy = lattice.u
     vx, vy = lattice.v
@@ -3754,10 +3878,6 @@ def _grid_diagnostics(array, lattice):
     top = oy + ROWS * vy
     x0, x1 = sorted((max(0.0, min(float(width - 1), left)), max(0.0, min(float(width - 1), right))))
     y0, y1 = sorted((max(0.0, min(float(height - 1), top)), max(0.0, min(float(height - 1), bottom))))
-    dx = np.zeros((height, width), dtype=np.float32)
-    dy = np.zeros((height, width), dtype=np.float32)
-    dx[:, :-1] = np.abs(np.diff(gray, axis=1))
-    dy[:-1, :] = np.abs(np.diff(gray, axis=0))
 
     def vline(x, ya, yb):
         if yb <= ya or x < 0 or x >= width:
@@ -3810,48 +3930,52 @@ def _grid_diagnostics(array, lattice):
 def _perspective_diagnostics(work, lattice):
     """Line-slope residual and rectilinearity around a lattice (perspective detector)."""
     height, width, _ = work.shape
-    gray = work.mean(2)
+    planes = _planes(work)
+    dx, dy = planes.dx, planes.dy
     ox, oy = lattice.origin
     ux, uy = lattice.u
     vx, vy = lattice.v
     step_x = max(1.0, abs(ux))
     step_y = max(1.0, abs(vy))
-    dy = np.zeros((height, width), dtype=np.float32)
-    dx = np.zeros((height, width), dtype=np.float32)
-    dy[:-1, :] = np.abs(np.diff(gray, axis=0))
-    dx[:, :-1] = np.abs(np.diff(gray, axis=1))
+
+    def best_offset(edges, position, r, band_mean):
+        """Offset within `r` lines of `position` whose three-line band has the strongest edge.
+
+        One sharp edge gives several bands the same strength.  Those near ties are measured again
+        by `band_mean`, in the arithmetic the confidence model was calibrated with.
+        """
+        size = len(edges)
+        first = max(0, int(round(position - r)) - 1)
+        totals = edges[first:min(size, int(round(position + r)) + 2)].mean(1, dtype=np.float64).tolist()
+        scores = []
+        for off in range(-r, r + 1):
+            line = int(round(position + off))
+            start, stop = max(0, line - 1), min(size, line + 2)
+            band = totals[start - first:max(0, stop - first)]
+            if band:
+                scores.append((sum(band) / len(band), off, start, stop))
+        floor = max(score[0] for score in scores) * (1.0 - 1e-4) - 1e-6
+        best, best_off = -1.0, 0
+        for score, off, start, stop in scores:
+            if score >= floor:
+                score = band_mean(start, stop)
+                if score > best:
+                    best, best_off = score, off
+        return best_off, best
 
     def h_offset(xa, xb, y):
         lo, hi = int(max(0, round(min(xa, xb)))), int(min(width, round(max(xa, xb))))
         if hi <= lo or not (0 <= y < height):
             return None
-        r = max(2, int(round(0.35 * step_y)))
-        best, best_off = -1.0, 0
-        for off in range(-r, r + 1):
-            yy = int(round(y + off))
-            ya, yb = max(0, yy - 1), min(height, yy + 2)
-            if ya >= yb:
-                continue
-            score = float(dy[ya:yb, lo:hi].mean())
-            if score > best:
-                best, best_off = score, off
-        return best_off, best
+        return best_offset(dy[:, lo:hi], y, max(2, int(round(0.35 * step_y))),
+                           lambda start, stop: float(dy[start:stop, lo:hi].mean()))
 
     def v_offset(x, ya, yb):
         lo, hi = int(max(0, round(min(ya, yb)))), int(min(height, round(max(ya, yb))))
         if hi <= lo or not (0 <= x < width):
             return None
-        r = max(2, int(round(0.35 * step_x)))
-        best, best_off = -1.0, 0
-        for off in range(-r, r + 1):
-            xx = int(round(x + off))
-            xa, xb = max(0, xx - 1), min(width, xx + 2)
-            if xa >= xb:
-                continue
-            score = float(dx[lo:hi, xa:xb].mean())
-            if score > best:
-                best, best_off = score, off
-        return best_off, best
+        return best_offset(dx[lo:hi].T, x, max(2, int(round(0.35 * step_x))),
+                           lambda start, stop: float(dx[lo:hi, start:stop].mean()))
 
     left, right = ox, ox + COLUMNS * ux
     top, bottom = oy + ROWS * vy, oy
@@ -3899,39 +4023,42 @@ def _confidence_features(array, work, lattice, kinds, features, queue_pieces, ho
     outside = sum(1 for x, y in corners if x < -0.5 or x > width + 0.5 or y < -0.5 or y > height + 0.5)
     diag = _grid_diagnostics(work, lattice)
     perspective = _perspective_diagnostics(work, lattice)
+    planes = _planes(work)
     # Panel-side texture and style margins: a uniform border/padding has a low spread.
     def side_metrics(xa, xb):
         xa, xb = int(max(0, round(xa))), int(min(width, round(xb)))
         ya, yb = int(max(0, round(min(top, oy)))), int(min(height, round(max(top, oy))))
         if xb <= xa or yb <= ya:
             return 0.0, 0.0, 0.0, 0.0
-        region = work[ya:yb, xa:xb].astype(np.float32)
-        gray = region.mean(2)
+        gray = planes.lum[ya:yb, xa:xb].copy()
         med = float(np.median(gray))
         p10, p90 = np.percentile(gray, (10, 90))
         ink = float((np.abs(gray - med) > 25.0).mean())
-        saturation = float((region.max(2) - region.min(2)).mean())
+        saturation = float((planes.mx[ya:yb, xa:xb] - planes.mn[ya:yb, xa:xb]).mean())
         return float(gray.std()), ink, float(p90 - p10), saturation
     side_left_std, left_panel_ink, left_panel_contrast, left_panel_sat = side_metrics(0, ox - 0.5 * pitch_x)
     side_right_std, right_panel_ink, right_panel_contrast, right_panel_sat = side_metrics(right + 0.5 * pitch_x, width)
     visible_cells = [(cell, f) for cell, f in features.items() if cell[1] < ROWS]
     visible = [f for cell, f in visible_cells]
-    cell_margin = min((_class_margin(f) for f in visible), default=0.0)
     margins = [_class_margin(f) for f in visible]
+    cell_margin = min(margins, default=0.0)
+    kind_of = {cell: _classify(f) for cell, f in visible_cells}
     mean_cell_margin = float(np.mean(margins)) if margins else 0.0
     cell_margin_p10 = float(np.percentile(margins, 10)) if margins else 0.0
-    empty_colored = [f["colored"] for cell, f in visible_cells if _classify(f) == "empty"]
-    occupied_colored = [f["colored"] for cell, f in visible_cells if _classify(f) in ("colored", "garbage", "ghost")]
-    empty_fill = [f["fill"] for cell, f in visible_cells if _classify(f) == "empty"]
-    occupied_fill = [f["fill"] for cell, f in visible_cells if _classify(f) in ("colored", "garbage", "ghost")]
+    empty_colored = [f["colored"] for cell, f in visible_cells if kind_of[cell] == "empty"]
+    occupied_colored = [f["colored"] for cell, f in visible_cells if kind_of[cell] in ("colored", "garbage", "ghost")]
+    empty_fill = [f["fill"] for cell, f in visible_cells if kind_of[cell] == "empty"]
+    occupied_fill = [f["fill"] for cell, f in visible_cells if kind_of[cell] in ("colored", "garbage", "ghost")]
     color_separation = ((float(np.percentile(occupied_colored, 10)) - float(np.percentile(empty_colored, 90)))
                         if empty_colored and occupied_colored else 0.0)
     fill_separation = ((float(np.percentile(occupied_fill, 10)) - float(np.percentile(empty_fill, 90)))
                        if empty_fill and occupied_fill else 0.0)
     occupied = [f for cell, f in features.items()
-                if cell[1] < ROWS and (_classify(f) in ("colored", "garbage", "ghost")
+                if cell[1] < ROWS and (kind_of[cell] in ("colored", "garbage", "ghost")
                                        or f["fill"] > 0.35 or f["colored"] > 0.12)]
-    occupied_margin = min((_class_margin(f) for f in occupied), default=1.0)
+    occupied_margin = min((margin for (cell, f), margin in zip(visible_cells, margins)
+                           if kind_of[cell] in ("colored", "garbage", "ghost")
+                           or f["fill"] > 0.35 or f["colored"] > 0.12), default=1.0)
     cell_texture = float(np.median([f["center_std"] for f in visible])) if visible else 0.0
     occupied_texture = (float(np.median([f["center_std"] for f in occupied])) if occupied else 0.0)
     occupied_texture_p10 = (float(np.percentile([f["center_std"] for f in occupied], 10)) if occupied else 0.0)
@@ -3950,7 +4077,7 @@ def _confidence_features(array, work, lattice, kinds, features, queue_pieces, ho
         return largest
     largest_flat = largest_component(flat_cells)
     uniform_patch_fraction = float(largest_flat) / max(1, len(visible_cells))
-    background_features = [f for cell, f in visible_cells if _classify(f) == "empty"]
+    background_features = [f for cell, f in visible_cells if kind_of[cell] == "empty"]
     background_color = (np.median(np.asarray([f["color"] for f in background_features], dtype=float), axis=0)
                         if background_features else np.median(np.asarray([f["color"] for f in features.values()], dtype=float), axis=0))
     contrast_cells = set()
@@ -3961,7 +4088,7 @@ def _confidence_features(array, work, lattice, kinds, features, queue_pieces, ho
     contrast_patch_fraction = float(largest_component(contrast_cells)) / max(1, len(visible_cells))
     contrast_cell_fraction = float(len(contrast_cells)) / max(1, len(visible_cells))
     occupied_cells = {cell: np.asarray(f["color"], dtype=float) for cell, f in visible_cells
-                      if _classify(f) in ("colored", "garbage", "ghost")}
+                      if kind_of[cell] in ("colored", "garbage", "ghost")}
     dominant_fraction, dominant_patch = 0.0, 0
     if occupied_cells:
         cells_for_patch = set(occupied_cells)
@@ -3982,19 +4109,19 @@ def _confidence_features(array, work, lattice, kinds, features, queue_pieces, ho
             dominant_fraction = max(dominant_fraction, count / max(1, len(visible_cells)))
     dominant_patch_fraction = float(dominant_patch) / max(1, len(visible_cells))
     solid = [f for cell, f in features.items()
-             if cell[1] < ROWS and _classify(f) == "colored"]
+             if cell[1] < ROWS and kind_of[cell] == "colored"]
     solid_color_margin = (float(np.percentile([min(f["fill"] - SOLID_FILL,
                                                     f["colored"] - SOLID_COLOR) for f in solid], 10))
                           if solid else 0.0)
     ghost = [f for cell, f in features.items()
-             if cell[1] < ROWS and _classify(f) == "ghost"]
+             if cell[1] < ROWS and kind_of[cell] == "ghost"]
     ghost_margin = (float(np.percentile([f["center_std"] for f in ghost], 10)) if ghost else 0.0)
     partial_cells = sum(1 for cell, f in features.items()
-                        if cell[1] < ROWS and _is_partial_colored(f) and _classify(f) != "colored")
+                        if cell[1] < ROWS and _is_partial_colored(f) and kind_of[cell] != "colored")
     partial_fraction = float(partial_cells) / max(1, len(visible))
     # Long edges that do not follow the cell lattice indicate an overlay, perspective warp or
     # non-grid UI mark crossing the board; ordinary minos and grid lines lie on grid lines.
-    gray = work.mean(2)
+    gray = planes.lum
     bx0, bx1 = sorted((max(0, int(round(min(ox, right)))), min(work.shape[1] - 1, int(round(max(ox, right))))))
     by0, by1 = sorted((max(0, int(round(min(oy, top)))), min(work.shape[0] - 1, int(round(max(oy, top))))))
     offgrid = total = 0
@@ -4088,43 +4215,8 @@ def _confidence_features(array, work, lattice, kinds, features, queue_pieces, ho
 
 def _flat_pixel_components(mask):
     """Connected components of a boolean pixel mask, returned as bounding boxes and pixel runs."""
-    height, width = mask.shape
-    records = []
-    previous = []
-    parent = []
-
-    def find(index):
-        while parent[index] != index:
-            parent[index] = parent[parent[index]]
-            index = parent[index]
-        return index
-
-    def union(a, b):
-        root_a, root_b = find(a), find(b)
-        if root_a != root_b:
-            parent[root_b] = root_a
-
-    for y in range(height):
-        line = mask[y]
-        if not line.any():
-            previous = []
-            continue
-        diff = np.diff(np.r_[0, line.astype(np.int8), 0])
-        starts = np.flatnonzero(diff == 1)
-        ends = np.flatnonzero(diff == -1)
-        current = []
-        for start, end in zip(starts, ends):
-            index = len(records)
-            parent.append(index)
-            records.append((y, int(start), int(end)))
-            for pstart, pend, pindex in previous:
-                if start < pend and pstart < end:
-                    union(index, pindex)
-            current.append((int(start), int(end), index))
-        previous = current
     components = {}
-    for index, (y, start, end) in enumerate(records):
-        root = find(index)
+    for y, start, end, root in zip(*(part.tolist() for part in _label_runs(mask))):
         entry = components.setdefault(root, {"area": 0, "runs": []})
         entry["area"] += end - start
         entry["runs"].append((y, start, end))
@@ -4268,7 +4360,7 @@ def _overlay_cell_mask(work, lattice, features):
 
 def _overlay_present(work, lattice):
     """Detect a large opaque overlay crossing the board from long off-grid edges."""
-    gray = work.mean(2)
+    gray = _planes(work).lum
     ox, oy = lattice.origin
     ux, uy = lattice.u
     vx, vy = lattice.v
@@ -4317,6 +4409,15 @@ def _shift_lattice(lattice, dx, dy):
 
 def read_clean(image, _sharpen=True, _soft=False, _windowed=True):
     """Return `(VisionState, info)` for a clean screenshot, or `(None, info)` when unclear."""
+    outer = getattr(_READ, "planes", None)
+    _READ.planes = []
+    try:
+        return _read_clean(image, _sharpen, _soft, _windowed)
+    finally:
+        _READ.planes = outer
+
+
+def _read_clean(image, _sharpen, _soft, _windowed):
     array = _rgb(image)
     window = _window_box(array) if _windowed else None
     if window is not None:
@@ -4335,7 +4436,7 @@ def read_clean(image, _sharpen=True, _soft=False, _windowed=True):
     diag = _grid_diagnostics(work, work_lattice) if work_lattice is not None else None
     support = float(diag["grid_support"]) if diag is not None else -1.0
     sharpness = float(diag["board_sharpness"]) if diag is not None else 99.0
-    gray = array.mean(2)
+    gray = _planes(array).lum
     blur_cue = float(np.abs(gray[1:-1, 1:-1] * 4.0 - gray[:-2, 1:-1] - gray[2:, 1:-1]
                             - gray[1:-1, :-2] - gray[1:-1, 2:]).mean()) < 1.2
     soft_panel = _soft or blur_cue
