@@ -1,0 +1,112 @@
+{
+  "check": "artifact",
+  "wheel": {
+    "name": "tetris_state_vision-0.5.11-py3-none-any.whl",
+    "version": "0.5.11",
+    "bytes": 3412941,
+    "sha256": "2c0d5c54b3affc76d22acc976d46cc058fa0ab1ead106497e8dd72380c29b982",
+    "console_script": "tetris-vision",
+    "package_data": [
+      "tetris_vision/example-checkpoint/manifest.json",
+      "tetris_vision/example-checkpoint/panel-reader/manifest.json",
+      "tetris_vision/example-checkpoint/panel-reader/weights.pt",
+      "tetris_vision/example-checkpoint/weights.pt"
+    ]
+  },
+  "install": {
+    "full": "the wheel with the train extra",
+    "base": "the wheel alone",
+    "import": "C:/Users/micha/AppData/Local/Temp/tetris-vision-artifact-l57f8qg3/full/Lib/site-packages/tetris_vision/__init__.py"
+  },
+  "versions": {
+    "metadata": "0.5.11",
+    "code": "0.5.11",
+    "document": "0.5.11",
+    "generator": "0.5.11",
+    "python": "3.14.7"
+  },
+  "example_checkpoint": {
+    "path": "tetris_vision/example-checkpoint",
+    "provenance": "synthetic-example-checkpoint",
+    "trained": true,
+    "seed": 20261202,
+    "kind": "uncalibrated-synthetic-prototype",
+    "architecture": "TetrisStateNet-M2",
+    "parameters": 647098,
+    "weights_sha256": "4fbe9115b3b7db6d33fa07879ce9689dc985a4188c9419de93d2fa57b395740c",
+    "manifest_sha256": "e12881799afd7e36452f7614f4c791195ea23e0ccae2f5cc85038b01478a44a7",
+    "note": "fitted only on the shipped synthetic generator at seed 20261202 with 600 CPU steps and 36 declared synthetic renders: no capture, no real image and no accuracy claim; the artifact exists so a wheel-only installation can read without an external file, and every read from it is a review request"
+  },
+  "cli": {
+    "exit": 0,
+    "schema_version": "1.4",
+    "decision": "needs_review",
+    "reason": "needs-review",
+    "review_status": "required",
+    "review_rows": 1,
+    "review_writes": [
+      "board"
+    ],
+    "state_schema": "1.1",
+    "tool_version": "0.5.11",
+    "model_id": "4fbe9115b3b7db6d33fa07879ce9689dc985a4188c9419de93d2fa57b395740c"
+  },
+  "console": {
+    "url": "http://127.0.0.1:<port>",
+    "session": "65e13548d745a84e",
+    "exit": 0,
+    "tool_version": "0.5.11",
+    "review_rows": 1,
+    "recorded_entries": 1,
+    "exported_read": "exported-read.json",
+    "exported_review": "exported-review.json",
+    "exported_read_matches_stored": true,
+    "validator_exit": 0,
+    "review_status": "valid"
+  },
+  "library": {
+    "agrees": true,
+    "fields": [
+      "state",
+      "review",
+      "abstentions",
+      "reason",
+      "decision",
+      "schema_version",
+      "tool_version",
+      "model_id"
+    ]
+  },
+  "validate": {
+    "valid": true,
+    "schema_version": "1.1",
+    "decision": "needs_review"
+  },
+  "exit_matrix": {
+    "input-invalid": 2,
+    "decode-failed": 5,
+    "checkpoint-missing": 6,
+    "no-board-pixels": 3,
+    "solver-refused": 4,
+    "usage-invalid": 9
+  },
+  "batch": {
+    "images": 15,
+    "excluded": 61,
+    "by_review": {
+      "required": 15,
+      "unavailable": 0
+    }
+  },
+  "base_install": {
+    "read": 8,
+    "reason": "read-unavailable",
+    "generate": "complete"
+  },
+  "missing_package_data": {
+    "removed": "example-checkpoint/weights.pt",
+    "exit": 6,
+    "reason": "checkpoint-missing"
+  },
+  "note": "One build on one host, with no file from the checkout supplied; the packaged artifact is a deterministic fit on the shipped synthetic generator (seed 20261202, 600 CPU steps) and carries no capture, no real image and no accuracy claim; the bundle is built locally rather than a published release."
+}
