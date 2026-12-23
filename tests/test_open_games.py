@@ -4,6 +4,7 @@ import sys
 import unittest
 from collections import Counter
 from pathlib import Path
+from unittest import mock
 
 import numpy as np
 from PIL import Image, ImageDraw
@@ -64,6 +65,41 @@ class SecondReaderTests(unittest.TestCase):
         self.assertEqual(read["queue"], list("TOL"))
         self.assertIsNone(read["hold"])
 
+    def test_two_locked_blocks_of_one_shape_are_no_piece_and_mark(self):
+        """V-513: the lower of two stacked T pieces was one shade darker."""
+        upper = [(3, 4), (4, 4), (5, 4), (4, 5)]
+        lower = [(x, y - 2) for x, y in upper]
+        for shade, marked in ((165, False), (60, True)):
+            looks = np.zeros((clean_open.CELLS, clean_open.PATCH, clean_open.PATCH, 3), np.float32)
+            for cells, colour in ((upper, (190, 60, 190)), (lower, (shade, shade / 3, shade)),
+                                  ([(x, y) for x in range(10) for y in (0, 1) if x != 7], (60, 90, 200))):
+                for x, y in cells:
+                    looks[y * 10 + x] = colour
+            gap = looks.max(-1).mean((1, 2)).reshape(20, 10)
+            rim = np.zeros((20, 10, clean_open.PATCH, clean_open.PATCH))
+            _, piece, mark, _ = clean_open._piece_and_mark(looks, gap, rim, 30.0, set())
+            self.assertEqual(mark == frozenset(lower), marked, (shade, piece, mark))
+
+    def test_lettering_over_the_field_is_no_block(self):
+        image, _ = drawn_game((250, 250, 248), (226, 226, 224), (110, 110, 112), (40, 40, 44),
+                              (205, 205, 210), (240, 238, 230))
+        draw = ImageDraw.Draw(image)
+        for x in range(1, 9):  # upright strokes, each over less than half of a cell
+            draw.rectangle((LEFT + x * CELL + 9, TOP + 9 * CELL + 3, LEFT + x * CELL + 16,
+                            TOP + 10 * CELL - 4), fill=(20, 20, 20))
+        read = clean_open.read_open(np.asarray(image))
+        self.assertEqual(sorted(read["locked"]), sorted(STACK))
+        self.assertEqual(sorted(read["active"]), sorted(PIECE))
+
+    def test_a_thick_border_under_the_field_is_no_row(self):
+        page = (128, 128, 130)
+        image, _ = drawn_game((250, 250, 248), (226, 226, 224), (60, 110, 200), (200, 60, 60),
+                              (240, 180, 180), page)
+        frames = clean_open._Frames(np.asarray(image).astype(np.float32))
+        frame = (LEFT, TOP + 20 * CELL, CELL, CELL)
+        self.assertFalse(clean_open._stands_on_border(frames.table, frame))
+        self.assertTrue(clean_open._stands_on_border(frames.table, (LEFT, frame[1] + CELL, CELL, CELL)))
+
     def test_no_playfield_gives_no_read(self):
         self.assertIsNone(clean_open.read_open(np.full((300, 400, 3), 90, np.uint8)))
 
@@ -75,14 +111,19 @@ class SecondReaderTests(unittest.TestCase):
         self.assertEqual(clean_open.doubts(np.asarray(image), state, info), [])
         self.assertNotIn("open_read", info)
 
-    def test_a_piece_that_has_landed_on_its_mark_is_not_doubted(self):
+    def test_a_piece_that_has_landed_on_its_mark_is_hardly_doubted(self):
         from dataclasses import replace
         frame = next(item for item in metamorphic_real.load_frames(("independent",))
                      if item["split"] == "dev" and item["frame"]["ghost"]["piece"])
         image = Image.open(frame["path"]).convert("RGB")
         state, info = clean.read_clean(image)
         landed = replace(state, active=replace(state.active, cells=state.ghost.cells))
-        self.assertEqual(clean_open.doubts(np.asarray(image), landed, info), [])
+        self.assertEqual(clean_open.doubts(np.asarray(image), landed, info), ["landed"])
+        # Alone it is a weak hint: a second read of a middling score does not replace the first.
+        middling = dict(clean_open.read_open(np.asarray(image)), rank=30.0,
+                        score=clean_open.LEAST_SCORE_LANDED - 0.1)
+        with mock.patch.object(clean_open, "read_open", lambda *_: middling):
+            self.assertIs(clean_open.second_opinion(np.asarray(image), landed, info)[0], landed)
         aside = replace(state, ghost=replace(state.ghost, cells=state.active.cells))
         self.assertEqual(clean_open.doubts(np.asarray(image), aside, info), ["ghost-elsewhere"])
 

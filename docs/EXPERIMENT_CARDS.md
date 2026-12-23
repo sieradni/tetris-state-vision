@@ -20768,3 +20768,38 @@ Pre-registered 2026-12-23, before any `held` or `audit` read of this candidate.
 - Admission: at least `12/27` held new games exact.
 - Kill: as EXP-250, the scorecard included, which no parser has yet been scored on under the corrected labels; and `frame-00131` or `frame-00134` still inexact unchanged.
 - Cost: `6,144` MiB, `2,700` s, `7` one-thread workers; the EXP-249 reads of EXP-250 are reused, because neither its source nor the labels changed. Its scorecard under the corrected labels follows from the stored one: the two corrected scorecard pictures were read as first labelled, so `139` becomes `137`. Disk: under `40` MiB of reports under `runs/`.
+
+**Result (2026-12-23): refused; the admission was missed and a kill fired. Clean `5a2a7ae`.** Held new games read `11/27`, one below the bar, and `11` registered `held` variants were lost, all of `frame-00134`, which was still inexact unchanged.
+
+| measure, corrected labels | EXP-249 | EXP-251 | bar |
+|---|---|---|---|
+| held new games, of `27` | `1` | **`11`**, none lost | `12` |
+| registered `held` variants, of `1,309` | `1,156` | `1,188`: `43` gained, **`11` lost** | at most `3` lost |
+| `held` identity, of `119` | `112` | `115`, one lost | `112` |
+| scorecard, of `154` | `137` | `138`, none lost | `137` |
+| the same under the labels as first written | `139` | `137` | reported |
+| six desktops, of `714` | `623` | `640` | `621` |
+| `number-dark` and `number-light`, of `232` | `208` | `210` | `206` |
+| `sparks` / `word` / `word-plain`, of `116` | `108` / `96` / `91` | `111` / `96` / `92` | at most `2` lower |
+| exact `audit` fields, of `182` | `142` | `171` | `142` |
+| guard fixtures | not run under these labels | `112` / `27` / `21` / `30` | `111` / `27` / `21` / `30` |
+| admitted `held` variants that are inexact | `65/492` | `43/492` | share `0.0874` |
+| read time, one thread | median `703.8`, mean `685.3` ms | median `718.8`, mean `716.1` ms | `1.08`; measured `1.02` and `1.04` |
+
+- The condition removed was too strong and its removal too: one held new game and three `audit` fields had been read through it. A piece on its own mark is a weak hint, not none.
+- `frame-00134` was then opened. No piece is falling in it; two locked T pieces stand on each other and the lower one is a shade darker, which the second reader took for a piece and its mark (V-513).
+- Evidence: `docs/evidence/exp251/`.
+
+## EXP-252 - a mark must differ from its piece (new card, replaces EXP-251)
+
+Pre-registered 2026-12-23, before any `held` or `audit` read of this candidate.
+
+- Changes against EXP-251, each set on development pictures: a landing mark must differ from its piece by at least `0.3` of the piece's distance from an empty cell (over `130` true marks of `29` new games, `44` older screenshots and `57` synthetic boards the least is `0.48`); a piece lying on its own mark is a doubt again, but asks a score of `5` instead of `2.6`; where most taken cells are filled, a cell filled in less than `0.6` is lettering and no block; and a full lowest row that looks like the page left and right of the field is the border under it.
+- Question, mechanism, information, learning-path check, board assumptions and label corrections: as EXP-250. A full lowest row is dropped only when it has the look of the page on both sides, never because it is full.
+- Population: as EXP-250. Seven held screenshots have now been opened (`frame-00059`, `-079`, `-118`, `-141`, `-127`, `-130`, `-134`); the count without them is reported beside the full one. `frame-00131` was not opened.
+- Honest limit: this is the third score of the held pictures for one line of work. The first score of the held new games, `12/27`, is the cleanest estimate; the limit of `12` is kept, and passing it now is a check that the repairs did not cost it, not a second independent finding.
+- Development figures: `31/43` new games, `1,194/1,287` variants with none lost, `538/594` desktops, `433/475` covers, `119/160` synthetic training clients.
+- Resolution: as EXP-250.
+- Admission: at least `12/27` held new games exact.
+- Kill: as EXP-250, with the scorecard at `137/154` under the corrected labels, and any of `frame-00127`, `-130`, `-131` and `-134` inexact unchanged.
+- Cost: `6,144` MiB, `2,700` s, `7` one-thread workers; the EXP-249 reads of EXP-250 are reused. Disk: under `40` MiB of reports under `runs/`.

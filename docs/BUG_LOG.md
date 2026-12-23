@@ -9630,9 +9630,9 @@ fails if the rule cannot find it - the case the real frames alone would not dist
 ## V-511 - a piece that had landed was called doubtful
 
 - Symptom: EXP-250 lost four held screenshots and `25` held variants that EXP-249 read exactly.
-- Root cause: the check for a misplaced ghost also fired when ghost and piece share their cells, the normal state of a piece at rest. No development picture shows it, so the condition cost nothing and gained nothing there.
-- Repair: the condition is removed. Test: `SecondReaderTests.test_a_piece_that_has_landed_on_its_mark_is_not_doubted`.
-- Detection class: **off-distribution regression guard**. Instrument: the `held` split with its limit of `3` lost reads, which refused the candidate and needed no repair. Named green run: `runs/exp251-snapshot-job.json`.
+- Root cause: the check for a misplaced ghost also fired when ghost and piece share their cells, the normal state of a piece at rest. No development picture shows it, so the condition cost nothing there.
+- Repair: EXP-251 removed the condition and lost a held new game; EXP-252 keeps it as a weak doubt that asks a score of `5`. Test: `SecondReaderTests.test_a_piece_that_has_landed_on_its_mark_is_hardly_doubted`.
+- Detection class: **off-distribution regression guard**. Instrument: the `held` split with its limit of `3` lost reads, which refused the candidate and needed no repair. Named green run: `runs/exp252-snapshot-job.json`.
 
 ## V-512 - the scorecard stopped on a wrong variable name in the deciding run
 
@@ -9640,3 +9640,10 @@ fails if the rule cannot find it - the case the real frames alone would not dist
 - Root cause: the switch for corrected labels was added to three scripts and only two were run before the card.
 - Repair: the name is corrected, and the class's standing instrument, `tests/test_read_instruments.py`, now runs the scorecard end to end on its smallest fixture under both keys.
 - Detection class: **measurement-instrument validity**. Named green run: `runs/exp251-scorecard-job.json`.
+
+## V-513 - two stacked pieces of one shape were read as a falling piece and its mark
+
+- Symptom: EXP-251 lost `frame-00134` in every variant. No piece is falling in it.
+- Root cause: a mark had to differ from its piece by `8` levels only, and TETR.IO shades neighbouring blocks by more than that.
+- Repair: the least difference is `0.3` of the piece's own distance from an empty cell. Test: `SecondReaderTests.test_two_locked_blocks_of_one_shape_are_no_piece_and_mark`.
+- Detection class: **off-distribution regression guard**. Instrument: the `held` split, which refused the candidate and needed no repair. Named green run: `runs/exp252-snapshot-job.json`.

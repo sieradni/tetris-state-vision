@@ -32,6 +32,12 @@ MAX_HEIGHT, MAX_WIDTH = 900, 1400  # the frame is sought on a picture no larger 
 SHORTLIST = 16
 # When this reader's result replaces a doubtful one.  Set on development pictures (EXP-250).
 LEAST_RANK, LEAST_SCORE, LEAST_SCORE_WORSE_FRAME, WORSE_FRAME = 15.0, 2.6, 1.0, 12.0
+LEAST_SCORE_LANDED = 5.0  # asked where the only doubt is a piece lying on its own mark
+# Least gap between a piece and its mark, as a share of the gap between the piece and an empty
+# cell.  Over 130 true marks of development pictures the smallest is 0.48.
+LEAST_MARK = 0.3
+UNLIKE_EMPTY = 15.0  # levels by which a part of a cell differs from an empty one
+LEAST_FILL, FILLED = 0.6, 0.85  # share of a cell that differs: at most for lettering, usual for blocks
 
 # Fitted on the edges alone, to shorten the list of candidate frames.
 EDGE_WEIGHTS = {
@@ -365,7 +371,8 @@ class _Frames:
 # ---------------------------------------------------------------- what the cells hold
 
 def _empty_look(looks, seen):
-    """Distance of every cell to the look of an empty cell, and which cells are plainly empty.
+    """Distance of every cell to the look of an empty cell, the share of each cell that differs
+    from it, and which cells are plainly empty.
 
     A field may shade slowly from one side to the other, so the look is one pattern plus a slope.
     """
@@ -373,6 +380,7 @@ def _empty_look(looks, seen):
     empty = np.zeros(CELLS, bool)
     empty[groups[_emptiest(groups)]] = True
     look = np.median(looks[empty], 0)
+    shaded = look
     gap = _distance(looks, look)
     row, column = np.divmod(np.arange(CELLS), COLUMNS)
     slope = np.stack([np.ones(CELLS), row / 10 - 1, column / 5 - 1, (row / 10 - 1) ** 2], 1)
@@ -389,7 +397,8 @@ def _empty_look(looks, seen):
         if (again == empty).all():
             break
         empty = again
-    return np.where(seen, gap, 0.0), empty
+    share = (np.abs(looks - shaded).max(-1) > UNLIKE_EMPTY).mean((1, 2))
+    return np.where(seen, gap, 0.0), share, empty
 
 
 def _fall(piece, taken):
@@ -436,8 +445,11 @@ def _faint_mark(gap, rim, landing, piece, taken):
             and np.mean([value > 1.2 * usual + 1 for value in edges]) > 0.75)
 
 
-def _piece_and_mark(looks, gap, rim, cut):
-    """The falling piece and its landing mark among the cells unlike an empty one."""
+def _piece_and_mark(looks, gap, rim, cut, thin):
+    """The falling piece and its landing mark among the cells unlike an empty one.
+
+    `thin` cells hold lettering; they are no blocks and nothing rests on them.
+    """
     look = looks.reshape(ROWS, COLUMNS, PATCH, PATCH, 3)
     taken = {(int(c), int(r)) for r, c in np.argwhere(gap > cut)}
     colour = {(x, y): look[y, x].mean((0, 1)) for x, y in taken}
@@ -464,9 +476,9 @@ def _piece_and_mark(looks, gap, rim, cut):
         tinted.setdefault(find(cell), set()).add(cell)
     shapes = ({group for group in _groups(taken) if _piece(group)}
               | {frozenset(group) for group in tinted.values() if _piece(group)})
-    best = (0.0, None, None, taken)
+    best = (0.0, None, None, taken - thin)
     for piece in sorted(shapes, key=sorted):
-        others = taken - piece
+        others = taken - piece - thin
         shades = np.stack([colour[cell] for cell in piece])  # a bevel may differ, the paint not
         ragged = min(float(np.abs(shades[:, None] - shades[None]).max()), 60.0) / 15
         covered = any((x, y + 1) in others for x, y in piece)
@@ -476,7 +488,7 @@ def _piece_and_mark(looks, gap, rim, cut):
             mark = landing - piece
             if not mark <= taken:
                 continue
-            locked = taken - piece - mark
+            locked = taken - piece - mark - thin
             if any((x, y - step) in locked for x, y in piece for step in range(1, drop + 1)):
                 break
             if not any(y == 0 or (x, y - 1) in locked for x, y in landing):
@@ -484,9 +496,12 @@ def _piece_and_mark(looks, gap, rim, cut):
             cells = at(mark)
             uneven = float(_distance(cells[:, None], cells[None]).max())
             unlike = min(apart(mark, piece), 200.0)
-            if unlike < 8 or uneven > 0.5 * unlike + 12:
+            # A mark is fainter than its piece or of another colour.  Two locked blocks of one
+            # shape, one a little darker, are not a piece and its mark.
+            lit = float(np.median([gap[y, x] for x, y in piece]))
+            if unlike < max(8.0, LEAST_MARK * lit) or uneven > 0.5 * unlike + 12:
                 continue
-            if (2 * np.median([gap[y, x] for x, y in piece])
+            if (2 * lit
                     < np.median([gap[y, x] for x, y in mark])):
                 continue  # a glow above a locked piece, not a piece above its mark
             same = min((apart(mark, {cell}) for cell in locked), default=99.0)
@@ -511,7 +526,8 @@ def _read_cells(table, frame):
     looks = _samples(table, frame, PATCH)
     left, bottom, wide, tall = frame
     seen = (bottom - (np.arange(ROWS) + 1) * tall >= -0.35 * tall).repeat(COLUMNS)
-    gap, empty = _empty_look(looks, seen)
+    gap, share, empty = _empty_look(looks, seen)
+    share = share.reshape(ROWS, COLUMNS)
     rims = _samples(table, frame, PATCH, -0.04, 1.04)
     rim = np.abs(rims - np.median(rims[empty], 0)).max(-1).reshape(ROWS, COLUMNS, PATCH, PATCH)
     ordered = np.sort(gap[seen])
@@ -524,7 +540,11 @@ def _read_cells(table, frame):
         if not good[index]:
             break
         cut = float(ordered[index] + ordered[index + 1]) / 2
-        score, piece, mark, locked = _piece_and_mark(looks, gap, rim, cut)
+        on = gap > cut
+        # Where most taken cells are filled, one that is filled in part holds a letter.
+        thin = (on & (share < LEAST_FILL)) if np.median(share[on]) > FILLED else np.zeros_like(on)
+        thin = {(int(c), int(r)) for r, c in np.argwhere(thin)}
+        score, piece, mark, locked = _piece_and_mark(looks, gap, rim, cut, thin)
         score += min(float(step[index]), 1.6)
         score -= 0.06 * min(int(((gap > 0.75 * cut) & (gap < 1.3 * cut)).sum()), 20)
         score -= 0.12 * sum(len(group) for group in _groups(locked)
@@ -820,6 +840,23 @@ def _previews(picture, frame, colours):
     return [icon["piece"] for icon in queue], best[1] if best else None, icons
 
 
+def _stands_on_border(table, frame):
+    """Whether the lowest row of a frame is the border under the field.
+
+    It is when all its cells look alike, unlike the row above, and like what lies left and right.
+    """
+    left, bottom, wide, tall = frame
+    height, width = table.shape[0] - 1, table.shape[1] - 1
+    if left < wide or left + (COLUMNS + 1) * wide > width or bottom > height + 1:
+        return False
+    row = _samples(table, frame, 3)[:2 * COLUMNS]
+    beside = np.stack([_samples(table, (left + aside * wide, *frame[1:]), 3)[cell]
+                       for aside, cell in ((-1, 0), (1, COLUMNS - 1))])
+    border = np.median(row[:COLUMNS], 0)
+    return bool(_distance(row[:COLUMNS], border).max() < 6 and _distance(beside, border).max() < 6
+                and np.median(_distance(row[COLUMNS:], border)) > 15)
+
+
 def read_open(array, other=None):
     """Frame, cells and previews of a screenshot, or `None` where no playfield is found.
 
@@ -835,7 +872,10 @@ def read_open(array, other=None):
     picture = array.astype(np.float32)
     table = _summed(array)
     cells = frame = None
-    for option in (first, frames.settled(first)):
+    options = [first, frames.settled(first)]
+    if _stands_on_border(frames.table, first):
+        options = [(first[0], first[1] - first[3], *first[2:]) for first in options]
+    for option in options:
         option = tuple(float(value * factor) for value in option)
         found = _read_cells(table, option)
         if found is not None and (cells is None or found["score"] > cells["score"] + 0.5):
@@ -903,9 +943,10 @@ def doubts(array, state, info):
         found.append("no-ghost")
     elif len(state.active.cells) == 4 and max(row for _, row in state.active.cells) < ROWS:
         # A piece still above the field, or partly so, says little about where its ghost belongs.
-        # A piece that has landed lies on its own mark, which is no reason for doubt.
         if frozenset(state.ghost.cells) != _landing(state):
             found.append("ghost-elsewhere")
+        elif set(state.ghost.cells) == set(state.active.cells):
+            found.append("landed")  # a piece at rest, or a mark taken for the piece
         elif _unseen_ghost(array, state, frame):
             found.append("ghost-unseen")
     pieces = [icon.piece for icon in state.queue.items]
@@ -935,7 +976,9 @@ def second_opinion(array, state, info):
                               and read["rank"] - read["other_rank"] > WORSE_FRAME)
     other = open_state(read)
     note = dict(open_read=dict(reasons=reasons, score=read["score"], rank=read["rank"]))
-    if read["score"] >= (LEAST_SCORE_WORSE_FRAME if worse else LEAST_SCORE):
+    least = (LEAST_SCORE_WORSE_FRAME if worse else LEAST_SCORE_LANDED if reasons == ["landed"]
+             else LEAST_SCORE)
+    if read["score"] >= least:
         kept = dict(info) if same else {}  # what was measured on another frame says nothing here
         return other, dict(kept, **note, lattice=other.board.lattice, board_only=False,
                            queue=read["queue"], hold=read["hold"] or "empty")
