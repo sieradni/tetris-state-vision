@@ -4704,14 +4704,17 @@ def _find_blended_ghost(active_piece, active_full, solid, features, background):
 
 
 def _overlay_cell_mask(work, lattice, features):
-    """Return cells whose centres lie inside a large flat region with off-grid borders."""
+    """Cells whose centres lie inside a large flat region with off-grid borders, and its box.
+
+    The box is (x0, y0, x1, y1) for a rectangular cover and None for any other shape.
+    """
     ox, oy = lattice.origin
     ux, uy = lattice.u
     vx, vy = lattice.v
     pitch = abs(ux)
     cell_area = pitch * abs(vy)
     if pitch < 6.0 or cell_area < 40.0:
-        return set()
+        return set(), None
     flat = []
     colors = {}
     for row in range(ROWS):
@@ -4723,7 +4726,7 @@ def _overlay_cell_mask(work, lattice, features):
                 flat.append((column, row))
                 colors[(column, row)] = np.asarray(feature["color"], dtype=float)
     if len(flat) < 6:
-        return set()
+        return set(), None
     empty_colors = [colors[cell] for cell in flat if _classify(features[cell]) == "empty"]
     background = np.median(empty_colors, axis=0) if empty_colors else None
     flat_set = set(flat)
@@ -4752,7 +4755,7 @@ def _overlay_cell_mask(work, lattice, features):
     by0 = int(max(0, min(oy, oy + ROWS * vy) - pitch))
     by1 = int(min(work.shape[0], max(oy, oy + ROWS * vy) + pitch))
     if bx1 <= bx0 or by1 <= by0:
-        return set()
+        return set(), None
     best = None
     for group in groups:
         if len(group) < 6:
@@ -4794,7 +4797,7 @@ def _overlay_cell_mask(work, lattice, features):
             if best is None or area > best[0]:
                 best = (area, entry)
     if best is None:
-        return set()
+        return set(), None
     entry = best[1]
     box_w = entry["x1"] - entry["x0"]
     box_h = entry["y1"] - entry["y0"]
@@ -4830,7 +4833,26 @@ def _overlay_cell_mask(work, lattice, features):
                         break
                 if hit:
                     break
-    return marked
+    box = (entry["x0"] + bx0, entry["y0"] + by0, entry["x1"] + bx0, entry["y1"] + by0)
+    return marked, box if rectangular else None
+
+
+def _visible_part(work, lattice, box, column, row):
+    """Features of a cell measured without the pixels of a cover that reaches into it, or None.
+
+    None means that the cover does not reach the measured part of the cell, or hides most of it.
+    """
+    x0, y0, x1, y1 = (int(round(value)) for value in _cell_box(lattice, column, row))
+    edge = 2  # the cover's own outline and its soft edge
+    left, top, right, bottom = box[0] - edge, box[1] - edge, box[2] + edge, box[3] + edge
+    if x0 >= right or x1 + 1 <= left or y0 >= bottom or y1 + 1 <= top:
+        return None
+    visible = np.ones(work.shape[:2], dtype=bool)
+    visible[max(0, top):bottom, max(0, left):right] = False
+    patch = visible[max(0, y0):y1 + 1, max(0, x0):x1 + 1]
+    if patch.size == 0 or float(patch.mean()) < 0.25:
+        return None
+    return _features(work, lattice, column, row, valid_mask=visible)
 
 
 def _overlay_present(work, lattice):
@@ -5062,11 +5084,18 @@ def _read_clean(image, _sharpen, _soft, _windowed, _retry=()):
             colors[(column, row)] = feature["color"]
             kinds[(column, row)] = _classify(feature, soft=abs(skew) > 0.15,
                                              cleared=field is not work and row < ROWS)
-    overlay_cells = set(_overlay_cell_mask(field, work_lattice, features))
+    overlay_cells, cover = _overlay_cell_mask(field, work_lattice, features)
     for cell in overlay_cells:
         kinds[cell] = "out"
         features.pop(cell, None)
         colors.pop(cell, None)
+    for cell in list(features) if cover is not None and valid_work is None else ():
+        # A cover must not lend its colour to the cells it only reaches into.
+        part = _visible_part(field, work_lattice, cover, *cell)
+        if part is not None:
+            features[cell], colors[cell] = part, part["color"]
+            kinds[cell] = _classify(part, soft=abs(skew) > 0.15,
+                                    cleared=field is not work and cell[1] < ROWS)
     _drop_background_glyphs(field, work_lattice, kinds)
     _drop_tinted_strokes(kinds, features)
     _drop_flat_cover(field, work_lattice, kinds, features)

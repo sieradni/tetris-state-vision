@@ -20503,3 +20503,24 @@ Pre-registered 2026-12-23, before any read of the `audit` clients on the correct
 - Kill: any parser error; a scorecard frame going from exact to inexact; `held` identity below `116/119` or `held` variants below `1,173/1,309`; a registered `held` transform below its 0.5.11 count by more than `1`; a guard fixture below `107/151`, `27/32`, `22/36` or `30/30`; admitted and inexact `held` variants above `0.1067` of those admitted; or an `audit` client losing more than `2` exact fields.
 - Cheapest instrument: the shipped read on `dev` and the `development` clients. Learning-path check: no training, weight, label or `occupancy_*` flag; only the existing structural stage changes.
 - Cost: `6,144` MiB, `5,400` s, `8` one-thread workers. Disk: under `40` MiB of reports under `runs/`.
+
+**Result (2026-12-23): refused; one kill fired. Clean `dc825da`.** `holdout-r1` read `26/32` against its floor of `27` (`runs/exp243-guard.json`). Every other bar passed.
+
+- `audit` clients, never looked at: exact fields `63/182` to `135/182` (`+72` against `30`), whole renders `0/42` to `16/42`; queue `28` to `42` of `42`, active `0` to `24`, ghost `1` to `24` of `28`, board `6` to `17`. By client, renders: `stream_dark_v4` `8/14`, `stream_neon_v4` `8/14`, `console_green_v4` `0/14`, whose board is still not read. The baseline is the speed commit's parser on the corrected instrument (`runs/exp243-audit-before.json`).
+- `held`: `1,182/1,309` on all frames and `1,142/1,265` on the unopened ones, against `1,173` and `1,134`; identity `116/119`; no registered transform lower; admitted and inexact `49/490` (`0.1000`).
+- Scorecard `137/154`, no frame changed from exact to inexact, parser errors `0`. Guards `110/151`, `26/32`, `22/36`, `30/30`. Speed ratio to 0.5.11 `3.96`.
+- Cause of the kill: `hold_occ_c_232802` has an opaque cover whose lower edge crosses a row above the middle of its cells. Those cells are visible by the fixture's own rule, and the cover's colour made them blocks. 0.5.11 escaped because its row pitch was `0.4` px too long there, which put the cells under the cover.
+
+## EXP-244 - a cover must not colour the cells it only reaches into (new card, replaces EXP-243)
+
+Pre-registered 2026-12-23, before any `held` or `audit` read of this candidate. It is the EXP-243 candidate plus one rule, so its bars are EXP-243's, unchanged.
+
+- Mechanism: a cell is hidden when its middle is under a cover. A cell that the cover only reaches into was still measured with the cover's pixels. It is now measured again without them, when at least a quarter of the measured part is visible.
+- Information: the visible part of the cell is in the picture. A cell with less visible than that keeps its first reading.
+- Generalization: the rule names no colour, size or game. The EXP-243 `audit` totals were seen before this card, as totals by client and field only, and nothing here was chosen from them; the figure is a second scoring of the same rules, not a fresh look.
+- Population: as in EXP-243: `42` `audit` renders with `182` fields, the `115` unopened `held` frames x `11` registered variants, the scorecard and the four guard fixtures.
+- Resolution: deterministic rules on fixed enumerations; one field is `0.0055`, one held case `0.00079`. No sampling claim is made.
+- Admission: exact `audit` fields at least `30` above the speed commit's `63/182`; unopened `held` variants not below `1,134/1,265`; median per-frame speed ratio to 0.5.11 at least `2.5`.
+- Kill: any parser error; a scorecard frame going from exact to inexact; `held` identity below `116/119` or `held` variants below `1,173/1,309`; a registered `held` transform below its 0.5.11 count by more than `1`; a guard fixture below `107/151`, `27/32`, `22/36` or `30/30`; admitted and inexact `held` variants above `0.1067` of those admitted; or an `audit` client losing more than `2` exact fields.
+- Cheapest instrument: the four guard fixtures, then the shipped read on `dev`. Learning-path check: no training, weight, label or `occupancy_*` flag; only the existing structural stage changes.
+- Cost: `6,144` MiB, `5,400` s, `8` one-thread workers. Disk: under `40` MiB of reports under `runs/`.

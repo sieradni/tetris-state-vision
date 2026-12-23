@@ -170,6 +170,21 @@ class LetterTests(unittest.TestCase):
         self.assertGreater(least, 0.6)
 
 
+class CoverTests(unittest.TestCase):
+    def test_a_cover_lends_no_colour_to_the_cells_it_reaches_into(self):
+        lattice = Lattice((60.0, 660.0), (30.0, 0.0), (0.0, -30.0))
+        image = Image.new("RGB", (420, 720), (255, 245, 222))
+        ImageDraw.Draw(image).rectangle((60, 300, 359, 432), fill=(110, 155, 220))
+        array = clean._rgb(image)
+        box = (60, 300, 360, 433)  # its lower edge crosses row 7 above the middle of the cell
+        whole = clean._features(array, lattice, 4, 7)
+        part = clean._visible_part(array, lattice, box, 4, 7)
+        self.assertGreater(whole["colored"], 0.2)
+        self.assertEqual(part["colored"], 0.0)
+        self.assertIsNone(clean._visible_part(array, lattice, box, 4, 2))
+        self.assertIsNone(clean._visible_part(array, lattice, box, 4, 9))
+
+
 class RetryTests(unittest.TestCase):
     def test_a_field_that_reads_well_is_never_repainted(self):
         image = board((0, 0, 0), (20, 22, 26))
