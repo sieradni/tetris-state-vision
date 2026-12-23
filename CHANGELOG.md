@@ -10,6 +10,30 @@ release does not promise a complete screenshot parser.
 
 ## [Unreleased]
 
+## [0.5.11] - 2026-12-23
+
+### Changed
+
+- Screenshots taken under different conditions read more reliably. On `119` real frames
+  held back from development, each changed in eleven ways that leave the board the same
+  (size, window margins, crop, JPEG, brightness, colour order), whole-frame exact reads
+  rose from `1,081/1,309` to `1,173/1,309`. The gain is in two places: a game window on
+  a plain desktop, and brighter or darker captures. Resizing, JPEG and cropping are
+  about unchanged, and a window on a detailed wallpaper is not improved
+  ([docs/REAL_SCREENSHOT_CONDITIONS.md](docs/REAL_SCREENSHOT_CONDITIONS.md)).
+- A small playfield can sit anywhere in the frame when the usual search finds nothing.
+- Large timer digits, coloured captions and flat covers over the board are less often
+  read as garbage.
+
+### Fixed
+
+- 4K and 8K screenshots are read. The input limit was 8 million pixels, which refused a
+  3840 x 2160 capture; it is now 34 million. Larger frames are read on a reduced copy and
+  the board position is reported in the original image's pixels.
+
+The `154`-frame real-screenshot scorecard is unchanged at `137/154`. No API or schema
+change: `api 1.0`, document schema `1.4`, state schema `1.1`.
+
 ## [0.5.10] - 2026-12-22
 
 ### Changed

@@ -33,7 +33,7 @@ def session(root, name, entries, admissible=True, model_id="a" * 64):
     text = json.dumps(read, sort_keys=True)
     (directory / "read-1.json").write_text(text, encoding="utf-8")
     record = {"schema": "1.0", "kind": "review-record", "tool": "tetris-state-vision",
-              "tool_version": "0.5.10", "document_schema_version": "1.4",
+              "tool_version": "0.5.11", "document_schema_version": "1.4",
               "model_id": model_id, "image_sha256": ["b" * 64],
               "document_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
               "read_decision": "needs_review", "training_admissible": admissible,

@@ -144,7 +144,7 @@ listed reason has no path that emits it, or if a reason is emitted without being
 |---|---|---|---|
 | `0` | `needs-review` | written | a board-like region was read, but the reader is uncalibrated on that population; no field it writes is a claim |
 | `1` | `internal-failure` | none | an unexpected failure inside the command, named in `detail`: a document that could not be written, or a defect the registry cannot classify |
-| `2` | `input-invalid` | none | the request is unusable before any pixel is decoded: absent, a directory, no pixels, over the declared ceiling |
+| `2` | `input-invalid` | none | the request is unusable before any pixel is decoded: absent, a directory, no pixels, over the declared ceiling (`34,000,000` pixels or `16,384` on a side) |
 | `3` | `no-board-pixels` | written | the image decoded, but no readable pixel survived the read's own frame; the board is absent and everything else unknown |
 | `4` | `solver-refused` | written | a solver conversion was requested and every reason it cannot be is listed |
 | `5` | `decode-failed` | none | the input was readable, but its bytes are not a decodable image: truncated, empty, or not an image at all |

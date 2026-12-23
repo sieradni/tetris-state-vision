@@ -1,0 +1,60 @@
+# Real screenshots under changed conditions (EXP-241)
+
+Status: **2026-12-23**, release `0.5.11`. Does the clean read still work when the same
+screenshot is resized, cropped, compressed, brightened or captured with desktop around it?
+
+`scripts/metamorphic_real.py` takes `218` distinct real screenshots with agent-read labels and
+applies eleven changes that leave the board state the same. The frames are split by a hash of
+their id: `99` could be looked at during development, and `119` were only scored. The figures
+below are the `119` held frames. "Exact" means board, queue, hold, active piece and ghost are
+all right.
+
+| change | `0.5.10` parser | `0.5.11` parser | frames |
+|---|---|---|---|
+| `channels-gbr` | `116` | `116` | `119` |
+| `gamma-0.80` | `61` | `93` | `119` |
+| `gamma-1.25` | `84` | `94` | `119` |
+| `jpeg-85` | `110` | `112` | `119` |
+| `scale-0.40` | `91` | `91` | `119` |
+| `scale-0.60` | `102` | `103` | `119` |
+| `scale-0.80` | `109` | `110` | `119` |
+| `scale-1.30` | `111` | `112` | `119` |
+| `trim-1pct` | `110` | `110` | `119` |
+| `window-dark-left` | `86` | `116` | `119` |
+| `window-light-right` | `101` | `116` | `119` |
+| **all eleven** | **`1081`** | **`1173`** | **`1309`** |
+| unchanged image | `116` | `116` | `119` |
+
+## What changed in the parser
+
+- **Window margins.** A window on a flat desktop is cropped to its own edges before the read.
+- **Board search.** When the usual search finds nothing, a second search accepts a playfield as
+  small as `20%` of the frame height in any position, if it has grid lines or a complete border.
+- **Brightness.** Background timer digits, tinted captions and seamless covers are told apart
+  from garbage by where they sit relative to the cell grid, not by brightness alone.
+- **Large frames.** The input ceiling moved from `8` to `34` million pixels, so 4K and 8K
+  captures are read, on a copy reduced to `2,560` pixels on the long side. A small unreceipted
+  check on `10` development frames enlarged to 4K read `9/10` exact filling the frame and `9/10`
+  inside a `3840x2160` desktop; `0.5.10` refuses all of them. No native 4K capture was available.
+
+## What is still weak
+
+- A window on a detailed wallpaper: `76/119` before, `74/119` after (a diagnostic, not one of
+  the eleven registered changes).
+- Dark or bright captures still fail about one time in five.
+- At `40%` size, `91/119`.
+- The confidence gate admitted `486` of the `1,309` changed images, and `47` of those were not
+  exact. An admitted read still needs review.
+
+The held frames come from the same clients as the development frames, so this measures robustness
+to image conditions. It is not an accuracy figure for new screenshots or unseen clients.
+
+## Evidence
+
+Card and result: EXP-241 in [EXPERIMENT_CARDS.md](EXPERIMENT_CARDS.md). Reports and receipts:
+`docs/evidence/exp241/` (`held-baseline.json` at clean `5c2e39e`; `held-candidate.json`,
+`report.json` and `guard-summary.json` at clean `7650947`). Reproduce:
+
+```powershell
+.venv/Scripts/python.exe scripts/run_bounded.py --memory-mib 4096 --wall-seconds 5400 --work-items 2616 --threads 1 --receipt runs/conditions-job.json -- "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe" -X utf8 scripts/metamorphic_real.py --split held --workers 5 --report runs/conditions.json
+```
