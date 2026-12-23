@@ -10,16 +10,26 @@ release does not promise a complete screenshot parser.
 
 ## [Unreleased]
 
+## [0.5.12] - 2026-12-23
+
+### Added
+
+- A second reader for games that look unlike the ones the parser was built on. It uses no colour
+  and is asked only when the first read is doubtful. On `27` screenshots of open-source games held
+  back from development, `12` read exactly, against `0` in `0.5.11`; on the `43` used in development
+  `31`, against `1`. Most unfamiliar games still get at least one field wrong, so review the read.
+- `scripts/read_snapshot.py record --games` scores the new fixture `open-games-r1`.
+
 ### Changed
 
-- A clean read takes under a third of the time: `3.5` times faster at the median on `24` real
+- A clean read takes about a third of the time: `3.4` times faster at the median on `24` real
   screenshots and one thread. The speed change by itself moved no output on `3,185` reads.
 - Boards that look different from the development games read better: light or tinted
   playfields, blocks drawn with a gap, dotted or tinted ghosts, white previews, and
   previews in a row above the board. On three synthetic clients that were never looked at,
-  exact fields rose from `63` to `142` of `182`. On real frames the change is small:
-  `1,173` to `1,200` of `1,309` held variants, with unchanged screenshots level at `116/119`
-  ([docs/REAL_SCREENSHOT_CONDITIONS.md](docs/REAL_SCREENSHOT_CONDITIONS.md)).
+  exact fields rose from `63` to `172` of `182`. On real frames of familiar games the change is
+  small: `1,173` to `1,200` of `1,309` held variants before the second reader was added, which
+  lost none of them ([docs/REAL_SCREENSHOT_CONDITIONS.md](docs/REAL_SCREENSHOT_CONDITIONS.md)).
 - A cell partly under a flat cover is judged on its visible part.
 - Slate and pale tinted blocks on a dark playfield are read as blocks, and the lighter
   squares of a checkered playfield as empty.
@@ -40,6 +50,12 @@ release does not promise a complete screenshot parser.
 
 - A striped or tiled picture beside the board could stop the read with "queue capacity
   exceeded".
+- A landing marker drawn in grey among grey blocks is reported as the ghost and no longer as
+  four locked blocks.
+
+No API or schema change: `api 1.0`, document schema `1.4`, state schema `1.1`. The real-screenshot
+scorecard reads `138/154` with two corrected labels, `137/154` with the labels used before
+(`137/154` in `0.5.11`).
 
 ## [0.5.11] - 2026-12-23
 

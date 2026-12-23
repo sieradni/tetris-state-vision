@@ -20803,3 +20803,31 @@ Pre-registered 2026-12-23, before any `held` or `audit` read of this candidate.
 - Admission: at least `12/27` held new games exact.
 - Kill: as EXP-250, with the scorecard at `137/154` under the corrected labels, and any of `frame-00127`, `-130`, `-131` and `-134` inexact unchanged.
 - Cost: `6,144` MiB, `2,700` s, `7` one-thread workers; the EXP-249 reads of EXP-250 are reused. Disk: under `40` MiB of reports under `runs/`.
+
+**Result (2026-12-23): passed; no kill fired. Clean `c9f5625`.**
+
+| measure, corrected labels | EXP-249 | EXP-252 | bar |
+|---|---|---|---|
+| held new games, of `27` | `1` | `12`, none lost | `12` |
+| the same, board alone | `5` | `17` | none |
+| registered `held` variants, of `1,309` | `1,156` | `1,199`, none lost | not lower, at most `3` lost |
+| the same, `112` unopened frames, of `1,232` | `1,088` | `1,131` | none |
+| `held` identity, of `119` | `112` | `116`, none lost | `112` |
+| all `3,185` reads | `2,786` | `2,898`, none lost | none |
+| scorecard, of `154` | `137` | `138`, none lost | `137` |
+| the same under the labels as first written | `139` | `137` | reported |
+| six desktops, of `714` | `623` | `644`, one lost | `621` |
+| `number-dark` and `number-light`, of `232` | `208` | `215` | `206` |
+| `sparks` / `word` / `word-plain`, of `116` | `108` / `96` / `91` | `112` / `101` / `93` | at most `2` lower |
+| exact `audit` fields, of `182` (whole renders of `42`) | `142` | `172` (`38`) | `142` |
+| guard fixtures | not run under these labels | `112` / `27` / `21` / `30` | `111` / `27` / `21` / `30` |
+| admitted `held` variants that are inexact | `65/492` | `43/492` | share `0.0874` |
+| read time, one thread | median `417.3`, mean `410.3` ms | median `421.1`, mean `431.6` ms | `1.08`; measured `1.01` and `1.05` |
+
+- Read the gain on the older pictures with care. On `corpus` it is landing marks in `fourwide`, which the older labels had wrong and EXP-249 read as the labels did; the games known before are otherwise level. The gain on clean screenshots is in games the parser had not met.
+- `12/27` is well below the `31/43` of development. A game that nobody tuned on still fails more often than not on at least one field; its board is right in `17/27`.
+- Of the `27` held new games the confidence gate admits `2`, both exact; of the `43` development ones `1`, exact. The other reads are marked as not to be trusted.
+- The lost desktop is `frame-00134` on `desk-windows`.
+- Under the labels as first written the scorecard loses exactly the two corrected pictures, as the card foresaw. One of them, `cat9TbAwRWU_t249.00`, stays inexact under the corrected label too, by a cell under an effect.
+- Against `0.5.11`, measured directly: median `413.8` ms against `1,322.2` ms, `3.38` times faster by the paired median.
+- Evidence: `docs/evidence/exp252/`; the EXP-249 reads are in `docs/evidence/exp250/` (`*before*`).

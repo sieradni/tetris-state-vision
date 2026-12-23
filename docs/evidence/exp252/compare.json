@@ -1,0 +1,2838 @@
+{
+ "format": "read-snapshot-difference-1",
+ "clean_py_sha256": [
+  "7d82ebe0f01ed98c21829579999f4cdc1f57493145b9f8a3abe1a72415bddf98",
+  "ca4795b7006a9a6c7f5fd73f3f20d4f79e420daf6c8633da75b74ec456a7721c"
+ ],
+ "cases": 3185,
+ "changed": 132,
+ "exact": [
+  2786,
+  2898
+ ],
+ "gained": [
+  "corpus/frame-00150-89671fcd150a/identity",
+  "corpus/frame-00150-89671fcd150a/scale-0.40",
+  "corpus/frame-00150-89671fcd150a/scale-0.60",
+  "corpus/frame-00150-89671fcd150a/scale-0.80",
+  "corpus/frame-00150-89671fcd150a/scale-1.30",
+  "corpus/frame-00150-89671fcd150a/window-dark-left",
+  "corpus/frame-00150-89671fcd150a/window-light-right",
+  "corpus/frame-00150-89671fcd150a/trim-1pct",
+  "corpus/frame-00150-89671fcd150a/jpeg-85",
+  "corpus/frame-00150-89671fcd150a/gamma-0.80",
+  "corpus/frame-00150-89671fcd150a/gamma-1.25",
+  "corpus/frame-00150-89671fcd150a/channels-gbr",
+  "corpus/frame-00150-89671fcd150a/window-wallpaper",
+  "corpus/frame-00151-4e41f6a034d7/identity",
+  "corpus/frame-00151-4e41f6a034d7/scale-0.40",
+  "corpus/frame-00151-4e41f6a034d7/scale-0.60",
+  "corpus/frame-00151-4e41f6a034d7/scale-0.80",
+  "corpus/frame-00151-4e41f6a034d7/scale-1.30",
+  "corpus/frame-00151-4e41f6a034d7/window-dark-left",
+  "corpus/frame-00151-4e41f6a034d7/window-light-right",
+  "corpus/frame-00151-4e41f6a034d7/jpeg-85",
+  "corpus/frame-00151-4e41f6a034d7/gamma-0.80",
+  "corpus/frame-00151-4e41f6a034d7/gamma-1.25",
+  "corpus/frame-00151-4e41f6a034d7/channels-gbr",
+  "corpus/frame-00151-4e41f6a034d7/window-wallpaper",
+  "corpus/frame-00152-b8544d8bb385/identity",
+  "corpus/frame-00152-b8544d8bb385/scale-0.40",
+  "corpus/frame-00152-b8544d8bb385/scale-0.60",
+  "corpus/frame-00152-b8544d8bb385/scale-0.80",
+  "corpus/frame-00152-b8544d8bb385/scale-1.30",
+  "corpus/frame-00152-b8544d8bb385/window-dark-left",
+  "corpus/frame-00152-b8544d8bb385/window-light-right",
+  "corpus/frame-00152-b8544d8bb385/trim-1pct",
+  "corpus/frame-00152-b8544d8bb385/jpeg-85",
+  "corpus/frame-00152-b8544d8bb385/gamma-0.80",
+  "corpus/frame-00152-b8544d8bb385/gamma-1.25",
+  "corpus/frame-00152-b8544d8bb385/channels-gbr",
+  "corpus/frame-00152-b8544d8bb385/window-wallpaper",
+  "corpus/frame-00155-5c81862a2f9d/identity",
+  "corpus/frame-00155-5c81862a2f9d/scale-0.40",
+  "corpus/frame-00155-5c81862a2f9d/scale-0.60",
+  "corpus/frame-00155-5c81862a2f9d/scale-0.80",
+  "corpus/frame-00155-5c81862a2f9d/scale-1.30",
+  "corpus/frame-00155-5c81862a2f9d/window-dark-left",
+  "corpus/frame-00155-5c81862a2f9d/window-light-right",
+  "corpus/frame-00155-5c81862a2f9d/trim-1pct",
+  "corpus/frame-00155-5c81862a2f9d/jpeg-85",
+  "corpus/frame-00155-5c81862a2f9d/gamma-0.80",
+  "corpus/frame-00155-5c81862a2f9d/gamma-1.25",
+  "corpus/frame-00155-5c81862a2f9d/channels-gbr",
+  "corpus/frame-00155-5c81862a2f9d/window-wallpaper",
+  "corpus/frame-00156-8e0369a01d26/identity",
+  "corpus/frame-00156-8e0369a01d26/scale-0.40",
+  "corpus/frame-00156-8e0369a01d26/scale-0.60",
+  "corpus/frame-00156-8e0369a01d26/scale-0.80",
+  "corpus/frame-00156-8e0369a01d26/scale-1.30",
+  "corpus/frame-00156-8e0369a01d26/window-dark-left",
+  "corpus/frame-00156-8e0369a01d26/window-light-right",
+  "corpus/frame-00156-8e0369a01d26/trim-1pct",
+  "corpus/frame-00156-8e0369a01d26/jpeg-85",
+  "corpus/frame-00156-8e0369a01d26/gamma-0.80",
+  "corpus/frame-00156-8e0369a01d26/gamma-1.25",
+  "corpus/frame-00156-8e0369a01d26/channels-gbr",
+  "corpus/frame-00156-8e0369a01d26/window-wallpaper",
+  "corpus/frame-00157-b337e3f7ac9c/identity",
+  "corpus/frame-00157-b337e3f7ac9c/scale-0.40",
+  "corpus/frame-00157-b337e3f7ac9c/scale-0.60",
+  "corpus/frame-00157-b337e3f7ac9c/scale-0.80",
+  "corpus/frame-00157-b337e3f7ac9c/scale-1.30",
+  "corpus/frame-00157-b337e3f7ac9c/window-dark-left",
+  "corpus/frame-00157-b337e3f7ac9c/window-light-right",
+  "corpus/frame-00157-b337e3f7ac9c/trim-1pct",
+  "corpus/frame-00157-b337e3f7ac9c/jpeg-85",
+  "corpus/frame-00157-b337e3f7ac9c/gamma-0.80",
+  "corpus/frame-00157-b337e3f7ac9c/gamma-1.25",
+  "corpus/frame-00157-b337e3f7ac9c/channels-gbr",
+  "corpus/frame-00157-b337e3f7ac9c/window-wallpaper",
+  "independent/20260828_233144_935b03/gamma-1.25",
+  "independent-r2/20260910_165540/scale-0.40",
+  "independent-r2/20260829_021151/identity",
+  "independent-r2/20260829_021151/scale-0.40",
+  "independent-r2/20260829_021151/scale-0.60",
+  "independent-r2/20260829_021151/scale-0.80",
+  "independent-r2/20260829_021151/scale-1.30",
+  "independent-r2/20260829_021151/window-dark-left",
+  "independent-r2/20260829_021151/window-light-right",
+  "independent-r2/20260829_021151/jpeg-85",
+  "independent-r2/20260829_021151/channels-gbr",
+  "independent-r2/20260829_021151/window-wallpaper",
+  "independent-r3/20260909_002245/window-wallpaper",
+  "independent-r3/20260910_171823/window-wallpaper",
+  "independent-r3/20260910_172011/window-wallpaper",
+  "calibration-r2/cal2_clean_10_1fcd150a/identity",
+  "calibration-r2/cal2_clean_13_f6a034d7/identity",
+  "calibration-r2/cal2_clean_19_862a2f9d/identity",
+  "calibration-r2/cal2_0_935b03_jpeg/identity",
+  "calibration-r2/cal2_0_935b03_blur/identity",
+  "calibration-r2/cal2_c_1_89671f_jpeg/identity",
+  "calibration-r2/cal2_c_1_89671f_blur/identity",
+  "calibration-r2/cal2_c_1_89671f_down/identity",
+  "calibration-r2/cal2_c_1_89671f_pad/identity",
+  "calibration-r2/cal2_c_4_4e41f6_jpeg/identity",
+  "calibration-r2/cal2_c_4_4e41f6_per/identity",
+  "calibration-r2/cal2_c_4_4e41f6_down/identity",
+  "calibration-r2/cal2_c_4_4e41f6_pad/identity",
+  "calibration-r2/cal2_c_10_5c8186_jpeg/identity",
+  "calibration-r2/cal2_c_10_5c8186_blur/identity",
+  "calibration-r2/cal2_c_10_5c8186_down/identity",
+  "calibration-r2/cal2_c_10_5c8186_pad/identity",
+  "holdout-r2/h2_clean_1_29021151/identity",
+  "holdout-r2/h2_downscale_1_4d8bb385/identity",
+  "holdout-r2/h2_jpeg_0_29021151/identity"
+ ],
+ "lost": [],
+ "groups": {
+  "calibration-r2": {
+   "cases": 151,
+   "before": 95,
+   "after": 112
+  },
+  "channels-gbr": {
+   "cases": 218,
+   "before": 204,
+   "after": 211
+  },
+  "corpus": {
+   "cases": 166,
+   "before": 155,
+   "after": 161
+  },
+  "diagram-r1": {
+   "cases": 1,
+   "before": true,
+   "after": true
+  },
+  "event-r2": {
+   "cases": 3,
+   "before": 3,
+   "after": 3
+  },
+  "gamma-0.80": {
+   "cases": 218,
+   "before": 186,
+   "after": 192
+  },
+  "gamma-1.25": {
+   "cases": 218,
+   "before": 183,
+   "after": 190
+  },
+  "holdout-r1": {
+   "cases": 32,
+   "before": 27,
+   "after": 27
+  },
+  "holdout-r2": {
+   "cases": 36,
+   "before": 18,
+   "after": 21
+  },
+  "independent": {
+   "cases": 9,
+   "before": 9,
+   "after": 9
+  },
+  "independent-r2": {
+   "cases": 30,
+   "before": 27,
+   "after": 28
+  },
+  "independent-r3": {
+   "cases": 10,
+   "before": 10,
+   "after": 10
+  },
+  "jpeg-85": {
+   "cases": 218,
+   "before": 196,
+   "after": 203
+  },
+  "robustness-r1": {
+   "cases": 30,
+   "before": 30,
+   "after": 30
+  },
+  "scale-0.40": {
+   "cases": 218,
+   "before": 173,
+   "after": 181
+  },
+  "scale-0.60": {
+   "cases": 218,
+   "before": 190,
+   "after": 197
+  },
+  "scale-0.80": {
+   "cases": 218,
+   "before": 195,
+   "after": 202
+  },
+  "scale-1.30": {
+   "cases": 218,
+   "before": 199,
+   "after": 206
+  },
+  "trim-1pct": {
+   "cases": 218,
+   "before": 196,
+   "after": 201
+  },
+  "video-match-r1": {
+   "cases": 20,
+   "before": 20,
+   "after": 20
+  },
+  "video-match-r2": {
+   "cases": 32,
+   "before": 32,
+   "after": 32
+  },
+  "video-match-r3": {
+   "cases": 9,
+   "before": 9,
+   "after": 9
+  },
+  "video-varied-r1": {
+   "cases": 40,
+   "before": 26,
+   "after": 26
+  },
+  "window-dark-left": {
+   "cases": 218,
+   "before": 204,
+   "after": 211
+  },
+  "window-light-right": {
+   "cases": 218,
+   "before": 204,
+   "after": 211
+  },
+  "window-wallpaper": {
+   "cases": 218,
+   "before": 194,
+   "after": 204
+  }
+ },
+ "changes": [
+  {
+   "key": "corpus/frame-00125-11f4a76e5aca/gamma-1.25",
+   "split": "held",
+   "fields": [
+    "active",
+    "confidence",
+    "ghost",
+    "hold",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    [
+     "board",
+     "hold",
+     "active"
+    ]
+   ]
+  },
+  {
+   "key": "corpus/frame-00129-acd0808a204b/gamma-1.25",
+   "split": "held",
+   "fields": [
+    "confidence",
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "ghost"
+    ],
+    [
+     "board"
+    ]
+   ]
+  },
+  {
+   "key": "corpus/frame-00131-3587d4391808/gamma-0.80",
+   "split": "held",
+   "fields": [
+    "active",
+    "confidence",
+    "ghost",
+    "hold",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board",
+     "active",
+     "ghost"
+    ],
+    [
+     "board",
+     "hold",
+     "active",
+     "ghost"
+    ]
+   ]
+  },
+  {
+   "key": "corpus/frame-00150-89671fcd150a/identity",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00150-89671fcd150a/scale-0.40",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00150-89671fcd150a/scale-0.60",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00150-89671fcd150a/scale-0.80",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00150-89671fcd150a/scale-1.30",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00150-89671fcd150a/window-dark-left",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00150-89671fcd150a/window-light-right",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00150-89671fcd150a/trim-1pct",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00150-89671fcd150a/jpeg-85",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00150-89671fcd150a/gamma-0.80",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00150-89671fcd150a/gamma-1.25",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00150-89671fcd150a/channels-gbr",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00150-89671fcd150a/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00151-4e41f6a034d7/identity",
+   "split": "dev",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00151-4e41f6a034d7/scale-0.40",
+   "split": "dev",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00151-4e41f6a034d7/scale-0.60",
+   "split": "dev",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00151-4e41f6a034d7/scale-0.80",
+   "split": "dev",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00151-4e41f6a034d7/scale-1.30",
+   "split": "dev",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00151-4e41f6a034d7/window-dark-left",
+   "split": "dev",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00151-4e41f6a034d7/window-light-right",
+   "split": "dev",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00151-4e41f6a034d7/jpeg-85",
+   "split": "dev",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00151-4e41f6a034d7/gamma-0.80",
+   "split": "dev",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00151-4e41f6a034d7/gamma-1.25",
+   "split": "dev",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00151-4e41f6a034d7/channels-gbr",
+   "split": "dev",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00151-4e41f6a034d7/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00152-b8544d8bb385/identity",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00152-b8544d8bb385/scale-0.40",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00152-b8544d8bb385/scale-0.60",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00152-b8544d8bb385/scale-0.80",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00152-b8544d8bb385/scale-1.30",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00152-b8544d8bb385/window-dark-left",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00152-b8544d8bb385/window-light-right",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00152-b8544d8bb385/trim-1pct",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00152-b8544d8bb385/jpeg-85",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00152-b8544d8bb385/gamma-0.80",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00152-b8544d8bb385/gamma-1.25",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00152-b8544d8bb385/channels-gbr",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00152-b8544d8bb385/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00155-5c81862a2f9d/identity",
+   "split": "dev",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00155-5c81862a2f9d/scale-0.40",
+   "split": "dev",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00155-5c81862a2f9d/scale-0.60",
+   "split": "dev",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00155-5c81862a2f9d/scale-0.80",
+   "split": "dev",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00155-5c81862a2f9d/scale-1.30",
+   "split": "dev",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00155-5c81862a2f9d/window-dark-left",
+   "split": "dev",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00155-5c81862a2f9d/window-light-right",
+   "split": "dev",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00155-5c81862a2f9d/trim-1pct",
+   "split": "dev",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00155-5c81862a2f9d/jpeg-85",
+   "split": "dev",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00155-5c81862a2f9d/gamma-0.80",
+   "split": "dev",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00155-5c81862a2f9d/gamma-1.25",
+   "split": "dev",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00155-5c81862a2f9d/channels-gbr",
+   "split": "dev",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00155-5c81862a2f9d/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00156-8e0369a01d26/identity",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00156-8e0369a01d26/scale-0.40",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00156-8e0369a01d26/scale-0.60",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00156-8e0369a01d26/scale-0.80",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00156-8e0369a01d26/scale-1.30",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00156-8e0369a01d26/window-dark-left",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00156-8e0369a01d26/window-light-right",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00156-8e0369a01d26/trim-1pct",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00156-8e0369a01d26/jpeg-85",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00156-8e0369a01d26/gamma-0.80",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00156-8e0369a01d26/gamma-1.25",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00156-8e0369a01d26/channels-gbr",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00156-8e0369a01d26/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00157-b337e3f7ac9c/identity",
+   "split": "dev",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00157-b337e3f7ac9c/scale-0.40",
+   "split": "dev",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00157-b337e3f7ac9c/scale-0.60",
+   "split": "dev",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00157-b337e3f7ac9c/scale-0.80",
+   "split": "dev",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00157-b337e3f7ac9c/scale-1.30",
+   "split": "dev",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00157-b337e3f7ac9c/window-dark-left",
+   "split": "dev",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00157-b337e3f7ac9c/window-light-right",
+   "split": "dev",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00157-b337e3f7ac9c/trim-1pct",
+   "split": "dev",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00157-b337e3f7ac9c/jpeg-85",
+   "split": "dev",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00157-b337e3f7ac9c/gamma-0.80",
+   "split": "dev",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00157-b337e3f7ac9c/gamma-1.25",
+   "split": "dev",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00157-b337e3f7ac9c/channels-gbr",
+   "split": "dev",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00157-b337e3f7ac9c/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "independent/20260828_233144_935b03/gamma-1.25",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "independent/20260910_175308_c7b83d/trim-1pct",
+   "split": "dev",
+   "fields": [
+    "active",
+    "confidence",
+    "ghost",
+    "hold",
+    "lattice",
+    "occupied",
+    "queue",
+    "types"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board",
+     "active",
+     "ghost"
+    ],
+    [
+     "board",
+     "queue",
+     "hold",
+     "active",
+     "ghost"
+    ]
+   ]
+  },
+  {
+   "key": "independent/20260910_180000_0b7e18/trim-1pct",
+   "split": "held",
+   "fields": [
+    "active",
+    "confidence",
+    "ghost",
+    "lattice",
+    "occupied",
+    "queue",
+    "types"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board",
+     "queue",
+     "active",
+     "ghost"
+    ],
+    [
+     "board",
+     "queue",
+     "active",
+     "ghost"
+    ]
+   ]
+  },
+  {
+   "key": "independent-r2/20260910_165540/scale-0.40",
+   "split": "held",
+   "fields": [
+    "lattice",
+    "queue",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "queue"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "independent-r2/20260919_001841/scale-0.40",
+   "split": "dev",
+   "fields": [
+    "active",
+    "confidence",
+    "ghost",
+    "lattice",
+    "occupied",
+    "queue"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board",
+     "queue",
+     "active",
+     "ghost"
+    ],
+    [
+     "queue"
+    ]
+   ]
+  },
+  {
+   "key": "independent-r2/20260829_021151/identity",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "independent-r2/20260829_021151/scale-0.40",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "independent-r2/20260829_021151/scale-0.60",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "independent-r2/20260829_021151/scale-0.80",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "independent-r2/20260829_021151/scale-1.30",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "independent-r2/20260829_021151/window-dark-left",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "independent-r2/20260829_021151/window-light-right",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "independent-r2/20260829_021151/trim-1pct",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "hold",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    [
+     "hold"
+    ]
+   ]
+  },
+  {
+   "key": "independent-r2/20260829_021151/jpeg-85",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "independent-r2/20260829_021151/gamma-0.80",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "hold",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    [
+     "hold"
+    ]
+   ]
+  },
+  {
+   "key": "independent-r2/20260829_021151/gamma-1.25",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "hold",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    [
+     "hold"
+    ]
+   ]
+  },
+  {
+   "key": "independent-r2/20260829_021151/channels-gbr",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "independent-r2/20260829_021151/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "independent-r2/20261211_050646/jpeg-85",
+   "split": "held",
+   "fields": [
+    "active",
+    "confidence",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board",
+     "active",
+     "ghost"
+    ],
+    [
+     "ghost"
+    ]
+   ]
+  },
+  {
+   "key": "independent-r2/20261211_050646/gamma-0.80",
+   "split": "held",
+   "fields": [
+    "active",
+    "lattice",
+    "occupied",
+    "queue",
+    "types"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board",
+     "queue",
+     "active",
+     "ghost"
+    ],
+    [
+     "ghost"
+    ]
+   ]
+  },
+  {
+   "key": "independent-r3/20260904_234042/window-dark-left",
+   "split": "held",
+   "fields": [
+    "lattice",
+    "queue",
+    "types"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "independent-r3/20260904_234042/window-light-right",
+   "split": "held",
+   "fields": [
+    "lattice",
+    "types"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "independent-r3/20260909_002245/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "lattice",
+    "queue",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "queue"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "independent-r3/20260910_171823/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "hold",
+    "lattice",
+    "queue",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "queue",
+     "hold"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "independent-r3/20260910_172011/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "lattice",
+    "queue",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "queue"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "independent-r3/20260910_173951/window-dark-left",
+   "split": "held",
+   "fields": [
+    "lattice",
+    "types"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "independent-r3/20260910_173951/window-light-right",
+   "split": "held",
+   "fields": [
+    "lattice",
+    "types"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "independent-r3/20260919_002030/window-dark-left",
+   "split": "held",
+   "fields": [
+    "lattice",
+    "queue",
+    "types"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "video-varied-r1/cat9TbAwRWU_t249.00/identity",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    [
+     "board"
+    ]
+   ]
+  },
+  {
+   "key": "video-varied-r1/bkGng6XOUqU_t249.00/identity",
+   "split": "dev",
+   "fields": [
+    "confidence",
+    "hold",
+    "lattice",
+    "occupied",
+    "queue",
+    "types"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board",
+     "queue",
+     "hold",
+     "active"
+    ],
+    [
+     "board",
+     "active"
+    ]
+   ]
+  },
+  {
+   "key": "calibration-r2/cal2_clean_10_1fcd150a/identity",
+   "split": "dev",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "calibration-r2/cal2_clean_13_f6a034d7/identity",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "calibration-r2/cal2_clean_19_862a2f9d/identity",
+   "split": "dev",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "calibration-r2/cal2_0_935b03_jpeg/identity",
+   "split": "dev",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "calibration-r2/cal2_0_935b03_blur/identity",
+   "split": "dev",
+   "fields": [
+    "confidence",
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "calibration-r2/cal2_c_1_89671f_jpeg/identity",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "calibration-r2/cal2_c_1_89671f_blur/identity",
+   "split": "dev",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "calibration-r2/cal2_c_1_89671f_down/identity",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "calibration-r2/cal2_c_1_89671f_pad/identity",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "calibration-r2/cal2_c_4_4e41f6_jpeg/identity",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "calibration-r2/cal2_c_4_4e41f6_per/identity",
+   "split": "dev",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "calibration-r2/cal2_c_4_4e41f6_down/identity",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "calibration-r2/cal2_c_4_4e41f6_pad/identity",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "calibration-r2/cal2_c_6_262c8f_blur/identity",
+   "split": "dev",
+   "fields": [
+    "active",
+    "confidence",
+    "ghost",
+    "hold",
+    "lattice",
+    "occupied",
+    "producer",
+    "queue",
+    "types"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board",
+     "queue",
+     "hold",
+     "active",
+     "ghost"
+    ],
+    [
+     "active",
+     "ghost"
+    ]
+   ]
+  },
+  {
+   "key": "calibration-r2/cal2_c_10_5c8186_jpeg/identity",
+   "split": "dev",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "calibration-r2/cal2_c_10_5c8186_blur/identity",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "calibration-r2/cal2_c_10_5c8186_down/identity",
+   "split": "dev",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "calibration-r2/cal2_c_10_5c8186_pad/identity",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "holdout-r2/h2_clean_1_29021151/identity",
+   "split": "held",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "holdout-r2/h2_perspective_4_29193736/identity",
+   "split": "held",
+   "fields": [
+    "active",
+    "confidence",
+    "ghost",
+    "lattice",
+    "occupied",
+    "producer",
+    "queue",
+    "types"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board",
+     "queue",
+     "hold",
+     "active",
+     "ghost"
+    ],
+    [
+     "board",
+     "queue",
+     "hold",
+     "active",
+     "ghost"
+    ]
+   ]
+  },
+  {
+   "key": "holdout-r2/h2_downscale_1_4d8bb385/identity",
+   "split": "dev",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "holdout-r2/h2_jpeg_0_29021151/identity",
+   "split": "dev",
+   "fields": [
+    "ghost",
+    "lattice",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    []
+   ]
+  }
+ ]
+}
