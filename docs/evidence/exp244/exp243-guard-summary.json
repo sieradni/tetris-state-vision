@@ -1,0 +1,360 @@
+{
+ "format": "real-screenshot-hold-guard-1",
+ "baseline_dir": "docs/evidence/event-r2-r1",
+ "fixtures": {
+  "calibration-r2": {
+   "frames": 151,
+   "exact": 110,
+   "hold_exact": 146,
+   "parser_errors": 0,
+   "fixture_sha256": "54f2700be5d9fd207682f5373794e77d9dcf58d8094ce7a38c0cda595a015b4b",
+   "clean_py_sha256": "5d8a9f308911c76fad0a191aeb260ac3620451503f5eda1e07811a28246a7b2c",
+   "git": {
+    "head": "dc825daa2dd3a3fe2e2e106615b730e686dcb05f",
+    "dirty": false
+   },
+   "report": "runs/exp243-guard/calibration-r2.json",
+   "baseline_report": "docs/evidence/event-r2-r1/calibration-r2.json",
+   "baseline_fixture_sha256": "54f2700be5d9fd207682f5373794e77d9dcf58d8094ce7a38c0cda595a015b4b",
+   "baseline_exact": 107,
+   "baseline_hold_exact": 147,
+   "changed_frames": [
+    {
+     "sample_id": "cal2_2_b11850_occ",
+     "fields": {
+      "exact": {
+       "before": false,
+       "after": true
+      },
+      "board_exact": {
+       "before": false,
+       "after": true
+      },
+      "ghost_exact": {
+       "before": false,
+       "after": true
+      }
+     }
+    },
+    {
+     "sample_id": "cal2_5_0b7e18_occ",
+     "fields": {
+      "ghost_exact": {
+       "before": true,
+       "after": false
+      }
+     }
+    },
+    {
+     "sample_id": "cal2_6_93ee52_per",
+     "fields": {
+      "hold_exact": {
+       "before": false,
+       "after": true
+      },
+      "hold_predicted": {
+       "before": "O",
+       "after": null
+      }
+     }
+    },
+    {
+     "sample_id": "cal2_7_daef9b_down",
+     "fields": {
+      "board_exact": {
+       "before": false,
+       "after": true
+      },
+      "active_exact": {
+       "before": false,
+       "after": true
+      }
+     }
+    },
+    {
+     "sample_id": "cal2_pad_3_c7b83d",
+     "fields": {
+      "exact": {
+       "before": false,
+       "after": true
+      },
+      "queue_exact": {
+       "before": false,
+       "after": true
+      }
+     }
+    },
+    {
+     "sample_id": "cal2_c_0_c66e67_rot",
+     "fields": {
+      "queue_exact": {
+       "before": true,
+       "after": false
+      }
+     }
+    },
+    {
+     "sample_id": "cal2_c_2_42bdc4_per",
+     "fields": {
+      "board_exact": {
+       "before": false,
+       "after": true
+      }
+     }
+    },
+    {
+     "sample_id": "cal2_c_5_6bf4fc_pad",
+     "fields": {
+      "exact": {
+       "before": false,
+       "after": true
+      },
+      "active_exact": {
+       "before": false,
+       "after": true
+      }
+     }
+    },
+    {
+     "sample_id": "cal2_c_7_5420d4_per",
+     "fields": {
+      "queue_exact": {
+       "before": false,
+       "after": true
+      },
+      "hold_exact": {
+       "before": true,
+       "after": false
+      },
+      "hold_predicted": {
+       "before": "L",
+       "after": "O"
+      }
+     }
+    },
+    {
+     "sample_id": "cal2_c_9_6af11e_down",
+     "fields": {
+      "exact": {
+       "before": false,
+       "after": true
+      },
+      "ghost_exact": {
+       "before": false,
+       "after": true
+      }
+     }
+    },
+    {
+     "sample_id": "cal2_c_10_5c8186_per",
+     "fields": {
+      "queue_exact": {
+       "before": false,
+       "after": true
+      }
+     }
+    },
+    {
+     "sample_id": "cal2_c_11_11f4a7_per",
+     "fields": {
+      "queue_exact": {
+       "before": false,
+       "after": true
+      },
+      "hold_exact": {
+       "before": true,
+       "after": false
+      },
+      "hold_predicted": {
+       "before": "O",
+       "after": "Z"
+      }
+     }
+    },
+    {
+     "sample_id": "cal2_c_11_11f4a7_down",
+     "fields": {
+      "exact": {
+       "before": true,
+       "after": false
+      },
+      "board_exact": {
+       "before": true,
+       "after": false
+      },
+      "active_exact": {
+       "before": true,
+       "after": false
+      },
+      "ghost_exact": {
+       "before": true,
+       "after": false
+      }
+     }
+    }
+   ],
+   "exact_regressions": [
+    "cal2_c_11_11f4a7_down"
+   ],
+   "exact_gains": [
+    "cal2_2_b11850_occ",
+    "cal2_pad_3_c7b83d",
+    "cal2_c_5_6bf4fc_pad",
+    "cal2_c_9_6af11e_down"
+   ],
+   "hold_regressions": [
+    "cal2_c_7_5420d4_per",
+    "cal2_c_11_11f4a7_per"
+   ],
+   "hold_gains": [
+    "cal2_6_93ee52_per"
+   ]
+  },
+  "holdout-r1": {
+   "frames": 32,
+   "exact": 26,
+   "hold_exact": 32,
+   "parser_errors": 0,
+   "fixture_sha256": "a412100c0714848df05f47912a1a0a5f1a82060a7160a635e45f91cfe6643db1",
+   "clean_py_sha256": "5d8a9f308911c76fad0a191aeb260ac3620451503f5eda1e07811a28246a7b2c",
+   "git": {
+    "head": "dc825daa2dd3a3fe2e2e106615b730e686dcb05f",
+    "dirty": false
+   },
+   "report": "runs/exp243-guard/holdout-r1.json",
+   "baseline_report": "docs/evidence/event-r2-r1/holdout-r1.json",
+   "baseline_fixture_sha256": "a412100c0714848df05f47912a1a0a5f1a82060a7160a635e45f91cfe6643db1",
+   "baseline_exact": 27,
+   "baseline_hold_exact": 32,
+   "changed_frames": [
+    {
+     "sample_id": "hold_occ_c_232802",
+     "fields": {
+      "exact": {
+       "before": true,
+       "after": false
+      },
+      "board_exact": {
+       "before": true,
+       "after": false
+      },
+      "ghost_exact": {
+       "before": true,
+       "after": false
+      }
+     }
+    }
+   ],
+   "exact_regressions": [
+    "hold_occ_c_232802"
+   ],
+   "exact_gains": [],
+   "hold_regressions": [],
+   "hold_gains": []
+  },
+  "holdout-r2": {
+   "frames": 36,
+   "exact": 22,
+   "hold_exact": 30,
+   "parser_errors": 0,
+   "fixture_sha256": "32ffb1add21c6361352245f3285b6d3fde9769f36fa61389e583b87d318a6afc",
+   "clean_py_sha256": "5d8a9f308911c76fad0a191aeb260ac3620451503f5eda1e07811a28246a7b2c",
+   "git": {
+    "head": "dc825daa2dd3a3fe2e2e106615b730e686dcb05f",
+    "dirty": false
+   },
+   "report": "runs/exp243-guard/holdout-r2.json",
+   "baseline_report": "docs/evidence/event-r2-r1/holdout-r2.json",
+   "baseline_fixture_sha256": "32ffb1add21c6361352245f3285b6d3fde9769f36fa61389e583b87d318a6afc",
+   "baseline_exact": 22,
+   "baseline_hold_exact": 30,
+   "changed_frames": [
+    {
+     "sample_id": "h2_perspective_2_26223710",
+     "fields": {
+      "active_exact": {
+       "before": false,
+       "after": true
+      },
+      "ghost_exact": {
+       "before": false,
+       "after": true
+      }
+     }
+    },
+    {
+     "sample_id": "h2_perspective_3_13211305",
+     "fields": {
+      "queue_exact": {
+       "before": true,
+       "after": false
+      }
+     }
+    },
+    {
+     "sample_id": "h2_jpeg_2_09215858",
+     "fields": {
+      "active_exact": {
+       "before": true,
+       "after": false
+      },
+      "ghost_exact": {
+       "before": true,
+       "after": false
+      }
+     }
+    },
+    {
+     "sample_id": "h2_theme_pad_square",
+     "fields": {
+      "queue_exact": {
+       "before": true,
+       "after": false
+      }
+     }
+    }
+   ],
+   "exact_regressions": [],
+   "exact_gains": [],
+   "hold_regressions": [],
+   "hold_gains": []
+  },
+  "robustness-r1": {
+   "frames": 30,
+   "exact": 30,
+   "hold_exact": 30,
+   "parser_errors": 0,
+   "fixture_sha256": "aefbee109591a828984c4949dde11af5e6a38980dc58d9c41e6ad3aef1674d0b",
+   "clean_py_sha256": "5d8a9f308911c76fad0a191aeb260ac3620451503f5eda1e07811a28246a7b2c",
+   "git": {
+    "head": "dc825daa2dd3a3fe2e2e106615b730e686dcb05f",
+    "dirty": false
+   },
+   "report": "runs/exp243-guard/robustness-r1.json",
+   "baseline_report": "docs/evidence/event-r2-r1/robustness-r1.json",
+   "baseline_fixture_sha256": "aefbee109591a828984c4949dde11af5e6a38980dc58d9c41e6ad3aef1674d0b",
+   "baseline_exact": 30,
+   "baseline_hold_exact": 30,
+   "changed_frames": [],
+   "exact_regressions": [],
+   "exact_gains": [],
+   "hold_regressions": [],
+   "hold_gains": []
+  }
+ },
+ "provenance_errors": [],
+ "totals": {
+  "frames": 249,
+  "exact": 188,
+  "hold_exact": 238,
+  "exact_regressions": 2,
+  "exact_gains": 4,
+  "hold_regressions": 2,
+  "hold_gains": 1,
+  "parser_errors": 0
+ },
+ "git": {
+  "head": "dc825daa2dd3a3fe2e2e106615b730e686dcb05f",
+  "dirty": false
+ }
+}

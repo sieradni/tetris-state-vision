@@ -20524,3 +20524,24 @@ Pre-registered 2026-12-23, before any `held` or `audit` read of this candidate. 
 - Kill: any parser error; a scorecard frame going from exact to inexact; `held` identity below `116/119` or `held` variants below `1,173/1,309`; a registered `held` transform below its 0.5.11 count by more than `1`; a guard fixture below `107/151`, `27/32`, `22/36` or `30/30`; admitted and inexact `held` variants above `0.1067` of those admitted; or an `audit` client losing more than `2` exact fields.
 - Cheapest instrument: the four guard fixtures, then the shipped read on `dev`. Learning-path check: no training, weight, label or `occupancy_*` flag; only the existing structural stage changes.
 - Cost: `6,144` MiB, `5,400` s, `8` one-thread workers. Disk: under `40` MiB of reports under `runs/`.
+
+**Result (2026-12-23): passed; no kill fired. Clean `9697a8e`.** Baseline is the `0.5.11` parser, for `audit` the speed commit, whose output is identical.
+
+| measure | `0.5.11` | EXP-244 | bar |
+|---|---|---|---|
+| exact `audit` fields, of `182` | `63` | `135` | `93` |
+| exact `audit` renders, of `42` | `0` | `16` | none |
+| `held` variants, `119` frames, of `1,309` | `1,173` | `1,182` | `1,173` |
+| `held` variants, `115` unopened frames, of `1,265` | `1,134` | `1,142` | `1,134` |
+| `held` identity, of `119` | `116` | `116` | `116` |
+| scorecard, of `154` | `137` | `137` | no loss |
+| `calibration-r2` / `holdout-r1` / `holdout-r2` / `robustness-r1` | `108` / `27` / `22` / `30` | `111` / `27` / `22` / `30` | `107` / `27` / `22` / `30` |
+| admitted `held` variants that are inexact | `47/486` | `49/490` | share `0.1067` |
+| median read, one thread | `1,982.1` ms | `520.3` ms | ratio `2.5`, measured `3.92` |
+
+- Over all `3,185` reads `24` became exact and `3` stopped being exact: `frame-00003` at `scale-0.80`, `20261211_050646` at `jpeg-85`, and `frame-00008` on a wallpaper. In the last, the picture shows the falling `I` over columns `2` to `5`, which is what the parser now reads, and the label says `3` to `6`. The label was not changed, so the frame is scored as wrong.
+- The gain on real frames is small (`+9` of `1,309`, `+5` of them at `gamma-1.25`) and is a count on a fixed set, not a claim about new screenshots. The large gain is on synthetic looks.
+- Still wrong: `console_green_v4` boards (`0/14`); on the clients that may be looked at, `480`-pixel handhelds, `10`-pixel cells, cells that are not square, and a playfield set a few pixels inside a double frame. A detailed wallpaper stays at `74/119`.
+- The two latency runs differ in absolute time (`1,193.9` ms and `1,982.1` ms for the same `0.5.11` parser) because the host was busier in the second. Only the ratio within one run is used.
+- The `0.5.11` read record was made while the new instrument was not yet committed, so its receipt says `git_dirty: true`. The report names the parser by digest, `9a59a147...`, which is the released `clean.py`.
+- Evidence: `docs/evidence/exp244/` (per-case records are the `.json.gz` files; `held-summary.json` comes from `scripts/read_snapshot.py summary`).

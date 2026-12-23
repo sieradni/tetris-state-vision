@@ -1,0 +1,148 @@
+{
+ "format": "read-snapshot-difference-1",
+ "clean_py_sha256": [
+  "9a59a147a1f4af71f68ba7d21db4fc9e4548b4dd38a59ae8af40ca79f3aba147",
+  "c821b416fb51a18c7ec26d7c638481d356550f16813299dbc207e8e3a0f61f61"
+ ],
+ "cases": 3185,
+ "changed": 0,
+ "exact": [
+  2765,
+  2765
+ ],
+ "gained": [],
+ "lost": [],
+ "groups": {
+  "calibration-r2": {
+   "cases": 151,
+   "before": 108,
+   "after": 108
+  },
+  "channels-gbr": {
+   "cases": 218,
+   "before": 211,
+   "after": 211
+  },
+  "corpus": {
+   "cases": 166,
+   "before": 161,
+   "after": 161
+  },
+  "diagram-r1": {
+   "cases": 1,
+   "before": true,
+   "after": true
+  },
+  "event-r2": {
+   "cases": 3,
+   "before": 3,
+   "after": 3
+  },
+  "gamma-0.80": {
+   "cases": 218,
+   "before": 176,
+   "after": 176
+  },
+  "gamma-1.25": {
+   "cases": 218,
+   "before": 172,
+   "after": 172
+  },
+  "holdout-r1": {
+   "cases": 32,
+   "before": 27,
+   "after": 27
+  },
+  "holdout-r2": {
+   "cases": 36,
+   "before": 22,
+   "after": 22
+  },
+  "independent": {
+   "cases": 9,
+   "before": 9,
+   "after": 9
+  },
+  "independent-r2": {
+   "cases": 30,
+   "before": 28,
+   "after": 28
+  },
+  "independent-r3": {
+   "cases": 10,
+   "before": 10,
+   "after": 10
+  },
+  "jpeg-85": {
+   "cases": 218,
+   "before": 203,
+   "after": 203
+  },
+  "robustness-r1": {
+   "cases": 30,
+   "before": 30,
+   "after": 30
+  },
+  "scale-0.40": {
+   "cases": 218,
+   "before": 175,
+   "after": 175
+  },
+  "scale-0.60": {
+   "cases": 218,
+   "before": 189,
+   "after": 189
+  },
+  "scale-0.80": {
+   "cases": 218,
+   "before": 201,
+   "after": 201
+  },
+  "scale-1.30": {
+   "cases": 218,
+   "before": 203,
+   "after": 203
+  },
+  "trim-1pct": {
+   "cases": 218,
+   "before": 201,
+   "after": 201
+  },
+  "video-match-r1": {
+   "cases": 20,
+   "before": 20,
+   "after": 20
+  },
+  "video-match-r2": {
+   "cases": 32,
+   "before": 32,
+   "after": 32
+  },
+  "video-match-r3": {
+   "cases": 9,
+   "before": 9,
+   "after": 9
+  },
+  "video-varied-r1": {
+   "cases": 40,
+   "before": 25,
+   "after": 25
+  },
+  "window-dark-left": {
+   "cases": 218,
+   "before": 211,
+   "after": 211
+  },
+  "window-light-right": {
+   "cases": 218,
+   "before": 211,
+   "after": 211
+  },
+  "window-wallpaper": {
+   "cases": 218,
+   "before": 127,
+   "after": 127
+  }
+ },
+ "changes": []
+}

@@ -9554,3 +9554,31 @@ fails if the rule cannot find it - the case the real frames alone would not dist
 - Root cause: `_window_box` accepted a single straight edge, and a tall panel on the right of a flat page has one. The frame was cropped flush to the panel, whose own border was then lost.
 - Repair: the crop needs straight edges on at least two sides (`ae7eb33`), tested by `test_a_side_panel_edge_is_not_a_window_edge`. The page is back to `400` lines and the allowance names the new digest.
 - Detection class: **full-suite regression gate**. Instrument: the bounded full suite, which caught it before release and needed no repair. Named green runs: `runs/suite-checkpoint-r255-job.json`, with the parser bars re-measured in `runs/exp241-held-candidate-r2-job.json`, `runs/exp241-real-screenshot-scorecard-r2-job.json` and `runs/exp241-hold-guard-r2-job.json`.
+
+## V-501 - the unseen-client instrument crashed on wide clients, then cut fixed-size layouts off
+
+- Symptom: the first baseline run `runs/exp242-zoo-baseline-job.json` failed before any read, on clients whose native picture is wider than `1,024` pixels. After that was repaired (`616ca34`), both the baseline and the EXP-242 candidate read `0/98` renders, which looked like a parser result.
+- Root cause: every client was set to `36`-pixel cells. The phone, console and stream layouts draw on a fixed canvas, so larger cells pushed the floor off the picture and put buttons over the board. No test looked at the pictures' own geometry.
+- Repair: a layout is enlarged only when its canvas grows with its cells (`dc825da`). `test_no_layout_is_enlarged_past_its_own_picture` checks the floor and the buttons of all clients. The `0/98` figures stay in the EXP-242 record and are not used as evidence about the parser.
+- Detection class: **measurement-instrument validity**. Instrument: that test in `tests/test_read_instruments.py`. Named green runs: `runs/exp243-audit-before-job.json` and `runs/exp244-audit-job.json`.
+
+## V-502 - the first speed rewrite moved diagnostics in 174 reads
+
+- Symptom: `runs/exp242-equal-fast.json` lists `174` of `3,185` reads whose stored rectilinearity or perspective residual changed, with every board, queue and hold equal.
+- Root cause: `best_offset` picks a maximum among near-equal scores, and the array version summed them in another order, so rounding broke ties differently.
+- Repair: near-ties are measured again with the original arithmetic. `runs/exp242-equal-fast-r2.json` lists `0` changes.
+- Detection class: **output-equality of a speed change** (new class). Instrument: `scripts/read_snapshot.py compare --require-equal`, which compares every kept field and caught it before the commit. Named green run: `runs/exp242-snapshot-fast-r2-job.json`.
+
+## V-503 - run evidence was overwritten during development
+
+- Symptom: the per-case record of the first speed attempt, `runs/exp242-snapshot-fast.json`, is gone, and some development receipts were replaced when a run name was used twice. Several development checks of `54` to `87` s also ran outside `scripts/run_bounded.py`.
+- Root cause: the agent deleted a report before a repeat run, against the standing rule that run evidence is never deleted, and its wrapper script removed an old receipt of the same name.
+- Repair: the wrapper refuses a used name and runs every check through the bounded runner. The deleted record cannot be recovered; its receipt `runs/exp242-snapshot-fast-job.json` and the comparisons listing all `174` differences (`runs/exp242-equal-fast.json`, `runs/exp242-equal-fast-r1.json`) remain. No figure in any card rests on the lost file.
+- Detection class: **evidence retention**. Instrument: the refusal of used names. Named green run: `runs/exp243-snapshot-job.json`.
+
+## V-504 - rules developed on `dev` frames broke held frames, twice
+
+- Symptom: the EXP-242 candidate had a net gain on `dev`, and then lost four corpus frames under most changes, `holdout-r2` (`21/36`) and `robustness-r1` (`29/30`). Its successor lost one `holdout-r1` frame (`26/32`).
+- Root cause: three rules were written too widely. A block with a dark margin was recognised by a lit middle and four lit quarters, which the "A" of a clear banner also has. A light field was repainted on every light board, including those that already read right. A cell partly under a cover was measured with the cover's pixels.
+- Repair: the lit face must be a filled rectangle; the field is repainted only on a retry that must show a piece and its landing ghost; a partly covered cell is measured on its visible part (`dc825da`, `9697a8e`). Tests: `LetterTests`, `RetryTests` and `CoverTests` in `tests/test_unseen_looks.py`.
+- Detection class: **off-distribution regression guard**. Instrument: `scripts/real_screenshot_hold_guard.py` and the `held` split, which caught both before any release and needed no repair. The development loop skipped the guard fixtures; they now run before a card is registered. Named green runs: `runs/exp244-guard-job.json` and `runs/exp244-snapshot-job.json`.

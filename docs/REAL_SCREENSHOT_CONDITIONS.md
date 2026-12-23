@@ -50,11 +50,26 @@ all right.
 The held frames come from the same clients as the development frames, so this measures robustness
 to image conditions. It is not an accuracy figure for new screenshots or unseen clients.
 
+## Since `0.5.11` (EXP-244, not released)
+
+The same `119` held frames read `1,182/1,309` under the eleven changes, against `1,173`. The
+unchanged images stay at `116/119` and no change reads fewer frames than before; `gamma-1.25`
+moved most, from `94` to `99`. Four of the held frames were opened to repair a defect, and on the
+other `115` the count went from `1,134` to `1,142` of `1,265`. A read takes about a quarter of the
+time it did.
+
+To see whether the rules are tied to the games they were written on, `scripts/clean_read_zoo.py`
+draws clean synthetic clients. Three of them were never looked at. On those, `0.5.11` read `63` of
+`182` fields and no whole frame; the current parser reads `135` fields and `16` of `42` whole
+frames. One of the three still has no board right. This is a test of generality on synthetic
+pictures, not an accuracy figure for real games.
+
 ## Evidence
 
 Card and result: EXP-241 in [EXPERIMENT_CARDS.md](EXPERIMENT_CARDS.md). Reports and receipts:
 `docs/evidence/exp241/` (`held-baseline.json` at clean `5c2e39e`; `held-candidate.json`,
-`report.json` and `guard-summary.json` at clean `ae7eb33`). Reproduce:
+`report.json` and `guard-summary.json` at clean `ae7eb33`). For EXP-244: `docs/evidence/exp244/`.
+Reproduce the EXP-241 figures:
 
 ```powershell
 .venv/Scripts/python.exe scripts/run_bounded.py --memory-mib 4096 --wall-seconds 5400 --work-items 2616 --threads 1 --receipt runs/conditions-job.json -- "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe" -X utf8 scripts/metamorphic_real.py --split held --workers 5 --report runs/conditions.json
