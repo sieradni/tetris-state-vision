@@ -20656,3 +20656,27 @@ Pre-registered 2026-12-23, before any `held`, `word` or `audit` read of this can
 - Refused during development: a white level of `140` (two real video frames and one guard frame lost) and cutting the board's own white frame out of the shapes (one video frame and one guard frame lost).
 - Learning-path check: no training, weight, label or `occupancy_*` flag; only the existing structural stage changes.
 - Cost: `6,144` MiB, `2,700` s, `7` one-thread workers. Disk: under `40` MiB of reports under `runs/`.
+
+**Result (2026-12-23): passed; no kill fired. Clean `7b31f00`.**
+
+| measure | EXP-247 | EXP-248 | bar |
+|---|---|---|---|
+| `number-dark`, of `116` | `59` | `110` | none |
+| `number-light`, of `116` | `72` | `107` | none |
+| both, of `232` | `131` | `217` | `191` |
+| `sparks`, of `116` | `111` | `111` | not lower |
+| `word`, first score, of `116` | `53` | `55` | not lower |
+| registered `held` variants, of `1,309` | `1,196` | `1,198` | `1,196` |
+| the same, `115` unopened frames, of `1,265` | `1,157` | `1,159` | none |
+| `held` identity, of `119` | `116` | `116` | `116` |
+| scorecard, of `154` | `139` | `139` | `139`, no loss |
+| six desktops, of `714` | `645` | `645` | `642` |
+| exact `audit` fields, of `182` | `142` | `142` | `142` |
+| guard fixtures | `111` / `27` / `22` / `30` | `111` / `27` / `22` / `30` | level |
+| admitted `held` variants that are inexact | `43/492` | `43/492` | share `0.0874` |
+| read time, one thread | median `335.4`, mean `326.8` ms | median `341.6`, mean `331.5` ms | `1.05`; measured `1.02` and `1.01` |
+
+- Over all `3,185` reads `9` became exact and none stopped. Of the cover reads `2` of `number-light` stopped being exact.
+- A coloured word over the stack still spoils about half of the reads: its ink is no white shape, and the rule does not touch it. This is open.
+- The scorecard does not move. Its `15` misses, by the agent's own reading of the images: a queue label with one piece too many (`frame-00019`), a label row without its visible hole (`20260909_215858`), three dim pieces in the hold box labelled `empty`, a falling I labelled one column off (`frame-00008`), and nine misread boards (explosions, a see-through field in the colour of its garbage, dense scenery, and a grid placed three rows low on the Puyo Puyo Tetris clip). No label was changed.
+- Evidence: `docs/evidence/exp248/`.

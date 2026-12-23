@@ -9604,3 +9604,10 @@ fails if the rule cannot find it - the case the real frames alone would not dist
 - Root cause: a box made by the game's own edges cost a second read, and the card's bar looked at the median alone.
 - Repair: the read that is likely right comes first and the other is made only if the first is incomplete (`6f7eca1`); the EXP-247 bar covers the median and the mean.
 - Detection class: **measurement-instrument validity**. The class's standing instrument, `tests/test_read_instruments.py`, checks scores and not card bars; the summary of `scripts/read_snapshot.py latency` already prints the mean, which is where this was seen. Named green run: `runs/exp247-latency-job.json`.
+
+## V-508 - a number floating over the stack made blocks read as empty
+
+- Symptom: with a one or two digit number drawn over the board, `131` of `232` `held` screenshots that read exactly without it still did (`docs/evidence/exp248/coverbefore.json.gz`).
+- Root cause: a cell was judged on all its pixels, so a white or black stroke through its middle broke the solid-colour share. No instrument drew anything over the board, so the weakness was not measured.
+- Repair: strokes are found by their shape and the cell is judged on its other pixels (`7b31f00`). Tests: `NumberOverBoardTests` in `tests/test_unseen_looks.py`; its first run found that the loops of an outlined "8" were taken for blocks, before the card was run.
+- Detection class: **unmeasured picture condition**. Instrument: the covers in `scripts/metamorphic_real.py`, read with `scripts/read_snapshot.py record --transforms number-dark,number-light,sparks,word`. Named green run: `runs/exp248-cover-job.json`.

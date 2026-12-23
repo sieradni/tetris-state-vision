@@ -1,0 +1,2233 @@
+{
+ "format": "read-snapshot-difference-1",
+ "clean_py_sha256": [
+  "d54e60377756b734370bc97dff0b7fa2222e9d1e3e1155b3eccf1ac8dd534bae",
+  "af331f49190de097b1ac5b3be1951c5fc4e7305107b9663662505cd058ab36f6"
+ ],
+ "cases": 3185,
+ "changed": 137,
+ "exact": [
+  2886,
+  2895
+ ],
+ "gained": [
+  "corpus/frame-00015-22e06460d592/scale-0.40",
+  "corpus/frame-00015-22e06460d592/scale-0.60",
+  "corpus/frame-00015-22e06460d592/scale-0.80",
+  "corpus/frame-00015-22e06460d592/scale-1.30",
+  "corpus/frame-00015-22e06460d592/gamma-0.80",
+  "corpus/frame-00126-1bccdae06bef/scale-0.60",
+  "corpus/frame-00126-1bccdae06bef/scale-1.30",
+  "corpus/frame-00127-d8e3b76d9699/gamma-0.80",
+  "corpus/frame-00131-3587d4391808/scale-0.60"
+ ],
+ "lost": [],
+ "groups": {
+  "calibration-r2": {
+   "cases": 151,
+   "before": 111,
+   "after": 111
+  },
+  "channels-gbr": {
+   "cases": 218,
+   "before": 211,
+   "after": 211
+  },
+  "corpus": {
+   "cases": 166,
+   "before": 161,
+   "after": 161
+  },
+  "diagram-r1": {
+   "cases": 1,
+   "before": true,
+   "after": true
+  },
+  "event-r2": {
+   "cases": 3,
+   "before": 3,
+   "after": 3
+  },
+  "gamma-0.80": {
+   "cases": 218,
+   "before": 189,
+   "after": 191
+  },
+  "gamma-1.25": {
+   "cases": 218,
+   "before": 190,
+   "after": 190
+  },
+  "holdout-r1": {
+   "cases": 32,
+   "before": 27,
+   "after": 27
+  },
+  "holdout-r2": {
+   "cases": 36,
+   "before": 22,
+   "after": 22
+  },
+  "independent": {
+   "cases": 9,
+   "before": 9,
+   "after": 9
+  },
+  "independent-r2": {
+   "cases": 30,
+   "before": 28,
+   "after": 28
+  },
+  "independent-r3": {
+   "cases": 10,
+   "before": 10,
+   "after": 10
+  },
+  "jpeg-85": {
+   "cases": 218,
+   "before": 203,
+   "after": 203
+  },
+  "robustness-r1": {
+   "cases": 30,
+   "before": 30,
+   "after": 30
+  },
+  "scale-0.40": {
+   "cases": 218,
+   "before": 179,
+   "after": 180
+  },
+  "scale-0.60": {
+   "cases": 218,
+   "before": 194,
+   "after": 197
+  },
+  "scale-0.80": {
+   "cases": 218,
+   "before": 201,
+   "after": 202
+  },
+  "scale-1.30": {
+   "cases": 218,
+   "before": 204,
+   "after": 206
+  },
+  "trim-1pct": {
+   "cases": 218,
+   "before": 202,
+   "after": 202
+  },
+  "video-match-r1": {
+   "cases": 20,
+   "before": 20,
+   "after": 20
+  },
+  "video-match-r2": {
+   "cases": 32,
+   "before": 32,
+   "after": 32
+  },
+  "video-match-r3": {
+   "cases": 9,
+   "before": 9,
+   "after": 9
+  },
+  "video-varied-r1": {
+   "cases": 40,
+   "before": 27,
+   "after": 27
+  },
+  "window-dark-left": {
+   "cases": 218,
+   "before": 211,
+   "after": 211
+  },
+  "window-light-right": {
+   "cases": 218,
+   "before": 211,
+   "after": 211
+  },
+  "window-wallpaper": {
+   "cases": 218,
+   "before": 201,
+   "after": 201
+  }
+ },
+ "changes": [
+  {
+   "key": "corpus/frame-00002-bd2181c2014f/scale-0.40",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00011-4523e5771357/identity",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00011-4523e5771357/scale-0.40",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00011-4523e5771357/scale-0.60",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00011-4523e5771357/scale-0.80",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00011-4523e5771357/scale-1.30",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00011-4523e5771357/window-dark-left",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00011-4523e5771357/window-light-right",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00011-4523e5771357/trim-1pct",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00011-4523e5771357/jpeg-85",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00011-4523e5771357/gamma-0.80",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00011-4523e5771357/gamma-1.25",
+   "split": "dev",
+   "fields": [
+    "confidence",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board",
+     "hold"
+    ],
+    [
+     "hold"
+    ]
+   ]
+  },
+  {
+   "key": "corpus/frame-00011-4523e5771357/channels-gbr",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00011-4523e5771357/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00015-22e06460d592/identity",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00015-22e06460d592/scale-0.40",
+   "split": "dev",
+   "fields": [
+    "confidence",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00015-22e06460d592/scale-0.60",
+   "split": "dev",
+   "fields": [
+    "confidence",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00015-22e06460d592/scale-0.80",
+   "split": "dev",
+   "fields": [
+    "confidence",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00015-22e06460d592/scale-1.30",
+   "split": "dev",
+   "fields": [
+    "confidence",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00015-22e06460d592/window-dark-left",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00015-22e06460d592/window-light-right",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00015-22e06460d592/trim-1pct",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00015-22e06460d592/jpeg-85",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00015-22e06460d592/gamma-0.80",
+   "split": "dev",
+   "fields": [
+    "confidence",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00015-22e06460d592/gamma-1.25",
+   "split": "dev",
+   "fields": [
+    "confidence",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board"
+    ],
+    [
+     "board"
+    ]
+   ]
+  },
+  {
+   "key": "corpus/frame-00015-22e06460d592/channels-gbr",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00015-22e06460d592/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00016-99894851fd2b/identity",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "active"
+    ],
+    [
+     "active"
+    ]
+   ]
+  },
+  {
+   "key": "corpus/frame-00016-99894851fd2b/scale-0.80",
+   "split": "held",
+   "fields": [
+    "confidence",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "active"
+    ],
+    [
+     "board",
+     "active"
+    ]
+   ]
+  },
+  {
+   "key": "corpus/frame-00016-99894851fd2b/scale-1.30",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "active"
+    ],
+    [
+     "active"
+    ]
+   ]
+  },
+  {
+   "key": "corpus/frame-00016-99894851fd2b/window-dark-left",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "active"
+    ],
+    [
+     "active"
+    ]
+   ]
+  },
+  {
+   "key": "corpus/frame-00016-99894851fd2b/window-light-right",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "active"
+    ],
+    [
+     "active"
+    ]
+   ]
+  },
+  {
+   "key": "corpus/frame-00016-99894851fd2b/trim-1pct",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "active"
+    ],
+    [
+     "active"
+    ]
+   ]
+  },
+  {
+   "key": "corpus/frame-00016-99894851fd2b/jpeg-85",
+   "split": "held",
+   "fields": [
+    "confidence",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board",
+     "active"
+    ],
+    [
+     "active"
+    ]
+   ]
+  },
+  {
+   "key": "corpus/frame-00016-99894851fd2b/gamma-0.80",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board",
+     "active"
+    ],
+    [
+     "board",
+     "active"
+    ]
+   ]
+  },
+  {
+   "key": "corpus/frame-00016-99894851fd2b/gamma-1.25",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board",
+     "hold",
+     "active"
+    ],
+    [
+     "board",
+     "hold",
+     "active"
+    ]
+   ]
+  },
+  {
+   "key": "corpus/frame-00016-99894851fd2b/channels-gbr",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "active"
+    ],
+    [
+     "active"
+    ]
+   ]
+  },
+  {
+   "key": "corpus/frame-00016-99894851fd2b/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "hold"
+    ],
+    [
+     "hold"
+    ]
+   ]
+  },
+  {
+   "key": "corpus/frame-00076-60fffbe41ebc/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board",
+     "queue",
+     "hold",
+     "active",
+     "ghost"
+    ],
+    [
+     "board",
+     "queue",
+     "hold",
+     "active",
+     "ghost"
+    ]
+   ]
+  },
+  {
+   "key": "corpus/frame-00126-1bccdae06bef/identity",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00126-1bccdae06bef/scale-0.40",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00126-1bccdae06bef/scale-0.60",
+   "split": "dev",
+   "fields": [
+    "confidence",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00126-1bccdae06bef/scale-0.80",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00126-1bccdae06bef/scale-1.30",
+   "split": "dev",
+   "fields": [
+    "confidence",
+    "occupied"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00126-1bccdae06bef/window-dark-left",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00126-1bccdae06bef/window-light-right",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00126-1bccdae06bef/trim-1pct",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00126-1bccdae06bef/jpeg-85",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00126-1bccdae06bef/gamma-0.80",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00126-1bccdae06bef/gamma-1.25",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board"
+    ],
+    [
+     "board"
+    ]
+   ]
+  },
+  {
+   "key": "corpus/frame-00126-1bccdae06bef/channels-gbr",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00126-1bccdae06bef/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00127-d8e3b76d9699/identity",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00127-d8e3b76d9699/scale-1.30",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00127-d8e3b76d9699/window-dark-left",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00127-d8e3b76d9699/window-light-right",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00127-d8e3b76d9699/trim-1pct",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00127-d8e3b76d9699/jpeg-85",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00127-d8e3b76d9699/gamma-0.80",
+   "split": "held",
+   "fields": [
+    "confidence",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00127-d8e3b76d9699/gamma-1.25",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board"
+    ],
+    [
+     "board"
+    ]
+   ]
+  },
+  {
+   "key": "corpus/frame-00127-d8e3b76d9699/channels-gbr",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00127-d8e3b76d9699/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00131-3587d4391808/scale-0.40",
+   "split": "held",
+   "fields": [
+    "confidence",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board"
+    ],
+    [
+     "board"
+    ]
+   ]
+  },
+  {
+   "key": "corpus/frame-00131-3587d4391808/scale-0.60",
+   "split": "held",
+   "fields": [
+    "confidence",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": true,
+   "missed": [
+    [
+     "board"
+    ],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00131-3587d4391808/scale-0.80",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00131-3587d4391808/scale-1.30",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00131-3587d4391808/jpeg-85",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board"
+    ],
+    [
+     "board"
+    ]
+   ]
+  },
+  {
+   "key": "corpus/frame-00131-3587d4391808/gamma-0.80",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board",
+     "active",
+     "ghost"
+    ],
+    [
+     "board",
+     "active",
+     "ghost"
+    ]
+   ]
+  },
+  {
+   "key": "corpus/frame-00131-3587d4391808/gamma-1.25",
+   "split": "held",
+   "fields": [
+    "confidence",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board"
+    ],
+    [
+     "board"
+    ]
+   ]
+  },
+  {
+   "key": "corpus/frame-00146-3f80e781f7ab/identity",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00146-3f80e781f7ab/scale-0.40",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00146-3f80e781f7ab/scale-0.60",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00146-3f80e781f7ab/scale-0.80",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00146-3f80e781f7ab/scale-1.30",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00146-3f80e781f7ab/window-dark-left",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00146-3f80e781f7ab/window-light-right",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00146-3f80e781f7ab/trim-1pct",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00146-3f80e781f7ab/jpeg-85",
+   "split": "dev",
+   "fields": [
+    "confidence",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board",
+     "active"
+    ],
+    [
+     "board",
+     "active"
+    ]
+   ]
+  },
+  {
+   "key": "corpus/frame-00146-3f80e781f7ab/gamma-0.80",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00146-3f80e781f7ab/gamma-1.25",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00146-3f80e781f7ab/channels-gbr",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00146-3f80e781f7ab/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00147-8cc3ca015e35/identity",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00147-8cc3ca015e35/scale-0.40",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00147-8cc3ca015e35/scale-0.60",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00147-8cc3ca015e35/scale-0.80",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00147-8cc3ca015e35/scale-1.30",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00147-8cc3ca015e35/window-dark-left",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00147-8cc3ca015e35/window-light-right",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00147-8cc3ca015e35/trim-1pct",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00147-8cc3ca015e35/jpeg-85",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00147-8cc3ca015e35/gamma-0.80",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00147-8cc3ca015e35/gamma-1.25",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board"
+    ],
+    [
+     "board"
+    ]
+   ]
+  },
+  {
+   "key": "corpus/frame-00147-8cc3ca015e35/channels-gbr",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "corpus/frame-00147-8cc3ca015e35/window-wallpaper",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "independent/20260910_175308_c7b83d/trim-1pct",
+   "split": "dev",
+   "fields": [
+    "confidence",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board",
+     "active",
+     "ghost"
+    ],
+    [
+     "board",
+     "active",
+     "ghost"
+    ]
+   ]
+  },
+  {
+   "key": "independent/20260910_175436_61eda9/trim-1pct",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "independent-r2/20260919_001841/scale-0.40",
+   "split": "dev",
+   "fields": [
+    "confidence",
+    "occupied"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board",
+     "queue",
+     "active",
+     "ghost"
+    ],
+    [
+     "board",
+     "queue",
+     "active",
+     "ghost"
+    ]
+   ]
+  },
+  {
+   "key": "independent-r2/20260919_001841/scale-0.80",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board",
+     "active"
+    ],
+    [
+     "board",
+     "active"
+    ]
+   ]
+  },
+  {
+   "key": "independent-r2/20260919_001841/jpeg-85",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "independent-r3/20260904_234042/scale-0.40",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "independent-r3/20260909_002245/scale-0.60",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "independent-r3/20260909_002245/jpeg-85",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "independent-r3/20260919_002030/scale-0.40",
+   "split": "held",
+   "fields": [
+    "active",
+    "confidence",
+    "ghost",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board",
+     "active",
+     "ghost"
+    ],
+    [
+     "board",
+     "active",
+     "ghost"
+    ]
+   ]
+  },
+  {
+   "key": "independent-r3/20260919_002030/scale-0.60",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "event-r2/event_winter_bridge/identity",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "event-r2/event_winter_bridge/scale-1.30",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "event-r2/event_winter_bridge/window-dark-left",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "event-r2/event_winter_bridge/window-light-right",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "event-r2/event_winter_bridge/trim-1pct",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "event-r2/event_winter_bridge/gamma-0.80",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board"
+    ],
+    [
+     "board"
+    ]
+   ]
+  },
+  {
+   "key": "event-r2/event_winter_bridge/channels-gbr",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "event-r2/event_winter_bridge/window-wallpaper",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "video-match-r1/t160_R/identity",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "video-match-r1/t390_R/identity",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "video-match-r2/t140_R/identity",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "video-varied-r1/BPhzi-fWd5Q_t266.00_R/identity",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board"
+    ],
+    [
+     "board"
+    ]
+   ]
+  },
+  {
+   "key": "video-varied-r1/WCD-a8Kr0vk_t311.00_P1/identity",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "video-varied-r1/WCD-a8Kr0vk_t315.00_P1/identity",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "video-varied-r1/YALbig68rpc_t259.00/identity",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board",
+     "active",
+     "ghost"
+    ],
+    [
+     "board",
+     "active",
+     "ghost"
+    ]
+   ]
+  },
+  {
+   "key": "video-varied-r1/itiBl4O-Og8_t193.00/identity",
+   "split": "dev",
+   "fields": [
+    "confidence",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board"
+    ],
+    [
+     "board"
+    ]
+   ]
+  },
+  {
+   "key": "video-varied-r1/itiBl4O-Og8_t197.00/identity",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board",
+     "queue",
+     "hold",
+     "active"
+    ],
+    [
+     "board",
+     "queue",
+     "hold",
+     "active"
+    ]
+   ]
+  },
+  {
+   "key": "video-varied-r1/bkGng6XOUqU_t249.00/identity",
+   "split": "dev",
+   "fields": [
+    "confidence",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board",
+     "queue",
+     "hold",
+     "active"
+    ],
+    [
+     "board",
+     "queue",
+     "hold",
+     "active"
+    ]
+   ]
+  },
+  {
+   "key": "video-varied-r1/bkGng6XOUqU_t253.00/identity",
+   "split": "held",
+   "fields": [
+    "confidence",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board",
+     "queue",
+     "hold",
+     "active",
+     "ghost"
+    ],
+    [
+     "board",
+     "queue",
+     "hold",
+     "active",
+     "ghost"
+    ]
+   ]
+  },
+  {
+   "key": "calibration-r2/cal2_3_c7b83d_blur/identity",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board",
+     "queue",
+     "active"
+    ],
+    [
+     "board",
+     "queue",
+     "active"
+    ]
+   ]
+  },
+  {
+   "key": "calibration-r2/cal2_3_c7b83d_occ/identity",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board",
+     "ghost"
+    ],
+    [
+     "board",
+     "ghost"
+    ]
+   ]
+  },
+  {
+   "key": "calibration-r2/cal2_4_61eda9_rot/identity",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "calibration-r2/cal2_4_61eda9_down/identity",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "calibration-r2/cal2_4_61eda9_occ/identity",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "calibration-r2/cal2_5_0b7e18_per/identity",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "calibration-r2/cal2_7_daef9b_blur/identity",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "calibration-r2/cal2_8_8fe9e3_per/identity",
+   "split": "dev",
+   "fields": [
+    "confidence",
+    "occupied",
+    "types"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board",
+     "active",
+     "ghost"
+    ],
+    [
+     "board",
+     "active",
+     "ghost"
+    ]
+   ]
+  },
+  {
+   "key": "calibration-r2/cal2_c_7_5420d4_blur/identity",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board",
+     "active",
+     "ghost"
+    ],
+    [
+     "board",
+     "active",
+     "ghost"
+    ]
+   ]
+  },
+  {
+   "key": "holdout-r2/h2_blur_0_19001841/identity",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "holdout-r2/h2_occlude_5_19001841/identity",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": false,
+   "after": false,
+   "missed": [
+    [
+     "board"
+    ],
+    [
+     "board"
+    ]
+   ]
+  },
+  {
+   "key": "robustness-r1/20260910_171823_s050/identity",
+   "split": "dev",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  },
+  {
+   "key": "robustness-r1/20260919_000637_jpeg70/identity",
+   "split": "held",
+   "fields": [
+    "confidence"
+   ],
+   "before": true,
+   "after": true,
+   "missed": [
+    [],
+    []
+   ]
+  }
+ ]
+}
