@@ -903,8 +903,8 @@ def doubts(array, state, info):
         found.append("no-ghost")
     elif len(state.active.cells) == 4 and max(row for _, row in state.active.cells) < ROWS:
         # A piece still above the field, or partly so, says little about where its ghost belongs.
-        if (frozenset(state.ghost.cells) != _landing(state)
-                or set(state.ghost.cells) == set(state.active.cells)):
+        # A piece that has landed lies on its own mark, which is no reason for doubt.
+        if frozenset(state.ghost.cells) != _landing(state):
             found.append("ghost-elsewhere")
         elif _unseen_ghost(array, state, frame):
             found.append("ghost-unseen")

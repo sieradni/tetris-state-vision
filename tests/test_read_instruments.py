@@ -161,5 +161,25 @@ class ZooTests(unittest.TestCase):
             self.assertFalse(seen & set(zoo.clients(split)))
 
 
+
+class ScorecardTests(unittest.TestCase):
+    def test_the_scorecard_runs_under_both_label_keys(self):
+        """V-512: a switch that no test ran stopped the scorecard in a deciding run."""
+        import contextlib
+        import io
+        import json
+        import tempfile
+
+        import real_screenshot_scorecard as scorecard
+        for switch, applied in (((), True), (("--as-labelled",), False)):
+            with self.subTest(applied=applied), tempfile.TemporaryDirectory() as folder:
+                report = Path(folder) / "report.json"
+                with contextlib.redirect_stdout(io.StringIO()):
+                    scorecard.main(["--fixtures", "diagram-r1", "--quiet", "--report", str(report), *switch])
+                document = json.loads(report.read_text(encoding="utf-8"))
+                self.assertEqual(document["population"]["total_frames"], 1)
+                self.assertEqual(document["population"]["label_corrections"]["applied"], applied)
+
+
 if __name__ == "__main__":
     unittest.main()

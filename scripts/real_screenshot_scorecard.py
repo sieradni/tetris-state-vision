@@ -512,7 +512,7 @@ def main(argv=None):
     fixture_sets = {}
     tier_sets = {tier: [] for tier in ("clean-png", "video-match", "video-clear", "video-wild", "event-diagram")}
     parser_errors = 0
-    corrections = {} if args.as_labelled else audit_ghost_labels.load_corrections()
+    corrections = {} if arguments.as_labelled else audit_ghost_labels.load_corrections()
     for spec in specs:
         fixture_path = BENCHMARK_DIR / spec["file"]
         fixture_rel = fixture_path.relative_to(ROOT).as_posix()
@@ -622,7 +622,7 @@ def main(argv=None):
         "parser_errors": parser_errors,
         "population": {"fixtures": fixture_meta, "total_frames": len(records),
                        "label_corrections": {
-                           "applied": not args.as_labelled,
+                           "applied": not arguments.as_labelled,
                            "sha256": (sha256(audit_ghost_labels.OUTPUT)
                                       if audit_ghost_labels.OUTPUT.exists() else None)}},
         "summary": {"fixtures": fixture_summaries, "tiers": tier_summaries},

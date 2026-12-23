@@ -9611,3 +9611,32 @@ fails if the rule cannot find it - the case the real frames alone would not dist
 - Root cause: a cell was judged on all its pixels, so a white or black stroke through its middle broke the solid-colour share. No instrument drew anything over the board, so the weakness was not measured.
 - Repair: strokes are found by their shape and the cell is judged on its other pixels (`7b31f00`). Tests: `NumberOverBoardTests` in `tests/test_unseen_looks.py`; its first run found that the loops of an outlined "8" were taken for blocks, before the card was run.
 - Detection class: **unmeasured picture condition**. Instrument: the covers in `scripts/metamorphic_real.py`, read with `scripts/read_snapshot.py record --transforms number-dark,number-light,sparks,word`. Named green run: `runs/exp248-cover-job.json`.
+
+## V-509 - the parser had hardly been measured on games it was not built on
+
+- Symptom: `0.5.11` read `1` of `70` clean screenshots of unfamiliar open-source games exactly, and the EXP-249 parser `5` (`runs/exp250-games-0511.json`, `runs/exp250-games-exp249.json`), while the scorecard stood at `139/154`.
+- Root cause: every older real fixture comes from a few games, so rules about their colours looked general. Synthetic `audit` clients hinted at it (`142/182` fields) without a real picture to confirm it.
+- Repair: the fixture `open-games-r1`, split by game before any parser run, and a second reader without colour rules (`src/tetris_vision/clean_open.py`). Tests: `tests/test_open_games.py`.
+- Detection class: **unmeasured picture condition** (after V-508). Instrument: `scripts/read_snapshot.py record --games`. Named green run: `runs/exp250-games-job.json`.
+
+## V-510 - labels counted a landing mark as locked blocks
+
+- Symptom: the second reader disagreed with the label on `fourwide` screenshots, and the pictures showed that the label was wrong: a dim copy of the falling piece at its landing place was written down as four locked cells, with no ghost. One faint mark in `open-games-r1` was left out by the agent's own reading.
+- Root cause: the labels were read by eye and checked for legality only; a landing mark drawn in grey among grey blocks is a legal stack.
+- Repair: `scripts/audit_ghost_labels.py` finds such labels by one rule from the label and the pixels. It corrects `35` pictures, `10` distinct screenshots, in `label-corrections-r1.json`; the fixtures are unchanged and every scorer can use either key.
+- Consequence for older figures: a parser that repeated the fault was scored right. Under the corrected labels EXP-249 reads `1,156/1,309` held variants, not `1,200`, and `112/119` unchanged held frames, not `116`.
+- Detection class: **label validity**. Instrument: the audit script; `LabelCorrectionTests` in `tests/test_open_games.py`. Named green run: `runs/exp250-snapshotbefore-job.json`.
+
+## V-511 - a piece that had landed was called doubtful
+
+- Symptom: EXP-250 lost four held screenshots and `25` held variants that EXP-249 read exactly.
+- Root cause: the check for a misplaced ghost also fired when ghost and piece share their cells, the normal state of a piece at rest. No development picture shows it, so the condition cost nothing and gained nothing there.
+- Repair: the condition is removed. Test: `SecondReaderTests.test_a_piece_that_has_landed_on_its_mark_is_not_doubted`.
+- Detection class: **off-distribution regression guard**. Instrument: the `held` split with its limit of `3` lost reads, which refused the candidate and needed no repair. Named green run: `runs/exp251-snapshot-job.json`.
+
+## V-512 - the scorecard stopped on a wrong variable name in the deciding run
+
+- Symptom: `runs/exp250-scorecard-job.json` and `runs/exp250-scorecardold-job.json` failed (exit `1`, `NameError: args`) before the first picture.
+- Root cause: the switch for corrected labels was added to three scripts and only two were run before the card.
+- Repair: the name is corrected, and the class's standing instrument, `tests/test_read_instruments.py`, now runs the scorecard end to end on its smallest fixture under both keys.
+- Detection class: **measurement-instrument validity**. Named green run: `runs/exp251-scorecard-job.json`.

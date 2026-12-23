@@ -75,6 +75,17 @@ class SecondReaderTests(unittest.TestCase):
         self.assertEqual(clean_open.doubts(np.asarray(image), state, info), [])
         self.assertNotIn("open_read", info)
 
+    def test_a_piece_that_has_landed_on_its_mark_is_not_doubted(self):
+        from dataclasses import replace
+        frame = next(item for item in metamorphic_real.load_frames(("independent",))
+                     if item["split"] == "dev" and item["frame"]["ghost"]["piece"])
+        image = Image.open(frame["path"]).convert("RGB")
+        state, info = clean.read_clean(image)
+        landed = replace(state, active=replace(state.active, cells=state.ghost.cells))
+        self.assertEqual(clean_open.doubts(np.asarray(image), landed, info), [])
+        aside = replace(state, ghost=replace(state.ghost, cells=state.active.cells))
+        self.assertEqual(clean_open.doubts(np.asarray(image), aside, info), ["ghost-elsewhere"])
+
     def test_a_weak_second_read_does_not_replace_the_first(self):
         image, _ = drawn_game((250, 250, 248), (226, 226, 224), (110, 110, 112), (40, 40, 44),
                               (205, 205, 210), (240, 238, 230))
