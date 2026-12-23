@@ -1,19 +1,14 @@
 """The clean read keeps its answer when the same screenshot is captured differently."""
-import json
 import unittest
-from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image
 
-from tests.test_clean_read import (BOTTOM, CELL, COLORS, LEFT, TOP, _block, _cell_box,
-                                   clean_scene, empty_board_scene)
-from tetris_vision.clean import read_clean
+from tests.test_clean_read import (BOTTOM, CELL, LEFT, TOP, _block, _cell_box, clean_scene,
+                                   empty_board_scene)
+from tetris_vision.clean import _window_box, read_clean
 from tetris_vision.runtime import MAX_WORKING_PIXELS, ImageParser
 from tetris_vision import example
-
-ROOT = Path(__file__).resolve().parents[1]
-BENCHMARK = ROOT / "data" / "real-clean-benchmark"
 
 
 def fields(state):
@@ -36,6 +31,12 @@ class WindowTests(unittest.TestCase):
             self.assertAlmostEqual(info["lattice"].origin[0], LEFT + 610, delta=3)
             self.assertAlmostEqual(info["lattice"].origin[1], BOTTOM + 90, delta=3)
             self.assertAlmostEqual(info["lattice"].u[0], CELL, delta=0.3)
+
+    def test_a_side_panel_edge_is_not_a_window_edge(self):
+        array = np.full((520, 720, 3), 24.0, dtype=np.float32)
+        array[30:490, 286:368] = 60.0
+        array[95:416, 96:256] = 90.0
+        self.assertIsNone(_window_box(array))
 
 
 class BackgroundGlyphTests(unittest.TestCase):

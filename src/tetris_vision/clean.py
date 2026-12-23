@@ -686,6 +686,9 @@ def _window_box(array):
             box[side] -= int(content[0])
     if box[2] - box[0] < 120 or box[3] - box[1] < 120:
         return None
+    # One straight edge alone can be a tall side panel of the game; a window shows at least two.
+    if sum(value != full for value, full in zip(box, (0, 0, width, height))) < 2:
+        return None
     # A thin flat strip can belong to the game (a plain page below the floor line, whose edge is
     # needed to find the floor); only a margin that is a real share of the frame is a desktop.
     if (box[2] - box[0]) * (box[3] - box[1]) > 0.85 * width * height:
