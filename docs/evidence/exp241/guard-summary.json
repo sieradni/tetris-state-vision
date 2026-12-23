@@ -8,12 +8,12 @@
    "hold_exact": 146,
    "parser_errors": 0,
    "fixture_sha256": "54f2700be5d9fd207682f5373794e77d9dcf58d8094ce7a38c0cda595a015b4b",
-   "clean_py_sha256": "a57eac153dccd3478ea6421c2e96315ccfbeae03af29fe84212aa915d56da420",
+   "clean_py_sha256": "9a59a147a1f4af71f68ba7d21db4fc9e4548b4dd38a59ae8af40ca79f3aba147",
    "git": {
-    "head": "765094726b3fcd2eb39f80ad6ec8f3034a7a4e77",
+    "head": "ae7eb33593e339fc7ab367413e1f6691dbf6d6c5",
     "dirty": false
    },
-   "report": "C:\\Users\\micha\\Code\\tetris-state-vision\\runs\\exp241-guard\\calibration-r2.json",
+   "report": "runs/exp241-guard-r2/calibration-r2.json",
    "baseline_report": "docs/evidence/event-r2-r1/calibration-r2.json",
    "baseline_fixture_sha256": "54f2700be5d9fd207682f5373794e77d9dcf58d8094ce7a38c0cda595a015b4b",
    "baseline_exact": 107,
@@ -166,12 +166,12 @@
    "hold_exact": 32,
    "parser_errors": 0,
    "fixture_sha256": "a412100c0714848df05f47912a1a0a5f1a82060a7160a635e45f91cfe6643db1",
-   "clean_py_sha256": "a57eac153dccd3478ea6421c2e96315ccfbeae03af29fe84212aa915d56da420",
+   "clean_py_sha256": "9a59a147a1f4af71f68ba7d21db4fc9e4548b4dd38a59ae8af40ca79f3aba147",
    "git": {
-    "head": "765094726b3fcd2eb39f80ad6ec8f3034a7a4e77",
+    "head": "ae7eb33593e339fc7ab367413e1f6691dbf6d6c5",
     "dirty": false
    },
-   "report": "C:\\Users\\micha\\Code\\tetris-state-vision\\runs\\exp241-guard\\holdout-r1.json",
+   "report": "runs/exp241-guard-r2/holdout-r1.json",
    "baseline_report": "docs/evidence/event-r2-r1/holdout-r1.json",
    "baseline_fixture_sha256": "a412100c0714848df05f47912a1a0a5f1a82060a7160a635e45f91cfe6643db1",
    "baseline_exact": 27,
@@ -188,12 +188,12 @@
    "hold_exact": 30,
    "parser_errors": 0,
    "fixture_sha256": "32ffb1add21c6361352245f3285b6d3fde9769f36fa61389e583b87d318a6afc",
-   "clean_py_sha256": "a57eac153dccd3478ea6421c2e96315ccfbeae03af29fe84212aa915d56da420",
+   "clean_py_sha256": "9a59a147a1f4af71f68ba7d21db4fc9e4548b4dd38a59ae8af40ca79f3aba147",
    "git": {
-    "head": "765094726b3fcd2eb39f80ad6ec8f3034a7a4e77",
+    "head": "ae7eb33593e339fc7ab367413e1f6691dbf6d6c5",
     "dirty": false
    },
-   "report": "C:\\Users\\micha\\Code\\tetris-state-vision\\runs\\exp241-guard\\holdout-r2.json",
+   "report": "runs/exp241-guard-r2/holdout-r2.json",
    "baseline_report": "docs/evidence/event-r2-r1/holdout-r2.json",
    "baseline_fixture_sha256": "32ffb1add21c6361352245f3285b6d3fde9769f36fa61389e583b87d318a6afc",
    "baseline_exact": 22,
@@ -255,12 +255,12 @@
    "hold_exact": 30,
    "parser_errors": 0,
    "fixture_sha256": "aefbee109591a828984c4949dde11af5e6a38980dc58d9c41e6ad3aef1674d0b",
-   "clean_py_sha256": "a57eac153dccd3478ea6421c2e96315ccfbeae03af29fe84212aa915d56da420",
+   "clean_py_sha256": "9a59a147a1f4af71f68ba7d21db4fc9e4548b4dd38a59ae8af40ca79f3aba147",
    "git": {
-    "head": "765094726b3fcd2eb39f80ad6ec8f3034a7a4e77",
+    "head": "ae7eb33593e339fc7ab367413e1f6691dbf6d6c5",
     "dirty": false
    },
-   "report": "C:\\Users\\micha\\Code\\tetris-state-vision\\runs\\exp241-guard\\robustness-r1.json",
+   "report": "runs/exp241-guard-r2/robustness-r1.json",
    "baseline_report": "docs/evidence/event-r2-r1/robustness-r1.json",
    "baseline_fixture_sha256": "aefbee109591a828984c4949dde11af5e6a38980dc58d9c41e6ad3aef1674d0b",
    "baseline_exact": 30,
@@ -284,7 +284,7 @@
   "parser_errors": 0
  },
  "git": {
-  "head": "765094726b3fcd2eb39f80ad6ec8f3034a7a4e77",
+  "head": "ae7eb33593e339fc7ab367413e1f6691dbf6d6c5",
   "dirty": false
  }
 }

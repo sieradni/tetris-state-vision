@@ -1,5 +1,5 @@
 {
-  "supervisor_pid": 10232,
+  "supervisor_pid": 24308,
   "command": [
     "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe",
     "-X",
@@ -8,13 +8,13 @@
     "--baseline-dir",
     "docs/evidence/event-r2-r1",
     "--work-dir",
-    "C:/Users/micha/Code/tetris-state-vision/runs/exp241-guard",
+    "runs/exp241-guard-r2",
     "--summary",
-    "C:/Users/micha/Code/tetris-state-vision/runs/exp241-hold-guard.json"
+    "runs/exp241-hold-guard-r2.json"
   ],
-  "git_head": "765094726b3fcd2eb39f80ad6ec8f3034a7a4e77",
+  "git_head": "ae7eb33593e339fc7ab367413e1f6691dbf6d6c5",
   "git_dirty": false,
-  "git_worktree": "C:\\Users\\micha\\Code\\tsv-exp241-candidate",
+  "git_worktree": "C:\\Users\\micha\\Code\\tetris-state-vision",
   "memory_bytes": 2147483648,
   "wall_seconds": 1800.0,
   "work_items": 600,
@@ -42,23 +42,23 @@
       "--baseline-dir",
       "docs/evidence/event-r2-r1",
       "--work-dir",
-      "C:/Users/micha/Code/tetris-state-vision/runs/exp241-guard",
+      "runs/exp241-guard-r2",
       "--summary",
-      "C:/Users/micha/Code/tetris-state-vision/runs/exp241-hold-guard.json"
+      "runs/exp241-hold-guard-r2.json"
     ],
     "searched": "runs",
     "reason": "no measured record for this command: no runner receipt under runs/ carries the same argv, so the declaration could not be priced; the launch is admitted unpriced and this verdict is in the receipt"
   },
   "child_executable": "C:\\Users\\micha\\Code\\tetris-state-vision\\.venv\\Scripts\\python.exe",
-  "job_name": "Local\\TetrisStateVision-7d47670d7a0641efa2f8347062b04541",
+  "job_name": "Local\\TetrisStateVision-18e72f9914d74e22985bab247092051c",
   "guard": "readback-verified Windows aggregate Job commit + kill-on-close",
   "supervisor_script_sha256": "412ed16232b6a8b6dfd359fb835fba267b325f5bf57dd537ef150ac5cd40ddb5",
   "system_pressure_guard": "GetPerformanceInfo/0.2s",
   "system_at_admission": {
-    "commit_bytes": 23261675520,
+    "commit_bytes": 23404195840,
     "commit_limit_bytes": 35663319040,
     "physical_bytes": 33515835392,
-    "available_physical_bytes": 18209017856,
+    "available_physical_bytes": 16856821760,
     "counter_source": "GetPerformanceInfo"
   },
   "system_pressure": {
@@ -69,14 +69,14 @@
   },
   "status": "passed",
   "exit_code": 0,
-  "elapsed_seconds": 704.703,
-  "child_pid": 27264,
+  "elapsed_seconds": 483.135,
+  "child_pid": 25976,
   "last_system_memory": {
-    "commit_bytes": 22074683392,
+    "commit_bytes": 19960061952,
     "commit_limit_bytes": 35663319040,
     "physical_bytes": 33515835392,
-    "available_physical_bytes": 19319562240,
+    "available_physical_bytes": 19354542080,
     "counter_source": "GetPerformanceInfo"
   },
-  "peak_job_commit_bytes": 813490176
+  "peak_job_commit_bytes": 844443648
 }

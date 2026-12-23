@@ -1,7 +1,7 @@
 {
  "format": "real-clean-independent-report-1",
  "git": {
-  "head": "765094726b3fcd2eb39f80ad6ec8f3034a7a4e77",
+  "head": "ae7eb33593e339fc7ab367413e1f6691dbf6d6c5",
   "dirty": false
  },
  "fixture": "data\\real-clean-benchmark\\holdout-r2-expected.json",
@@ -13,11 +13,11 @@
   "note": "Parser and confidence model frozen before the first run on these 36 frames; labels copied from frozen real-frame readings before any parser prediction was seen."
  },
  "current_parser": {
-  "clean_py_sha256": "a57eac153dccd3478ea6421c2e96315ccfbeae03af29fe84212aa915d56da420",
+  "clean_py_sha256": "9a59a147a1f4af71f68ba7d21db4fc9e4548b4dd38a59ae8af40ca79f3aba147",
   "checkpoint": "src\\tetris_vision\\example-checkpoint"
  },
- "image_root": "C:\\Users\\micha\\Code\\tsv-exp241-candidate\\data\\real-clean-benchmark\\holdout-r2",
- "seconds": 106.469,
+ "image_root": "C:\\Users\\micha\\Code\\tetris-state-vision\\data\\real-clean-benchmark\\holdout-r2",
+ "seconds": 66.153,
  "summary": {
   "frames": 36,
   "exact_frames": 22,

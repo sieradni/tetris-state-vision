@@ -27,7 +27,8 @@ all right.
 
 ## What changed in the parser
 
-- **Window margins.** A window on a flat desktop is cropped to its own edges before the read.
+- **Window margins.** A window on a flat desktop is cropped to its own edges before the read,
+  when at least two sides show a straight window edge.
 - **Board search.** When the usual search finds nothing, a second search accepts a playfield as
   small as `20%` of the frame height in any position, if it has grid lines or a complete border.
 - **Brightness.** Background timer digits, tinted captions and seamless covers are told apart
@@ -53,7 +54,7 @@ to image conditions. It is not an accuracy figure for new screenshots or unseen 
 
 Card and result: EXP-241 in [EXPERIMENT_CARDS.md](EXPERIMENT_CARDS.md). Reports and receipts:
 `docs/evidence/exp241/` (`held-baseline.json` at clean `5c2e39e`; `held-candidate.json`,
-`report.json` and `guard-summary.json` at clean `7650947`). Reproduce:
+`report.json` and `guard-summary.json` at clean `ae7eb33`). Reproduce:
 
 ```powershell
 .venv/Scripts/python.exe scripts/run_bounded.py --memory-mib 4096 --wall-seconds 5400 --work-items 2616 --threads 1 --receipt runs/conditions-job.json -- "C:/Users/micha/Code/tetris-state-vision/.venv/Scripts/python.exe" -X utf8 scripts/metamorphic_real.py --split held --workers 5 --report runs/conditions.json

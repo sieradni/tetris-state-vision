@@ -1,13 +1,13 @@
 {
  "format": "real-screenshot-scorecard-2",
  "git": {
-  "head": "765094726b3fcd2eb39f80ad6ec8f3034a7a4e77",
+  "head": "ae7eb33593e339fc7ab367413e1f6691dbf6d6c5",
   "dirty": false
  },
  "parser": {
-  "clean_py_sha256": "a57eac153dccd3478ea6421c2e96315ccfbeae03af29fe84212aa915d56da420",
+  "clean_py_sha256": "9a59a147a1f4af71f68ba7d21db4fc9e4548b4dd38a59ae8af40ca79f3aba147",
   "checkpoint": "src/tetris_vision/example-checkpoint",
-  "manifest_sha256": "6b607c5cf1a8b6883443b629cadf5fd11661e21c48e2579979b31f96d52af3cc",
+  "manifest_sha256": "e12881799afd7e36452f7614f4c791195ea23e0ccae2f5cc85038b01478a44a7",
   "weights_sha256": "4fbe9115b3b7db6d33fa07879ce9689dc985a4188c9419de93d2fa57b395740c",
   "declared_weights_sha256": "4fbe9115b3b7db6d33fa07879ce9689dc985a4188c9419de93d2fa57b395740c",
   "parser_model_id": "4fbe9115b3b7db6d33fa07879ce9689dc985a4188c9419de93d2fa57b395740c",
@@ -42,7 +42,7 @@
    "tier:all": 0.006494
   }
  },
- "seconds": 336.429,
+ "seconds": 276.752,
  "parser_errors": 0,
  "population": {
   "fixtures": [
