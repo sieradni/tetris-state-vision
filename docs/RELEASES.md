@@ -818,6 +818,13 @@ The server is local, and the certificate is a test CA.
 
 ### The published release, checked from the real address
 
+`v0.5.11` was published 2026-12-23 at
+<https://github.com/sieradni/tetris-state-vision/releases/tag/v0.5.11> (tag from commit
+`2fa4a1e`; `feed.json` and wheels `0.5.0` to `0.5.11` attached) and checked from the public
+address: feed, install, update check and read. Receipt `runs/release-feed-check-r6-job.json`
+(`passed`, exit `0`, `30.516` s, `git_dirty: false` at `2fa4a1e`) and report
+[release-feed-check-r6.json](release-feed-check-r6.json).
+
 `v0.5.10` was published 2026-12-22 at
 <https://github.com/sieradni/tetris-state-vision/releases/tag/v0.5.10> (tag from commit
 `9eb6041`; `feed.json` and wheels `0.5.0` to `0.5.10` attached) after `main` was pushed to
