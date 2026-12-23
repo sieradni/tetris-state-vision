@@ -20481,3 +20481,25 @@ Pre-registered 2026-12-23, after development on the `dev` frames, `video-varied-
 - Kill: any parser error; a scorecard frame going from exact to inexact; `held` identity below `116/119`; a registered `held` transform below its 0.5.11 count by more than `1`; a guard fixture below `107/151`, `27/32`, `22/36` or `30/30`; the share of confidence-admitted `held` variants that are inexact above its 0.5.11 value (`47/486 = 0.0967`) by more than `0.010`; or a `development`/`audit` client below its baseline by more than `1` render.
 - Cheapest instrument: the shipped read on `dev`. Learning-path check: no training, weight, label or `occupancy_*` flag; only the existing structural stage changes.
 - Cost: `6,144` MiB, `5,400` s, `8` one-thread workers. Disk: under `40` MiB of reports under `runs/`.
+
+**Result (2026-12-23): the speed change passed; the accuracy change was refused.**
+
+- Speed, clean `1a31d80`: `0` of `3,185` cases differ in any kept field (`runs/exp242-equal-fast-r2.json`). Median read `1,193.9` ms to `313.6` ms, `90`th percentile `1,560.7` ms to `410.9` ms, median per-frame ratio `3.84` on `24` frames and one thread (`runs/exp242-latency-speed.json`). It stays.
+- Accuracy, clean `c881954`: `0/98` unseen-client renders exact against a bar of `10`, and `held` variants `1,151/1,309` against `1,173`. Kills that fired: `4` corpus scorecard frames went from exact to inexact (`frame-00059`, `frame-00079`, `frame-00118`, `frame-00141`); `held` identity `112/119`; guards `holdout-r2` `21/36` and `robustness-r1` `29/30`; four registered transforms fell by `4` or `5`, `trim-1pct` by `3` and `jpeg-85` by `2`. `calibration-r2` was `109/151`, `holdout-r1` `27/32`, parser errors `0`, admitted and inexact `46/487`.
+- The `98`-render population was also badly built. The instrument set every client to `36`-pixel cells, and the phone, console and stream layouts have a fixed canvas, so their floor and panels fell off the picture or under a button (V-501). `0/98` therefore says little about the rules. The refusal rests on the real frames.
+- The developer checks on `dev` had shown `9` more exact reads than 0.5.11 and one loss, so they could not see either defect; only the `held` and guard runs did.
+
+## EXP-243 - the refused EXP-242 rules, made additive, on a corrected unseen-client instrument (new card, replaces the accuracy half of EXP-242)
+
+Pre-registered 2026-12-23, before any read of the `audit` clients on the corrected instrument and before any `held` read of this candidate.
+
+- Change of population: the four refused corpus frames were opened to find the cause and are no longer `held`. `held` is reported on all `119` frames, as a no-regression floor, and on the `115` unopened ones, which decide. The generator's four `development` clients may now be looked at; the three `audit` clients stay scored only, and none of their pictures or per-cell output was viewed.
+- Mechanism: two rules overrode reads that were right. The inset-block rule accepted any lit middle, so the "A" of a clear banner became a block; it now needs the lit shape to be a filled rectangle. The field-colour rule ran on every light board; it is now one of the retries made only when the plain read shows no piece with a landing ghost, and it is kept only when it finds both. The second lattice search is used only when it finds another board. Added since: previews in a row above the board, slot frames, and block faces a pixel off centre.
+- Information: a client that covers the board or its previews is scored but cannot be fully right.
+- Generalization: `audit` clients and unopened `held` frames. Three clients are three looks, and they are synthetic: this tests whether a rule is tied to a game, not real-screenshot accuracy.
+- Population: `3` `audit` clients x `14` states = `42` renders with `182` scored fields, each at the cell size its layout has room for; the `115` unopened `held` frames x `11` registered variants = `1,265`; the scorecard and the four guard fixtures as in EXP-242.
+- Resolution: deterministic rules on fixed enumerations; one field is `0.0055`, one held case `0.00079`. No sampling claim is made.
+- Admission: on the `42` `audit` renders the count of exact fields rises by at least `30` over the speed commit `1a31d80`; unopened `held` variants are not below the 0.5.11 count `1,134/1,265`; and the median per-frame speed ratio to 0.5.11 is at least `2.5`.
+- Kill: any parser error; a scorecard frame going from exact to inexact; `held` identity below `116/119` or `held` variants below `1,173/1,309`; a registered `held` transform below its 0.5.11 count by more than `1`; a guard fixture below `107/151`, `27/32`, `22/36` or `30/30`; admitted and inexact `held` variants above `0.1067` of those admitted; or an `audit` client losing more than `2` exact fields.
+- Cheapest instrument: the shipped read on `dev` and the `development` clients. Learning-path check: no training, weight, label or `occupancy_*` flag; only the existing structural stage changes.
+- Cost: `6,144` MiB, `5,400` s, `8` one-thread workers. Disk: under `40` MiB of reports under `runs/`.

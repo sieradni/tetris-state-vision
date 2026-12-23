@@ -111,6 +111,20 @@ class SnapshotTests(unittest.TestCase):
             snapshot.difference(self.report(("a", True, "T", 1)), self.report(("b", True, "T", 1)))
 
 
+    def test_the_summary_leaves_out_opened_frames_diagnostics_and_dev(self):
+        def row(frame, transform, exact, admitted=False, split="held"):
+            return {"key": f"corpus/{frame}/{transform}", "transform": transform, "split": split,
+                    "exact": exact, "read": {"confidence": {"in_envelope": admitted}}}
+
+        report = {"records": [row("a", "identity", True), row("a", "jpeg-85", False, True),
+                              row("a", "window-wallpaper", False), row("b", "jpeg-85", True, True),
+                              row("c", "jpeg-85", True, split="dev")]}
+        whole = snapshot.held_summary(report)
+        self.assertEqual((whole["variants"], whole["admitted"], whole["frames"]), ([1, 2], [1, 2], 2))
+        part = snapshot.held_summary(report, ["a"])
+        self.assertEqual((part["variants"], part["admitted"], part["frames"]), ([1, 1], [0, 1], 1))
+
+
 class ZooTests(unittest.TestCase):
     def test_a_render_is_upright_reproducible_and_scored_against_its_own_state(self):
         client, world, rendered = zoo.draw("training", "web_clean_v4", 0)
@@ -130,6 +144,16 @@ class ZooTests(unittest.TestCase):
                     image = zoo.draw(split, name, 0)[2].image
                     self.assertEqual(image.size,
                                      tuple(zoo.render_v4._layout(zoo.undistorted(client)).canvas))
+
+    def test_no_layout_is_enlarged_past_its_own_picture(self):
+        for split in ("training", "development", "audit"):
+            for name, client in zoo.clients(split).items():
+                layout = zoo.render_v4._layout(zoo.undistorted(client))
+                with self.subTest(client=name):
+                    self.assertLessEqual(layout.board[3], layout.canvas[1])
+                    self.assertFalse([name for name, box in layout.touch
+                                      if box[0] < layout.board[2] and box[2] > layout.board[0]
+                                      and box[1] < layout.board[3] and box[3] > layout.board[1]])
 
     def test_the_scored_only_splits_share_no_client_with_training(self):
         seen = set(zoo.clients("training"))

@@ -38,13 +38,19 @@ def clients(split):
 
 
 def undistorted(client):
-    """The client's own look at a desktop cell size, with every capture and screen effect removed.
+    """The client's own look, enlarged where it can be, with every capture and screen effect removed.
+
+    A layout that grows with its cells is drawn at a desktop cell size.  A layout with a fixed
+    canvas keeps its own cell size, because larger cells would push its floor off the picture.
 
     The picture keeps the size it is drawn at.  A client may declare at most 1,024 pixels, which
     bounds training captures; a wide layout is larger, and shrinking it would blur a clean frame.
     """
     plain = replace(client, rotate=0.0, perspective=0.0, blur=0.0, noise=0.0, jpeg=None, gamma=1.0,
-                    contrast=1.0, crop=False, crop_fraction=0.0, effects=(), cell=CELL)
+                    contrast=1.0, crop=False, crop_fraction=0.0, effects=())
+    larger = replace(plain, cell=CELL)
+    if render_v4._layout(larger).canvas != render_v4._layout(plain).canvas:
+        plain = larger
     object.__setattr__(plain, "capture", max(render_v4._layout(plain).canvas))
     return plain
 
@@ -81,13 +87,28 @@ def score(client, world, state, read):
     return result, wrong, shown
 
 
-def _start():
+def _start(source):
     global _PARSER
     import torch
     torch.set_num_threads(1)
+    _use_parser(source)
     import metamorphic_real
     from tetris_vision.runtime import ImageParser
     _PARSER = ImageParser.from_checkpoint(metamorphic_real.CHECKPOINT)
+
+
+def _use_parser(source):
+    """Read with another tree's parser, while this checkout still draws and scores the pictures."""
+    if Path(source).resolve() == (ROOT / "src").resolve():
+        return
+    import importlib.util
+    from tetris_vision import clean
+    path = Path(source) / "tetris_vision" / "clean.py"
+    spec = importlib.util.spec_from_file_location("tetris_vision.clean_other", path)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    clean.read_clean = module.read_clean
 
 
 def run_case(case):
@@ -128,13 +149,16 @@ def main(argv=None):
     parser.add_argument("--splits", default="training,development,audit")
     parser.add_argument("--per-client", type=int, default=14)
     parser.add_argument("--workers", type=int, default=1)
+    parser.add_argument("--source", type=Path, default=ROOT / "src",
+                        help="the src tree whose clean.py reads the pictures")
     args = parser.parse_args(argv)
     cases = [(split, name, index) for split in args.splits.split(",") for name in clients(split)
              for index in range(args.per_client)]
-    with ProcessPoolExecutor(args.workers, initializer=_start) as pool:
+    with ProcessPoolExecutor(args.workers, initializer=_start,
+                             initargs=(str(args.source),)) as pool:
         records = list(pool.map(run_case, cases, chunksize=2))
     import real_screenshot_scorecard as scorecard
-    clean = ROOT / "src" / "tetris_vision" / "clean.py"
+    clean = args.source / "tetris_vision" / "clean.py"
     report = {"format": "clean-read-zoo-1", "git": scorecard.git_state(), "seed": SEED,
               "clean_py_sha256": hashlib.sha256(clean.read_bytes()).hexdigest(),
               "cases": len(records), "summary": summarize(records), "records": records}

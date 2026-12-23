@@ -113,8 +113,8 @@ class PreviewSlotTests(unittest.TestCase):
     def test_white_previews_are_found_by_shape(self):
         image, _ = self.panel([[(1, 0), (0, 1), (1, 1), (2, 1)], [(0, 0), (1, 0), (1, 1), (2, 1)],
                                [(0, 0), (1, 0), (0, 1), (1, 1)]])
-        queue, hold = clean._slot_panels(clean._rgb(image), self.LATTICE)
-        self.assertEqual((queue, hold), (["T", "Z", "O"], "empty"))
+        queue, hold, in_a_row = clean._slot_panels(clean._rgb(image), self.LATTICE)
+        self.assertEqual((queue, hold, in_a_row), (["T", "Z", "O"], "empty", False))
 
     def test_a_short_bold_word_is_not_an_i_piece(self):
         image, draw = self.panel()
@@ -123,16 +123,68 @@ class PreviewSlotTests(unittest.TestCase):
             draw.rectangle((x, 90, x + 14, 104), fill=(240, 240, 240))
             for bar in bars:
                 draw.rectangle((x + 2, 90 + bar, x + 12, 92 + bar), fill=(34, 36, 42))
-        self.assertEqual(clean._slot_icons(clean._rgb(image), self.LATTICE, True), [])
+        self.assertEqual(clean._slot_icons(clean._rgb(image), self.LATTICE, "right"), [])
 
     def test_the_shape_reader_completes_the_panel_reader_and_never_replaces_it(self):
         prefer = clean._prefer_slots
         self.assertEqual(prefer(["T"], "J", None), (["T"], "J"))
-        self.assertEqual(prefer(["T", "O"], "empty", (["T", "L", "O"], "S")), (["T", "L", "O"], "S"))
-        self.assertEqual(prefer(["T", "L", "O", "Z"], "I", (["L", "O", "Z", "S"], "J")),
+        self.assertEqual(prefer(["T", "O"], "empty", (["T", "L", "O"], "S", False)), (["T", "L", "O"], "S"))
+        self.assertEqual(prefer(["T", "L", "O", "Z"], "I", (["L", "O", "Z", "S"], "J", False)),
                          (["T", "L", "O", "Z", "S"], "J"))
-        self.assertEqual(prefer(["T", "J"], "Z", (["S", "L", "O"], "T")), (["T", "J"], "Z"))
-        self.assertEqual(prefer(["T", "J", "S"], "Z", (["T", "J", "S"], "I"))[1], "Z")
+        self.assertEqual(prefer(["T", "J"], "Z", (["S", "L", "O"], "T", False)), (["T", "J"], "Z"))
+        self.assertEqual(prefer(["T", "J", "S"], "Z", (["T", "J", "S"], "I", False))[1], "Z")
+        self.assertEqual(prefer(["O"], "empty", (["T", "J", "S"], "Z", False)), (["T", "J", "S"], "Z"))
+
+
+    def test_previews_in_a_row_above_the_board_keep_their_order(self):
+        image = Image.new("RGB", (420, 700), (34, 36, 42))
+        draw = ImageDraw.Draw(image)
+        shapes = ([(0, 0), (1, 0), (0, 1), (1, 1)], [(1, 0), (0, 1), (1, 1), (2, 1)],
+                  [(2, 0), (0, 1), (1, 1), (2, 1)])
+        for index, cells in enumerate(shapes):
+            for column, row in cells:
+                x, y = 230 + 60 * index + 14 * column, 30 + 14 * row
+                draw.rectangle((x, y, x + 12, y + 12), fill=(240, 240, 240))
+        slots = clean._slot_panels(clean._rgb(image), Lattice((60.0, 690.0), (30.0, 0.0), (0.0, -30.0)))
+        self.assertEqual(slots, (["O", "T", "L"], "empty", True))
+        self.assertEqual(clean._prefer_slots(["T", "O", "L"], "J", slots)[0], ["O", "T", "L"])
+
+
+class LetterTests(unittest.TestCase):
+    def test_a_letter_over_the_board_is_not_a_block(self):
+        # The middle bar and slanted legs of a large "A" light all four quarters of one cell.
+        image = Image.new("L", (40, 40), 0)
+        draw = ImageDraw.Draw(image)
+        draw.polygon([(16, 2), (24, 2), (37, 38), (3, 38)], fill=255)
+        draw.polygon([(17, 30), (23, 30), (26, 39), (14, 39)], fill=0)
+        self.assertFalse(clean._is_drawn_square(np.asarray(image) > 18))
+        square = np.zeros((40, 40), dtype=bool)
+        square[5:35, 6:36] = True
+        self.assertTrue(clean._is_drawn_square(square))
+
+    def test_a_face_a_pixel_off_centre_is_measured_where_it_is(self):
+        lum = np.zeros((40, 40), dtype=np.float32)
+        lum[8:28, 5:25] = 200.0
+        most, least = clean._centred_quarters(lum, 5, 5, 28, 28)
+        self.assertLess(most, 1.0)
+        self.assertGreater(least, 0.6)
+
+
+class RetryTests(unittest.TestCase):
+    def test_a_field_that_reads_well_is_never_repainted(self):
+        image = board((0, 0, 0), (20, 22, 26))
+        kept, clean._clear_field = clean._clear_field, None
+        try:
+            state, _ = clean.read_clean(image)
+        finally:
+            clean._clear_field = kept
+        self.assertEqual(set(state.active.cells), ACTIVE)
+
+    def test_two_lattices_of_one_board_are_recognized(self):
+        first = Lattice((60.0, 640.0), (30.0, 0.0), (0.0, -30.0))
+        self.assertTrue(clean._same_board(first, Lattice((62.0, 646.0), (29.8, 0.0), (0.0, -30.3))))
+        self.assertFalse(clean._same_board(first, Lattice((420.0, 640.0), (15.0, 0.0), (0.0, -15.0))))
+        self.assertFalse(clean._same_board(None, first))
 
 
 class GridFitTests(unittest.TestCase):
@@ -149,7 +201,7 @@ class GridFitTests(unittest.TestCase):
 class UnseenClientTests(unittest.TestCase):
     # Each of these was read wrong by 0.5.11, and each stands for one rule.
     CASES = (("minimal_light_v4", 1), ("custom_glass_v4", 0), ("custom_tile_v4", 0), ("battle_v4", 2),
-             ("minimal_dark_v4", 2), ("access_mono_v4", 1), ("access_hc_v4", 0))
+             ("minimal_dark_v4", 2), ("access_mono_v4", 1), ("access_hc_v4", 0), ("minimal_dark_v4", 3))
 
     def test_training_clients_of_the_generator_read_exactly(self):
         for name, index in self.CASES:

@@ -149,6 +149,32 @@ def compare(args):
     return int(bool(args.require_equal and result["changed"]))
 
 
+def held_summary(report, opened=()):
+    """Held variants by transform, without the frames a card has opened for development."""
+    import metamorphic_real
+    skipped = set(opened)
+    rows = [row for row in report["records"] if row["split"] == "held"
+            and row["key"].split("/")[0] in VARIANT_FIXTURES and row["key"].split("/")[1] not in skipped]
+    registered = [row for row in rows if row["transform"] not in ("identity", *metamorphic_real.DIAGNOSTICS)]
+    admitted = [row for row in registered if row.get("read", {}).get("confidence", {}).get("in_envelope")]
+    transforms = {}
+    for row in rows:
+        transforms.setdefault(row["transform"], []).append(bool(row["exact"]))
+    return {"frames": len({row["key"].rsplit("/", 1)[0] for row in rows}),
+            "variants": [sum(row["exact"] for row in registered), len(registered)],
+            "admitted": [sum(not row["exact"] for row in admitted), len(admitted)],
+            "errors": sum("error" in row for row in rows),
+            "transforms": {name: [sum(hits), len(hits)] for name, hits in sorted(transforms.items())}}
+
+
+def summary(args):
+    report = json.loads(args.record.read_text(encoding="utf-8"))
+    opened = [name for name in args.opened.split(",") if name]
+    print(json.dumps({"clean_py_sha256": report["clean_py_sha256"], "opened": opened,
+                      **held_summary(report, opened)}, indent=1))
+    return 0
+
+
 def latency_child(source):
     """Serve timings on stdin/stdout: one image path in, one read time in milliseconds out."""
     _start(source)
@@ -227,6 +253,9 @@ def main(argv=None):
     two.add_argument("after", type=Path)
     two.add_argument("--report", type=Path)
     two.add_argument("--require-equal", action="store_true")
+    four = commands.add_parser("summary", help="held variants, optionally without opened frames")
+    four.add_argument("record", type=Path)
+    four.add_argument("--opened", default="", help="comma-separated sample ids to leave out")
     three = commands.add_parser("latency")
     three.add_argument("--before", type=Path, required=True)
     three.add_argument("--after", type=Path, default=ROOT / "src")
@@ -238,7 +267,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.command == "latency-child":
         return latency_child(args.source)
-    return {"record": record, "compare": compare, "latency": latency}[args.command](args)
+    return {"record": record, "compare": compare, "latency": latency, "summary": summary}[args.command](args)
 
 
 if __name__ == "__main__":
