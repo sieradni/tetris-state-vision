@@ -907,8 +907,11 @@ def _window_box(array):
 STROKE_WHITE = 185.0
 STROKE_BLACK = 45.0
 STROKE_RIM = 0.12
-STROKE_VISIBLE = 0.12
+STROKE_VISIBLE = 0.06
 STROKE_MIN_PITCH = 10.0
+WORD_LIT = 60.0
+WORD_MIN_PITCH = 14.0
+WORD_MOST = 400
 # Two bags: no game shows more previews, and a longer row of shapes is a pattern in the picture.
 MAX_PREVIEWS = 14
 # Straight edges of a window on a picture: the step that counts as an edge, how far apart the
@@ -5188,18 +5191,100 @@ def _stroke_mask(work, lattice):
         inked = dark.copy()  # with the loops of an outlined 8
         inked[window] |= white[sy0:sy1, sx0:sx1]
         shape |= inner & inked
-        for step in range(rim):
-            grown = shape.copy()
-            grown[1:] |= shape[:-1]
-            grown[:-1] |= shape[1:]
-            grown[:, 1:] |= shape[:, :-1]
-            grown[:, :-1] |= shape[:, 1:]
-            # The soft edge of the ink is a pixel wide; past it only a dark outline goes on.
-            shape = grown if step == 0 else shape | (grown & dark)
+        shape = _grow_ink(shape, dark, rim)
         if mask is None:
             mask = np.zeros((height, width), dtype=bool)
         mask[y0 + sy0:y0 + sy1, x0 + sx0:x0 + sx1] |= shape[window]
     return mask
+
+
+def _word_mask(work, lattice):
+    """Pixels of coloured words with a dark outline lying over the board, or None.
+
+    The outline cuts each letter off from the blocks under it.  Letters of a word have one colour
+    and one height and stand side by side, off the grid; three such islands are a word.
+    """
+    height, width, _ = work.shape
+    pitch_x, pitch_y = abs(lattice.u[0]), abs(lattice.v[1])
+    left, floor = lattice.origin
+    if min(pitch_x, pitch_y) < WORD_MIN_PITCH:
+        return None
+    x0, x1 = int(max(0, left - pitch_x)), int(min(width, left + (COLUMNS + 1.0) * pitch_x))
+    y0, y1 = int(max(0, floor - ROWS * pitch_y)), int(min(height, floor + pitch_y))
+    if x1 - x0 < COLUMNS or y1 - y0 < ROWS:
+        return None
+    lum = _planes(work).lum[y0:y1, x0:x1]
+    rows, starts, ends, label = _label_runs(lum > WORD_LIT)
+    if not len(rows):
+        return None
+    order = np.argsort(label, kind="stable")
+    split = np.flatnonzero(np.r_[True, np.diff(label[order]) != 0])
+    lefts, rights = np.minimum.reduceat(starts[order], split), np.maximum.reduceat(ends[order], split)
+    tops, bottoms = np.minimum.reduceat(rows[order], split), np.maximum.reduceat(rows[order], split) + 1
+    areas = np.add.reduceat((ends - starts)[order], split)
+    wide, tall = (rights - lefts) / pitch_x, (bottoms - tops) / pitch_y
+    share = areas / ((rights - lefts) * (bottoms - tops))
+    # The mark in the middle of a cell belongs to the cell.
+    across, up = ((lefts + rights) / 2.0 + x0 - left) / pitch_x, (floor - (tops + bottoms) / 2.0 - y0) / pitch_y
+    centred = (np.abs(across % 1.0 - 0.5) < 0.06) & (np.abs(up % 1.0 - 0.5) < 0.06) & (wide <= 1.0)
+    found = np.flatnonzero((tall >= 0.45) & (tall <= 3.0) & (wide >= 0.06) & (wide <= 2.5) & ~centred
+                           & ((share <= 0.72) | (wide <= 0.4 * tall)))
+    if not 3 <= len(found) <= WORD_MOST:
+        return None
+    limits = np.r_[split, len(order)]
+    pixels, colors, even = [], [], []
+    for index in found:
+        members = order[limits[index]:limits[index + 1]]
+        count = ends[members] - starts[members]
+        row = np.repeat(rows[members], count)
+        column = (np.repeat(starts[members] - np.r_[0, np.cumsum(count)[:-1]], count)
+                  + np.arange(int(count.sum())))
+        ink = work[row + y0, column + x0]
+        color = np.median(ink, axis=0)
+        pixels.append((row, column))
+        colors.append(color)
+        even.append(float((np.abs(ink - color).max(1) <= 32.0).mean()) >= 0.40)
+    colors, even = np.stack(colors), np.asarray(even)
+    box = [values[found] for values in (lefts, rights, tops, bottoms)]
+    high = tall[found]
+    gap = np.maximum(box[0][:, None] - box[1], box[0] - box[1][:, None]) / pitch_x
+    level = np.abs((box[2] + box[3])[:, None] - (box[2] + box[3])) / (2.0 * pitch_y)
+    alike = ((np.linalg.norm(colors[:, None] - colors, axis=2) <= 30.0) & (gap > -0.3) & (gap < 0.6)
+             & (level < 0.35) & (np.abs(high[:, None] - high) <= 0.3 * np.maximum(high[:, None], high))
+             & even[:, None] & even)
+    # Islands on the grid are blocks: a letter has at least two sides off it.
+    sides = np.stack(((box[0] + x0 - left) / pitch_x, (box[1] + x0 - left) / pitch_x,
+                      (floor - box[2] - y0) / pitch_y, (floor - box[3] - y0) / pitch_y))
+    loose = (np.abs(sides - np.round(sides)) > 0.12).sum(0) >= 2
+    shape = np.zeros_like(lum, dtype=bool)
+    left_over = set(range(len(found)))
+    while left_over:
+        word, edge = set(), {left_over.pop()}
+        while edge:
+            letter = edge.pop()
+            word.add(letter)
+            edge |= {int(other) for other in np.flatnonzero(alike[letter])} - word
+        left_over -= word
+        if len(word) >= 3 and sum(bool(loose[letter]) for letter in word) >= 0.6 * len(word):
+            for letter in word:
+                shape[pixels[letter]] = True
+    if not shape.any():
+        return None
+    mask = np.zeros((height, width), dtype=bool)
+    mask[y0:y1, x0:x1] = _grow_ink(shape, lum < WORD_LIT, max(1, int(round(STROKE_RIM * pitch_y))))
+    return mask
+
+
+def _grow_ink(shape, dark, rim):
+    """A shape with its soft edge, a pixel wide, and the dark outline that goes on past it."""
+    for step in range(rim):
+        grown = shape.copy()
+        grown[1:] |= shape[:-1]
+        grown[:-1] |= shape[1:]
+        grown[:, 1:] |= shape[:, :-1]
+        grown[:, :-1] |= shape[:, 1:]
+        shape = grown if step == 0 else shape | (grown & dark)
+    return shape
 
 
 def _look_past_strokes(work, lattice, kinds, features, colors, **how):
@@ -5207,10 +5292,11 @@ def _look_past_strokes(work, lattice, kinds, features, colors, **how):
 
     Returns the cells that were judged again and hold a block.
     """
-    mask = _stroke_mask(work, lattice)
+    masks = [mask for mask in (_stroke_mask(work, lattice), _word_mask(work, lattice)) if mask is not None]
     solid = set()
-    if mask is None:
+    if not masks:
         return solid
+    mask = masks[0] if len(masks) == 1 else masks[0] | masks[1]
     visible = ~mask
     for cell in list(features):
         x0, y0, x1, y1 = (int(round(value)) for value in _cell_box(lattice, *cell))

@@ -177,6 +177,25 @@ class NumberOverBoardTests(unittest.TestCase):
                     state, _ = clean.read_clean(self.write(ink, outline, seed))
                     self.assertEqual(occupied(state), occupied(self.truth))
 
+    def test_the_board_reads_the_same_under_a_coloured_word(self):
+        for seed in range(4):
+            with self.subTest(seed=seed):
+                image = metamorphic_real._write_over(self.image, self.place, np.random.default_rng(seed),
+                                                     "DOUBLE", 1.0, (90, 200, 160), "black", 4.0)
+                self.assertIsNotNone(clean._word_mask(clean._rgb(image), self.truth.board.lattice))
+                state, _ = clean.read_clean(image)
+                self.assertEqual(occupied(state), occupied(self.truth))
+
+    def test_landing_marks_in_a_row_are_no_word(self):
+        # Three equal squares, each in the middle of its cell, look like letters but for their place.
+        image = Image.new("RGB", (720, 700), "black")
+        draw = ImageDraw.Draw(image)
+        for column in (3, 4, 5):
+            x, y = LEFT + column * CELL, BOTTOM - 2 * CELL
+            draw.rectangle((x + 7, y + 7, x + 22, y + 22), outline=(120, 120, 120), width=2)
+        lattice = Lattice((LEFT, BOTTOM), (CELL, 0.0), (0.0, -CELL))
+        self.assertIsNone(clean._word_mask(clean._rgb(image), lattice))
+
     def test_only_the_number_is_masked(self):
         image = self.write("white", "black", 1)
         lattice = self.truth.board.lattice
@@ -187,6 +206,7 @@ class NumberOverBoardTests(unittest.TestCase):
 
     def test_a_board_without_a_number_has_no_mask(self):
         self.assertIsNone(clean._stroke_mask(clean._rgb(self.image), self.truth.board.lattice))
+        self.assertIsNone(clean._word_mask(clean._rgb(self.image), self.truth.board.lattice))
 
     def test_the_covers_keep_the_picture_size_and_repeat(self):
         for name, cover in metamorphic_real.COVERS.items():

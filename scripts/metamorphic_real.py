@@ -236,11 +236,19 @@ def _number(name, ink, outline):
 
 
 def _cover_word(image, place):
-    """A coloured word over the stack.  Not used in development."""
+    """A coloured word with a dark outline over the stack (developed on in EXP-249)."""
     rng = _cover_rng(image, "word")
     ink = tuple(int(v) for v in rng.integers(90, 256, 3))
     return _write_over(image, place, rng, ("TETRIS", "DOUBLE", "NICE", "T-SPIN")[int(rng.integers(4))],
                        rng.uniform(0.8, 1.3), ink, "black", rng.uniform(-6, 6))
+
+
+def _cover_word_plain(image, place):
+    """A coloured word without an outline.  Written for EXP-249 after its rule was fixed."""
+    rng = _cover_rng(image, "word-plain")
+    ink = tuple(int(v) for v in rng.integers(90, 256, 3))
+    return _write_over(image, place, rng, ("COMBO", "TRIPLE", "GREAT", "QUAD")[int(rng.integers(4))],
+                       rng.uniform(0.8, 1.3), ink, ink, rng.uniform(-6, 6))
 
 
 def _cover_sparks(image, place):
@@ -261,7 +269,7 @@ def _cover_sparks(image, place):
 # strokes and particles leave part of each cell in sight.  Reported apart from the registered changes.
 COVERS = {"number-dark": _number("number-dark", "black", "white"),
           "number-light": _number("number-light", "white", "black"),
-          "sparks": _cover_sparks, "word": _cover_word}
+          "sparks": _cover_sparks, "word": _cover_word, "word-plain": _cover_word_plain}
 
 
 def board_places():
