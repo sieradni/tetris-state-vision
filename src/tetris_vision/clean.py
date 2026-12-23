@@ -62,10 +62,42 @@ SHORT_BOARD_BORDER = 0.90
 SHORT_BOARD_COMPLETE = 0.97
 SHORT_BOARD_SCORE = 1.40
 FULL_BORDER = 0.95
+DOUBTFUL_BORDER = 0.90
 LARGER_BOARD_RATIO = 1.60
 LARGER_BOARD_SLACK = 0.50
 # A rectangle scoring this much has its own visible cell grid and is never set aside for size.
 GRID_CONFIRMED_SCORE = 1.70
+# An empty playfield that is not near black: at most this share of near-black cells, one flat colour
+# over this share of the board and of its upper rows, and the colour distance that still is field.
+FIELD_BLACK = 20.0
+FIELD_BLACK_SHARE = 0.10
+FIELD_MIN_LEVEL = 40.0
+FIELD_SPREAD = 12.0
+FIELD_SHARE = 0.30
+FIELD_UPPER_SHARE = 0.60
+FIELD_KEY = 6.0
+FIELD_KEY_RAMP = 6.0
+# An inset block face: no quarter reaches this fill, how evenly the four quarters are lit and how solid the middle is.
+INSET_FULL_QUARTER = 0.97
+INSET_IMBALANCE = 0.45
+INSET_CORE_LEVEL = 40.0
+INSET_CORE_FILL = 0.97
+# A thinly painted ghost: its share of the piece colour, and the colour error of that mix.
+GHOST_BLEND_MIN = 0.20
+GHOST_BLEND_MAX = 0.62
+GHOST_BLEND_ERROR = 20.0
+# Refit of the grid to its own cell borders: search range in cells and pitch share, and the edge
+# level and gain over the frame's answer that it must reach.
+GRID_REACH = 0.18
+GRID_STRETCH = 0.015
+GRID_REFIT_LEVEL = 4.0
+GRID_REFIT_GAIN = 1.30
+# Neighbouring pixels of a flat panel area differ by at most this much in every channel.
+SLOT_FLAT = 7.0
+SLOT_CONTRAST = 28.0
+# Mean level difference between the four cells of one preview.  Drawn cells measured at most 21,
+# slices of a short word at least 32.
+SLOT_REPEAT = 26.0
 SKEW_LIMIT = 15.0
 SKEW_MIN = 0.35
 SKEW_UPRIGHT = 0.5
@@ -286,6 +318,14 @@ def _detect_work_lattice(array, skew, anywhere=False):
     factor = 1.0
     work_lattice, confidence = _detect_lattice_array(work, use_strength=abs(skew) > 0.15,
                                              deskewed=abs(skew) > 0.15, anywhere=anywhere)
+    if confidence < DOUBTFUL_BORDER and abs(skew) <= 0.15:
+        # A playfield edge only a few levels away from the page is too faint to count as an edge,
+        # and then a sharper side panel wins with a broken border.  Look again with the dark tones
+        # spread out, and take that answer only when its frame is complete.
+        stretched = np.round(255.0 * np.sqrt(np.clip(work, 0.0, 255.0) / 255.0)).astype(np.float32)
+        second, second_confidence = _detect_lattice_array(stretched, anywhere=anywhere)
+        if second is not None and second_confidence >= max(FULL_BORDER, confidence + 0.05):
+            work_lattice, confidence = second, second_confidence
     pitch = abs(work_lattice.u[0]) if work_lattice is not None else 0.0
     frameless = False
     if work_lattice is None or pitch < 22.0:
@@ -550,6 +590,12 @@ def _inner_floor(horizontal, xl, xr, yb, step, height, vertical=None):
             index = end + 1
         else:
             index += 1
+    def all_sides_continue(y0, y1):
+        return y1 - y0 >= 4 and all(
+            max(float(vertical[y1, x] - vertical[y0, x])
+                for x in range(max(0, edge - 3), min(vertical.shape[1], edge + 4))) > 0.90 * (y1 - y0)
+            for edge in (xl, xr))
+
     lower = None
     for order, group in enumerate(groups):
         if group[0] <= yb <= group[1]:
@@ -566,6 +612,11 @@ def _inner_floor(horizontal, xl, xr, yb, step, height, vertical=None):
             if yb - previous_center > 0.90 * step:
                 # A full-cell interior grid line sits about one cell above the outer frame;
                 # only compression ringing close to the floor belongs to the frame edge.
+                break
+            if (vertical is not None and yb - previous_center > 0.75 * step
+                    and all_sides_continue(previous[1] + 2, yb - 2)):
+                # Beveled blocks fill that cell with short lines, which hides the gap.  The side
+                # frames of a real floor stop there; beside an interior line they run on.
                 break
             order -= 1
         floor = groups[lower]
@@ -763,6 +814,13 @@ def _row_pitch(array, xl, xr, yb, step, use_comb=False):
         if (use_comb or not estimates
                 or (not square_confirmed
                     and abs(comb_pitch - pitch) > max(0.03 * step, 0.60))):
+            pitch = comb_pitch
+        # A thick frame or a header strip lengthens the side runs by a few pixels, which is a
+        # third of a cell by the top row.  When the interior lines and the column pitch agree
+        # with each other and not with the frame, they are two measurements against one.
+        # A larger difference is perspective, which the rectification needs to see.
+        elif (max(0.25, 0.006 * step) < abs(pitch - step) <= 0.015 * step
+              and abs(comb_pitch - step) <= 0.35 * abs(pitch - step)):
             pitch = comb_pitch
     return pitch
 
@@ -1533,6 +1591,72 @@ def _cell_box(lattice, column, row):
     return cx - px, cy - py, cx + px, cy + py
 
 
+def _field_color(array, lattice):
+    """The colour of an empty playfield that is not close to black, or None.
+
+    The cell rules measure brightness from black, which is how most games draw an empty cell.  A
+    grey, pastel or white field, or a translucent one over a bright scene, breaks every one of
+    them.  Such a field shows itself: almost no cell is near black, and one flat colour fills most
+    of the upper playfield.
+    """
+    height, width, _ = array.shape
+    middles, rows, noise = [], [], []
+    reach = 0.30 * abs(lattice.u[0])
+    for row in range(ROWS):
+        for column in range(COLUMNS):
+            x = lattice.origin[0] + (column + 0.5) * lattice.u[0]
+            y = lattice.origin[1] + (row + 0.5) * lattice.v[1]
+            patch = array[int(max(0, y - reach)):int(max(0, y + reach)) + 1,
+                          int(max(0, x - reach)):int(max(0, x + reach)) + 1].reshape(-1, 3)
+            if len(patch):
+                middles.append(np.median(patch, axis=0))
+                noise.append(float(patch.mean(1).std()))
+                rows.append(row)
+    if len(middles) < 0.8 * ROWS * COLUMNS:
+        return None
+    middles, rows = np.stack(middles), np.asarray(rows)
+    if float((middles.mean(1) <= FIELD_BLACK).mean()) > FIELD_BLACK_SHARE:
+        return None
+    near = np.linalg.norm(middles[:, None] - middles[None], axis=2) <= FIELD_SPREAD
+    member = near[int(near.sum(1).argmax())]
+    upper = rows >= ROWS - 8
+    color = np.median(middles[member], axis=0)
+    if (float(color.mean()) < FIELD_MIN_LEVEL or float(member.mean()) < FIELD_SHARE
+            or float(member[upper].mean()) < FIELD_UPPER_SHARE):
+        return None
+    return color.astype(np.float32), float(np.median(np.asarray(noise)[member]))
+
+
+def _clear_field(array, lattice):
+    """Paint the empty-field colour black, so the cell rules see the field they were written for.
+
+    Returns the painted array and the colour that was painted over, or the array itself and None.
+    """
+    found = _field_color(array, lattice)
+    if found is None:
+        return array, None
+    color, noise = found
+    distance = np.sqrt(((array - color) ** 2).sum(2))
+    start = FIELD_KEY + 2.0 * noise
+    keep = np.clip((distance - start) / FIELD_KEY_RAMP, 0.0, 1.0)
+    # Some games shade the spawn rows of the field.  There, an image row whose middle tone is a
+    # lighter or darker version of the field colour is that shade, and is field as well.
+    left = int(max(0, round(lattice.origin[0])))
+    right = int(min(array.shape[1], round(lattice.origin[0] + COLUMNS * lattice.u[0])))
+    top = int(max(0, round(lattice.origin[1] + ROWS * lattice.v[1])))
+    bottom = int(max(0, round(lattice.origin[1] + (ROWS - 4) * lattice.v[1])))
+    if right - left >= COLUMNS and bottom > top:
+        band = array[top:bottom, left:right]
+        tone = np.median(band, axis=1)
+        gain = tone.dot(color) / float(color.dot(color))
+        shade = ((gain >= 0.6) & (gain <= 1.4)
+                 & (np.linalg.norm(tone - gain[:, None] * color, axis=1) <= FIELD_KEY))
+        shaded = np.sqrt(((band - tone[:, None]) ** 2).sum(2))
+        shaded = np.where(shade[:, None], np.clip((shaded - start) / FIELD_KEY_RAMP, 0.0, 1.0), 1.0)
+        keep[top:bottom, left:right] = np.minimum(keep[top:bottom, left:right], shaded)
+    return (array * keep[..., None]).astype(np.float32), color
+
+
 def _features(array, lattice, column, row, valid_mask=None):
     height, width, _ = array.shape
     x0, y0, x1, y1 = _cell_box(lattice, column, row)
@@ -1571,6 +1695,18 @@ def _features(array, lattice, column, row, valid_mask=None):
         half_y, half_x = (cy1 - cy0) // 2, (cx1 - cx0) // 2
         quarter_fill = float(min(share(part) for part in (
             lit[:half_y, :half_x], lit[:half_y, half_x:], lit[half_y:, :half_x], lit[half_y:, half_x:])))
+    # A block drawn inset - a solid face inside a dark or empty margin - has a completely lit
+    # middle and four equally lit quarters.  Text, streaks and outlines fail one or the other.
+    inset = False
+    if valid is None and cy1 - cy0 >= 12 and cx1 - cx0 >= 12 and 0.40 <= fill <= SOLID_FILL:
+        most = max(share(part) for part in (
+            lit[:half_y, :half_x], lit[:half_y, half_x:], lit[half_y:, :half_x], lit[half_y:, half_x:]))
+        rows, columns = cy1 - cy0, cx1 - cx0
+        core = planes.lum[cy0 + int(0.28 * rows):cy1 - int(0.28 * rows),
+                          cx0 + int(0.28 * columns):cx1 - int(0.28 * columns)]
+        inset = (quarter_fill >= 0.35 and most <= INSET_FULL_QUARTER
+                 and most - quarter_fill <= INSET_IMBALANCE
+                 and share(core > INSET_CORE_LEVEL) >= INSET_CORE_FILL)
     # A real block fills the cell from its top edge down.  A UI banner lying across a cell can
     # leave the top strip empty even when its lower part has block-like brightness.
     top_rows = min(cy1 - cy0, max(1, (cy1 - cy0) // 4))
@@ -1621,7 +1757,7 @@ def _features(array, lattice, column, row, valid_mask=None):
     return {
         "colored": colored, "neutral": neutral, "grayish": grayish, "fill": fill, "strong": strong,
         "center": center, "center_std": center_std, "edge_bright": edge_bright,
-        "top_fill": top_fill, "quarter_fill": quarter_fill, "color": color, "visible": True,
+        "top_fill": top_fill, "quarter_fill": quarter_fill, "inset": float(inset), "color": color, "visible": True,
     }
 
 
@@ -1645,6 +1781,15 @@ def _is_colored(features, soft=False):
         return False
     if _is_bright_ghost(features):
         return False
+    if (features.get("inset", 0.0) and features["center"] > ACTIVE_BRIGHT_CENTRE
+            and features.get("neutral", 0.0) < 0.50):
+        return True
+    # A block with a thin gap to its neighbours: saturated, bright and even up to that gap.
+    if (0.90 <= features["fill"] <= SOLID_FILL and features["colored"] >= 0.78
+            and features.get("strong", 0.0) >= 0.78 and features["center"] > 110.0
+            and features.get("center_std", 0.0) < 25.0
+            and features.get("quarter_fill", 0.0) >= 0.80):
+        return True
     # A dim, flat, low-chroma cell is a translucent ghost or dark panel tint, not a solid mino.
     color = features.get("color")
     if (color is not None and len(color) and features["center"] < 60.0
@@ -1861,9 +2006,17 @@ def _is_ghost(features):
             and color_max < 60.0)
 
 
-def _classify(features, soft=False):
+def _classify(features, soft=False, cleared=False):
     if features is None:
         return "out"
+    if cleared and (
+            (features.get("inset", 0.0) and features["center"] > INSET_CORE_LEVEL)
+            or (features["fill"] >= 0.90 and features.get("strong", 0.0) >= 0.90
+                and features.get("quarter_fill", 0.0) >= 0.80
+                and features.get("neutral", 0.0) < 0.50)):
+        # Once the field itself has been painted black, whatever still fills a cell is a block,
+        # however pale it is.  Grey blocks keep the garbage rule below.
+        return "colored"
     if _is_colored(features, soft=soft):
         return "colored"
     if _is_garbage(features):
@@ -2367,7 +2520,8 @@ def _find_active(kinds, features, preferred_piece=None):
                                 break
                         if not detached and not highlighted:
                             continue
-                    score = sum(features[cell]["colored"] for cell in visible
+                    score = sum(max(features[cell]["colored"], features[cell].get("inset", 0.0))
+                                for cell in visible
                                 if cell in features and cell not in above_background_cells
                                 and (kinds.get(cell) == "colored"
                                      or features[cell].get("strong", 0.0) > 0.20))
@@ -2387,7 +2541,10 @@ def _find_active(kinds, features, preferred_piece=None):
                     # than a shape whose extra cells match its own colour.
                     background_used = sum(1 for cell in candidate
                                           if cell in above_background_cells)
-                    key = (in_zone, round(score * 2.0) / 2.0, -background_used, top,
+                    # Between equal scores a shape in one colour beats one that borrows a
+                    # differently coloured cell, however much higher that cell is.
+                    one_colour = same == len(strong_visible)
+                    key = (in_zone, round(score * 2.0) / 2.0, -background_used, one_colour, top,
                            round(score, 3))
                     if best is None or key > best[0]:
                         best = (key, piece, candidate, set(visible))
@@ -2440,6 +2597,24 @@ def _ghost_evidence(ghost_cells, features, background=None):
                     or feature["edge_bright"] >= 0.20):
                 count += 1
     return count
+
+
+def _marked_landing(landing, active_cells, kinds, features):
+    """Whether the landing cells carry one repeated mark that no other empty cell carries.
+
+    Games draw the ghost in many ways - dots, hatching, a dark or a light outline.  All of them put
+    the same amount of ink into each landing cell and none into the rest of the empty field.
+    """
+    visible = [cell for cell in landing if cell not in active_cells]
+    if len(visible) < 3 or any(kinds.get(cell) not in ("empty", "ghost") or cell not in features
+                               for cell in visible):
+        return False
+    ink = [features[cell]["fill"] for cell in visible]
+    others = [features[cell]["fill"] for cell, kind in kinds.items()
+              if kind in ("empty", "ghost") and 0 <= cell[1] < ROWS and cell not in landing
+              and cell in features]
+    return (len(others) >= 30 and min(ink) >= 0.10 and max(ink) - min(ink) <= 0.12
+            and float(np.percentile(others, 95)) <= 0.5 * min(ink))
 
 
 def _label_runs(mask):
@@ -3728,6 +3903,172 @@ def _panel_read(array, lattice, soft=False, return_palette=False):
     return queue, hold
 
 
+def _slot_icons(array, lattice, right):
+    """Previews beside the board found by shape alone, as (piece, centre x, centre y, cell size).
+
+    The panel reader separates icons from a panel by colour and brightness, which fails for white
+    or grey pieces and on light pages.  Here a large flat area is background whatever its colour,
+    and what stands on it counts only as four equally solid, equally coloured square cells in a
+    tetromino.  Lettering, frames and round badges do not pass that.
+    """
+    pitch = abs(lattice.u[0])
+    board_left, floor = lattice.origin
+    board_right = board_left + COLUMNS * lattice.u[0]
+    x0, x1 = ((board_right + 0.2 * pitch, board_right + 7.5 * pitch) if right
+              else (board_left - 7.5 * pitch, board_left - 0.2 * pitch))
+    x0, x1 = int(max(0, round(x0))), int(min(array.shape[1], round(x1)))
+    y0 = int(max(0, round(floor + (ROWS + 2) * lattice.v[1])))
+    y1 = int(min(array.shape[0], round(floor)))
+    if x1 - x0 < pitch or y1 - y0 < 2 * pitch:
+        return []
+    patch = array[y0:y1, x0:x1]
+    flat = np.ones(patch.shape[:2], dtype=bool)
+    across = np.abs(np.diff(patch, axis=1)).max(2) <= SLOT_FLAT
+    down = np.abs(np.diff(patch, axis=0)).max(2) <= SLOT_FLAT
+    flat[:, 1:] &= across
+    flat[:, :-1] &= across
+    flat[1:] &= down
+    flat[:-1] &= down
+    ink = np.ones(patch.shape[:2], dtype=bool)
+    for region in _flat_pixel_components(flat).values():
+        if region["area"] < 1.5 * pitch * pitch:
+            continue
+        left, right_edge, top, bottom = region["x0"], region["x1"], region["y0"], region["y1"]
+        box = (right_edge - left) * (bottom - top)
+        if region["area"] < 5.0 * pitch * pitch:
+            # A slot surrounds its icon: it reaches all along its own box and has a hole.
+            rim = sum(end - start for y, start, end in region["runs"] if y in (top, bottom - 1))
+            if rim < 1.4 * (right_edge - left) or region["area"] > 0.97 * box:
+                continue
+        for y, start, end in region["runs"]:
+            ink[y, start:end] = False
+    # The outermost flat pixels next to an edge were not counted as flat; give them back.
+    clear = ~ink
+    grown = clear.copy()
+    grown[1:] |= clear[:-1]
+    grown[:-1] |= clear[1:]
+    grown[:, 1:] |= clear[:, :-1]
+    grown[:, :-1] |= clear[:, 1:]
+    boxes = [box for box in _run_components(~grown)
+             if max(box[2] - box[0], box[3] - box[1]) <= 5.0 * pitch
+             and min(box[2] - box[0], box[3] - box[1]) >= 0.18 * pitch]
+    groups = []
+    for box in boxes:
+        joined, rest = list(box), []
+        for other in groups:
+            reach = 0.35 * min(max(joined[2] - joined[0], joined[3] - joined[1]),
+                               max(other[2] - other[0], other[3] - other[1]), pitch)
+            if (max(joined[0], other[0]) - min(joined[2], other[2]) <= reach
+                    and max(joined[1], other[1]) - min(joined[3], other[3]) <= reach):
+                joined = [min(joined[0], other[0]), min(joined[1], other[1]),
+                          max(joined[2], other[2]), max(joined[3], other[3])]
+            else:
+                rest.append(other)
+        groups = rest + [joined]
+    icons = []
+    for left, top, right_edge, bottom in groups:
+        left, top = max(0, left - 1), max(0, top - 1)
+        right_edge, bottom = min(ink.shape[1], right_edge + 1), min(ink.shape[0], bottom + 1)
+        for columns, rows in ((4, 1), (3, 2), (2, 2)):
+            wide, high = (right_edge - left) / columns, (bottom - top) / rows
+            size = (wide + high) / 2.0
+            if not (0.80 <= wide / high <= 1.25 and 0.28 * pitch <= size <= 1.2 * pitch
+                    and size >= 7.0):
+                continue
+            cells, colors = [], []
+            for row in range(rows):
+                for column in range(columns):
+                    window = (slice(int(round(top + (row + 0.18) * high)),
+                                    int(round(top + (row + 0.82) * high))),
+                              slice(int(round(left + (column + 0.18) * wide)),
+                                    int(round(left + (column + 0.82) * wide))))
+                    solid = float(ink[window].mean())
+                    if solid >= 0.92:
+                        cells.append((column, rows - 1 - row))
+                        colors.append(np.median(patch[window].reshape(-1, 3), axis=0))
+                    elif solid > 0.20:
+                        cells = []
+                        break
+                else:
+                    continue
+                break
+            piece = piece_from_cells(cells) if len(cells) == 4 else None
+            if piece is None or float(np.ptp(np.stack(colors), axis=0).max()) > 45.0:
+                continue
+            # An empty slot is itself a solid strip, but only a shade away from its panel.
+            around = patch[max(0, top - 3):bottom + 3, max(0, left - 3):right_edge + 3]
+            outside = grown[max(0, top - 3):bottom + 3, max(0, left - 3):right_edge + 3]
+            if not outside.any() or float(np.abs(
+                    np.median(np.stack(colors), axis=0)
+                    - np.median(around[outside], axis=0)).max()) < SLOT_CONTRAST:
+                continue
+            # The four cells are copies of one tile; four slices of a short bold word are not.
+            inner = 0.18 + 0.64 * (np.arange(8) + 0.5) / 8.0
+            tiles = np.stack([patch[np.ix_(
+                (top + (rows - 1 - row + inner) * high).astype(int),
+                (left + (column + inner) * wide).astype(int))] for column, row in cells])
+            if float(np.abs(tiles - np.median(tiles, axis=0)).mean()) > SLOT_REPEAT:
+                continue
+            icons.append((piece, x0 + (left + right_edge) / 2.0, y0 + (top + bottom) / 2.0, size))
+            break
+    return icons
+
+
+def _slot_panels(array, lattice):
+    """A queue column and a hold read from `_slot_icons`, or None when they form no clear column."""
+    columns = []
+    for right in (True, False):
+        for icon in sorted(_slot_icons(array, lattice, right), key=lambda item: item[2]):
+            for column in columns:
+                if (column[-1][3] * 0.6 >= abs(icon[1] - column[-1][1])
+                        and 0.88 <= icon[3] / column[-1][3] <= 1.14):
+                    column.append(icon)
+                    break
+            else:
+                columns.append([icon])
+    runs = []
+    for column in columns:
+        gaps = [after[2] - before[2] for before, after in zip(column, column[1:])]
+        run = [column[0]]
+        for icon, gap in zip(column[1:], gaps):
+            if gap > 1.35 * min(gaps):
+                runs.append(run)
+                run = []
+            run.append(icon)
+        runs.append(run)
+    runs.sort(key=len, reverse=True)
+    if not runs or len(runs[0]) < 2 or (len(runs) > 1 and len(runs[1]) > 1):
+        return None
+    size = float(np.median([icon[3] for icon in runs[0]]))
+    singles = [run[0] for run in runs[1:] if 0.80 <= run[0][3] / size <= 1.25]
+    return ([icon[0] for icon in runs[0]],
+            singles[0][0] if len(singles) == 1 else None if singles else "empty")
+
+
+def _prefer_slots(queue, hold, slots):
+    """Combine the panel reader's answer with the shape-only one, which may only complete it."""
+    if slots is None:
+        return queue, hold
+    found, found_hold = slots
+    remaining = iter(found)
+    completes = all(piece in remaining for piece in queue)
+    if completes and len(found) > len(queue):
+        queue = found
+    elif len(found) >= 4 and len(queue) == len(found) + 1 and list(queue[:-1]) == found:
+        queue = found  # a badge under the last slot
+    elif list(queue) != found:
+        # Each reader can miss a different end of the same column.
+        shared = next((count for count in range(min(len(queue), len(found)) - 1, 2, -1)
+                       if list(queue[-count:]) == found[:count]), 0)
+        if not shared or len(queue) + len(found) - shared > 5:
+            return queue, hold
+        queue = list(queue) + found[shared:]
+    # An empty box or its caption can pass for an I or an O in the panel reader only.
+    if found_hold is not None and len(found) >= 3 and (hold == "empty" or hold in "IO"):
+        hold = found_hold
+    return queue, hold
+
+
 def _find_embedded_ghost(active_piece, active_full, solid, kinds, features):
     """Find a dark filler ghost that looks like garbage but sits at the active piece's landing.
 
@@ -3777,11 +4118,12 @@ def _board_background_level(features):
     exists (for example pure-black or bright-panel clients), so their own rules stay unchanged.
     """
     samples = []
-    dark = 0
+    dark = unlit = 0
     for (column, row), feature in features.items():
         if not (0 <= row < ROWS) or feature is None:
             continue
         dark += feature["center"] < 8.0 and feature["fill"] <= 0.40
+        unlit += feature["center"] <= 18.0 and feature["fill"] <= 0.40
         if (feature["strong"] < 0.12 and feature["colored"] < 0.10
                 and feature["fill"] > 0.40):
             samples.append(feature["center"])
@@ -3791,6 +4133,10 @@ def _board_background_level(features):
         # The playfield is plain dark; the gray cells drawn on it are blocks, not its background.
         return None
     level = float(np.median(samples))
+    if level > GARBAGE_CENTRE and unlit > len(samples):
+        # The same for a field that is unlit but not quite black.  A glow just above the unlit
+        # level is still background; only a clearly lighter gray is a drawn block.
+        return None
     if not 8.0 <= level <= 80.0:
         return None
     return level
@@ -4228,6 +4574,43 @@ def _flat_pixel_components(mask):
     return components
 
 
+def _find_blended_ghost(active_piece, active_full, solid, features, background):
+    """A ghost drawn as the active piece's colour laid thinly over the field.
+
+    Each cell is then a flat mix of the two colours.  Mixing alone does not separate it from a
+    darker locked block of the same piece, so the mixed cells must also be exactly where the
+    piece lands once they are taken away.
+    """
+    if active_piece is None or not active_full or background is None:
+        return set()
+    active = [features[cell]["color"] for cell in active_full if cell in features]
+    if len(active) < 3:
+        return set()
+    piece = np.median(np.stack(active), axis=0).astype(np.float64)
+    field = np.asarray(background, dtype=np.float64)
+    reach = piece - field
+    if float(np.linalg.norm(reach)) < 90.0:
+        return set()
+    mixed = {}
+    for cell in solid - set(active_full):
+        feature = features.get(cell)
+        if feature is None or feature["fill"] < 0.90 or feature["center_std"] > 6.0:
+            continue
+        color = np.asarray(feature["color"], dtype=np.float64)
+        share = float((color - field).dot(reach) / reach.dot(reach))
+        if (GHOST_BLEND_MIN <= share <= GHOST_BLEND_MAX
+                and float(np.linalg.norm(color - field - share * reach)) <= GHOST_BLEND_ERROR):
+            mixed[cell] = color
+    landing = _project_ghost(active_piece, active_full, solid - set(active_full) - set(mixed))
+    visible = landing - set(active_full)
+    if not visible or not visible <= set(mixed) or len(visible) < 2:
+        return set()
+    tones = np.stack([mixed[cell] for cell in visible])
+    if float(np.ptp(tones, axis=0).max()) > 8.0:
+        return set()
+    return set(landing)
+
+
 def _overlay_cell_mask(work, lattice, features):
     """Return cells whose centres lie inside a large flat region with off-grid borders."""
     ox, oy = lattice.origin
@@ -4403,6 +4786,63 @@ def _overlay_present(work, lattice):
     return (runs >= 10 and run_max >= 5.0) or (runs >= 30 and run_max >= 2.5)
 
 
+def _comb_fit(profile, start, step, count):
+    """Offset and pitch of `count` cells whose borders lie on the strongest edges of a profile.
+
+    Returns (start, step) near the given ones, or the given ones unless the fit is clearly better.
+    """
+    size, pitch = len(profile), abs(step)
+    near = np.asarray(profile, dtype=np.float64).copy()
+    near[1:] = np.maximum(near[1:], profile[:-1])
+    near[:-1] = np.maximum(near[:-1], profile[1:])
+    lines = np.arange(count + 1) - count / 2.0
+    middle = start + step * count / 2.0
+
+    def sample(offsets, pitches):
+        position = (middle + offsets)[..., None] + lines * pitches[..., None] * np.sign(step)
+        index = np.rint(position).astype(int)
+        inside = (index >= 1) & (index < size)
+        return np.where(inside, near[np.clip(index - 1, 0, size - 1)], 0.0), inside.sum(-1)
+
+    offsets, pitches = np.meshgrid(np.arange(-GRID_REACH * pitch, GRID_REACH * pitch + 0.01, 0.5),
+                                   pitch * np.linspace(1.0 - GRID_STRETCH, 1.0 + GRID_STRETCH, 31),
+                                   indexing="ij")
+    values, inside = sample(offsets, pitches)
+    # One very strong frame edge must not outvote the inner lines, so every line is capped.
+    top = np.sort(values.reshape(-1, count + 1), axis=1)[:, -max(3, count // 2):]
+    cap = float(np.median(top))
+    if cap == 0.0 and (top > 0.0).any():
+        # On a flat drawing most candidate lines cross nothing at all.
+        cap = float(np.median(top[top > 0.0]))
+    moved = np.abs(offsets) / pitch + np.abs(pitches / pitch - 1.0) * count / 2.0
+    scores = np.minimum(values, cap).sum(-1) / np.maximum(inside, 1) - 1e-3 * cap * moved
+    best = np.unravel_index(int(scores.argmax()), scores.shape)
+    kept, present = sample(np.zeros(1), np.full(1, pitch))
+    current = float(np.minimum(kept, cap).sum() / max(int(present[0]), 1))
+    if scores[best] < GRID_REFIT_LEVEL or scores[best] < GRID_REFIT_GAIN * current:
+        return start, step
+    fitted = float(np.sign(step) * pitches[best])
+    return float(middle + offsets[best] - fitted * count / 2.0), fitted
+
+
+def _refit_lattice(work, lattice):
+    """Move an axis-aligned lattice that is a few pixels off onto the cell borders themselves.
+
+    The frame gives the lattice, and a thick or offset frame leaves it a few pixels out.  The
+    borders between blocks and the grid lines inside the board measure the same thing directly.
+    """
+    x, y = lattice.origin
+    u, v = lattice.u[0], lattice.v[1]
+    top, bottom = int(max(0, y + ROWS * v)), int(min(work.shape[0], y))
+    left, right = int(max(0, x)), int(min(work.shape[1], x + COLUMNS * u))
+    if bottom - top < 60 or right - left < 60:
+        return lattice
+    planes = _planes(work)
+    x, u = _comb_fit(np.minimum(planes.dx[top:bottom], 60.0).mean(0), x, u, COLUMNS)
+    y, v = _comb_fit(np.minimum(planes.dy[:, left:right], 60.0).mean(1), y, v, ROWS)
+    return Lattice((x, y), (u, lattice.u[1]), (lattice.v[0], v))
+
+
 def _shift_lattice(lattice, dx, dy):
     return Lattice((lattice.origin[0] + dx, lattice.origin[1] + dy), lattice.u, lattice.v)
 
@@ -4417,7 +4857,7 @@ def read_clean(image, _sharpen=True, _soft=False, _windowed=True):
         _READ.planes = outer
 
 
-def _read_clean(image, _sharpen, _soft, _windowed):
+def _read_clean(image, _sharpen, _soft, _windowed, _refit=False):
     array = _rgb(image)
     window = _window_box(array) if _windowed else None
     if window is not None:
@@ -4481,6 +4921,8 @@ def _read_clean(image, _sharpen, _soft, _windowed):
             sharpness = float(diag["board_sharpness"])
     if work_lattice is None:
         return None, {"reason": "no-lattice"}
+    if _refit and not frameless:
+        work_lattice = _refit_lattice(work, work_lattice)
     lattice = _scale_lattice(work_lattice, factor) if factor != 1.0 else work_lattice
     if rect_to_work is not None:
         lattice = _map_lattice_homography(lattice, rect_to_work)
@@ -4503,9 +4945,10 @@ def _read_clean(image, _sharpen, _soft, _windowed):
             valid_work = np.asarray(Image.fromarray(
                 (valid_work.astype(np.uint8) * 255), mode="L").resize(
                 (work.shape[1], work.shape[0]), Image.NEAREST)) > 127
+    field, field_tone = _clear_field(work, work_lattice)
     for row in range(ROWS + ABOVE_ROWS):
         for column in range(COLUMNS):
-            feature = _features(work, work_lattice, column, row, valid_mask=valid_work)
+            feature = _features(field, work_lattice, column, row, valid_mask=valid_work)
             if feature is None:
                 kinds[(column, row)] = "out"
                 continue
@@ -4525,15 +4968,16 @@ def _read_clean(image, _sharpen, _soft, _windowed):
                     continue
             features[(column, row)] = feature
             colors[(column, row)] = feature["color"]
-            kinds[(column, row)] = _classify(feature, soft=abs(skew) > 0.15)
-    overlay_cells = set(_overlay_cell_mask(work, work_lattice, features))
+            kinds[(column, row)] = _classify(feature, soft=abs(skew) > 0.15,
+                                             cleared=field is not work and row < ROWS)
+    overlay_cells = set(_overlay_cell_mask(field, work_lattice, features))
     for cell in overlay_cells:
         kinds[cell] = "out"
         features.pop(cell, None)
         colors.pop(cell, None)
-    _drop_background_glyphs(work, work_lattice, kinds)
+    _drop_background_glyphs(field, work_lattice, kinds)
     _drop_tinted_strokes(kinds, features)
-    _drop_flat_cover(work, work_lattice, kinds, features)
+    _drop_flat_cover(field, work_lattice, kinds, features)
     _repair_overlay_cells(kinds, features)
     background = _board_background_level(features)
     # A large flat dark field (for example a translucent navy panel over a night sky) can
@@ -4655,6 +5099,13 @@ def _read_clean(image, _sharpen, _soft, _windowed):
                       _find_embedded_ghost(active_piece, active_full, solid_for_ghost,
                                            kinds, features))
     found_ghost = translucent_ghost or embedded_ghost or dim_ghost
+    if not found_ghost and not frameless:
+        empty = [features[cell]["color"] for cell, kind in kinds.items()
+                 if kind == "empty" and cell in features and 0 <= cell[1] < ROWS]
+        found_ghost = _find_blended_ghost(
+            active_piece, active_full, solid, features,
+            field_tone if field_tone is not None
+            else np.median(np.stack(empty), axis=0) if len(empty) >= 20 else None)
     if found_ghost:
         for cell in found_ghost:
             kinds[cell] = "ghost"
@@ -4670,11 +5121,12 @@ def _read_clean(image, _sharpen, _soft, _windowed):
         projected = _project_ghost(active_piece, active_full, locked)
         # The ghost is reported only when the client actually draws it at the landing cells.  When
         # the piece is at rest its gravity projection overlaps the active cells and is reported.
-        if projected == active_full or _ghost_evidence(projected, features, background) >= 2:
+        if (projected == active_full or _ghost_evidence(projected, features, background) >= 2
+                or _marked_landing(projected, active_full, kinds, features)):
             ghost_piece, ghost_cells = active_piece, projected
     if ghost_piece is None and active_piece is not None and projected is not None:
         # An overlay can cover the ghost pixels even though the landing position is geometric.
-        if _overlay_present(work, work_lattice):
+        if _overlay_present(field, work_lattice):
             ghost_piece, ghost_cells = active_piece, projected
     if ghost_piece is None:
         ghost_piece, ghost_cells = pixel_ghost_piece, pixel_ghost_cells
@@ -4691,6 +5143,17 @@ def _read_clean(image, _sharpen, _soft, _windowed):
         active = FallingPiece("observed", active_piece, tuple(sorted(state_active_cells)))
     ghost = (FallingPiece("observed", ghost_piece, tuple(sorted(ghost_cells)))
              if ghost_piece is not None else FallingPiece("absent"))
+    if (not _refit and not frameless and skew == 0.0
+            and (active_piece is None or ghost_piece is None or set(ghost_cells) == set(active_full))
+            and _refit_lattice(work, work_lattice) != work_lattice):
+        # A grid a few pixels off hides the falling piece or its ghost.  Block bevels can also
+        # pull a good grid off, so the refitted one counts only when it shows a piece in the air
+        # with its ghost at the landing, which a wrong grid does not produce.
+        second, second_info = _read_clean(image, _sharpen, _soft, _windowed, _refit=True)
+        if (second is not None and second.active.status == second.ghost.status == "observed"
+                and second.active.piece == second.ghost.piece
+                and not set(second.active.cells) & set(second.ghost.cells)):
+            return second, second_info
     active_set = set(active_full)
     panel_work, panel_lattice = work, work_lattice
     panel_upgraded = False
@@ -4713,6 +5176,9 @@ def _read_clean(image, _sharpen, _soft, _windowed):
                                                        soft=soft_panel, return_palette=True)
         if (len(low_queue), low_hold != "empty") > (len(queue_pieces), hold_piece != "empty"):
             queue_pieces, hold_piece, panel_palette = low_queue, low_hold, low_palette
+    if not frameless and len(queue_pieces) != 5:
+        queue_pieces, hold_piece = _prefer_slots(queue_pieces, hold_piece,
+                                                 _slot_panels(work, work_lattice))
     if frameless:
         queue_pieces, hold_piece, panel_palette = [], "empty", []
     pitch = abs(work_lattice.u[0])
