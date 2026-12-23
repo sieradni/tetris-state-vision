@@ -66,14 +66,21 @@ pictures, not an accuracy figure for real games.
 
 A second pass, EXP-245, reads `1,187/1,309` of the same held variants and `139/154` of the unchanged
 scorecard frames, with unchanged held frames still at `116/119`. It adds blocks of any tint on a dark
-field, pieces cut by the top border, cells that are not square, and dim held pieces. A detailed
-wallpaper is still `74/119`.
+field, pieces cut by the top border, cells that are not square, and dim held pieces.
+
+A third pass, EXP-247, is about the game's window on a desktop. On the registered wallpaper it reads
+`110/119`, against `74`. On six more drawn desktops (a colour gradient, a photo-like landscape, other
+windows with text, the landscape resized as a whole, stripes, and a mosaic of tiles) it reads
+`645/714` against `396`; stripes and mosaic were never used in development and read `110/119` and
+`107/119`. The registered changes read `1,196/1,309`. Unchanged held frames (`116/119`) and the
+scorecard (`139/154`) are level. The desktops are drawn, not captured.
 
 ## Evidence
 
 Card and result: EXP-241 in [EXPERIMENT_CARDS.md](EXPERIMENT_CARDS.md). Reports and receipts:
 `docs/evidence/exp241/` (`held-baseline.json` at clean `5c2e39e`; `held-candidate.json`,
 `report.json` and `guard-summary.json` at clean `ae7eb33`). For EXP-244: `docs/evidence/exp244/`. For EXP-245: `docs/evidence/exp245/`.
+For EXP-247: `docs/evidence/exp247/` (`exp246/` is the refused candidate before it).
 Reproduce the EXP-241 figures:
 
 ```powershell

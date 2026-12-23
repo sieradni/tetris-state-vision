@@ -18,7 +18,7 @@ release does not promise a complete screenshot parser.
   playfields, blocks drawn with a gap, dotted or tinted ghosts, white previews, and
   previews in a row above the board. On three synthetic clients that were never looked at,
   exact fields rose from `63` to `142` of `182`. On real frames the change is small:
-  `1,173` to `1,187` of `1,309` held variants, with unchanged screenshots level at `116/119`
+  `1,173` to `1,196` of `1,309` held variants, with unchanged screenshots level at `116/119`
   ([docs/REAL_SCREENSHOT_CONDITIONS.md](docs/REAL_SCREENSHOT_CONDITIONS.md)).
 - A cell partly under a flat cover is judged on its visible part.
 - Slate and pale tinted blocks on a dark playfield are read as blocks, and the lighter
@@ -26,6 +26,17 @@ release does not promise a complete screenshot parser.
 - A falling piece cut off by the top of the board is named from its darker ghost.
 - Boards with cells that are not square are read when the frame shows their top.
 - A letter of the HOLD title is no longer read in place of a dim held piece.
+- A game window on a detailed wallpaper, or lying over other windows, is found by its edges
+  and read alone. Real frames held back from development, placed on six drawn desktops, read
+  exactly `645` times of `714`, against `396` before this change. These are drawn desktops,
+  not real desktop captures.
+- A faint glow on a dark playfield is no longer read as blocks, and a very dark landing
+  marker on black is read.
+
+### Fixed
+
+- A striped or tiled picture beside the board could stop the read with "queue capacity
+  exceeded".
 
 ## [0.5.11] - 2026-12-23
 

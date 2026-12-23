@@ -20616,3 +20616,27 @@ Pre-registered 2026-12-23, after EXP-246 was refused and before any `held`, desk
 - Kill: any parser error; a scorecard frame going from exact to inexact against EXP-245, or fewer than `139/154`; `held` identity below `116/119`; any registered `held` transform more than `1` below its EXP-245 count; any desktop below the EXP-245 parser; more than `3` registered `held` variants going from exact to inexact against EXP-245; a guard fixture below `111/151`, `27/32`, `22/36` or `30/30`; exact `audit` fields below `142/182`; admitted and inexact `held` variants above `0.1067` of those admitted; or a read more than `1.10x` the EXP-245 parser's by the median or by the mean.
 - Cheapest instrument: the shipped read on `dev`, level with EXP-246 there. Learning-path check: no training, weight, label or `occupancy_*` flag; only the existing structural stage changes.
 - Cost: `6,144` MiB, `2,700` s, `8` one-thread workers. Disk: under `40` MiB of reports under `runs/`.
+
+**Result (2026-12-23): passed; no kill fired. Clean `6f7eca1`.**
+
+| measure | EXP-245 | EXP-247 | bar |
+|---|---|---|---|
+| `held` reads on the five desktops of EXP-246, of `595` | `341` | `538` | `527` |
+| `desk-mosaic`, first score, of `119` | `55` | `107` | `65` |
+| `desk-stripes`, of `119` | `39` | `110` | not lower |
+| `window-wallpaper`, of `119` | `74` | `110` | `108` |
+| registered `held` variants, of `1,309` | `1,187` | `1,196` | `1,195` |
+| the same, `115` unopened frames, of `1,265` | `1,148` | `1,157` | none |
+| `held` identity, of `119` | `116` | `116` | `116` |
+| scorecard, of `154` | `139` | `139` | `139`, no loss |
+| exact `audit` fields, of `182` | `142` | `142` | `142` |
+| guard fixtures | `111` / `27` / `22` / `30` | `111` / `27` / `22` / `30` | level |
+| admitted `held` variants that are inexact | `49/491` | `43/492` | share `0.1067` |
+| read time, one thread | median `585.6`, mean `547.4` ms | median `595.3`, mean `578.9` ms | `1.10`; measured `1.02` and `1.06` |
+
+- The other desktops: `desk-gradient` `97` to `115`, `desk-landscape` `64` to `107`, `desk-windows` `84` to `115`, `desk-soft` `57` to `91`, each of `119`. Over the six desktops `396` to `645` of `714`; `4` reads that were exact are not.
+- Of the registered `held` variants the gain is in brightness: `gamma-0.80` `94` to `101` and `gamma-1.25` `100` to `103`; `scale-0.80` is one lower (`110`) and the rest are level. Over all `3,185` reads `92` became exact and `3` stopped: `frame-00016` on the wallpaper (hold), `20260828_233144` at `gamma-1.25` (four cells) and `20261211_050612` at `scale-0.80` (hold).
+- The desktops are drawn around real screenshots; they are not real desktop captures. The unchanged screenshots are level: this card adds nothing to the scorecard.
+- Against `0.5.11`, in a separate paired run on a busier machine, the median read is `389.2` ms against `1,401.0` ms, `3.67` times faster.
+- Refused during development: letting a weak edge stand beside the frame's own edge (`17` exact `dev` screenshots lost), and calling every flat lit cell on a dark field a block (a cover over the board became garbage).
+- Evidence: `docs/evidence/exp247/`.

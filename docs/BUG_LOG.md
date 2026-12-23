@@ -9590,3 +9590,17 @@ fails if the rule cannot find it - the case the real frames alone would not dist
 - Repair: the test compares the read with the picture's own state (at most `4` wrong cells, exact falling piece) and requires the confidence verdict to be `refused`. No source file changed, so the EXP-244 figures stand.
 - Still wrong on that picture, and open: four flat gray blocks standing alone (centre `171`, slightly blue) read as empty, the ghost is one row low because one of them is under it, a queue drawn in two rows loses one piece, and a missing hold box reads as an empty one.
 - Detection class: **full-suite regression gate**. Instrument: the bounded full suite, which caught it and needed no repair. Named green run: `runs/suite-checkpoint-r258-job.json`.
+
+## V-506 - a pattern beside the board was read as more than 64 previews and stopped the read
+
+- Symptom: `frame-00086` on `desk-stripes` raised `queue capacity exceeded (64)`, in the EXP-246 candidate and in the EXP-245 parser alike (`runs/exp246-desk-job.json`, `runs/exp246-deskbefore-job.json`; both jobs passed, because a failed read is kept as a record).
+- Root cause: the panel reader had no upper limit, so a striped picture gave more shapes than the state may hold and the state's own check raised.
+- Repair: more than `14` previews, two bags, is a pattern, and the queue is left unread (`6f7eca1`). Test: `PictureWindowTests.test_a_pattern_beside_the_board_is_no_queue_and_no_crash`.
+- Detection class: **parser error on an unfamiliar picture**. Instrument: the desktop pictures in `scripts/metamorphic_real.py`, with "any parser error" as a kill. Named green run: `runs/exp247-desk-job.json`.
+
+## V-507 - the median read time hid a second full read
+
+- Symptom: EXP-246 read `1.05x` slower by the paired median and `1.30x` by the mean; three of the `24` latency frames were read twice, at up to `5.9` times their former cost.
+- Root cause: a box made by the game's own edges cost a second read, and the card's bar looked at the median alone.
+- Repair: the read that is likely right comes first and the other is made only if the first is incomplete (`6f7eca1`); the EXP-247 bar covers the median and the mean.
+- Detection class: **measurement-instrument validity**. The class's standing instrument, `tests/test_read_instruments.py`, checks scores and not card bars; the summary of `scripts/read_snapshot.py latency` already prints the mean, which is where this was seen. Named green run: `runs/exp247-latency-job.json`.
