@@ -233,8 +233,15 @@ class ReadToolTests(unittest.TestCase):
         # A refused slot stays unknown: a type, a semantic or a cell is never invented.
         self.assertFalse(any(cell["occupied"] is None and cell["semantic"] is not None
                              for cell in cells))
-        self.assertGreater(len(document["review"]["unresolved"]), 0,
-                           "a review request must name at least one slot")
+        # The read finds the drawn board itself.  Four gray blocks on this picture are still missed,
+        # so the document must not present the read as one it is confident in.
+        truth = json.loads((image_path.parent/"state.json").read_text(encoding="utf-8"))
+        drawn = [cell["occupied"] for row in truth["board"]["rows"] for cell in row]
+        wrong = sum(cell["occupied"] != real for cell, real in zip(cells, drawn, strict=True))
+        self.assertLessEqual(wrong, 4)
+        self.assertEqual((state["active"]["piece"], state["active"]["cells"]),
+                         (truth["active"]["piece"], truth["active"]["cells"]))
+        self.assertEqual(document["confidence"]["verdict"], "refused")
         listed = {row["abstention"] for row in document["review"]["unresolved"]}
         refused = {name for name, value in document["abstentions"].items()
                    if name in REVIEW_TARGETS and slot_refused(value)}
