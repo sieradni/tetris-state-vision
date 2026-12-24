@@ -578,6 +578,23 @@ Receipt `runs/feed-upgrade-r10-job.json` (`passed`, exit `0`, `42.631` s, peak j
 installed `0.5.10` from `dist/feed`, reported `0.5.10` and repeated the CLI read and console
 round trip.
 
+### The 0.5.12 artifact and feed, proven
+
+All three runs passed with exit `0` and `git_dirty: false` under `2,048` MiB. The wheel is
+`tetris_state_vision-0.5.12-py3-none-any.whl`, `3,454,283` B,
+`sha256 0c23e1396b4b469ded371c99eaaa79bcd9afc401d45976b134630780c647dee9`.
+
+| proof | receipt | head | report |
+|---|---|---|---|
+| wheel, quickstart, exits and base install (`216.861` s) | `runs/artifact-check-r41-job.json` | `93c49a2` | [artifact-check-r22.json](artifact-check-r22.json) |
+| install from `dist/feed` (`80.730` s) | `runs/feed-install-r14-job.json` | `69a454b` | [feed-install-r11.json](feed-install-r11.json) |
+| upgrade from `0.5.11` (`62.479` s) | `runs/feed-upgrade-r12-job.json` | `8de344b` | [feed-upgrade-r12.json](feed-upgrade-r12.json) |
+
+The parser was proven by the full suite at `d8ff79c` (`runs/suite-checkpoint-r273-job.json`, `4,482` tests) and
+no packaged file changed after it. The release head carries its own gate receipt
+([CONTINUATION_STATE.md](CONTINUATION_STATE.md)). This establishes that the release installs and
+runs; it is not an accuracy claim.
+
 ### The 0.5.11 artifact and feed, proven
 
 All three runs passed with exit `0` and `git_dirty: false` under `2,048` MiB. The wheel is
