@@ -9682,11 +9682,18 @@ fails if the rule cannot find it - the case the real frames alone would not dist
 - Root cause: `clean_open._previews` follows one column. `second_opinion` guarded against a partial queue only where it replaced the previews alone, not where it replaced the whole read, so `JJJOJST` became `JOJST` and the hold was lost.
 - Repair: the first read's queue and hold are kept where the new queue is a shorter part of it. Queues `7` of `15`. Test: `SecondReaderTests.test_a_second_read_that_sees_part_of_a_queue_does_not_shorten_it`, which fails on the code before.
 - Repair, second part: `clean._panel_read` follows a wrapped queue from column to column instead of only as far as `5` cells from the first one, and `clean_open._in_rows` reads rows of previews line by line. Queues `11` of `15`; board, hold and falling piece `9`, `8` and `9`. `scripts/verify_artifact.py` no longer assumes that the dense demo read leaves a slot to review.
-- Detection class: **off-distribution regression guard**. Instrument: `tests/test_demo_truth.py`, which draws the `15` demo pictures and compares each read with their own truth. Named green run: `runs/suite-checkpoint-r270-job.json`.
+- Detection class: **off-distribution regression guard**. Instrument: `tests/test_demo_truth.py`, which draws the `15` demo pictures and compares each read with their own truth. Named green run: `runs/suite-checkpoint-r271-job.json`.
 
 ## V-519 - a read was trusted for the previews and the ghost of the read it had replaced
 
 - Symptom: `nlamirault-cletris-280`, a development picture of an unfamiliar game, was read wrong in board, falling piece and ghost, and the confidence rule put it in its envelope. The read returned showed one preview; the rule refuses reads with fewer than `4`.
 - Root cause: `clean_open.second_opinion` kept the measurements of the first read when both stood on the same frame. `queue_len`, `hold_present`, `active_present` and `ghost_present` among them described the read thrown away, here four squares that were the blocks of one preview.
 - Repair: `clean_open._as_returned` takes these facts from the read that is returned. Test: `SecondReaderTests.test_the_confidence_rule_judges_the_read_that_is_returned`. What is measured on the pixels of the board still comes from the first read.
-- Detection class: **stale value after a replacement**. Instrument: that test. Named green run: `runs/suite-checkpoint-r270-job.json`.
+- Detection class: **stale value after a replacement**. Instrument: that test. Named green run: `runs/suite-checkpoint-r271-job.json`.
+
+## V-520 - a second read asked for because few previews show moved a right field
+
+- Symptom: `runs/suite-checkpoint-r270-job.json` at the first EXP-257 candidate, `5` failures on drawn pictures with no or two previews (`tests.test_clean_read`, `tests.test_image_conditions`): the field was moved up by one to three rows and its lowest rows were lost, or a piece at rest lost its ghost.
+- Root cause: "few previews" became a reason to ask the second reader. Two or three rows less make a frame that fits about as well, and `second_opinion` asked only whether that frame was good, not whether it was better than the one it replaced.
+- Repair: a frame that leaves out blocks of the first read must rank clearly higher (`clean_open.CLEARLY_BETTER`), except where what it leaves out runs across the whole field, as a border does, and the first read has no whole ghost. A piece at rest that both readers see keeps its mark. No held picture had been read before the repair.
+- Detection class: **off-distribution regression guard**. Instrument: those five tests. Named green run: `runs/suite-checkpoint-r271-job.json`.

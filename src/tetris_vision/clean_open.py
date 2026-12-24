@@ -39,6 +39,7 @@ LEAST_SCORE_WEAK = 5.0  # asked where nothing but these leads to doubt and the n
 # These say that something is missing or at rest.  Previews read block by block are no weak doubt: they
 # show that the first read has the size of a block wrong.
 WEAK_DOUBTS = {"landed", "no-queue", "few-previews"}
+CLEARLY_BETTER = 6.0  # in rank, for a frame that leaves out blocks of the first read
 FEW_PREVIEWS, HOLLOW = 3, 4  # previews, and locked cells like empty ones, that lead to doubt
 # Least gap between a piece and its mark, as a share of the gap between the piece and an empty
 # cell.  Over 130 true marks of development pictures the smallest is 0.48.
@@ -1143,6 +1144,20 @@ def doubts(array, state, info):
     return found
 
 
+def _leaves_out(state, frame):
+    """The rows in which a frame leaves out blocks of a read, each with the number it leaves out."""
+    left, bottom, wide, tall = frame
+    lattice, rows = state.board.lattice, {}
+    for row, line in enumerate(state.board.rows[:ROWS]):
+        for column, cell in enumerate(line):
+            x = lattice.origin[0] + (column + 0.5) * lattice.u[0]
+            y = lattice.origin[1] + (row + 0.5) * lattice.v[1]
+            if cell.occupied and not (left < x < left + COLUMNS * wide
+                                      and bottom - ROWS * tall < y < bottom):
+                rows[row] = rows.get(row, 0) + 1
+    return rows
+
+
 def _part_of(pieces, queue):
     """Whether previews of more than one kind are all in the first read's queue, side by side."""
     first = [icon.piece for icon in queue.items]
@@ -1185,18 +1200,19 @@ def second_opinion(array, state, info):
     other = open_state(read)
     note = dict(open_read=dict(reasons=reasons, score=read["score"], rank=read["rank"]))
     # A first read whose piece and ghost fit is not given up for one that sees no ghost, nor because
-    # the piece lies on its own mark.  It is where it took this reader's falling piece for locked
-    # blocks, where a piece at rest comes with few previews, and where few previews come with a
-    # ghost that this reader misses although it sees the very same cells.
+    # the piece lies on its own mark.  It is in three cases: it took this reader's falling piece for
+    # locked blocks; few previews come with a piece at rest that this reader does not see; or few
+    # previews come with a ghost that this reader misses although it sees the very same cells.
     floats = state is not None and bool(read["active"]) and all(
         state.board.rows[row][column].occupied for column, row in read["active"])
-    agrees = (same and set(state.active.cells) == set(read["active"] or ()) and read["locked"] == {
-        (column, row) for row, line in enumerate(state.board.rows)
-        for column, cell in enumerate(line) if cell.occupied})
+    one_piece = same and set(state.active.cells) == set(read["active"] or ())
+    apart = read["locked"] ^ {(column, row) for row, line in enumerate(state.board.rows)
+                              for column, cell in enumerate(line) if cell.occupied} if same else ()
+    agrees = one_piece and not apart
     weak = (set(reasons) <= WEAK_DOUBTS and not floats
-            and not (agrees and "few-previews" in reasons)
+            and not (agrees and "few-previews" in reasons and "landed" not in reasons)
             and (reasons == ["landed"] or not read["ghost"])
-            and not {"landed", "few-previews"} <= set(reasons))
+            and (one_piece and len(apart) <= COLUMNS or not {"landed", "few-previews"} <= set(reasons)))
     # In a game that looks familiar, a frame that fits less well than the first one needs sure cells.
     poorer = ("few-previews" not in reasons and read["other_rank"] is not None
               and read["rank"] < read["other_rank"] - 1.0)
@@ -1204,10 +1220,15 @@ def second_opinion(array, state, info):
              else LEAST_SCORE)
     # Few previews say nothing against a board whose piece and ghost this reader confirms: what
     # else it sees there may be lettering.
-    confirmed = (same and not agrees and set(reasons) <= WEAK_DOUBTS and bool(read["ghost"])
-                 and set(state.active.cells) == set(read["active"] or ())
+    confirmed = (one_piece and not agrees and set(reasons) <= WEAK_DOUBTS and bool(read["ghost"])
                  and set(state.ghost.cells) == set(read["ghost"]))
-    if read["score"] >= least and not confirmed:
+    # A frame that leaves out blocks of the first read must fit clearly better.  The border under a
+    # field is no block, but it runs all the way across, and there the first read finds no whole ghost.
+    lost = _leaves_out(state, read["frame"]) if frame is not None and not same else {}
+    drops = (bool(lost) and read["other_rank"] is not None
+             and read["rank"] - read["other_rank"] < CLEARLY_BETTER
+             and (set(reasons) <= WEAK_DOUBTS or min(lost.values()) < COLUMNS))
+    if read["score"] >= least and not confirmed and not drops:
         kept = dict(info) if same else {}  # what was measured on another frame says nothing here
         queue, hold = read["queue"], read["hold"] or "empty"
         if (state is not None and "blocks-for-pieces" not in reasons
@@ -1215,14 +1236,13 @@ def second_opinion(array, state, info):
             # This reader follows one column; a queue on several lines is longer than what it sees.
             other = replace(other, queue=state.queue, hold=state.hold)
             queue, hold = [icon.piece for icon in state.queue.items], state.hold.piece or "empty"
-        return other, dict(_as_returned(kept, other), **note, lattice=other.board.lattice, board_only=False,
-                           queue=queue, hold=hold)
+        return other, dict(_as_returned(kept, other), **note, lattice=other.board.lattice,
+                           board_only=False, queue=queue, hold=hold)
     if (same and {"no-queue", "blocks-for-pieces"} & set(reasons) and read["queue"]
             and not read["runs_on"] and not _part_of(read["queue"], state.queue)):
         state = replace(state, queue=other.queue, hold=other.hold)
-        return (state,
-                dict(_as_returned(info, state), **note, board_only=False, queue=read["queue"],
-                     hold=read["hold"] or "empty"))
+        return state, dict(_as_returned(info, state), **note, board_only=False,
+                           queue=read["queue"], hold=read["hold"] or "empty")
     return state, info
 
 
