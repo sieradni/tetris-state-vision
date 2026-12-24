@@ -15,14 +15,17 @@ release does not promise a complete screenshot parser.
 ### Added
 
 - A second reader for games that look unlike the ones the parser was built on. It uses no colour
-  and is asked only when the first read is doubtful. On `27` screenshots of open-source games held
-  back from development, `12` read exactly, against `0` in `0.5.11`; on the `43` used in development
-  `31`, against `1`. Most unfamiliar games still get at least one field wrong, so review the read.
-- `scripts/read_snapshot.py record --games` scores the new fixture `open-games-r1`.
+  and is asked only when the first read is doubtful. On screenshots of `28` open-source games that
+  nobody tuned on, `8` read exactly, against `2` in `0.5.11`. On a first set of such games `12` of
+  `27` held screenshots read exactly, against `0`, and `31` of the `43` used in development, against
+  `1`. Most unfamiliar games still get at least one field wrong, and the confidence check cannot be
+  relied on there, so review the read.
+- `scripts/read_snapshot.py record --games` scores the new fixtures `open-games-r1` and
+  `open-games-r2`.
 
 ### Changed
 
-- A clean read takes about a third of the time: `3.4` times faster at the median on `24` real
+- A clean read takes about a third of the time: `3.3` times faster at the median on `24` real
   screenshots and one thread. The speed change by itself moved no output on `3,185` reads.
 - Boards that look different from the development games read better: light or tinted
   playfields, blocks drawn with a gap, dotted or tinted ghosts, white previews, and

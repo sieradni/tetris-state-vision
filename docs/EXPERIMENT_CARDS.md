@@ -20893,3 +20893,30 @@ Pre-registered 2026-12-23, before any `held` or `audit` read of this candidate, 
 - Admission: the full suite green at the candidate's commit before the first held run; at least `12/27` on the held games of `open-games-r1`; on `open-games-r2` at least `6` more exact than EXP-249 with none lost. The reads of `open-games-r2` by EXP-249 and `0.5.11` are reused from EXP-255.
 - Kill: as EXP-252, against EXP-249.
 - Cost: `4,096` MiB, `2,700` s, `4` one-thread workers. A run refused for memory is repeated under a new receipt name. Disk: under `40` MiB of reports under `runs/`.
+
+**Result of EXP-256 (2026-12-23): passed; no kill fired. Clean `de70268`, full suite green before the first held run (`runs/suite-checkpoint-r269-job.json`, `4,462` tests).**
+
+| measure, corrected labels | EXP-249 | EXP-256 | bar |
+|---|---|---|---|
+| second draw of new games, of `28` (first score, EXP-254: the same `8`) | `2` | `8`, none lost | `8` |
+| the same, `0.5.11` | `2` | | none |
+| the same, board alone | `9` | `12` | none |
+| held games of the first draw, of `27` (without the two opened, of `25`) | `1` | `12` (`11`), none lost | `12` |
+| registered `held` variants, of `1,309` | `1,156` | `1,199`, none lost | not lower, at most `3` lost |
+| the same, `112` unopened frames, of `1,232` | `1,088` | `1,131` | none |
+| `held` identity, of `119` | `112` | `116`, none lost | `112` |
+| all `3,185` reads | `2,786` | `2,898`, none lost | none |
+| scorecard, of `154` (labels as first written) | `137` (`139`) | `138` (`137`) | `137` |
+| six desktops, of `714` | `623` | `644`, one lost | `621` |
+| `number-dark` and `number-light`, of `232` | `208` | `215` | `206` |
+| `sparks` / `word` / `word-plain`, of `116` | `108` / `96` / `91` | `112` / `101` / `93` | at most `2` lower |
+| exact `audit` fields, of `182` (whole renders of `42`) | `142` | `172` (`38`) | `142` |
+| guard fixtures | not run under these labels | `112` / `27` / `21` / `30` | `111` / `27` / `21` / `30` |
+| admitted `held` variants that are inexact | `65/492` | `43/492` | share `0.0874` |
+| read time, one thread, other programs running | mean `494.8` ms | mean `523.1` ms | `1.08`; measured `0.99` by median, `1.06` by mean |
+
+- Every one of the `3,185` older reads is right or wrong as in EXP-252, so what EXP-252's result says of them holds here.
+- `8/28` is the figure for a game nobody tuned on. It is below `12/27` and far below the `31/43` of development: about two in three unknown games still get some field wrong. The fields that fail most are the board and the falling piece (`12/28` each); hold is right in `24`, the queue in `18`.
+- The confidence gate admits one read of the second draw, and that read is wrong. On the first draw it admits `2`, both right. It was fitted on familiar games and says little about others.
+- Against `0.5.11`: median `500.3` ms against `1,534.1` ms on a loaded machine, `3.27` times faster by the paired median (`3.38` for EXP-252 on a quieter one).
+- Evidence: `docs/evidence/exp256/`; the reads of the second draw by EXP-249 and `0.5.11` are in `docs/evidence/exp255/`.
