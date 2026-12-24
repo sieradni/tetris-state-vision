@@ -20969,3 +20969,23 @@ Pre-registered 2026-12-24, before any held or `audit` picture is read by the new
 - Kill: against EXP-256, the bars of EXP-257 unchanged: held games of `open-games-r3` under `47`; under `12/27` on `open-games-r1`; held changed images under `1,199` or more than `3` lost; held unchanged under `116`; scorecard under `138`; six desktops under `642`; `number` under `213`, `sparks` / `word` / `word-plain` under `110` / `99` / `91`; exact `audit` fields under `172`; guards under `112/27/21/30`; share of inexact admitted held reads over `0.0874`; paired read time over `1.08` by median; demonstration pictures under `9` boards, `10` queues, `8` holds or `9` falling pieces of `15`.
 - A refused candidate may be repaired from development evidence only and is scored under a new card.
 - Cost: `4,096` MiB, `2,700` s, `4` one-thread workers; repeated under a new receipt name if refused for memory. Disk: under `40` MiB of reports under `runs/`.
+
+**Result (2026-12-24): passes every bar; its gain over EXP-256 on new games is not shown.** Candidate `d8ff79c`, suite `runs/suite-checkpoint-r273-job.json` green with `4,482` tests; evidence `docs/evidence/exp258/`.
+
+| | `0.5.11` | EXP-256 | candidate | bar |
+|---|---|---|---|---|
+| held games of `open-games-r3`, of `96` | `7` | `47` | `56` (`13` gained, `4` lost) | `57` to claim, `47` to live |
+| held games of `open-games-r1`, of `27` | `0` | `12` | `15` | `12` |
+| held changed images, of `1,309` | `1,132` | `1,199` | `1,206` (`2` lost) | `1,199` |
+| held unchanged, of `119` | `112` | `116` | `116` | `116` |
+| scorecard, of `154` | | `138` | `138` | `138` |
+| six desktops, of `714` | `317` | `644` | `655` | `642` |
+| `number`, of `232` | `127` | `215` | `220` | `213` |
+| `sparks` / `word` / `word-plain`, of `116` | `108/51/80` | `112/101/93` | `112/101/93` | `110/99/91` |
+| exact `audit` fields, of `182` | `63` | `172` | `178` | `172` |
+| guards | | `112/27/21/30` | `112/27/21/30` | the same |
+| inexact among admitted held reads | | `43/492` | `43/506` (`0.0850`) | `0.0874` |
+| read time against EXP-256 | | | `1.01` median, `1.12` mean | `1.08` median |
+| demonstration boards / queues / holds / falling pieces, of `15` | | | `9/11/8/9` | `9/10/8/9` |
+
+The gain of `9` games is one short of the registered `10`, so no improvement over EXP-256 is claimed. Against the published `0.5.11`, `49` games more, it is far above it. The held games of `open-games-r3` have now been scored twice and none was opened. The run of the candidate on them was stopped by the memory guard five times before it could write a report (`runs/exp258-new-job.json` and `-c` to `-f`), and refused once for want of a price (`-b`); `-g` is the only one with a result. `0.5.11` was scored on the held sets again so that both columns use the corrected labels.

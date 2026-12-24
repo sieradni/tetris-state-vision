@@ -82,39 +82,44 @@ takes the outlined coloured word to `100/116`, a word without an outline reads `
 the counters `216/232` and the registered changes `1,200/1,309`. The
 counters are drawn; the two real video frames with a game's own outlined counter are still misread.
 
-## Games the parser was not built on (EXP-250 to EXP-256)
+## Games the parser was not built on (EXP-250 to EXP-258)
 
-Everything above uses screenshots of a few games. `open-games-r1` adds `70` README screenshots of
-`64` other open-source Tetris games, one to four per game, read from the images before any parser
-run. The games are split: `43` screenshots for development, `27` only scored. `open-games-r2` adds `28`
-screenshots of `28` further games from new searches, all only scored. Exact means every field the
-picture shows is right.
+Everything above uses screenshots of a few games. Three draws of README screenshots of other
+open-source Tetris games were read from the images by eye before any parser run: `open-games-r1`
+(`70`), `open-games-r2` (`28`) and `open-games-r3` (`180`, one per game). The last is split by the name of the game: `84` for development and `96` only scored. Exact means every field the picture shows is right.
 
-| parser | development, of `43` | held of `r1`, of `27` | `r2`, of `28` |
+| parser | `r3` held, of `96` | `r1` held, of `27` | development, of `155` |
 |---|---|---|---|
-| `0.5.11` | `1` | `0` | `2` |
-| EXP-249 | `4` | `1` | `2` |
-| EXP-256 (`0.5.12`) | `31` | `12` | `8` |
+| `0.5.11` | `7` | `0` | |
+| EXP-256 | `47` | `12` | `82` |
+| EXP-258 (`0.5.12`) | `56` | `15` | `110` |
 
-**`8/28` is the figure for a game that nobody tuned on**: the parser gets about one unknown game in
-three wholly right, and its board in `12` of `28`. The held games of `r1` were scored seven times while
-six candidates were refused, and two of them were opened, so `12/27` is the kinder figure. The games of
-`r2` were scored three times, always `8/28`, and none was opened.
+**`56/96` is the figure for a game that nobody tuned on**: a little over half of unknown games are
+read wholly right. The board alone is right in `73` of `96`, the falling piece in `68`, the queue
+in `76`. These games were scored twice, by a refused candidate (`54`) and by this one, and none was
+opened. The step from EXP-256 to EXP-258, `9` games, is within what `96` pictures can show by chance
+(`10` was the bar), so only the step from `0.5.11` is claimed. The held games of `r1` were
+scored nine times and two of them were opened, so read `15/27` with that in mind.
 
-The confidence check does not help on such games: of the `28` it trusted one read, and that one was wrong.
+These are README screenshots, chosen by their authors, of upright `10 x 20` games. Games with other
+board sizes were left out.
 
-The gain comes from a second reader that uses no colour. It is asked when the first read has no
-ghost, no queue, no board, or a ghost that does not fit. It reads upright `10 x 20` boards only.
+The confidence check does not help on such games: of the `96` it trusted `4` reads, and `2` of them were wrong.
+
+The gain comes from a second reader that uses no colour. It is asked when the first read shows no
+ghost, no queue or few previews, no board, a ghost that does not fit, locked cells that look empty or
+empty cells that look like blocks. It reads upright `10 x 20` boards only.
 
 **Corrected labels.** In `35` pictures, copies of `10` screenshots, a label counted a grey landing mark
 as locked blocks or left a faint one out. `data/real-clean-benchmark/label-corrections-r1.json` lists
 them and the scorers apply it; `--as-labelled` scores the fixtures as first written. All figures above
 this section use the old labels. Under the corrected ones EXP-249 reads `1,156/1,309` held changed
 images and `112/119` unchanged ones; EXP-256 reads `1,199` and `116`, and `138/154` of the scorecard
-against `137`.
+against `137`. For the table of the release, `0.5.11` was scored again under the corrected labels:
+`1,132/1,309` changed images against `1,206` in `0.5.12`, `317/714` on six drawn desktops against `655`.
 
 **Sources.** Each picture names its repository, commit, address and licence in
-`open-games-r1-expected.json` or `open-games-r2-expected.json`; all come from repositories with an open licence and remain under it.
+`open-games-r1-expected.json`, `open-games-r2-expected.json` or `open-games-r3-expected.json`; all come from repositories with an open licence and remain under it.
 
 ## Evidence
 
@@ -124,6 +129,7 @@ Card and result: EXP-241 in [EXPERIMENT_CARDS.md](EXPERIMENT_CARDS.md). Reports 
 For EXP-247: `docs/evidence/exp247/` (`exp246/` is the refused candidate before it).
 For EXP-248: `docs/evidence/exp248/`. For EXP-249: `docs/evidence/exp249/`.
 For EXP-256: `docs/evidence/exp256/` (`exp250/` to `exp255/` are the candidates before it).
+For EXP-258: `docs/evidence/exp258/` (`exp257/` is the refused candidate before it).
 Reproduce the EXP-241 figures:
 
 ```powershell

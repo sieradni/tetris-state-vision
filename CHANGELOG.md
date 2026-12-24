@@ -10,29 +10,28 @@ release does not promise a complete screenshot parser.
 
 ## [Unreleased]
 
-## [0.5.12] - 2026-12-23
+## [0.5.12] - 2026-12-24
 
 ### Added
 
 - A second reader for games that look unlike the ones the parser was built on. It uses no colour
-  and is asked only when the first read is doubtful. On screenshots of `28` open-source games that
-  nobody tuned on, `8` read exactly, against `2` in `0.5.11`. On a first set of such games `12` of
-  `27` held screenshots read exactly, against `0`, and `31` of the `43` used in development, against
-  `1`. Most unfamiliar games still get at least one field wrong, and the confidence check cannot be
-  relied on there, so review the read.
-- `scripts/read_snapshot.py record --games` scores the new fixtures `open-games-r1` and
-  `open-games-r2`.
+  and is asked only when the first read is doubtful. On screenshots of `96` open-source games that
+  nobody tuned on, `56` read exactly, against `7` in `0.5.11`. Most of the others get the board or
+  the falling piece wrong, and the confidence check cannot be relied on there, so review the read.
+- `scripts/read_snapshot.py record --games` scores the new fixtures `open-games-r1`,
+  `open-games-r2` and `open-games-r3`: `278` screenshots of other open-source games, each labelled by
+  eye and with its source and licence.
 
 ### Changed
 
-- A clean read takes about a third of the time: `3.3` times faster at the median on `24` real
+- A clean read takes about a third of the time: `3.5` times faster at the median on `24` real
   screenshots and one thread. The speed change by itself moved no output on `3,185` reads.
 - Boards that look different from the development games read better: light or tinted
-  playfields, blocks drawn with a gap, dotted or tinted ghosts, white previews, and
-  previews in a row above the board. On three synthetic clients that were never looked at,
-  exact fields rose from `63` to `172` of `182`. On real frames of familiar games the change is
-  small: `1,173` to `1,200` of `1,309` held variants before the second reader was added, which
-  lost none of them ([docs/REAL_SCREENSHOT_CONDITIONS.md](docs/REAL_SCREENSHOT_CONDITIONS.md)).
+  playfields, blocks drawn with a gap, dotted or tinted ghosts, white previews, a shadow over the
+  top rows, and previews in a row above the board. On three synthetic clients held back from
+  development, exact fields rose from `63` to `178` of `182`. On real frames of familiar games
+  held back from development the change is smaller: `1,132` to `1,206` of `1,309` changed images
+  ([docs/REAL_SCREENSHOT_CONDITIONS.md](docs/REAL_SCREENSHOT_CONDITIONS.md)).
 - A cell partly under a flat cover is judged on its visible part.
 - Slate and pale tinted blocks on a dark playfield are read as blocks, and the lighter
   squares of a checkered playfield as empty.
@@ -41,11 +40,11 @@ release does not promise a complete screenshot parser.
 - A letter of the HOLD title is no longer read in place of a dim held piece.
 - A game window on a detailed wallpaper, or lying over other windows, is found by its edges
   and read alone. Real frames held back from development, placed on six drawn desktops, read
-  exactly `645` times of `714`, against `396` before this change. These are drawn desktops,
+  exactly `655` times of `714`, against `317` in `0.5.11`. These are drawn desktops,
   not real desktop captures.
 - A number or an outlined word floating over the stack no longer turns the blocks under it
-  empty. With one drawn over held screenshots, `216` of `232` read exactly under a number,
-  against `131`, and `100` of `116` under a word, against `53`.
+  empty. With one drawn over held screenshots, `220` of `232` read exactly under a number,
+  against `127`, and `101` of `116` under a word, against `51`.
 - A faint glow on a dark playfield is no longer read as blocks, and a very dark landing
   marker on black is read.
 
