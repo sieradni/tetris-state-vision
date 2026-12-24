@@ -158,6 +158,25 @@ class SecondReaderTests(unittest.TestCase):
         aside = replace(state, ghost=replace(state.ghost, cells=state.active.cells))
         self.assertEqual(clean_open.doubts(np.asarray(image), aside, info), ["ghost-elsewhere"])
 
+    def test_a_second_read_that_sees_part_of_a_queue_does_not_shorten_it(self):
+        from dataclasses import replace
+        frame = next(item for item in metamorphic_real.load_frames(("independent",))
+                     if item["split"] == "dev" and item["frame"]["ghost"]["piece"])
+        image = Image.open(frame["path"]).convert("RGB")
+        state, info = clean.read_clean(image)
+        icon = replace(state.queue.items[0], piece="J")
+        full = tuple(replace(icon, piece=piece) for piece in "JJJOJST")
+        doubted = replace(state, ghost=replace(state.ghost, cells=state.active.cells),
+                          queue=replace(state.queue, items=full), hold=replace(icon, piece="O"))
+        part = dict(clean_open.read_open(np.asarray(image)), rank=30.0,
+                    score=clean_open.LEAST_SCORE + 1, queue=list("JOJST"), hold=None)
+        with mock.patch.object(clean_open, "read_open", lambda *_: part):
+            other, note = clean_open.second_opinion(np.asarray(image), doubted, info)
+        self.assertIn("open_read", note)
+        self.assertEqual("".join(item.piece for item in other.queue.items), "JJJOJST")
+        self.assertEqual((other.hold.piece, note["hold"]), ("O", "O"))
+        self.assertEqual(note["queue"], list("JJJOJST"))
+
     def test_a_weak_second_read_does_not_replace_the_first(self):
         image, _ = drawn_game((250, 250, 248), (226, 226, 224), (110, 110, 112), (40, 40, 44),
                               (205, 205, 210), (240, 238, 230))

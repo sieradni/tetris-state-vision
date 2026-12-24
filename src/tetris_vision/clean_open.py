@@ -1003,8 +1003,14 @@ def second_opinion(array, state, info):
     least = LEAST_SCORE_WORSE_FRAME if worse else LEAST_SCORE_WEAK if weak else LEAST_SCORE
     if read["score"] >= least:
         kept = dict(info) if same else {}  # what was measured on another frame says nothing here
+        queue, hold = read["queue"], read["hold"] or "empty"
+        if (state is not None and "blocks-for-pieces" not in reasons
+                and len(queue) < len(state.queue.items) and _part_of(queue, state.queue)):
+            # This reader follows one column; a queue on several lines is longer than what it sees.
+            other = replace(other, queue=state.queue, hold=state.hold)
+            queue, hold = [icon.piece for icon in state.queue.items], state.hold.piece or "empty"
         return other, dict(kept, **note, lattice=other.board.lattice, board_only=False,
-                           queue=read["queue"], hold=read["hold"] or "empty")
+                           queue=queue, hold=hold)
     if (same and {"no-queue", "blocks-for-pieces"} & set(reasons) and read["queue"]
             and not read["runs_on"] and not _part_of(read["queue"], state.queue)):
         return (replace(state, queue=other.queue, hold=other.hold),
