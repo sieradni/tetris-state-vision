@@ -101,6 +101,17 @@ class SecondReaderTests(unittest.TestCase):
         self.assertFalse(clean_open._stands_on_border(frames.table, frame))
         self.assertTrue(clean_open._stands_on_border(frames.table, (LEFT, frame[1] + CELL, CELL, CELL)))
 
+    def test_a_grey_piece_among_coloured_blocks_needs_a_mark_however_faint(self):
+        field, grey = (16, 16, 20), (150, 150, 150)
+        image, ghost = drawn_game(field, (30, 30, 36), (40, 90, 220), grey, field, (60, 60, 70))
+        self.assertIsNone(clean_open.read_open(np.asarray(image))["active"])
+        draw = ImageDraw.Draw(image)
+        for x, y in ghost:  # an outline that leaves the cells as empty as the others
+            left, bottom = LEFT + x * CELL, TOP + (20 - y) * CELL
+            draw.rectangle((left + 2, bottom - CELL + 2, left + CELL - 3, bottom - 3), outline=(42, 42, 48))
+        read = clean_open.read_open(np.asarray(image))
+        self.assertEqual((sorted(read["active"]), sorted(read["ghost"])), (sorted(PIECE), ghost))
+
     def test_no_playfield_gives_no_read(self):
         self.assertIsNone(clean_open.read_open(np.full((300, 400, 3), 90, np.uint8)))
 

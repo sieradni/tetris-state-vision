@@ -20861,3 +20861,18 @@ Pre-registered 2026-12-23, before any `held` or `audit` read of this candidate a
 - Admission: the full suite green at the candidate's commit before the first held read; at least `12/27` on the held games of `open-games-r1`; on `open-games-r2` at least `6` more exact than EXP-249 with none lost.
 - Kill: as EXP-252, against EXP-249.
 - Cost: `6,144` MiB, `2,700` s, at most `6` one-thread workers. Disk: under `40` MiB of reports under `runs/` and `2.2` MB of pictures.
+
+**Result of EXP-254 (2026-12-23): refused at admission. Clean `fb1e888`.** The full suite passed (`runs/suite-checkpoint-r266-job.json`, `4,461` tests). `11/27` held games of `open-games-r1` read exactly, none of EXP-249's lost, under the bar of `12` (V-516). `open-games-r2`, never read before, gives `8/28`, the board alone `12/28`: this first score is the clean estimate for a game nobody tuned on. The two older parsers were not run on it, because the machine was short of memory, and the remaining runs were stopped. Evidence: `docs/evidence/exp254/`.
+
+## EXP-255 - a faint mark counts as a mark (new card, replaces EXP-254)
+
+Pre-registered 2026-12-23, before any `held` or `audit` read of this candidate.
+
+- Change against EXP-254: a grey group among coloured blocks is a falling piece where it has any landing mark, a faint or outlined one included, as the EXP-253 card meant (V-516). Nothing else.
+- Question, mechanism, information, learning-path check, label corrections, board assumptions and population: as EXP-254.
+- Honest limit: the held games of `open-games-r1` are scored for the sixth time and those of `open-games-r2` for the second. For a new game quote the first score of the second draw, `8/28`, beside whatever this run gives.
+- Development figures: `31/43` new games, `1,194/1,287` variants, `433/475` covers, `538/594` desktops, `119/160` synthetic training clients, guards `112/27/21/30`; every read is right or wrong as it was in EXP-254.
+- Resolution: as EXP-254.
+- Admission: the full suite green at the candidate's commit before the first held read; at least `12/27` on the held games of `open-games-r1`; on `open-games-r2` at least `6` more exact than EXP-249 with none lost.
+- Kill: as EXP-252, against EXP-249.
+- Cost: `4,096` MiB, `2,700` s, `4` one-thread workers. A run refused for memory is repeated under a new receipt name. Disk: under `40` MiB of reports under `runs/`.

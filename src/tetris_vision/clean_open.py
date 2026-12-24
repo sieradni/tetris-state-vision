@@ -517,11 +517,11 @@ def _piece_and_mark(looks, gap, rim, cut, thin):
         # Garbage is grey among coloured blocks, and it can float.  Only a mark makes it a piece.
         garbage = (np.ptp(shades.mean(0)) < GREY
                    and any(np.ptp(colour[cell]) > 3 * GREY for cell in others))
-        if drop and not covered and not garbage:
+        if drop and not covered:
             landing = _lower(piece, drop)
             marked = _faint_mark(gap, rim, landing, piece, taken)
             score = 1.2 + 0.05 * height + 1.5 * marked - ragged
-            if score > best[0]:
+            if score > best[0] and (marked or not garbage):
                 best = (score, piece, landing if marked else None, others)
     return best
 

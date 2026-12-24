@@ -9661,3 +9661,10 @@ fails if the rule cannot find it - the case the real frames alone would not dist
 - Root cause: the score of `5` for weak doubts was tied to both readers agreeing on the frame. A piece lying on its own mark, which had asked `5` before, then asked `2.6` when the second frame stood a row off. A missing queue alone asked `5` with no development picture behind that number.
 - Repair: a piece on its own mark always asks `5`. Other weak doubts ask `5` only when the second read sees no ghost, which is what the drawn scenes of V-514 share. Over `181` doubtful development reads the ordinary `2.6` keeps `63` gains and no loss. Test: `SecondReaderTests.test_a_piece_that_has_landed_on_its_mark_is_hardly_doubted`.
 - Detection class: **off-distribution regression guard**. Instrument: the `held` split, which refused the candidate and needed no repair. Named green run: `runs/exp254-dev-var-job.json`.
+
+## V-516 - a grey piece with a faint mark was dropped by the garbage rule
+
+- Symptom: EXP-254 read `11` of `27` held new games, the same game short as EXP-253, although the score rule blamed in V-515 was gone.
+- Root cause: the EXP-253 card says a grey group among coloured blocks is a falling piece only with a landing mark. The code skipped such a group before it looked for a faint or outlined mark, so a grey piece with an outlined ghost was never a candidate. Found by reading the code against the card; the held picture was not opened.
+- Repair: the mark is looked for first. Test: `SecondReaderTests.test_a_grey_piece_among_coloured_blocks_needs_a_mark_however_faint`, which fails on the EXP-254 code.
+- Detection class: **off-distribution regression guard**. Instrument: the `held` split, which refused the candidate twice and needed no repair. Named green run: `runs/exp255-dev-games-job.json`.
