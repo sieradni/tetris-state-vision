@@ -4103,6 +4103,24 @@ def _panel_read(array, lattice, soft=False, return_palette=False):
                     # An adjacent queue column (for example a separate next-piece
                     # lane) has full-size previews aligned with the main queue.
                     chosen.extend(cluster["items"])
+            # A queue on several lines goes on in further columns, each beside the last and in
+            # line with a preview already chosen.
+            lanes = [(box[0] + box[2]) / 2.0 for box, _ in chosen]
+            lines = [(box[1] + box[3]) / 2.0 for box, _ in chosen]
+            wrapped = len(set(round(cx / pitch) for cx in lanes)) > 1
+            rest = [cluster["items"][0] for cluster in clusters
+                    if len(cluster["items"]) == 1 and cluster["items"][0] not in chosen]
+            while wrapped and rest:
+                box, _ = item = min(rest, key=lambda item: min(
+                    abs((item[0][0] + item[0][2]) / 2.0 - lane) for lane in lanes))
+                cx, cy = (box[0] + box[2]) / 2.0, (box[1] + box[3]) / 2.0
+                if min(abs(cx - lane) for lane in lanes) > 5.0 * pitch:
+                    break
+                rest.remove(item)
+                if (area_lo <= (box[2] - box[0]) * (box[3] - box[1]) <= area_hi
+                        and min(abs(cy - line) for line in lines) <= 0.6 * pitch):
+                    chosen.append(item)
+                    lanes.append(cx)
         right_pieces = chosen
     if len(right_pieces) >= 3:
         # A detached UI icon or extra preview box above or below the queue column is not a

@@ -145,10 +145,23 @@ class SecondReaderTests(unittest.TestCase):
         # sees a ghost too.
         bare = replace(state, queue=replace(state.queue, items=()))
         blind = dict(middling, ghost=None, queue=[])
-        with mock.patch.object(clean_open, "read_open", lambda *_: blind):
+        differs = dict(blind, locked=blind["locked"] - {min(blind["locked"])})
+        with mock.patch.object(clean_open, "read_open", lambda *_: differs):
             self.assertIs(clean_open.second_opinion(np.asarray(image), bare, info)[0], bare)
+        # Where it sees the very same cells and few previews, the ghost is the first reader's alone.
+        with mock.patch.object(clean_open, "read_open", lambda *_: blind):
+            other, _ = clean_open.second_opinion(np.asarray(image), bare, info)
+        self.assertNotEqual(other.ghost.status, "observed")
         with mock.patch.object(clean_open, "read_open", lambda *_: middling):
             self.assertIn("open_read", clean_open.second_opinion(np.asarray(image), bare, info)[1])
+        # A sure read that confirms piece and ghost but sees more blocks may see lettering.
+        cell = next(cell for cell in ((column, 19) for column in range(10))
+                    if cell not in middling["locked"] | set(middling["active"]))
+        more = dict(middling, score=9.0, locked=middling["locked"] | {cell},
+                    colours={**middling["colours"], cell: np.zeros(3)})
+        with mock.patch.object(clean_open, "read_open", lambda *_: more):
+            other, _ = clean_open.second_opinion(np.asarray(image), bare, info)
+        self.assertEqual(other.board, bare.board)
         # Previews read block by block show a wrong size of block, so there the ghost may be wrong too.
         square = replace(state.queue.items[0], piece="O")
         blocky = replace(state, queue=replace(state.queue, items=(square,) * 4))
@@ -176,6 +189,26 @@ class SecondReaderTests(unittest.TestCase):
         self.assertEqual("".join(item.piece for item in other.queue.items), "JJJOJST")
         self.assertEqual((other.hold.piece, note["hold"]), ("O", "O"))
         self.assertEqual(note["queue"], list("JJJOJST"))
+
+    def test_the_confidence_rule_judges_the_read_that_is_returned(self):
+        """V-519: a read was trusted for the previews and the ghost of the one it had replaced."""
+        from dataclasses import replace
+        from tetris_vision import clean_confidence
+        frame = next(item for item in metamorphic_real.load_frames(("independent",))
+                     if item["split"] == "dev" and item["frame"]["ghost"]["piece"])
+        image = Image.open(frame["path"]).convert("RGB")
+        state, info = clean.read_clean(image)
+        self.assertTrue(clean_confidence.evaluate(info["features"])["in_envelope"])
+        square = replace(state.queue.items[0], piece="O")
+        blocky = replace(state, queue=replace(state.queue, items=(square,) * 4))
+        single = dict(clean_open.read_open(np.asarray(image)), rank=30.0, queue=["T"], hold=None,
+                      score=clean_open.LEAST_SCORE + 1)
+        with mock.patch.object(clean_open, "read_open", lambda *_: single):
+            other, note = clean_open.second_opinion(np.asarray(image), blocky, info)
+        self.assertEqual([item.piece for item in other.queue.items], ["T"])
+        self.assertEqual((note["features"]["queue_len"], note["features"]["hold_present"]), (1.0, 0.0))
+        self.assertIn("envelope-gate:queue-missing",
+                      clean_confidence.evaluate(note["features"])["reasons"])
 
     def test_a_weak_second_read_does_not_replace_the_first(self):
         image, _ = drawn_game((250, 250, 248), (226, 226, 224), (110, 110, 112), (40, 40, 44),
@@ -208,6 +241,79 @@ class SecondReaderTests(unittest.TestCase):
                           if not scored[name]["exact"]
                           and name not in item["frame"].get("unscored_fields", ())]
                 self.assertEqual(missed, [])
+
+
+def paper_with(previews, side=20, size=(700, 600)):
+    """A light picture with previews at `(piece, x, y, colour)`, left and top in pixels."""
+    picture = np.full((size[1], size[0], 3), 240, np.float32)
+    for piece, x, y, colour in previews:
+        cells = PREVIEWS[piece]
+        for column, row in cells:
+            picture[y + (1 - row) * side:y + (2 - row) * side,
+                    x + column * side:x + (column + 1) * side] = colour
+    return picture
+
+
+class PreviewTests(unittest.TestCase):
+    FRAME = (100, 560, 26, 26)
+    RED, BLUE, GREEN, GREY = (220, 40, 40), (40, 80, 220), (30, 170, 60), (90, 90, 90)
+
+    def read(self, *previews, **options):
+        return clean_open._previews(paper_with(previews, **options), self.FRAME, [])[:2]
+
+    def test_a_queue_on_several_lines_is_read_line_by_line(self):
+        self.assertEqual(self.read(
+            ("T", 400, 100, self.RED), ("S", 500, 100, self.GREEN), ("L", 600, 100, self.BLUE),
+            ("O", 410, 180, self.GREEN)), (["T", "S", "L", "O"], None))
+
+    def test_a_queue_in_one_line_is_read_across_and_two_beside_each_other_are_not_one(self):
+        self.assertEqual(self.read(
+            ("T", 400, 100, self.RED), ("S", 500, 100, self.GREEN), ("L", 600, 100, self.BLUE)),
+            (["T", "S", "L"], None))
+        self.assertEqual(len(self.read(
+            ("T", 400, 100, self.RED), ("S", 500, 100, self.GREEN))[0]), 1)
+
+    def test_a_shape_far_below_is_no_preview_unless_the_next_stands_as_far_on(self):
+        step = int(5.7 * 26)
+        self.assertEqual(self.read(
+            ("T", 400, 60, self.RED), ("S", 400, 60 + step, self.GREEN))[0], ["T"])
+        self.assertEqual(self.read(
+            ("T", 400, 60, self.RED), ("S", 400, 60 + step, self.GREEN),
+            ("L", 400, 60 + 2 * step, self.BLUE))[0], ["T", "S", "L"])
+
+    def test_a_preview_far_from_the_field_is_found(self):
+        self.assertEqual(self.read(("L", 1100, 100, self.BLUE), size=(1300, 600))[0], ["L"])
+
+
+class FrameChoiceTests(unittest.TestCase):
+    def test_a_frame_of_another_reader_is_one_more_candidate(self):
+        image, _ = drawn_game((250, 250, 248), (226, 226, 224), (110, 110, 112), (40, 40, 44),
+                              (205, 205, 210), (240, 238, 230))
+        true = (LEFT, TOP + 20 * CELL, CELL, CELL)
+        with mock.patch.object(clean_open._Frames, "ranked", lambda self: []):
+            self.assertIsNone(clean_open.read_open(np.asarray(image)))
+            read = clean_open.read_open(np.asarray(image), true)
+        self.assertLess(clean_open._corners_apart(read["frame"], true), 0.4)
+        self.assertEqual(sorted(read["locked"]), sorted(STACK))
+
+    def test_nearly_equal_frames_count_once(self):
+        near = [(30.0, (100, 560, 26, 26)), (29.0, (101, 560, 26, 26)), (28.0, (126, 560, 26, 26))]
+        self.assertEqual([rank for rank, _ in clean_open._leaders(near)], [30.0, 28.0])
+
+    def test_a_bare_border_gives_a_frame(self):
+        """A field with no inner lines at all, only four sides."""
+        image = Image.new("RGB", (640, 600), (20, 20, 24))
+        draw = ImageDraw.Draw(image)
+        draw.rectangle((LEFT - 2, TOP - 2, LEFT + 10 * CELL + 1, TOP + 20 * CELL + 1),
+                       outline=(200, 200, 200), width=2)
+        for x, y in STACK + PIECE:
+            draw.rectangle((LEFT + x * CELL, TOP + (19 - y) * CELL, LEFT + (x + 1) * CELL - 1,
+                            TOP + (20 - y) * CELL - 1), fill=(60, 120, 230))
+        read = clean_open.read_open(np.asarray(image))
+        self.assertLess(clean_open._corners_apart(
+            read["frame"], (LEFT, TOP + 20 * CELL, CELL, CELL)), 0.4)
+        self.assertEqual(sorted(read["locked"]), sorted(STACK))
+        self.assertEqual(sorted(read["active"]), sorted(PIECE))
 
 
 class FrameWeightTests(unittest.TestCase):

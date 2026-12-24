@@ -29,13 +29,17 @@ SHAPE_NAMES = {normalize(rotated_shape(piece, turn)): piece for piece in SHAPES 
 PREVIEW_GRIDS = ((2, 2), (3, 2), (2, 3), (4, 1), (1, 4))
 PATCH = 8  # samples along each side of a cell
 MAX_HEIGHT, MAX_WIDTH = 900, 1400  # the frame is sought on a picture no larger than this
-SHORTLIST = 16
+SHORTLIST, BOXES = 16, 8  # frames measured in full: of those on a grid, and of plain boxes
+RUNS = 80  # straight edges looked at
+LEADERS = 3  # frames whose cells are read
+RANK_SHARE, MOST_SCORE = 0.2, 4.0  # what a frame's rank counts beside the score of its cells
 # When this reader's result replaces a doubtful one.  Set on development pictures (EXP-250).
 LEAST_RANK, LEAST_SCORE, LEAST_SCORE_WORSE_FRAME, WORSE_FRAME = 15.0, 2.6, 1.0, 12.0
 LEAST_SCORE_WEAK = 5.0  # asked where nothing but these leads to doubt and the new read says less
 # These say that something is missing or at rest.  Previews read block by block are no weak doubt: they
 # show that the first read has the size of a block wrong.
-WEAK_DOUBTS = {"landed", "no-queue"}
+WEAK_DOUBTS = {"landed", "no-queue", "few-previews"}
+FEW_PREVIEWS, HOLLOW = 3, 4  # previews, and locked cells like empty ones, that lead to doubt
 # Least gap between a piece and its mark, as a share of the gap between the piece and an empty
 # cell.  Over 130 true marks of development pictures the smallest is 0.48.
 LEAST_MARK = 0.3
@@ -194,6 +198,49 @@ def _candidates(across, down):
                 for _, start, tall in _combs((level[x1] - level[x0]).astype(np.float32),
                                              0.72 * pitch, 1.35 * pitch, ROWS, 3):
                     frames.append((left, start + ROWS * tall, pitch, tall))
+    return frames
+
+
+def _runs(edges, least):
+    """Straight vertical edges at least `least` pixels long: column, first row, row after the last."""
+    ends = np.zeros((edges.shape[1], edges.shape[0] + 2), np.int8)
+    ends[:, 1:-1] = _long_edges(edges, least).T
+    turn = np.diff(ends, axis=1)
+    column, first = np.nonzero(turn == 1)
+    runs = np.stack([column, first, np.nonzero(turn == -1)[1]], 1).astype(float)
+    return runs[np.argsort(runs[:, 1] - runs[:, 2], kind="stable")][:RUNS]
+
+
+def _boxes(across, down):
+    """Frames proposed by the straight sides of a box about twice as high as wide.
+
+    A border or a flat field shows no evenly spaced lines, only its sides.  Two upright sides that
+    begin and end together make a box, so do two level ones, and a level one can be the floor of a
+    well of square cells without a lid.
+    """
+    height, width = across.shape
+    upright = _runs(across, int(max(60, 0.2 * height)))
+    level = _runs(down.T, int(max(35, 0.08 * width)))
+    frames = []
+    for runs, low, high in ((upright, 1.4, 2.8), (level, 1 / 2.8, 1 / 1.4)):
+        if not len(runs):
+            continue
+        at, first, last = runs.T
+        apart = at[None] - at[:, None]
+        length = np.maximum(last[None], last[:, None]) - np.minimum(first[None], first[:, None])
+        slack = 0.03 * length + 3
+        paired = ((apart > 0) & (length >= low * apart) & (length <= high * apart)
+                  & (np.abs(first[None] - first[:, None]) <= slack)
+                  & (np.abs(last[None] - last[:, None]) <= slack))
+        for one, two in np.argwhere(paired):
+            start, end = (first[one] + first[two]) / 2, (last[one] + last[two]) / 2
+            if runs is upright:
+                frames.append((at[one], end, (at[two] - at[one]) / COLUMNS, (end - start) / ROWS))
+            else:
+                frames.append((start, at[two], (end - start) / COLUMNS, (at[two] - at[one]) / ROWS))
+    for floor, first, last in level[:RUNS // 2]:
+        if floor > 2 * (last - first) - 0.03 * height:
+            frames.append((first, floor, (last - first) / COLUMNS, (last - first) / COLUMNS))
     return frames
 
 
@@ -359,16 +406,17 @@ class _Frames:
 
     def ranked(self):
         """Candidate frames with their scores, the best first."""
-        frames = [frame for frame in _candidates(self.across, self.down) if not self.outside(frame)]
-        if not frames:
-            return []
-        lines = [self.edges(frame) for frame in frames]
-        first = [sum(weight * item[name] for name, weight in EDGE_WEIGHTS.items()) for item in lines]
         scored = []
-        for index in np.argsort(-np.array(first))[:SHORTLIST]:
-            rank = self.rank(frames[index], lines[index])
-            if rank is not None:
-                scored.append((rank, frames[index]))
+        for frames, most in ((_candidates(self.across, self.down), SHORTLIST),
+                             (_boxes(self.across, self.down), BOXES)):
+            frames = [frame for frame in frames if not self.outside(frame)]
+            lines = [self.edges(frame) for frame in frames]
+            first = [sum(weight * item[name] for name, weight in EDGE_WEIGHTS.items())
+                     for item in lines]
+            for index in np.argsort(-np.array(first))[:most]:
+                rank = self.rank(frames[index], lines[index])
+                if rank is not None:
+                    scored.append((rank, frames[index]))
         return sorted(scored, reverse=True)
 
 
@@ -569,6 +617,9 @@ def _read_cells(table, frame):
 
 # ---------------------------------------------------------------- previews
 
+FEW_COLOURS = 6
+
+
 def _flat_colours(region, most=8):
     """The colours that cover most of a region."""
     coarse = region.astype(int) >> 4
@@ -612,11 +663,12 @@ def _icon(piece, region, mask, box, size, quality, cells):
                 colour=region[y0:y1, x0:x1][mask[y0:y1, x0:x1]].mean(0))
 
 
-def _split_icons(region, mask, boxes, unit):
-    """Previews drawn as four separate square cells."""
+def _split_icons(region, mask, boxes, unit, aspect):
+    """Previews drawn as four separate cells, square or shaped like those of the field."""
     size = boxes[:, 2:] - boxes[:, :2]
-    square = ((size >= max(4, 0.2 * unit)) & (size <= 1.5 * unit)).all(1)
-    square &= np.abs(np.log(np.maximum(size[:, 1], 1) / np.maximum(size[:, 0], 1))) < 0.35
+    square = ((size >= max(4, 0.2 * unit)) & (size <= 1.5 * unit * np.array([1, max(1, aspect)]))).all(1)
+    shape = np.log(np.maximum(size[:, 1], 1) / np.maximum(size[:, 0], 1))
+    square &= np.minimum(np.abs(shape), np.abs(shape - np.log(aspect))) < 0.35
     boxes = boxes[square][:400]
     if len(boxes) < 4:
         return []
@@ -625,8 +677,10 @@ def _split_icons(region, mask, boxes, unit):
     apart = centre[None] - centre[:, None]
     slack = np.maximum(1.5, 0.12 * size)[:, None]
     same = (np.abs(size[None] - size[:, None]) <= slack).all(-1)
+    shade = np.stack([region[(y0 + y1) // 2, (x0 + x1) // 2] for x0, y0, x1, y1 in boxes])
+    same &= np.abs(shade[None] - shade[:, None]).max(-1) < 90  # not a frame made of cells beside it
     steps = apart / size[:, None]
-    level, straight = np.abs(apart) <= slack, (steps > 0.9) & (steps < 1.5)
+    level, straight = np.abs(apart) <= slack, (steps > 0.9) & (steps < 2.1)
     right = same & straight[..., 0] & level[..., 1]
     down = same & straight[..., 1] & level[..., 0]
     joined = right | down
@@ -644,8 +698,11 @@ def _split_icons(region, mask, boxes, unit):
         if len(group) != 4:
             continue
         pair = np.ix_(group, group)
-        pitch = float(np.median(np.r_[apart[pair][right[pair], 0], apart[pair][down[pair], 1]]))
-        cells = np.round((centre[group] - centre[group].min(0)) / pitch).astype(int)
+        across, below = apart[pair][right[pair], 0], apart[pair][down[pair], 1]
+        ratio = float(np.median(size[group, 1] / size[group, 0]))  # an empty direction has no step
+        pitch = float(np.median(across if len(across) else below / max(ratio, 1)))
+        fall = float(np.median(below)) if len(below) else pitch
+        cells = np.round((centre[group] - centre[group].min(0)) / (pitch, fall)).astype(int)
         piece = _piece({(int(x), -int(y)) for x, y in cells})
         if piece:
             box = (*boxes[group, :2].min(0).tolist(), *boxes[group, 2:].max(0).tolist())
@@ -695,16 +752,20 @@ def _region_icons(region, unit, aspect):
         return []
     colours = _flat_colours(region)
     away = [np.abs(region - colour).max(-1) for colour in colours]
-    masks = [gap > 18 for gap in away[:6]] + [gap > 48 for gap in away[:2]]
+    masks = [gap > 18 for gap in away] + [gap > 48 for gap in away[:2]]
     masks += [gap < 14 for gap, colour in zip(away[1:], colours[1:])
               if colour.max() - colour.min() > 50]
     icons = []
-    for mask in masks:
+    for index, mask in enumerate(masks):
+        found = []
         for gap in (0, max(1, int(round(0.1 * unit)))):
             boxes = _blobs(mask, gap)
             if not gap:
-                icons += _split_icons(region, mask, boxes, unit)
-            icons += _solid_icons(region, mask, boxes, unit, aspect)
+                found += _split_icons(region, mask, boxes, unit, aspect)
+            found += _solid_icons(region, mask, boxes, unit, aspect)
+        if FEW_COLOURS <= index < len(away):  # against a rare colour, lettering may look like cells
+            found = [icon for icon in found if icon["colour"].max() - icon["colour"].min() > 60]
+        icons += found
     # A bar or a square may be the box around a preview.
     icons.sort(key=lambda icon: (0.3 * (icon["piece"] in "IO") - icon["quality"]
                                  - 1e-4 * (icon["box"][2] - icon["box"][0])))
@@ -722,26 +783,36 @@ def _region_icons(region, unit, aspect):
     return keep
 
 
-def _icons(picture, frame):
-    """Piece-shaped blobs left and right of the playfield, or above it when it fills the width."""
+def _icons(picture, frame, wider=False):
+    """Piece-shaped blobs left and right of the playfield, or above it when it fills the width.
+
+    `wider` looks across the whole picture beside the playfield.
+    """
     left, bottom, wide, tall = frame
     height, width = picture.shape[:2]
     top = bottom - ROWS * tall
     regions = {"left": (left - 9 * wide, bottom - 22.5 * tall, left - 0.15 * wide, bottom + 2.5 * tall),
-               "right": (left + 10.15 * wide, bottom - 22.5 * tall, left + 20 * wide,
+               "right": (left + 10.15 * wide, bottom - 22.5 * tall, left + 24 * wide,
                          bottom + 2.5 * tall)}
+    if wider:
+        regions = {"left": (0, bottom - 26 * tall, left - 0.15 * wide, bottom + 4 * tall),
+                   "right": (left + 10.15 * wide, bottom - 26 * tall, width, bottom + 4 * tall)}
     if left < 3.2 * wide and width - left - 10 * wide < 3.2 * wide and top > 2 * wide:
         regions["above"] = (left - 2 * wide, top - 7.1 * tall, left + 12 * wide, top - 0.1 * tall)
     found = {}
     for side, (x0, y0, x1, y1) in regions.items():
+        outer = x0 if side == "left" else x1
         x0, x1 = int(max(0, x0)), int(max(0, min(width, x1)))
         y0, y1 = int(max(0, y0)), int(max(0, min(height, y1)))
         icons = _region_icons(picture[y0:y1, x0:x1], wide, tall / wide) if x1 - x0 > 0.8 * wide else []
         for icon in icons:
             box = icon["box"]
+            icon["cut"] = side == "left" and outer > 0 and box[0] < 2 or (
+                side == "right" and outer < width and box[2] > x1 - x0 - 2)
             icon["x"] = ((box[0] + box[2]) / 2 + x0 - left) / wide
             icon["y"] = (bottom - (box[1] + box[3]) / 2 - y0) / tall
             icon["size"] /= wide
+        icons = [icon for icon in icons if not icon["cut"]]  # by the end of the region
         found[side] = sorted(icons, key=lambda icon: -icon["y"])
     return found
 
@@ -753,7 +824,10 @@ def _belief(icon, colours):
             + 0.45 * (abs(icon["size"] - 1) < 0.045)
             + 0.5 * any(np.abs(shade - colour).max() < 25 for colour in colours)
             - 0.5 * (icon["size"] < 0.32) + 0.25 * (icon["quality"] > 1.2)
-            - 0.4 * (icon["quality"] < 0.85) - 0.4 * (icon["uneven"] > 30))
+            - 0.4 * (icon["quality"] < 0.85) - 0.4 * (icon["quality"] < 0.6)
+            - 0.4 * (icon["uneven"] > 30)
+            - 0.7 * (icon["quality"] > 1.2 and icon["uneven"] > 18)  # four letters, not four cells
+            - 2.0 * (icon["uneven"] > 60))
 
 
 def _follows(icon, last, first, chain, up, icons):
@@ -762,11 +836,21 @@ def _follows(icon, last, first, chain, up, icons):
     aside = abs(icon["x"] - last["x"])
     sure, bar = icon["belief"] > 0.75, icon["piece"] in "IO"
     ratio = icon["size"] / (first if last["piece"] == "I" else last)["size"]
-    if aside > 1.1 or not 1.05 * min(icon["size"], 1) <= gap <= 5.2:
+    if aside > 1.1 or not 1.05 * min(icon["size"], 1) <= gap <= 6.2:
         return False
-    if not sure and (not bar or icon["belief"] < 0.1 or aside > 0.6):
+    if gap > 5.2 and not any(  # a long way, unless another preview stands as far on
+            other["belief"] > 0.75 and abs(other["x"] - last["x"]) < 0.6
+            and 0.87 < other["size"] / last["size"] < 1.15
+            and min(abs(abs(other["y"] - end["y"]) - gap) for end in (icon, last)) < 0.1 * gap
+            for other in icons if other is not icon and other is not last):
         return False
-    if icon["piece"] == "I":
+    if not sure and (not bar or icon["belief"] < 0.1 or aside > 0.6 or icon["uneven"] > 30
+                     or not 0.85 <= icon["quality"] <= 1.2 and icon["uneven"] > 18):
+        return False
+    if (icon["piece"] == "I" and icon["quality"] > 1.2 and np.ptp(icon["colour"]) < 60
+            and np.ptp(last["colour"]) > 60):
+        return False  # four grey letters under coloured previews
+    if icon["piece"] == "I" and not (icon["quality"] > 1.2 and icon["uneven"] > 18):
         fits = 0.6 < ratio < 1.6
     else:  # the next piece can be drawn larger than those after it
         fits = (0.87 < ratio < 1.15 or up and 1 < ratio < 2.05
@@ -808,12 +892,53 @@ def _columns(icons):
     return found
 
 
+def _in_rows(queue, icons):
+    """The queue with the previews that stand beside its own in further columns, row by row.
+
+    Rows are full but for the last one, so one more preview beside the first is a hold.  A first
+    preview drawn larger than the others stands alone.  Three or more at one distance in a single
+    line are a queue too.
+    """
+    head = queue[:1] if len(queue) > 1 and queue[0]["size"] > 1.15 * queue[1]["size"] else []
+    column = queue[len(head):]
+    size = column[0]["size"]
+    rows = [[icon] for icon in column]
+    for icon in icons:
+        if icon["belief"] <= 0.1 or not 0.9 < icon["size"] / size < 1.1:
+            continue
+        near = min(range(len(rows)), key=lambda index: abs(column[index]["y"] - icon["y"]))
+        if icon is not column[near] and abs(column[near]["y"] - icon["y"]) < 0.7 * size:
+            rows[near].append(icon)
+    counts = [len(row) for row in rows]
+    if not head and counts[0] > 2 and len(rows) == 1:
+        line = sorted(rows[0], key=lambda icon: icon["x"])
+        steps = np.diff([icon["x"] for icon in line])
+        alone = counts[0] == len({icon["piece"] for icon in line}) == len(SHAPES)  # a table of counts
+        return line if np.ptp(steps) < 1.2 * size and steps.max() < 8 * size and not alone else queue
+    full = counts if head and len(rows) == 1 else counts[:-1]
+    if not full or min(full) < 2 or len(set(full)) > 1 or counts[-1] > full[0]:
+        return queue
+    rows = [sorted(row, key=lambda icon: icon["x"]) for row in rows]
+    if any(max(icon["x"] for icon in line) - min(icon["x"] for icon in line) > 0.8 * size + 0.5
+           for line in zip(*rows[:len(full)])):
+        return queue
+    return head + [icon for row in rows for icon in row]
+
+
 def _previews(picture, frame, colours):
     """Queue, hold, their icons, and whether the queue goes on below the field.
 
     The queue is the longest column, on the right when in doubt.
     """
-    everything = _icons(picture, frame)
+    found = _chosen_previews(_icons(picture, frame), colours)
+    if not found[0] and (frame[0] > 9 * frame[2]
+                         or picture.shape[1] - frame[0] - 10 * frame[2] > 10 * frame[2]):
+        found = _chosen_previews(_icons(picture, frame, wider=True), colours)
+    return found
+
+
+def _chosen_previews(everything, colours):
+    """Queue and hold among the blobs beside a playfield."""
     for icons in everything.values():
         for icon in icons:
             icon["belief"] = _belief(icon, colours)
@@ -821,9 +946,10 @@ def _previews(picture, frame, colours):
     chains = [(side, chain) for side, icons in sides.items() for chain in _columns(icons)]
     # One of each piece in a column, with previews elsewhere, is a table of counts.
     counts = [chain for _, chain in chains
-              if len(chain) == 7 and len({icon["piece"] for icon in chain}) == 7]
-    if counts and len(chains) > 1:
-        chains = [item for item in chains if not any(item[1] is chain for chain in counts)]
+              if len(chain) >= 6 and len({icon["piece"] for icon in chain}) == len(chain)]
+    if counts and (len(chains) > 1 or any(len(chain) == 6 for chain in counts)):
+        elsewhere = [item for item in chains if not any(item[1] is chain for chain in counts)]
+        chains = elsewhere or chains
     if not chains:
         return [], None, [], False
     counted = {id(icon) for chain in counts for icon in chain}
@@ -831,8 +957,12 @@ def _previews(picture, frame, colours):
         min(len(item[1]), 3) if len(item[1]) > 1 else 0,
         0.6 * (item[0] == "right") + min(sum(icon["belief"] for icon in item[1]), 2.0)
         + 0.03 * item[1][0]["y"]))
-    spent = counted | {id(icon) for _, chain in chains if len(chain) > 2 or chain is queue
-                       for icon in chain}
+    runs_on = any(icon["y"] <= -0.6 and _follows(icon, queue[-1], queue[0], queue, False, [])
+                  for icon in everything[side])
+    column = queue
+    queue = _in_rows(queue, sides[side])
+    spent = (counted | {id(icon) for icon in queue}
+             | {id(icon) for _, chain in chains if len(chain) > 2 or chain is column for icon in chain})
     best = None
     for where, icons in sides.items():
         for icon in icons:
@@ -842,14 +972,14 @@ def _previews(picture, frame, colours):
             belief = (icon["belief"] + 0.2 * across
                       + 0.45 * any(abs(icon["size"] / other["size"] - 1) < 0.05 for other in queue))
             vivid = icon["colour"].max() - icon["colour"].min() > 60
-            if belief <= (0.95 if across else 1.2) or (
+            if not (across or vivid) and icon["quality"] > 1.2 and icon["uneven"] > 10:
+                continue  # letters
+            if belief <= (0.95 if across else 1.45) or (
                     icon["piece"] in "IO" and not (vivid and (across or icon["quality"] > 0.9))):
                 continue
             if best is None or belief + 0.5 * across > best[0]:
                 best = (belief + 0.5 * across, icon["piece"], icon)
-    runs_on = any(icon["y"] <= -0.6 and _follows(icon, queue[-1], queue[0], queue, False, [])
-                  for icon in everything[side])
-    icons = [icon for icon in queue] + ([best[2]] if best else [])
+    icons = list(queue) + ([best[2]] if best else [])
     return [icon["piece"] for icon in queue], best[1] if best else None, icons, runs_on
 
 
@@ -870,44 +1000,73 @@ def _stands_on_border(table, frame):
                 and np.median(_distance(row[COLUMNS:], border)) > 15)
 
 
+def _corners_apart(first, second):
+    """Largest distance between the corners of two frames, in cells of the second."""
+    wide, tall = second[2:]
+    return max(abs(first[0] - second[0]) / wide, abs(first[1] - second[1]) / tall,
+               abs(first[0] + COLUMNS * first[2] - second[0] - COLUMNS * wide) / wide,
+               abs(first[1] - ROWS * first[3] - second[1] + ROWS * tall) / tall)
+
+
+def _leaders(ranked):
+    """The best few frames that are not nearly the same one."""
+    kept = []
+    for rank, frame in ranked:
+        if all(_corners_apart(frame, other) > 0.12 for _, other in kept):
+            kept.append((rank, frame))
+            if len(kept) == LEADERS:
+                break
+    return kept
+
+
+def _worth(rank, score):
+    """How well a frame fits, by its place and by the cells read in it."""
+    return RANK_SHARE * rank + min(score, MOST_SCORE)
+
+
 def read_open(array, other=None):
     """Frame, cells and previews of a screenshot, or `None` where no playfield is found.
 
-    `other` is a frame another reader used, `(left, bottom, cell width, cell height)` in pixels;
-    its rank is returned beside the rank of the frame found here.
+    `other` is a frame another reader used, `(left, bottom, cell width, cell height)` in pixels.
+    It is one more frame to choose from, and its rank is returned beside the rank of the frame
+    chosen here.
     """
     small, factor = _shrink(array)
     frames = _Frames(small)
     ranked = frames.ranked()
+    other_rank = None
+    if other is not None:
+        given = tuple(float(value / factor) for value in other)
+        other_rank = frames.rank(given)
+        if other_rank is not None:
+            ranked = sorted(ranked + [(other_rank, given)], reverse=True)
     if not ranked:
         return None
-    rank, first = ranked[0]
     picture = array.astype(np.float32)
     table = _summed(array)
-    cells = frame = None
-    options = [first, frames.settled(first)]
-    if _stands_on_border(frames.table, first):
-        options = [(first[0], first[1] - first[3], *first[2:]) for first in options]
-    for option in options:
-        option = tuple(float(value * factor) for value in option)
-        found = _read_cells(table, option)
-        if found is not None and (cells is None or found["score"] > cells["score"] + 0.5):
-            cells, frame = found, option
-    if cells is None:
+    best = None
+    for rank, first in _leaders(ranked):
+        options = [first, frames.settled(first)]
+        if _stands_on_border(frames.table, first):
+            options = [(option[0], option[1] - first[3], *option[2:]) for option in options]
+        for option in options:
+            option = tuple(float(value * factor) for value in option)
+            found = _read_cells(table, option)
+            if found is not None:
+                worth = _worth(rank, found["score"])
+                if best is None or worth > best[0]:
+                    best = (worth, rank, option, found)
+    if best is None:
         return None
+    _, rank, frame, cells = best
     queue, hold, icons, runs_on = _previews(picture, frame, list(cells["colours"].values()))
-    if other is not None:
-        other = frames.rank(tuple(value / factor for value in other))
-    return dict(cells, frame=frame, rank=rank, other_rank=other, queue=queue, hold=hold, icons=icons,
-                runs_on=runs_on)
+    return dict(cells, frame=frame, rank=rank, other_rank=other_rank, queue=queue, hold=hold,
+                icons=icons, runs_on=runs_on)
 
 
 def _same_frame(first, second):
     """Whether two frames put every corner within 0.4 of a cell of each other."""
-    wide, tall = second[2:]
-    return (abs(first[0] - second[0]) < 0.4 * wide and abs(first[1] - second[1]) < 0.4 * tall
-            and abs(first[0] + COLUMNS * first[2] - second[0] - COLUMNS * wide) < 0.4 * wide
-            and abs(first[1] - ROWS * first[3] - second[1] + ROWS * tall) < 0.4 * tall)
+    return _corners_apart(first, second) < 0.4
 
 
 def _landing(state):
@@ -916,8 +1075,9 @@ def _landing(state):
     return _lower(state.active.cells, _fall(state.active.cells, taken))
 
 
-def _unseen_ghost(array, state, frame):
-    """Whether the ghost of a read looks like the empty cells around it.
+def _against_the_picture(array, state, frame):
+    """Whether the ghost of a read looks like the empty cells around it, and how many of its
+    locked cells do.
 
     Where something covers the field the empty cells do not look alike and nothing is claimed.
     """
@@ -929,19 +1089,23 @@ def _unseen_ghost(array, state, frame):
         :, np.clip(columns, 0, array.shape[1] - 1).ravel()]
     look = look.reshape(ROWS, len(spots), COLUMNS, len(spots), 3)
     look = look.transpose(0, 2, 1, 3, 4).astype(np.float32)
-    taken = np.array([[bool(cell.occupied) for cell in line] for line in state.board.rows[:ROWS]])
-    mark = np.zeros_like(taken)
+    locked = np.array([[bool(cell.occupied) for cell in line] for line in state.board.rows[:ROWS]])
+    taken, mark = locked.copy(), np.zeros_like(locked)
     for kept, piece in ((mark, state.ghost), (taken, state.active)):
         for column, row in piece.cells:
             if 0 <= row < ROWS and 0 <= column < COLUMNS:
                 kept[row, column] = True
     mark &= ~taken
-    empty = ~taken & ~mark & (rows[:, :1] >= 0)
-    if empty.sum() < 12 or not mark.any():
-        return False
+    seen = rows[:, :1] >= 0
+    empty = ~taken & ~mark & seen
+    if empty.sum() < 12:
+        return False, 0
     gap = _distance(look, np.median(look[empty], 0))
     usual = float(np.percentile(gap[empty], 90))
-    return usual < 12 and float(np.median(gap[mark])) < max(3.0, 1.5 * usual)
+    if usual >= 12:
+        return False, 0
+    unseen = bool(mark.any()) and float(np.median(gap[mark])) < max(3.0, 1.5 * usual)
+    return unseen, int((locked & seen & (gap < 5)).sum())
 
 
 def doubts(array, state, info):
@@ -953,6 +1117,7 @@ def doubts(array, state, info):
         return []  # this reader knows upright games only
     frame = (*lattice.origin, lattice.u[0], -lattice.v[1])
     found = []
+    unseen, hollow = _against_the_picture(array, state, frame)
     if state.ghost.status != "observed":
         found.append("no-ghost")
     elif len(state.active.cells) == 4 and max(row for _, row in state.active.cells) < ROWS:
@@ -961,14 +1126,20 @@ def doubts(array, state, info):
             found.append("ghost-elsewhere")
         elif set(state.ghost.cells) == set(state.active.cells):
             found.append("landed")  # a piece at rest, or a mark taken for the piece
-        elif _unseen_ghost(array, state, frame):
+        elif unseen:
             found.append("ghost-unseen")
+    if hollow >= HOLLOW:
+        found.append("locked-like-empty")
     pieces = [icon.piece for icon in state.queue.items]
     room = (info.get("features") or {}).get("right_room_cells", 0.0)
     if not pieces and (not info.get("board_only") or room > 4):
         found.append("no-queue")
     elif any(pieces[index:index + 3] == ["O"] * 3 for index in range(len(pieces))):
         found.append("blocks-for-pieces")  # the four cells of one preview, each read as a square
+    elif len(pieces) == len(set(pieces)) == len(SHAPES):
+        found.append("counts-for-previews")  # one of each piece may be a table of counts
+    if len(pieces) < FEW_PREVIEWS:
+        found.append("few-previews")  # the games the first reader knows show more
     return found
 
 
@@ -977,6 +1148,22 @@ def _part_of(pieces, queue):
     first = [icon.piece for icon in queue.items]
     return len(set(pieces)) > 1 and any(first[index:index + len(pieces)] == pieces
                                         for index in range(len(first)))
+
+
+def _as_returned(info, state):
+    """The facts about a read with those that the confidence rule asks of its pieces brought up to date.
+
+    The rule must judge the read that is returned, not the one it replaces.
+    """
+    if not info.get("features"):
+        return info
+    active, ghost = bool(state.active.cells), bool(state.ghost.cells)
+    return dict(info, features=dict(
+        info["features"], queue_len=float(len(state.queue.items)),
+        hold_present=float(state.hold.piece is not None), board_only=0.0,
+        active_present=float(active), ghost_present=float(ghost),
+        ghost_without_active=float(ghost and not active),
+        queue_missing=float(not state.queue.items)))
 
 
 def second_opinion(array, state, info):
@@ -998,10 +1185,29 @@ def second_opinion(array, state, info):
     other = open_state(read)
     note = dict(open_read=dict(reasons=reasons, score=read["score"], rank=read["rank"]))
     # A first read whose piece and ghost fit is not given up for one that sees no ghost, nor because
-    # the piece lies on its own mark.
-    weak = reasons == ["landed"] or set(reasons) <= WEAK_DOUBTS and not read["ghost"]
-    least = LEAST_SCORE_WORSE_FRAME if worse else LEAST_SCORE_WEAK if weak else LEAST_SCORE
-    if read["score"] >= least:
+    # the piece lies on its own mark.  It is where it took this reader's falling piece for locked
+    # blocks, where a piece at rest comes with few previews, and where few previews come with a
+    # ghost that this reader misses although it sees the very same cells.
+    floats = state is not None and bool(read["active"]) and all(
+        state.board.rows[row][column].occupied for column, row in read["active"])
+    agrees = (same and set(state.active.cells) == set(read["active"] or ()) and read["locked"] == {
+        (column, row) for row, line in enumerate(state.board.rows)
+        for column, cell in enumerate(line) if cell.occupied})
+    weak = (set(reasons) <= WEAK_DOUBTS and not floats
+            and not (agrees and "few-previews" in reasons)
+            and (reasons == ["landed"] or not read["ghost"])
+            and not {"landed", "few-previews"} <= set(reasons))
+    # In a game that looks familiar, a frame that fits less well than the first one needs sure cells.
+    poorer = ("few-previews" not in reasons and read["other_rank"] is not None
+              and read["rank"] < read["other_rank"] - 1.0)
+    least = (LEAST_SCORE_WORSE_FRAME if worse else LEAST_SCORE_WEAK if weak or poorer
+             else LEAST_SCORE)
+    # Few previews say nothing against a board whose piece and ghost this reader confirms: what
+    # else it sees there may be lettering.
+    confirmed = (same and not agrees and set(reasons) <= WEAK_DOUBTS and bool(read["ghost"])
+                 and set(state.active.cells) == set(read["active"] or ())
+                 and set(state.ghost.cells) == set(read["ghost"]))
+    if read["score"] >= least and not confirmed:
         kept = dict(info) if same else {}  # what was measured on another frame says nothing here
         queue, hold = read["queue"], read["hold"] or "empty"
         if (state is not None and "blocks-for-pieces" not in reasons
@@ -1009,12 +1215,13 @@ def second_opinion(array, state, info):
             # This reader follows one column; a queue on several lines is longer than what it sees.
             other = replace(other, queue=state.queue, hold=state.hold)
             queue, hold = [icon.piece for icon in state.queue.items], state.hold.piece or "empty"
-        return other, dict(kept, **note, lattice=other.board.lattice, board_only=False,
+        return other, dict(_as_returned(kept, other), **note, lattice=other.board.lattice, board_only=False,
                            queue=queue, hold=hold)
     if (same and {"no-queue", "blocks-for-pieces"} & set(reasons) and read["queue"]
             and not read["runs_on"] and not _part_of(read["queue"], state.queue)):
-        return (replace(state, queue=other.queue, hold=other.hold),
-                dict(info, **note, board_only=False, queue=read["queue"],
+        state = replace(state, queue=other.queue, hold=other.hold)
+        return (state,
+                dict(_as_returned(info, state), **note, board_only=False, queue=read["queue"],
                      hold=read["hold"] or "empty"))
     return state, info
 
