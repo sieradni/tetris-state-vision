@@ -20,6 +20,7 @@ import numpy as np
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
+ROWS = 20  # the visible board
 DATA = ROOT / "data" / "real-clean-benchmark"
 OUTPUT = DATA / "label-corrections-r1.json"
 FIXTURES = ("corpus", "independent", "independent-r2", "independent-r3", "event-r2", "diagram-r1",
@@ -29,10 +30,14 @@ ALIKE, UNLIKE = 12.0, 25.0  # levels: the most the four cells may differ, the le
 FAINT_ALIKE, FAINT_UNLIKE = 3.0, 6.0  # the same for a mark among empty cells
 
 
+def locked_cells(rows):
+    return {(c, r) for r, row in enumerate(rows) if r < ROWS for c, kind in enumerate(row) if kind != "."}
+
+
 def landings(frame):
     """Every place straight below the falling piece where it could rest, its cells labelled locked."""
     rows = frame["board_rows_bottom_first"]
-    locked = {(c, r) for r, row in enumerate(rows[:20]) for c, kind in enumerate(row) if kind != "."}
+    locked = locked_cells(rows)
     active = {tuple(cell) for cell in frame["active"]["cells"]}
     found = []
     for drop in range(1, 24):
@@ -51,7 +56,7 @@ def landings(frame):
 def landing_on_empty(frame):
     """Where the piece would land by the label, and the other empty cells, if all four are free."""
     rows = frame["board_rows_bottom_first"]
-    locked = {(c, r) for r, row in enumerate(rows[:20]) for c, kind in enumerate(row) if kind != "."}
+    locked = locked_cells(rows)
     active = {tuple(cell) for cell in frame["active"]["cells"]}
     drop = 0
     while all(r - drop > 0 and (c, r - drop - 1) not in locked for c, r in active):

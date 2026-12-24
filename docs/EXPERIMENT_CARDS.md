@@ -20831,3 +20831,17 @@ Pre-registered 2026-12-23, before any `held` or `audit` read of this candidate.
 - Under the labels as first written the scorecard loses exactly the two corrected pictures, as the card foresaw. One of them, `cat9TbAwRWU_t249.00`, stays inexact under the corrected label too, by a cell under an effect.
 - Against `0.5.11`, measured directly: median `413.8` ms against `1,322.2` ms, `3.38` times faster by the paired median.
 - Evidence: `docs/evidence/exp252/`; the EXP-249 reads are in `docs/evidence/exp250/` (`*before*`).
+
+## EXP-253 - the second reader keeps what the first read well (new card, replaces EXP-252)
+
+Pre-registered 2026-12-23, before any `held` or `audit` read of this candidate. EXP-252 passed its card, and then the full suite refused its code (V-514).
+
+- Changes against EXP-252, each made for a failed drawn test or a development picture: a weak doubt alone (a piece on its own mark, no queue, previews that look like blocks) asks a score of `5` where both readers agree on the frame; a queue that goes on below the board, or that the first read already contains, is not replaced; a grey group among coloured blocks is a falling piece only with a landing mark; an invisible ghost is one whose cells differ from an empty one by less than `1.5` of the usual gap (was `1.2`; on development pictures with an even field the true marks start at `1.85` and the invented ones end at `1.33`).
+- Question, mechanism, information, learning-path check and label corrections: as EXP-250. Board assumptions: floating garbage is kept as garbage; no group is dropped for its shape or size.
+- Population: as EXP-250, with the same seven opened held screenshots counted apart.
+- Honest limit: no held picture led to these changes, but this is the fourth score of the held pictures for one line of work. `12/27` from the first score stays the cleanest estimate for new games. Passing again shows that the repairs did not cost it.
+- Development figures: `31/43` new games, `1,194/1,287` variants, `433/475` covers, `538/594` desktops, all level with EXP-252 and none lost; synthetic training clients `118/160` (`119`, one `handheld_dmg_v4` render lost); guards `112/27/21/30`.
+- Resolution: as EXP-250.
+- Admission: the full suite green at the candidate's commit before the first held read, then at least `12/27` held new games exact.
+- Kill: as EXP-252, against EXP-249.
+- Cost: `6,144` MiB, `2,700` s, `7` one-thread workers. Disk: under `40` MiB of reports under `runs/`.

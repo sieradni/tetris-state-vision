@@ -121,7 +121,7 @@ class SecondReaderTests(unittest.TestCase):
         self.assertEqual(clean_open.doubts(np.asarray(image), landed, info), ["landed"])
         # Alone it is a weak hint: a second read of a middling score does not replace the first.
         middling = dict(clean_open.read_open(np.asarray(image)), rank=30.0,
-                        score=clean_open.LEAST_SCORE_LANDED - 0.1)
+                        score=clean_open.LEAST_SCORE_WEAK - 0.1)
         with mock.patch.object(clean_open, "read_open", lambda *_: middling):
             self.assertIs(clean_open.second_opinion(np.asarray(image), landed, info)[0], landed)
         aside = replace(state, ghost=replace(state.ghost, cells=state.active.cells))

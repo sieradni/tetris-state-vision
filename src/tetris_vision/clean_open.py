@@ -32,10 +32,12 @@ MAX_HEIGHT, MAX_WIDTH = 900, 1400  # the frame is sought on a picture no larger 
 SHORTLIST = 16
 # When this reader's result replaces a doubtful one.  Set on development pictures (EXP-250).
 LEAST_RANK, LEAST_SCORE, LEAST_SCORE_WORSE_FRAME, WORSE_FRAME = 15.0, 2.6, 1.0, 12.0
-LEAST_SCORE_LANDED = 5.0  # asked where the only doubt is a piece lying on its own mark
+LEAST_SCORE_WEAK = 5.0  # asked where nothing but these leads to doubt
+WEAK_DOUBTS = {"landed", "no-queue", "blocks-for-pieces"}
 # Least gap between a piece and its mark, as a share of the gap between the piece and an empty
 # cell.  Over 130 true marks of development pictures the smallest is 0.48.
 LEAST_MARK = 0.3
+GREY = 15.0  # largest gap between the channels of a grey
 UNLIKE_EMPTY = 15.0  # levels by which a part of a cell differs from an empty one
 LEAST_FILL, FILLED = 0.6, 0.85  # share of a cell that differs: at most for lettering, usual for blocks
 
@@ -512,7 +514,10 @@ def _piece_and_mark(looks, gap, rim, cut, thin):
             if score > best[0]:
                 best = (score, piece, landing, locked)
         drop = _fall(piece, others)
-        if drop and not covered:
+        # Garbage is grey among coloured blocks, and it can float.  Only a mark makes it a piece.
+        garbage = (np.ptp(shades.mean(0)) < GREY
+                   and any(np.ptp(colour[cell]) > 3 * GREY for cell in others))
+        if drop and not covered and not garbage:
             landing = _lower(piece, drop)
             marked = _faint_mark(gap, rim, landing, piece, taken)
             score = 1.2 + 0.05 * height + 1.5 * marked - ragged
@@ -735,7 +740,7 @@ def _icons(picture, frame):
             icon["x"] = ((box[0] + box[2]) / 2 + x0 - left) / wide
             icon["y"] = (bottom - (box[1] + box[3]) / 2 - y0) / tall
             icon["size"] /= wide
-        found[side] = sorted((icon for icon in icons if icon["y"] > -0.6), key=lambda icon: -icon["y"])
+        found[side] = sorted(icons, key=lambda icon: -icon["y"])
     return found
 
 
@@ -802,11 +807,15 @@ def _columns(icons):
 
 
 def _previews(picture, frame, colours):
-    """Queue and hold.  The queue is the longest column, on the right when in doubt."""
-    sides = _icons(picture, frame)
-    for icons in sides.values():
+    """Queue, hold, their icons, and whether the queue goes on below the field.
+
+    The queue is the longest column, on the right when in doubt.
+    """
+    everything = _icons(picture, frame)
+    for icons in everything.values():
         for icon in icons:
             icon["belief"] = _belief(icon, colours)
+    sides = {side: [icon for icon in icons if icon["y"] > -0.6] for side, icons in everything.items()}
     chains = [(side, chain) for side, icons in sides.items() for chain in _columns(icons)]
     # One of each piece in a column, with previews elsewhere, is a table of counts.
     counts = [chain for _, chain in chains
@@ -814,7 +823,7 @@ def _previews(picture, frame, colours):
     if counts and len(chains) > 1:
         chains = [item for item in chains if not any(item[1] is chain for chain in counts)]
     if not chains:
-        return [], None, []
+        return [], None, [], False
     counted = {id(icon) for chain in counts for icon in chain}
     side, queue = max(chains, key=lambda item: (
         min(len(item[1]), 3) if len(item[1]) > 1 else 0,
@@ -836,8 +845,10 @@ def _previews(picture, frame, colours):
                 continue
             if best is None or belief + 0.5 * across > best[0]:
                 best = (belief + 0.5 * across, icon["piece"], icon)
+    runs_on = any(icon["y"] <= -0.6 and _follows(icon, queue[-1], queue[0], queue, False, [])
+                  for icon in everything[side])
     icons = [icon for icon in queue] + ([best[2]] if best else [])
-    return [icon["piece"] for icon in queue], best[1] if best else None, icons
+    return [icon["piece"] for icon in queue], best[1] if best else None, icons, runs_on
 
 
 def _stands_on_border(table, frame):
@@ -882,10 +893,11 @@ def read_open(array, other=None):
             cells, frame = found, option
     if cells is None:
         return None
-    queue, hold, icons = _previews(picture, frame, list(cells["colours"].values()))
+    queue, hold, icons, runs_on = _previews(picture, frame, list(cells["colours"].values()))
     if other is not None:
         other = frames.rank(tuple(value / factor for value in other))
-    return dict(cells, frame=frame, rank=rank, other_rank=other, queue=queue, hold=hold, icons=icons)
+    return dict(cells, frame=frame, rank=rank, other_rank=other, queue=queue, hold=hold, icons=icons,
+                runs_on=runs_on)
 
 
 def _same_frame(first, second):
@@ -927,7 +939,7 @@ def _unseen_ghost(array, state, frame):
         return False
     gap = _distance(look, np.median(look[empty], 0))
     usual = float(np.percentile(gap[empty], 90))
-    return usual < 12 and float(np.median(gap[mark])) < max(3.0, 1.2 * usual)
+    return usual < 12 and float(np.median(gap[mark])) < max(3.0, 1.5 * usual)
 
 
 def doubts(array, state, info):
@@ -958,6 +970,13 @@ def doubts(array, state, info):
     return found
 
 
+def _part_of(pieces, queue):
+    """Whether previews of more than one kind are all in the first read's queue, side by side."""
+    first = [icon.piece for icon in queue.items]
+    return len(set(pieces)) > 1 and any(first[index:index + len(pieces)] == pieces
+                                        for index in range(len(first)))
+
+
 def second_opinion(array, state, info):
     """Replace a doubtful read by appearance with this reader's, where that one fits better."""
     reasons = doubts(array, state, info)
@@ -976,13 +995,14 @@ def second_opinion(array, state, info):
                               and read["rank"] - read["other_rank"] > WORSE_FRAME)
     other = open_state(read)
     note = dict(open_read=dict(reasons=reasons, score=read["score"], rank=read["rank"]))
-    least = (LEAST_SCORE_WORSE_FRAME if worse else LEAST_SCORE_LANDED if reasons == ["landed"]
+    least = (LEAST_SCORE_WORSE_FRAME if worse else LEAST_SCORE_WEAK if same and set(reasons) <= WEAK_DOUBTS
              else LEAST_SCORE)
     if read["score"] >= least:
         kept = dict(info) if same else {}  # what was measured on another frame says nothing here
         return other, dict(kept, **note, lattice=other.board.lattice, board_only=False,
                            queue=read["queue"], hold=read["hold"] or "empty")
-    if same and {"no-queue", "blocks-for-pieces"} & set(reasons) and read["queue"]:
+    if (same and {"no-queue", "blocks-for-pieces"} & set(reasons) and read["queue"]
+            and not read["runs_on"] and not _part_of(read["queue"], state.queue)):
         return (replace(state, queue=other.queue, hold=other.hold),
                 dict(info, **note, board_only=False, queue=read["queue"],
                      hold=read["hold"] or "empty"))

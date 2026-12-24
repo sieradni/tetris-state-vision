@@ -9647,3 +9647,10 @@ fails if the rule cannot find it - the case the real frames alone would not dist
 - Root cause: a mark had to differ from its piece by `8` levels only, and TETR.IO shades neighbouring blocks by more than that.
 - Repair: the least difference is `0.3` of the piece's own distance from an empty cell. Test: `SecondReaderTests.test_two_locked_blocks_of_one_shape_are_no_piece_and_mark`.
 - Detection class: **off-distribution regression guard**. Instrument: the `held` split, which refused the candidate and needed no repair. Named green run: `runs/exp252-snapshot-job.json`.
+
+## V-514 - the second reader replaced right reads of six drawn test scenes
+
+- Symptom: `runs/suite-checkpoint-r264-job.json` failed at `cc4fc9a` with `8` failures in `6` tests, after EXP-252 had passed its card. Floating grey garbage became a falling piece, a resting piece lost its ghost, a queue lost its first or its last previews, and `scripts/audit_ghost_labels.py` sliced a cell map with a literal.
+- Root cause: a missing queue, or previews that look like blocks, say nothing against the board, yet they let the second reader replace the whole read at its ordinary score. Its queue ends at the foot of the board. The full suite had not been run on the candidate before the held pictures were scored.
+- Repair: where only weak doubts exist and both readers agree on the frame, the second read needs a score of `5`; it does not give a queue that goes on below the board or one already contained in the first; a grey group among coloured blocks is a piece only with a landing mark; the least gap for an invisible ghost is `1.5` of the usual one, not `1.2`. EXP-253 runs the full suite before any held read.
+- Detection class: **off-distribution regression guard**. Instrument: the full suite, which refused the candidate and needed no repair; its place in the order of work did. Named green run: `runs/suite-checkpoint-r265-job.json`.
