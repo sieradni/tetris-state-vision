@@ -28,7 +28,7 @@ VARIANT_FIXTURES = ("corpus", "independent", "independent-r2", "independent-r3",
 PLAIN_FIXTURES = ("diagram-r1", "video-match-r1", "video-match-r2", "video-match-r3",
                   "video-varied-r1", "calibration-r2", "holdout-r1", "holdout-r2", "robustness-r1")
 # Real screenshots of games no other fixture holds.  They are their own population (`--games`).
-GAME_FIXTURES = ("open-games-r1",)
+GAME_FIXTURES = ("open-games-r1", "open-games-r2")
 FIELDS = ("board", "queue", "hold", "active", "ghost")
 _STATE = {}
 
@@ -88,11 +88,11 @@ def run_case(case):
             "read": compact(document)}
 
 
-def population(split, variants, games=False, as_labelled=False):
+def population(split, variants, games=None, as_labelled=False):
     import metamorphic_real
     cases = []
     if games:
-        return [(entry, name) for entry in metamorphic_real.load_frames(GAME_FIXTURES, as_labelled)
+        return [(entry, name) for entry in metamorphic_real.load_frames((games,), as_labelled)
                 if split in (entry["split"], "both") for name in variants]
     places = metamorphic_real.board_places() if set(variants) & set(metamorphic_real.COVERS) else {}
     for entry in metamorphic_real.load_frames(VARIANT_FIXTURES, as_labelled):
@@ -264,8 +264,8 @@ def main(argv=None):
     one.add_argument("--source", type=Path, default=ROOT / "src")
     one.add_argument("--split", choices=("dev", "held", "both"), default="both")
     one.add_argument("--transforms", default="")
-    one.add_argument("--games", action="store_true",
-                     help="read the screenshots of unfamiliar games instead")
+    one.add_argument("--games", nargs="?", const=GAME_FIXTURES[0], choices=GAME_FIXTURES,
+                     help="read the screenshots of unfamiliar games instead (default: the first set)")
     one.add_argument("--as-labelled", action="store_true",
                      help="score the labels without label-corrections-r1")
     one.add_argument("--workers", type=int, default=1)

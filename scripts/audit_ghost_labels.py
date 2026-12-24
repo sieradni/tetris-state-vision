@@ -98,7 +98,7 @@ def audit(places):
         frames += [(fixture, root / frame["image"], frame) for frame in document["frames"]]
     for fixture, path, frame in frames:
         lattice = places.get(f"{fixture}/{frame['sample_id']}")
-        if fixture == "open-games-r1":  # this label carries its own board place
+        if fixture.startswith("open-games"):  # this label carries its own board place
             x, y, width, height = frame["board_rect"]
             lattice = dict(origin=(x, y + height), u=(width / 10, 0.0), v=(0.0, -height / 20))
         if (frame["ghost"].get("piece") or len(frame["active"]["cells"]) != 4 or lattice is None

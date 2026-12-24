@@ -1,0 +1,2415 @@
+{
+ "format": "real-clean-independent-3",
+ "dataset": "open-games-r2",
+ "image_root": "data/real-clean-benchmark/open-games-r2",
+ "provenance": {
+  "collected": "2026-12-23",
+  "authorization": "The owner authorized the agent on 2026-12-23 to pull real screenshots itself.",
+  "source": "README screenshots of public GitHub repositories found by nineteen searches for falling-block games, none of them seen by the searches for open-games-r1; 430 of the 891 openly licensed ones, in random order. Only repositories with an open licence were kept; each frame names its repository, commit, address and licence.",
+  "selection": "Of 226 distinct images, upright 10 by 20 boards in play were kept, one per game. Left out: other board sizes, menus, game-over and paused screens, 3D or photographed boards, device mock-ups, and pictures whose falling piece is cut off, between two rows or not told apart from the stack. No parser output was used.",
+  "split": "All held. No parser was run on any of them before the labels were committed.",
+  "reader": "Read by Claude Opus 5.6 from the images: the playfield was marked by eye, enlarged with numbered rows and columns, and the cells, active piece, landing mark, queue and hold were read from it. Never from parser output. Piece names follow the drawn shape, not the colour. A game without a hold box has hold 'empty'; unscored_fields names what the image does not settle.",
+  "checks": "Every piece is a legal tetromino clear of the locked cells and every landing mark rests on the stack in the columns of the active piece."
+ },
+ "frames": [
+  {
+   "sample_id": "focks-playmod-12",
+   "image": "focks-playmod-12.webp",
+   "client_family": "focks/playmod",
+   "split": "held",
+   "stratum": "open-source-game",
+   "tier": "wild-web",
+   "source_repository": "https://github.com/focks/playmod",
+   "source_commit": "268abca81b5c301462602d7791092e41dbc5e3fb",
+   "source_url": "https://raw.githubusercontent.com/focks/playmod/268abca81b5c301462602d7791092e41dbc5e3fb/docs/media/tetris.webp",
+   "source_license": "MIT",
+   "source_sha256": "6e4e248116d359a04b6be60e27bd87b42f88726367d60b7ef3f91aa8e6572aa1",
+   "crop_rectangle_in_source": null,
+   "image_sha256": "6e4e248116d359a04b6be60e27bd87b42f88726367d60b7ef3f91aa8e6572aa1",
+   "image_shape": [
+    992,
+    912
+   ],
+   "board_rect": [
+    165,
+    38,
+    400,
+    798
+   ],
+   "board_rows_bottom_first": [
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "S"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "T",
+    "cells": [
+     [
+      3,
+      16
+     ],
+     [
+      4,
+      16
+     ],
+     [
+      5,
+      16
+     ],
+     [
+      4,
+      17
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "T",
+    "cells": [
+     [
+      3,
+      0
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      5,
+      0
+     ],
+     [
+      4,
+      1
+     ]
+    ]
+   },
+   "occluded_cells": [],
+   "unscored_fields": []
+  },
+  {
+   "sample_id": "aaronwizard-thefallingblocksexperience-14",
+   "image": "aaronwizard-thefallingblocksexperience-14.png",
+   "client_family": "AaronWizard/TheFallingBlocksExperience",
+   "split": "held",
+   "stratum": "open-source-game",
+   "tier": "wild-web",
+   "source_repository": "https://github.com/AaronWizard/TheFallingBlocksExperience",
+   "source_commit": "b1ea7c5514347cabc11927d830e4225cfef0d314",
+   "source_url": "https://raw.githubusercontent.com/AaronWizard/TheFallingBlocksExperience/b1ea7c5514347cabc11927d830e4225cfef0d314/docs/falling_blocks_experience_screenshot.png",
+   "source_license": "MIT",
+   "source_sha256": "6d2bad09cc3e907a7948ac4c5e408df95e0157086ca0000a08586b8ea34a631f",
+   "crop_rectangle_in_source": null,
+   "image_sha256": "6d2bad09cc3e907a7948ac4c5e408df95e0157086ca0000a08586b8ea34a631f",
+   "image_shape": [
+    728,
+    397
+   ],
+   "board_rect": [
+    33,
+    33,
+    331,
+    662
+   ],
+   "board_rows_bottom_first": [
+    "#########.",
+    "#########.",
+    "#########.",
+    "#######.##",
+    "#.####.##.",
+    "#########.",
+    "#######...",
+    "..#####...",
+    "..##.##...",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [],
+   "hold": "empty",
+   "active": {
+    "piece": "O",
+    "cells": [
+     [
+      4,
+      15
+     ],
+     [
+      5,
+      15
+     ],
+     [
+      4,
+      16
+     ],
+     [
+      5,
+      16
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": null,
+    "cells": []
+   },
+   "occluded_cells": [],
+   "unscored_fields": []
+  },
+  {
+   "sample_id": "yveskaufmann-beepplayer-29",
+   "image": "yveskaufmann-beepplayer-29.png",
+   "client_family": "yveskaufmann/BeepPlayer",
+   "split": "held",
+   "stratum": "open-source-game",
+   "tier": "wild-web",
+   "source_repository": "https://github.com/yveskaufmann/BeepPlayer",
+   "source_commit": "5c2a2953b4bf298968b5e8653649ba2cb3c679ec",
+   "source_url": "https://raw.githubusercontent.com/yveskaufmann/BeepPlayer/5c2a2953b4bf298968b5e8653649ba2cb3c679ec/images/screenshot-01.png",
+   "source_license": "MIT",
+   "source_sha256": "1235dc611fc25827b8f03c6b0505cf013e45ab6085e1b0a872e2cc0f57952582",
+   "crop_rectangle_in_source": null,
+   "image_sha256": "1235dc611fc25827b8f03c6b0505cf013e45ab6085e1b0a872e2cc0f57952582",
+   "image_shape": [
+    447,
+    302
+   ],
+   "board_rect": [
+    21,
+    26,
+    199,
+    400
+   ],
+   "board_rows_bottom_first": [
+    "...####.##",
+    ".#########",
+    ".#..#.#.##",
+    "###.#.###.",
+    "#...#.####",
+    "###...#.##",
+    "#..####...",
+    "..########",
+    "###.##....",
+    ".#..##....",
+    "...##.....",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [],
+   "hold": "empty",
+   "active": {
+    "piece": "O",
+    "cells": [
+     [
+      4,
+      12
+     ],
+     [
+      5,
+      12
+     ],
+     [
+      4,
+      13
+     ],
+     [
+      5,
+      13
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": null,
+    "cells": []
+   },
+   "occluded_cells": [],
+   "unscored_fields": []
+  },
+  {
+   "sample_id": "salihgerdan-tetrahexyl-33",
+   "image": "salihgerdan-tetrahexyl-33.png",
+   "client_family": "salihgerdan/tetrahexyl",
+   "split": "held",
+   "stratum": "open-source-game",
+   "tier": "wild-web",
+   "source_repository": "https://github.com/salihgerdan/tetrahexyl",
+   "source_commit": "f6e804a1ebe56eb46be1cb1e411cc36ea1428091",
+   "source_url": "https://raw.githubusercontent.com/salihgerdan/tetrahexyl/f6e804a1ebe56eb46be1cb1e411cc36ea1428091/screenshot.png",
+   "source_license": "MIT",
+   "source_sha256": "c1bd43be767e366736bfbcc404025c89da668754db64fbe62530c708a1aeade4",
+   "crop_rectangle_in_source": null,
+   "image_sha256": "c1bd43be767e366736bfbcc404025c89da668754db64fbe62530c708a1aeade4",
+   "image_shape": [
+    694,
+    490
+   ],
+   "board_rect": [
+    34,
+    59,
+    300,
+    599
+   ],
+   "board_rows_bottom_first": [
+    ".#########",
+    ".#########",
+    ".######...",
+    ".#.#.##...",
+    ".#...#....",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "Z"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "T",
+    "cells": [
+     [
+      7,
+      7
+     ],
+     [
+      8,
+      7
+     ],
+     [
+      9,
+      7
+     ],
+     [
+      8,
+      8
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": null,
+    "cells": []
+   },
+   "occluded_cells": [],
+   "unscored_fields": []
+  },
+  {
+   "sample_id": "froprintoai-tetris-36",
+   "image": "froprintoai-tetris-36.png",
+   "client_family": "froprintoai/tetris",
+   "split": "held",
+   "stratum": "open-source-game",
+   "tier": "wild-web",
+   "source_repository": "https://github.com/froprintoai/tetris",
+   "source_commit": "ad6b9496190e36f52f8584cdd81b3c9cfd8d89bd",
+   "source_url": "https://raw.githubusercontent.com/froprintoai/tetris/master/img/demo.png",
+   "source_license": "MIT",
+   "source_sha256": "44f9bd48fe8843bc3381df96e466865da9b360784b3e805f1b3f38ed1f71732c",
+   "crop_rectangle_in_source": null,
+   "image_sha256": "44f9bd48fe8843bc3381df96e466865da9b360784b3e805f1b3f38ed1f71732c",
+   "image_shape": [
+    1302,
+    1788
+   ],
+   "board_rect": [
+    415,
+    57,
+    600,
+    1196
+   ],
+   "board_rows_bottom_first": [
+    "#######.##",
+    "###.######",
+    "#.#.....##",
+    "###.....#.",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "O",
+    "T",
+    "Z",
+    "J",
+    "S"
+   ],
+   "hold": "T",
+   "active": {
+    "piece": "L",
+    "cells": [
+     [
+      5,
+      7
+     ],
+     [
+      5,
+      8
+     ],
+     [
+      5,
+      9
+     ],
+     [
+      6,
+      7
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "L",
+    "cells": [
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      5,
+      4
+     ],
+     [
+      6,
+      2
+     ]
+    ]
+   },
+   "occluded_cells": [],
+   "unscored_fields": []
+  },
+  {
+   "sample_id": "ihalseide-brick-rain-45",
+   "image": "ihalseide-brick-rain-45.png",
+   "client_family": "ihalseide/brick-rain",
+   "split": "held",
+   "stratum": "open-source-game",
+   "tier": "wild-web",
+   "source_repository": "https://github.com/ihalseide/brick-rain",
+   "source_commit": "759a749cff461e65541712dc89475c7d5db9a859",
+   "source_url": "https://raw.githubusercontent.com/ihalseide/brick-rain/master/screenshot.png",
+   "source_license": "MIT",
+   "source_sha256": "17883ca3e52edd528eec243b1e2648b3fecf0d9f18fbb4bcbd306335d30c2619",
+   "crop_rectangle_in_source": null,
+   "image_sha256": "17883ca3e52edd528eec243b1e2648b3fecf0d9f18fbb4bcbd306335d30c2619",
+   "image_shape": [
+    569,
+    352
+   ],
+   "board_rect": [
+    15,
+    151,
+    201,
+    402
+   ],
+   "board_rows_bottom_first": [
+    ".....####.",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "I"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "S",
+    "cells": [
+     [
+      5,
+      10
+     ],
+     [
+      6,
+      10
+     ],
+     [
+      6,
+      11
+     ],
+     [
+      7,
+      11
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": null,
+    "cells": []
+   },
+   "occluded_cells": [],
+   "unscored_fields": []
+  },
+  {
+   "sample_id": "thibsc-mathtris-68",
+   "image": "thibsc-mathtris-68.jpeg",
+   "client_family": "ThiBsc/MathTris",
+   "split": "held",
+   "stratum": "open-source-game",
+   "tier": "wild-web",
+   "source_repository": "https://github.com/ThiBsc/MathTris",
+   "source_commit": "2753e81ab71e591857ecea2c55e03b88023a62db",
+   "source_url": "https://raw.githubusercontent.com/ThiBsc/MathTris/2753e81ab71e591857ecea2c55e03b88023a62db/screenshot.jpg",
+   "source_license": "GPL-3.0",
+   "source_sha256": "6ec99ce06ff4f06c8721937b03d04951935e3e7f9738722fc33e468c392e3bf1",
+   "crop_rectangle_in_source": null,
+   "image_sha256": "6ec99ce06ff4f06c8721937b03d04951935e3e7f9738722fc33e468c392e3bf1",
+   "image_shape": [
+    593,
+    436
+   ],
+   "board_rect": [
+    27,
+    63,
+    259,
+    521
+   ],
+   "board_rows_bottom_first": [
+    "#########.",
+    "###.######",
+    "#####.####",
+    "##..#####.",
+    "##..######",
+    "####.#####",
+    "########.#",
+    "####.#.#.#",
+    "...##....#",
+    "..##.....#",
+    ".........#",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "L"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "O",
+    "cells": [
+     [
+      4,
+      12
+     ],
+     [
+      5,
+      12
+     ],
+     [
+      4,
+      13
+     ],
+     [
+      5,
+      13
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": null,
+    "cells": []
+   },
+   "occluded_cells": [],
+   "unscored_fields": []
+  },
+  {
+   "sample_id": "dereje1-multiplayer-tetris-81",
+   "image": "dereje1-multiplayer-tetris-81.png",
+   "client_family": "Dereje1/Multiplayer-Tetris",
+   "split": "held",
+   "stratum": "open-source-game",
+   "tier": "wild-web",
+   "source_repository": "https://github.com/Dereje1/Multiplayer-Tetris",
+   "source_commit": "34c0cc571be378cdcd66d149cea13167fefd0b04",
+   "source_url": "https://user-images.githubusercontent.com/23533048/55371177-3bce9780-54cb-11e9-8cb6-b89bf13c7884.png",
+   "source_license": "MIT",
+   "source_sha256": "d711bf2cfc4ca456d6f92aa1b6e6c5f8044786136f0fdacca76c37dcee1e5f43",
+   "crop_rectangle_in_source": null,
+   "image_sha256": "d711bf2cfc4ca456d6f92aa1b6e6c5f8044786136f0fdacca76c37dcee1e5f43",
+   "image_shape": [
+    1498,
+    2734
+   ],
+   "board_rect": [
+    1102,
+    202,
+    600,
+    1200
+   ],
+   "board_rows_bottom_first": [
+    "##########",
+    "#####.####",
+    "##..##.###",
+    "##..##...#",
+    "##.#######",
+    "##.######.",
+    ".########.",
+    ".##.###.#.",
+    ".#....#...",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "Z"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "T",
+    "cells": [
+     [
+      4,
+      16
+     ],
+     [
+      5,
+      16
+     ],
+     [
+      6,
+      16
+     ],
+     [
+      5,
+      17
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": null,
+    "cells": []
+   },
+   "occluded_cells": [],
+   "unscored_fields": []
+  },
+  {
+   "sample_id": "jli69-tetromino-game-82",
+   "image": "jli69-tetromino-game-82.png",
+   "client_family": "JLi69/tetromino-game",
+   "split": "held",
+   "stratum": "open-source-game",
+   "tier": "wild-web",
+   "source_repository": "https://github.com/JLi69/tetromino-game",
+   "source_commit": "834a7a248cda12b25421f2678ca344ac183600f4",
+   "source_url": "https://raw.githubusercontent.com/JLi69/tetromino-game/main/screenshots/Screenshot%20from%202022-02-19%2009-16-45.png",
+   "source_license": "CC0-1.0",
+   "source_sha256": "7f1694fe9fa085fd6617c84a20a80a10cb01c8499a5d03491264cbc4a646e93f",
+   "crop_rectangle_in_source": null,
+   "image_sha256": "7f1694fe9fa085fd6617c84a20a80a10cb01c8499a5d03491264cbc4a646e93f",
+   "image_shape": [
+    870,
+    424
+   ],
+   "board_rect": [
+    12,
+    57,
+    400,
+    801
+   ],
+   "board_rows_bottom_first": [
+    "######.###",
+    "######.###",
+    "######.###",
+    "######..##",
+    "#####...##",
+    "#........#",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [],
+   "hold": "empty",
+   "active": {
+    "piece": "T",
+    "cells": [
+     [
+      3,
+      7
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      5,
+      7
+     ],
+     [
+      4,
+      6
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": null,
+    "cells": []
+   },
+   "occluded_cells": [],
+   "unscored_fields": []
+  },
+  {
+   "sample_id": "lamitaone-skiatris-84",
+   "image": "lamitaone-skiatris-84.png",
+   "client_family": "LaMitaOne/Skiatris",
+   "split": "held",
+   "stratum": "open-source-game",
+   "tier": "wild-web",
+   "source_repository": "https://github.com/LaMitaOne/Skiatris",
+   "source_commit": "f030ce4d353409bee817a5e076896e4c590f1595",
+   "source_url": "https://github.com/user-attachments/assets/c7727485-0956-41ef-abc2-ad070368d871",
+   "source_license": "MIT",
+   "source_sha256": "5d979c7311708dad6005c024658897f4320c10744b5c1ab7de1c0659325386df",
+   "crop_rectangle_in_source": null,
+   "image_sha256": "5d979c7311708dad6005c024658897f4320c10744b5c1ab7de1c0659325386df",
+   "image_shape": [
+    703,
+    382
+   ],
+   "board_rect": [
+    0,
+    30,
+    318,
+    638
+   ],
+   "board_rows_bottom_first": [
+    "###...####",
+    "#.....####",
+    "......#.##",
+    "........#.",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [],
+   "hold": "empty",
+   "active": {
+    "piece": "J",
+    "cells": [
+     [
+      3,
+      6
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      3,
+      7
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "J",
+    "cells": [
+     [
+      3,
+      0
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      5,
+      0
+     ],
+     [
+      3,
+      1
+     ]
+    ]
+   },
+   "occluded_cells": [],
+   "unscored_fields": []
+  },
+  {
+   "sample_id": "bnorthern42-gridlock-tetris-85",
+   "image": "bnorthern42-gridlock-tetris-85.png",
+   "client_family": "bnorthern42/gridlock-tetris",
+   "split": "held",
+   "stratum": "open-source-game",
+   "tier": "wild-web",
+   "source_repository": "https://github.com/bnorthern42/gridlock-tetris",
+   "source_commit": "78d9bc9b5ea296b73ca9be8d1e5559b70b2c4b8d3ef977cd91c8afae578a1fcc",
+   "source_url": "https://raw.githubusercontent.com/bnorthern42/gridlock-tetris/78d9bc9b5ea296b73ca9be8d1e5559b70b2c4b8d3ef977cd91c8afae578a1fcc/Tetris.png",
+   "source_license": "MIT",
+   "source_sha256": "b73d5057d7f8cd0a841f127718cc9054e54b3fe8cc6e4fe85a622f1c41e78e0f",
+   "crop_rectangle_in_source": null,
+   "image_sha256": "b73d5057d7f8cd0a841f127718cc9054e54b3fe8cc6e4fe85a622f1c41e78e0f",
+   "image_shape": [
+    439,
+    599
+   ],
+   "board_rect": [
+    63,
+    78,
+    262,
+    284
+   ],
+   "board_rows_bottom_first": [
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "J"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "S",
+    "cells": [
+     [
+      3,
+      7
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      5,
+      8
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "S",
+    "cells": [
+     [
+      3,
+      0
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      5,
+      1
+     ]
+    ]
+   },
+   "occluded_cells": [],
+   "unscored_fields": []
+  },
+  {
+   "sample_id": "zkm-rustris-99",
+   "image": "zkm-rustris-99.png",
+   "client_family": "zkm/rustris",
+   "split": "held",
+   "stratum": "open-source-game",
+   "tier": "wild-web",
+   "source_repository": "https://github.com/zkm/rustris",
+   "source_commit": "d75ba23334ca5445386537ff1af39821125a570c",
+   "source_url": "https://raw.githubusercontent.com/zkm/rustris/d75ba23334ca5445386537ff1af39821125a570c/docs/screenshot.png",
+   "source_license": "MIT",
+   "source_sha256": "1d43b217533c4e31eff44361b3203b280618801334f5d6599377dcd6d306ea74",
+   "crop_rectangle_in_source": null,
+   "image_sha256": "1d43b217533c4e31eff44361b3203b280618801334f5d6599377dcd6d306ea74",
+   "image_shape": [
+    492,
+    458
+   ],
+   "board_rect": [
+    24,
+    41,
+    199,
+    399
+   ],
+   "board_rows_bottom_first": [
+    ".###...###",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "Z"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "J",
+    "cells": [
+     [
+      2,
+      14
+     ],
+     [
+      3,
+      14
+     ],
+     [
+      4,
+      14
+     ],
+     [
+      4,
+      13
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "J",
+    "cells": [
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      0
+     ]
+    ]
+   },
+   "occluded_cells": [],
+   "unscored_fields": []
+  },
+  {
+   "sample_id": "bilec-jtetris-128",
+   "image": "bilec-jtetris-128.png",
+   "client_family": "bilec/jTetris",
+   "split": "held",
+   "stratum": "open-source-game",
+   "tier": "wild-web",
+   "source_repository": "https://github.com/bilec/jTetris",
+   "source_commit": "cf4fa9821bf69c11b20e2f836c40ef19f343f096",
+   "source_url": "https://raw.githubusercontent.com/bilec/jTetris/cf4fa9821bf69c11b20e2f836c40ef19f343f096/img/jTetris_playing.png",
+   "source_license": "BSD-3-Clause",
+   "source_sha256": "01c68fec9767c3cbc84e567f7d45acb0e6e3434f68abb514d253b6a726e8d342",
+   "crop_rectangle_in_source": null,
+   "image_sha256": "01c68fec9767c3cbc84e567f7d45acb0e6e3434f68abb514d253b6a726e8d342",
+   "image_shape": [
+    492,
+    222
+   ],
+   "board_rect": [
+    11,
+    69,
+    200,
+    401
+   ],
+   "board_rows_bottom_first": [
+    ".#########",
+    ".###.####.",
+    ".##..#.##.",
+    ".##.#####.",
+    ".#########",
+    ".#...##.#.",
+    ".#######..",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [],
+   "hold": "empty",
+   "active": {
+    "piece": "I",
+    "cells": [
+     [
+      5,
+      15
+     ],
+     [
+      6,
+      15
+     ],
+     [
+      7,
+      15
+     ],
+     [
+      8,
+      15
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": null,
+    "cells": []
+   },
+   "occluded_cells": [],
+   "unscored_fields": []
+  },
+  {
+   "sample_id": "golmman-tetra-term-139",
+   "image": "golmman-tetra-term-139.png",
+   "client_family": "golmman/tetra_term",
+   "split": "held",
+   "stratum": "open-source-game",
+   "tier": "wild-web",
+   "source_repository": "https://github.com/golmman/tetra_term",
+   "source_commit": "67eb397fde6cca13596db143a448f1ab2851ccd1",
+   "source_url": "https://raw.githubusercontent.com/golmman/tetra_term/67eb397fde6cca13596db143a448f1ab2851ccd1/pic.png",
+   "source_license": "MIT",
+   "source_sha256": "7654d90df8c7055bafe19e38b96d3f50547d41d78db7f595b53c268d5c9f3847",
+   "crop_rectangle_in_source": null,
+   "image_sha256": "7654d90df8c7055bafe19e38b96d3f50547d41d78db7f595b53c268d5c9f3847",
+   "image_shape": [
+    346,
+    285
+   ],
+   "board_rect": [
+    13,
+    23,
+    161,
+    299
+   ],
+   "board_rows_bottom_first": [
+    "#########.",
+    "#########.",
+    "#########.",
+    "#########.",
+    "###.......",
+    ".##.......",
+    ".##.......",
+    ".##.......",
+    ".##.......",
+    "..#.......",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "T"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "I",
+    "cells": [
+     [
+      9,
+      11
+     ],
+     [
+      9,
+      12
+     ],
+     [
+      9,
+      13
+     ],
+     [
+      9,
+      14
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": null,
+    "cells": []
+   },
+   "occluded_cells": [],
+   "unscored_fields": []
+  },
+  {
+   "sample_id": "wafer-ex-blaztrix-154",
+   "image": "wafer-ex-blaztrix-154.png",
+   "client_family": "Wafer-EX/Blaztrix",
+   "split": "held",
+   "stratum": "open-source-game",
+   "tier": "wild-web",
+   "source_repository": "https://github.com/Wafer-EX/Blaztrix",
+   "source_commit": "056239db4427a86665bd09b3f1f0bd562679c0ad",
+   "source_url": "https://github.com/Wafer-EX/Blaztrix/assets/76843479/2228d2e8-eae2-4d8e-8507-680506a4ebd6",
+   "source_license": "MIT",
+   "source_sha256": "f3c5499f8bdd1f877721434539385f24bc12a7c2ce06f9bbfe0090882b6f34f8",
+   "crop_rectangle_in_source": null,
+   "image_sha256": "f3c5499f8bdd1f877721434539385f24bc12a7c2ce06f9bbfe0090882b6f34f8",
+   "image_shape": [
+    1250,
+    1540
+   ],
+   "board_rect": [
+    481,
+    396,
+    312,
+    627
+   ],
+   "board_rows_bottom_first": [
+    "####.#####",
+    "###..#####",
+    "##...#####",
+    "#....##.##",
+    "#.......#.",
+    "#.........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [],
+   "hold": "empty",
+   "active": {
+    "piece": "Z",
+    "cells": [
+     [
+      3,
+      13
+     ],
+     [
+      4,
+      13
+     ],
+     [
+      4,
+      12
+     ],
+     [
+      5,
+      12
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": null,
+    "cells": []
+   },
+   "occluded_cells": [],
+   "unscored_fields": []
+  },
+  {
+   "sample_id": "kpirkkal-java-tetris-159",
+   "image": "kpirkkal-java-tetris-159.png",
+   "client_family": "kpirkkal/java-tetris",
+   "split": "held",
+   "stratum": "open-source-game",
+   "tier": "wild-web",
+   "source_repository": "https://github.com/kpirkkal/java-tetris",
+   "source_commit": "2566bebcd49d0ce79fc9413ee9ef23dfbbaf3e8d",
+   "source_url": "https://raw.githubusercontent.com/kpirkkal/java-tetris/2566bebcd49d0ce79fc9413ee9ef23dfbbaf3e8d/images/tetris-screenshot.png",
+   "source_license": "Apache-2.0",
+   "source_sha256": "f549e2758797e54d4159e7a69d453f64921f2abe0e7b54078d1c0a3a5f4f1a7f",
+   "crop_rectangle_in_source": null,
+   "image_sha256": "f549e2758797e54d4159e7a69d453f64921f2abe0e7b54078d1c0a3a5f4f1a7f",
+   "image_shape": [
+    1472,
+    1828
+   ],
+   "board_rect": [
+    714,
+    212,
+    401,
+    802
+   ],
+   "board_rows_bottom_first": [
+    "#########.",
+    "#########.",
+    "#######.#.",
+    "#######.#.",
+    "#######...",
+    "####.#....",
+    "##.#......",
+    ".#........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "J"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "S",
+    "cells": [
+     [
+      4,
+      12
+     ],
+     [
+      5,
+      12
+     ],
+     [
+      5,
+      13
+     ],
+     [
+      6,
+      13
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": null,
+    "cells": []
+   },
+   "occluded_cells": [],
+   "unscored_fields": []
+  },
+  {
+   "sample_id": "aoyama-val-go-tetris-162",
+   "image": "aoyama-val-go-tetris-162.png",
+   "client_family": "aoyama-val/go-tetris",
+   "split": "held",
+   "stratum": "open-source-game",
+   "tier": "wild-web",
+   "source_repository": "https://github.com/aoyama-val/go-tetris",
+   "source_commit": "534eb0c0227e35cadfefd4300091f6c0c7abae7e",
+   "source_url": "https://github.com/aoyama-val/go-tetris/assets/13144822/792789d7-e89b-4830-b0f4-cc185f71b991",
+   "source_license": "MIT",
+   "source_sha256": "d965315c9b8735e1839ddd44055dac7ccc42eed2938d484e73ba25fea36114ec",
+   "crop_rectangle_in_source": null,
+   "image_sha256": "d965315c9b8735e1839ddd44055dac7ccc42eed2938d484e73ba25fea36114ec",
+   "image_shape": [
+    559,
+    753
+   ],
+   "board_rect": [
+    197,
+    65,
+    200,
+    400
+   ],
+   "board_rows_bottom_first": [
+    "#.########",
+    "#.########",
+    "#.########",
+    "#.########",
+    "..########",
+    "...#######",
+    "...######.",
+    "....#..#..",
+    "....#.....",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "Z"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "O",
+    "cells": [
+     [
+      5,
+      16
+     ],
+     [
+      6,
+      16
+     ],
+     [
+      5,
+      17
+     ],
+     [
+      6,
+      17
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": null,
+    "cells": []
+   },
+   "occluded_cells": [],
+   "unscored_fields": []
+  },
+  {
+   "sample_id": "rivanfirdausa123-tetrisgame-168",
+   "image": "rivanfirdausa123-tetrisgame-168.png",
+   "client_family": "Rivanfirdausa123/tetrisgame",
+   "split": "held",
+   "stratum": "open-source-game",
+   "tier": "wild-web",
+   "source_repository": "https://github.com/Rivanfirdausa123/tetrisgame",
+   "source_commit": "af4af779ffc84730c920f37efa0810d887d537ca",
+   "source_url": "https://raw.githubusercontent.com/Rivanfirdausa123/tetrisgame/af4af779ffc84730c920f37efa0810d887d537ca/docs/gameplay.png",
+   "source_license": "MIT",
+   "source_sha256": "50c0b02bb410483e4aaec14d8c021618766999937c13e3c03a5a1a5cb414206d",
+   "crop_rectangle_in_source": null,
+   "image_sha256": "50c0b02bb410483e4aaec14d8c021618766999937c13e3c03a5a1a5cb414206d",
+   "image_shape": [
+    720,
+    800
+   ],
+   "board_rect": [
+    252,
+    59,
+    300,
+    599
+   ],
+   "board_rows_bottom_first": [
+    ".##.....#.",
+    ".##.....#.",
+    "..#.....#.",
+    ".##.....#.",
+    ".###...###",
+    ".##...####",
+    "###..##...",
+    "##...##...",
+    ".##..#####",
+    ".#..#####.",
+    "##.##...#.",
+    ".##....##.",
+    ".......##.",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "O",
+    "J",
+    "Z"
+   ],
+   "hold": "S",
+   "active": {
+    "piece": "I",
+    "cells": [
+     [
+      3,
+      19
+     ],
+     [
+      4,
+      19
+     ],
+     [
+      5,
+      19
+     ],
+     [
+      6,
+      19
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "I",
+    "cells": [
+     [
+      3,
+      11
+     ],
+     [
+      4,
+      11
+     ],
+     [
+      5,
+      11
+     ],
+     [
+      6,
+      11
+     ]
+    ]
+   },
+   "occluded_cells": [],
+   "unscored_fields": []
+  },
+  {
+   "sample_id": "stanislavpetrovv-python-tetris-173",
+   "image": "stanislavpetrovv-python-tetris-173.png",
+   "client_family": "StanislavPetrovV/Python-Tetris",
+   "split": "held",
+   "stratum": "open-source-game",
+   "tier": "wild-web",
+   "source_repository": "https://github.com/StanislavPetrovV/Python-Tetris",
+   "source_commit": "f0067c61cff0c0fe3273a32fe749b52fc461915c",
+   "source_url": "https://raw.githubusercontent.com/StanislavPetrovV/Python-Tetris/f0067c61cff0c0fe3273a32fe749b52fc461915c/screenshot/1.png",
+   "source_license": "MIT",
+   "source_sha256": "c8ca020bf650541c20838ba2aa8a3cd070fb356e30fa2c1eb7562a17c9ebef45",
+   "crop_rectangle_in_source": null,
+   "image_sha256": "c8ca020bf650541c20838ba2aa8a3cd070fb356e30fa2c1eb7562a17c9ebef45",
+   "image_shape": [
+    940,
+    750
+   ],
+   "board_rect": [
+    19,
+    21,
+    449,
+    896
+   ],
+   "board_rows_bottom_first": [
+    "#######.##",
+    "#######.##",
+    "#######.##",
+    "#######.##",
+    "#######.##",
+    "###.###.##",
+    "###.###.#.",
+    ".##..##...",
+    ".##..##...",
+    ".#...#....",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "I"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "Z",
+    "cells": [
+     [
+      4,
+      14
+     ],
+     [
+      4,
+      15
+     ],
+     [
+      5,
+      15
+     ],
+     [
+      5,
+      16
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": null,
+    "cells": []
+   },
+   "occluded_cells": [],
+   "unscored_fields": []
+  },
+  {
+   "sample_id": "remyroez-love-tetris-183",
+   "image": "remyroez-love-tetris-183.png",
+   "client_family": "remyroez/love-tetris",
+   "split": "held",
+   "stratum": "open-source-game",
+   "tier": "wild-web",
+   "source_repository": "https://github.com/remyroez/love-tetris",
+   "source_commit": "0c41f63cb8c05024d9959508f88fc0671ab84ef7",
+   "source_url": "https://user-images.githubusercontent.com/1193542/64958539-65894880-d8ca-11e9-8dce-ef4582d35a1f.png",
+   "source_license": "MIT",
+   "source_sha256": "53d95a4e1d57acc820b78ca4d4d722933eb576563010e97c3f92307ebe9e2f0e",
+   "crop_rectangle_in_source": null,
+   "image_sha256": "53d95a4e1d57acc820b78ca4d4d722933eb576563010e97c3f92307ebe9e2f0e",
+   "image_shape": [
+    600,
+    800
+   ],
+   "board_rect": [
+    290,
+    79,
+    219,
+    440
+   ],
+   "board_rows_bottom_first": [
+    "...#######",
+    "...####.##",
+    "......#.##",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "T",
+    "Z",
+    "T",
+    "I",
+    "S",
+    "L"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "S",
+    "cells": [
+     [
+      3,
+      11
+     ],
+     [
+      4,
+      11
+     ],
+     [
+      4,
+      12
+     ],
+     [
+      5,
+      12
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": null,
+    "cells": []
+   },
+   "occluded_cells": [],
+   "unscored_fields": []
+  },
+  {
+   "sample_id": "bwcpub-rustris-186",
+   "image": "bwcpub-rustris-186.png",
+   "client_family": "bwcpub/rustris",
+   "split": "held",
+   "stratum": "open-source-game",
+   "tier": "wild-web",
+   "source_repository": "https://github.com/bwcpub/rustris",
+   "source_commit": "31427f24866ae24f1f02bc78101d2b12bb8970e8",
+   "source_url": "https://raw.githubusercontent.com/bwcpub/rustris/main/screenshot.png",
+   "source_license": "MIT",
+   "source_sha256": "38b2fde896e1a6665d19138facc64c2bfb5eac7a6ac4fd39f002c9fba6d787e8",
+   "crop_rectangle_in_source": null,
+   "image_sha256": "38b2fde896e1a6665d19138facc64c2bfb5eac7a6ac4fd39f002c9fba6d787e8",
+   "image_shape": [
+    823,
+    1449
+   ],
+   "board_rect": [
+    465,
+    31,
+    352,
+    700
+   ],
+   "board_rows_bottom_first": [
+    "#########.",
+    "####.####.",
+    "#########.",
+    "#########.",
+    "#######...",
+    "..#####...",
+    "..#.......",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [],
+   "hold": "empty",
+   "active": {
+    "piece": "O",
+    "cells": [
+     [
+      7,
+      10
+     ],
+     [
+      8,
+      10
+     ],
+     [
+      7,
+      11
+     ],
+     [
+      8,
+      11
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": null,
+    "cells": []
+   },
+   "occluded_cells": [],
+   "unscored_fields": [
+    "queue",
+    "hold"
+   ]
+  },
+  {
+   "sample_id": "kbtale-lettris-187",
+   "image": "kbtale-lettris-187.png",
+   "client_family": "kbtale/lettris",
+   "split": "held",
+   "stratum": "open-source-game",
+   "tier": "wild-web",
+   "source_repository": "https://github.com/kbtale/lettris",
+   "source_commit": "18d8e88f5102a4fc4e9d2209bace17bd77ab0ba1",
+   "source_url": "https://raw.githubusercontent.com/kbtale/lettris/18d8e88f5102a4fc4e9d2209bace17bd77ab0ba1/docs/screenshot.png",
+   "source_license": "MIT",
+   "source_sha256": "2c7ad736eafa1e7c5c98cc1aec0d04166ad4663f86daa79f4f7237c95ab4456d",
+   "crop_rectangle_in_source": null,
+   "image_sha256": "2c7ad736eafa1e7c5c98cc1aec0d04166ad4663f86daa79f4f7237c95ab4456d",
+   "image_shape": [
+    784,
+    588
+   ],
+   "board_rect": [
+    132,
+    122,
+    323,
+    653
+   ],
+   "board_rows_bottom_first": [
+    "###.#####.",
+    "#.#.##..#.",
+    "#.#.......",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "I",
+    "L",
+    "O"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "T",
+    "cells": [
+     [
+      3,
+      12
+     ],
+     [
+      4,
+      12
+     ],
+     [
+      5,
+      12
+     ],
+     [
+      4,
+      13
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "T",
+    "cells": [
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      4,
+      3
+     ]
+    ]
+   },
+   "occluded_cells": [],
+   "unscored_fields": []
+  },
+  {
+   "sample_id": "nicey0-tetris-clone-191",
+   "image": "nicey0-tetris-clone-191.png",
+   "client_family": "nicey0/tetris-clone",
+   "split": "held",
+   "stratum": "open-source-game",
+   "tier": "wild-web",
+   "source_repository": "https://github.com/nicey0/tetris-clone",
+   "source_commit": "dfea5fa108b5b0f0881085ca21f2edf6bdf8c43c",
+   "source_url": "https://raw.githubusercontent.com/nicey0/tetris-clone/dfea5fa108b5b0f0881085ca21f2edf6bdf8c43c/screenshots/1.png",
+   "source_license": "MIT",
+   "source_sha256": "91c02257a7d81c9231892028e1c1abecc471d786c44bceb47f8e729aeaca1f14",
+   "crop_rectangle_in_source": null,
+   "image_sha256": "91c02257a7d81c9231892028e1c1abecc471d786c44bceb47f8e729aeaca1f14",
+   "image_shape": [
+    533,
+    453
+   ],
+   "board_rect": [
+    0,
+    0,
+    266,
+    533
+   ],
+   "board_rows_bottom_first": [
+    "#########.",
+    "#########.",
+    "#########.",
+    "##....##..",
+    ".......#..",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "Z"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "L",
+    "cells": [
+     [
+      8,
+      18
+     ],
+     [
+      9,
+      18
+     ],
+     [
+      9,
+      17
+     ],
+     [
+      9,
+      16
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "L",
+    "cells": [
+     [
+      8,
+      3
+     ],
+     [
+      9,
+      3
+     ],
+     [
+      9,
+      2
+     ],
+     [
+      9,
+      1
+     ]
+    ]
+   },
+   "occluded_cells": [],
+   "unscored_fields": []
+  },
+  {
+   "sample_id": "gemmakbarlow-swiftris-193",
+   "image": "gemmakbarlow-swiftris-193.png",
+   "client_family": "gemmakbarlow/swiftris",
+   "split": "held",
+   "stratum": "open-source-game",
+   "tier": "wild-web",
+   "source_repository": "https://github.com/gemmakbarlow/swiftris",
+   "source_commit": "96dadacd156b0e5cf22a40f63ff874891aad53f5",
+   "source_url": "https://raw.githubusercontent.com/gemmakbarlow/swiftris/96dadacd156b0e5cf22a40f63ff874891aad53f5/Screenshots/mainscreen.png",
+   "source_license": "MIT",
+   "source_sha256": "29838f618f26c6951aeba6dc1692798908f971f369274b7de5f9d2090ff0de6b",
+   "crop_rectangle_in_source": null,
+   "image_sha256": "29838f618f26c6951aeba6dc1692798908f971f369274b7de5f9d2090ff0de6b",
+   "image_shape": [
+    667,
+    375
+   ],
+   "board_rect": [
+    15,
+    66,
+    233,
+    470
+   ],
+   "board_rows_bottom_first": [
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "Z"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "J",
+    "cells": [
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      2
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": null,
+    "cells": []
+   },
+   "occluded_cells": [],
+   "unscored_fields": []
+  },
+  {
+   "sample_id": "mingli1-tetrea-198",
+   "image": "mingli1-tetrea-198.png",
+   "client_family": "mingli1/tetrea",
+   "split": "held",
+   "stratum": "open-source-game",
+   "tier": "wild-web",
+   "source_repository": "https://github.com/mingli1/tetrea",
+   "source_commit": "203ab7f72dab33fa3c3edf8d91aab9a79e0becf1",
+   "source_url": "https://user-images.githubusercontent.com/29984767/95409679-2b814f00-08f0-11eb-9091-3a0a8a3b0b9b.PNG",
+   "source_license": "GPL-3.0",
+   "source_sha256": "9e7fdc8ffd53790e28ea3900da9c85708ca22c8af89882cc3b00431fc10eb803",
+   "crop_rectangle_in_source": null,
+   "image_sha256": "9e7fdc8ffd53790e28ea3900da9c85708ca22c8af89882cc3b00431fc10eb803",
+   "image_shape": [
+    881,
+    530
+   ],
+   "board_rect": [
+    149,
+    264,
+    242,
+    480
+   ],
+   "board_rows_bottom_first": [
+    "#########.",
+    "#########.",
+    "#########.",
+    "#########.",
+    "##.#######",
+    "##.#######",
+    "#...######",
+    "#...######",
+    ".....#####",
+    ".....#####",
+    "......####",
+    "......#...",
+    "......#...",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "T",
+    "O",
+    "Z",
+    "S",
+    "L"
+   ],
+   "hold": "T",
+   "active": {
+    "piece": "I",
+    "cells": [
+     [
+      3,
+      21
+     ],
+     [
+      4,
+      21
+     ],
+     [
+      5,
+      21
+     ],
+     [
+      6,
+      21
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": "I",
+    "cells": [
+     [
+      3,
+      13
+     ],
+     [
+      4,
+      13
+     ],
+     [
+      5,
+      13
+     ],
+     [
+      6,
+      13
+     ]
+    ]
+   },
+   "occluded_cells": [],
+   "unscored_fields": []
+  },
+  {
+   "sample_id": "farid-karimi-tetris-206",
+   "image": "farid-karimi-tetris-206.png",
+   "client_family": "Farid-Karimi/Tetris",
+   "split": "held",
+   "stratum": "open-source-game",
+   "tier": "wild-web",
+   "source_repository": "https://github.com/Farid-Karimi/Tetris",
+   "source_commit": "78c389d671cf4ab9f80620d2231b65b42b5a491c",
+   "source_url": "https://github.com/Farid-Karimi/Tetris/assets/118434072/5b4a4717-2de5-4192-ae8b-a703ce3914f5",
+   "source_license": "MIT",
+   "source_sha256": "7f7d7fffe7e978e2546697bc5d7bef143f535d650ce1a2ad88626e6810b2d3b9",
+   "crop_rectangle_in_source": null,
+   "image_sha256": "7f7d7fffe7e978e2546697bc5d7bef143f535d650ce1a2ad88626e6810b2d3b9",
+   "image_shape": [
+    772,
+    622
+   ],
+   "board_rect": [
+    10,
+    12,
+    376,
+    749
+   ],
+   "board_rows_bottom_first": [
+    "######.###",
+    "######.###",
+    "######..#.",
+    "#####...##",
+    "#..##..###",
+    "#####..###",
+    ".####..###",
+    "..###..##.",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "Z"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "I",
+    "cells": [
+     [
+      6,
+      8
+     ],
+     [
+      6,
+      9
+     ],
+     [
+      6,
+      10
+     ],
+     [
+      6,
+      11
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": null,
+    "cells": []
+   },
+   "occluded_cells": [],
+   "unscored_fields": []
+  },
+  {
+   "sample_id": "lambert-rao-rstetris-211",
+   "image": "lambert-rao-rstetris-211.png",
+   "client_family": "Lambert-Rao/RsTetris",
+   "split": "held",
+   "stratum": "open-source-game",
+   "tier": "wild-web",
+   "source_repository": "https://github.com/Lambert-Rao/RsTetris",
+   "source_commit": "45fec64dac248c7d12b68b940e90911764e3f087",
+   "source_url": "https://raw.githubusercontent.com/Limpol-Rao/image_host/main/img/202305161325468.png",
+   "source_license": "MIT",
+   "source_sha256": "6c39c1c7224c3fded9b36fc7955f8555f7fae7e8cf01bfa545dfc6d7e6e3d049",
+   "crop_rectangle_in_source": null,
+   "image_sha256": "6c39c1c7224c3fded9b36fc7955f8555f7fae7e8cf01bfa545dfc6d7e6e3d049",
+   "image_shape": [
+    861,
+    699
+   ],
+   "board_rect": [
+    29,
+    43,
+    330,
+    780
+   ],
+   "board_rows_bottom_first": [
+    "#......###",
+    ".......#..",
+    ".......#..",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "T"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "S",
+    "cells": [
+     [
+      0,
+      15
+     ],
+     [
+      1,
+      15
+     ],
+     [
+      1,
+      16
+     ],
+     [
+      2,
+      16
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": null,
+    "cells": []
+   },
+   "occluded_cells": [],
+   "unscored_fields": []
+  },
+  {
+   "sample_id": "william-franco-tetris-game-213",
+   "image": "william-franco-tetris-game-213.png",
+   "client_family": "william-franco/tetris-game",
+   "split": "held",
+   "stratum": "open-source-game",
+   "tier": "wild-web",
+   "source_repository": "https://github.com/william-franco/tetris-game",
+   "source_commit": "5ab4cb6bf361491e077fe504a1a0a36c2f47e4b3",
+   "source_url": "https://raw.githubusercontent.com/william-franco/tetris-game/5ab4cb6bf361491e077fe504a1a0a36c2f47e4b3/assets/screenshots/screen-2.png",
+   "source_license": "MIT",
+   "source_sha256": "753d92e6658e229c85267ad3002284dff0eb69230ba1ca5d3950ec697c66b819",
+   "crop_rectangle_in_source": null,
+   "image_sha256": "753d92e6658e229c85267ad3002284dff0eb69230ba1ca5d3950ec697c66b819",
+   "image_shape": [
+    942,
+    1920
+   ],
+   "board_rect": [
+    592,
+    292,
+    160,
+    339
+   ],
+   "board_rows_bottom_first": [
+    "###.######",
+    "######.###",
+    "######.###",
+    "####....##",
+    "#########.",
+    "###.######",
+    "#####.####",
+    "##....##.#",
+    "##........",
+    ".#........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+   ],
+   "floating_cells": [],
+   "garbage_cells": [],
+   "queue": [
+    "J"
+   ],
+   "hold": "empty",
+   "active": {
+    "piece": "I",
+    "cells": [
+     [
+      3,
+      17
+     ],
+     [
+      4,
+      17
+     ],
+     [
+      5,
+      17
+     ],
+     [
+      6,
+      17
+     ]
+    ]
+   },
+   "ghost": {
+    "piece": null,
+    "cells": []
+   },
+   "occluded_cells": [],
+   "unscored_fields": []
+  }
+ ]
+}

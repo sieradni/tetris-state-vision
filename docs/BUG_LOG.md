@@ -9654,3 +9654,10 @@ fails if the rule cannot find it - the case the real frames alone would not dist
 - Root cause: a missing queue, or previews that look like blocks, say nothing against the board, yet they let the second reader replace the whole read at its ordinary score. Its queue ends at the foot of the board. The full suite had not been run on the candidate before the held pictures were scored.
 - Repair: where only weak doubts exist and both readers agree on the frame, the second read needs a score of `5`; it does not give a queue that goes on below the board or one already contained in the first; a grey group among coloured blocks is a piece only with a landing mark; the least gap for an invisible ghost is `1.5` of the usual one, not `1.2`. EXP-253 runs the full suite before any held read.
 - Detection class: **off-distribution regression guard**. Instrument: the full suite, which refused the candidate and needed no repair; its place in the order of work did. Named green run: `runs/suite-checkpoint-r265-job.json`.
+
+## V-515 - the repair for V-514 asked too much in one place and too little in another
+
+- Symptom: EXP-253 read `11` of `27` held new games, one fewer than EXP-252, and lost six reads of the opened `frame-00127` and `frame-00130`.
+- Root cause: the score of `5` for weak doubts was tied to both readers agreeing on the frame. A piece lying on its own mark, which had asked `5` before, then asked `2.6` when the second frame stood a row off. A missing queue alone asked `5` with no development picture behind that number.
+- Repair: a piece on its own mark always asks `5`. Other weak doubts ask `5` only when the second read sees no ghost, which is what the drawn scenes of V-514 share. Over `181` doubtful development reads the ordinary `2.6` keeps `63` gains and no loss. Test: `SecondReaderTests.test_a_piece_that_has_landed_on_its_mark_is_hardly_doubted`.
+- Detection class: **off-distribution regression guard**. Instrument: the `held` split, which refused the candidate and needed no repair. Named green run: `runs/exp254-dev-var-job.json`.

@@ -1,4 +1,5 @@
 """The second reader for unfamiliar games, its fixture, and the corrected landing-mark labels."""
+import hashlib
 import json
 import sys
 import unittest
@@ -124,6 +125,19 @@ class SecondReaderTests(unittest.TestCase):
                         score=clean_open.LEAST_SCORE_WEAK - 0.1)
         with mock.patch.object(clean_open, "read_open", lambda *_: middling):
             self.assertIs(clean_open.second_opinion(np.asarray(image), landed, info)[0], landed)
+        # Nor does one that stands a row lower.
+        left, bottom, wide, tall = middling["frame"]
+        lower = dict(middling, frame=(left, bottom + tall, wide, tall), other_rank=30.0)
+        with mock.patch.object(clean_open, "read_open", lambda *_: lower):
+            self.assertIs(clean_open.second_opinion(np.asarray(image), landed, info)[0], landed)
+        # A missing queue says nothing against a piece and ghost that fit, unless the other read
+        # sees a ghost too.
+        bare = replace(state, queue=replace(state.queue, items=()))
+        blind = dict(middling, ghost=None, queue=[])
+        with mock.patch.object(clean_open, "read_open", lambda *_: blind):
+            self.assertIs(clean_open.second_opinion(np.asarray(image), bare, info)[0], bare)
+        with mock.patch.object(clean_open, "read_open", lambda *_: middling):
+            self.assertIn("open_read", clean_open.second_opinion(np.asarray(image), bare, info)[1])
         aside = replace(state, ghost=replace(state.ghost, cells=state.active.cells))
         self.assertEqual(clean_open.doubts(np.asarray(image), aside, info), ["ghost-elsewhere"])
 
@@ -238,6 +252,22 @@ class LabelCorrectionTests(unittest.TestCase):
             ghosts.append(frame["frame"]["ghost"]["piece"])
         self.assertEqual(ghosts, ["Z", None])
         self.assertIn("open-games-r1", read_snapshot.GAME_FIXTURES)
+
+    def test_the_second_draw_of_games_is_new_and_only_scored(self):
+        first, second = (json.loads(FIXTURE.with_name(f"open-games-{name}-expected.json").read_text("utf-8"))
+                         for name in ("r1", "r2"))
+        games = [{frame["client_family"] for frame in item["frames"]} for item in (first, second)]
+        self.assertFalse(games[0] & games[1])
+        self.assertEqual({frame["split"] for frame in second["frames"]}, {"held"})
+        for frame in second["frames"]:
+            path = ROOT / second["image_root"] / frame["image"]
+            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), frame["image_sha256"])
+            locked = {(c, r) for r, row in enumerate(frame["board_rows_bottom_first"])
+                      for c, kind in enumerate(row) if kind != "."}
+            self.assertFalse(locked & {tuple(cell) for cell in frame["active"]["cells"]
+                                       + frame["ghost"]["cells"]}, frame["sample_id"])
+        self.assertEqual(len(read_snapshot.population("held", ["identity"], "open-games-r2")),
+                         len(second["frames"]))
 
 
 if __name__ == "__main__":

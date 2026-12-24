@@ -32,7 +32,7 @@ MAX_HEIGHT, MAX_WIDTH = 900, 1400  # the frame is sought on a picture no larger 
 SHORTLIST = 16
 # When this reader's result replaces a doubtful one.  Set on development pictures (EXP-250).
 LEAST_RANK, LEAST_SCORE, LEAST_SCORE_WORSE_FRAME, WORSE_FRAME = 15.0, 2.6, 1.0, 12.0
-LEAST_SCORE_WEAK = 5.0  # asked where nothing but these leads to doubt
+LEAST_SCORE_WEAK = 5.0  # asked where nothing but these leads to doubt and the new read says less
 WEAK_DOUBTS = {"landed", "no-queue", "blocks-for-pieces"}
 # Least gap between a piece and its mark, as a share of the gap between the piece and an empty
 # cell.  Over 130 true marks of development pictures the smallest is 0.48.
@@ -995,8 +995,10 @@ def second_opinion(array, state, info):
                               and read["rank"] - read["other_rank"] > WORSE_FRAME)
     other = open_state(read)
     note = dict(open_read=dict(reasons=reasons, score=read["score"], rank=read["rank"]))
-    least = (LEAST_SCORE_WORSE_FRAME if worse else LEAST_SCORE_WEAK if same and set(reasons) <= WEAK_DOUBTS
-             else LEAST_SCORE)
+    # A first read whose piece and ghost fit is not given up for one that sees no ghost, nor because
+    # the piece lies on its own mark.
+    weak = reasons == ["landed"] or set(reasons) <= WEAK_DOUBTS and not read["ghost"]
+    least = LEAST_SCORE_WORSE_FRAME if worse else LEAST_SCORE_WEAK if weak else LEAST_SCORE
     if read["score"] >= least:
         kept = dict(info) if same else {}  # what was measured on another frame says nothing here
         return other, dict(kept, **note, lattice=other.board.lattice, board_only=False,

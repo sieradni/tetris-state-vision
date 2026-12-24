@@ -20845,3 +20845,19 @@ Pre-registered 2026-12-23, before any `held` or `audit` read of this candidate. 
 - Admission: the full suite green at the candidate's commit before the first held read, then at least `12/27` held new games exact.
 - Kill: as EXP-252, against EXP-249.
 - Cost: `6,144` MiB, `2,700` s, `7` one-thread workers. Disk: under `40` MiB of reports under `runs/`.
+
+**Result of EXP-253 (2026-12-23): refused at admission. Clean `bc94e81`.** The full suite passed (`runs/suite-checkpoint-r265-job.json`, `4,460` tests). `11/27` held new games read exactly, under the bar of `12`; none that EXP-249 reads was lost. Of the `3,185` other reads `2,892` were exact against `2,898` for EXP-252, the six losses on two opened frames (V-515). The remaining runs were stopped. Evidence: `docs/evidence/exp253/`.
+
+## EXP-254 - weak doubts, asked for the right reason, and a second draw of games (new card, replaces EXP-253)
+
+Pre-registered 2026-12-23, before any `held` or `audit` read of this candidate and before any parser read of `open-games-r2`.
+
+- Changes against EXP-253: a piece lying on its own mark always asks a score of `5`; a missing queue or previews that look like blocks ask `5` only where the second read sees no ghost, and the ordinary `2.6` otherwise. The other rules of EXP-253 stay.
+- Question, mechanism, information, learning-path check, label corrections and board assumptions: as EXP-253.
+- Population: as EXP-253, and `open-games-r2`: `28` screenshots of `28` other open-source games, all held. They come from `19` new searches that skip every repository the first searches returned, `430` of `891` licensed repositories in random order, `226` pictures, one per game. The labels were read from the pictures by the agent and are committed with this card.
+- Honest limit: `open-games-r1` held games are scored for the fifth time, and two of the repairs here answer losses seen on opened held frames. `open-games-r2` is scored once, by `0.5.11`, EXP-249 and this candidate, and is the figure to quote for a game nobody tuned on. Its pictures are chosen by the agent for an upright `10 x 20` board in play, and are README pictures, so they say nothing about other boards.
+- Development figures: `31/43` new games, `1,194/1,287` variants, `433/475` covers, `538/594` desktops, `119/160` synthetic training clients, guards `112/27/21/30`; all level with EXP-252, none lost.
+- Resolution: as EXP-250 for the old sets. On `28` games an exact sign test at `5` percent needs `6` more gains than losses when nothing is lost.
+- Admission: the full suite green at the candidate's commit before the first held read; at least `12/27` on the held games of `open-games-r1`; on `open-games-r2` at least `6` more exact than EXP-249 with none lost.
+- Kill: as EXP-252, against EXP-249.
+- Cost: `6,144` MiB, `2,700` s, at most `6` one-thread workers. Disk: under `40` MiB of reports under `runs/` and `2.2` MB of pictures.
