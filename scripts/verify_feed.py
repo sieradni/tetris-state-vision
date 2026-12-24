@@ -137,6 +137,18 @@ def read_facts(cli: Path, scratch: Path, expect: str, example_digest: str) -> tu
              "model_id": document["model_id"]}, image)
 
 
+def picture_to_review(cli: Path, scratch: Path) -> Path:
+    """A generated picture whose read leaves a slot open: the clean one may leave none (V-524)."""
+    batch = scratch / "batch.json"
+    code, out, err = run([cli, "read", scratch / "input", "--checkpoint", "example",
+                          "--out", batch], cwd=scratch)
+    check(code == 0, f"the installed batch read exited {code}: {err[-600:]}")
+    picture = verify_artifact.picture_with_work(
+        json.loads(batch.read_text(encoding="utf-8"))["records"])
+    check(picture is not None, "no read of the batch names a slot to review")
+    return picture
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--action", choices=("install", "upgrade"), required=True)
@@ -170,8 +182,9 @@ def main(argv=None) -> int:
         # The packaged digest is read from the installed artifact, not from the API.
         packaged = Path(facts["module"]).parent / "example-checkpoint" / "manifest.json"
         example = json.loads(packaged.read_text(encoding="utf-8"))
-        read, image = read_facts(cli, scratch, args.expect_version, example["weights_sha256"])
-        console = verify_artifact.console_flow(scratch, python, image, args.expect_version)
+        read, _ = read_facts(cli, scratch, args.expect_version, example["weights_sha256"])
+        console = verify_artifact.console_flow(
+            scratch, python, picture_to_review(cli, scratch), args.expect_version)
         report = {"check": "feed", "action": args.action,
                   "feed": feed.as_posix(), "venv": args.venv.as_posix(),
                   "command": command, "expect_version": args.expect_version,

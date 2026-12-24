@@ -9719,3 +9719,10 @@ fails if the rule cannot find it - the case the real frames alone would not dist
 - Root cause: with `few-previews` as a doubt, a second read that agreed on every cell and found no preview replaced the first one whole. `read_snapshot.py record --split dev` leaves out the `165` unvaried development pictures, so only the deciding run showed it.
 - Repair: a second read that sees the same board and no preview does not replace a queue whose first piece stands above the field, where the second reader seldom looks. `--split dev` scores the unvaried pictures too.
 - Detection class: **silent wrong read**. Instrument: `tests.test_open_games` (`test_a_piece_that_has_landed_on_its_mark_is_hardly_doubted`), `read_snapshot.py record --split dev`. Named green run: `runs/suite-checkpoint-r273-job.json`.
+
+## V-524 - the feed check needed a picture that leaves something to review
+
+- Symptom: `runs/feed-install-r13-job.json` failed with "the console's worklist is empty" on a good `0.5.12` install.
+- Root cause: `scripts/verify_feed.py` reviewed the generated clean picture, which `0.5.12` reads with no slot left open. `verify_artifact.py` had the same assumption and was repaired before; its caller was not.
+- Repair: the feed check takes the first picture of the generated batch whose read names an open slot (`verify_artifact.picture_with_work`).
+- Detection class: **stale release-check assumption**. Instrument: `scripts/verify_feed.py`. Named green run: `runs/feed-install-r14-job.json`.
