@@ -101,13 +101,17 @@ def _use_parser(source):
     """Read with another tree's parser, while this checkout still draws and scores the pictures."""
     if Path(source).resolve() == (ROOT / "src").resolve():
         return
+    import importlib
     import importlib.util
     from tetris_vision import clean
-    path = Path(source) / "tetris_vision" / "clean.py"
-    spec = importlib.util.spec_from_file_location("tetris_vision.clean_other", path)
-    module = importlib.util.module_from_spec(spec)
-    sys.modules[spec.name] = module
-    spec.loader.exec_module(module)
+    # The whole package under another name: `clean.py` alone would take its neighbours from here.
+    folder = Path(source) / "tetris_vision"
+    spec = importlib.util.spec_from_file_location("tetris_vision_other", folder / "__init__.py",
+                                                  submodule_search_locations=[str(folder)])
+    package = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = package
+    spec.loader.exec_module(package)
+    module = importlib.import_module("tetris_vision_other.clean")
     clean.read_clean = module.read_clean
 
 

@@ -9697,3 +9697,25 @@ fails if the rule cannot find it - the case the real frames alone would not dist
 - Root cause: "few previews" became a reason to ask the second reader. Two or three rows less make a frame that fits about as well, and `second_opinion` asked only whether that frame was good, not whether it was better than the one it replaced.
 - Repair: a frame that leaves out blocks of the first read must rank clearly higher (`clean_open.CLEARLY_BETTER`), except where what it leaves out runs across the whole field, as a border does, and the first read has no whole ghost. A piece at rest that both readers see keeps its mark. No held picture had been read before the repair.
 - Detection class: **off-distribution regression guard**. Instrument: those five tests. Named green run: `runs/suite-checkpoint-r272-job.json`.
+
+## V-521 - a block reported as empty raised no doubt
+
+- Symptom: on drawn `training` clients of `scripts/clean_read_zoo.py` one to `44` blocks of a board were reported empty while the read passed every check. The second reader had the board right in most of these pictures and was not asked.
+- Root cause: `clean_open._against_the_picture` counted locked cells that look empty, but not empty cells that look like blocks.
+- Repair: a filled cell in the paint of a block of the same board gives the doubt `blocks-left-out`. The frame's shadow on the top rows is taken off an empty cell (`clean_open._shadow`), and an icon far below the queue is no preview.
+- Detection class: **silent wrong read**. Instrument: `tests.test_unseen_looks.DrawnGameTests`. Named green run: `runs/suite-checkpoint-r273-job.json`.
+
+## V-522 - `clean_read_zoo.py --source` mixed two source trees
+
+- Symptom: two trees with different second readers gave the same scores.
+- Root cause: `_use_parser` loaded only `clean.py` of the other tree; its import of `clean_open` found this checkout's.
+- Scope: no published figure is affected. The `audit` figures of EXP-250 to EXP-257 were read from each candidate's own checkout, and `0.5.11` has no second reader.
+- Repair: the other tree is loaded as a whole package.
+- Detection class: **instrument reads the wrong artifact**. Instrument: `tests.test_read_instruments` (`test_another_source_tree_reads_with_all_its_own_modules`). Named green run: `runs/suite-checkpoint-r273-job.json`.
+
+## V-523 - a second read without previews emptied a right queue, and the development check did not see it
+
+- Symptom: two development frames of one video, `video-varied-r1/_zyYasrOVUA_t215.00` and `t219.00`, lost their queue under EXP-257 (scorecard `136/154` against `138`). The development runs showed no loss.
+- Root cause: with `few-previews` as a doubt, a second read that agreed on every cell and found no preview replaced the first one whole. `read_snapshot.py record --split dev` leaves out the `165` unvaried development pictures, so only the deciding run showed it.
+- Repair: a second read that sees the same board and no preview does not replace a queue whose first piece stands above the field, where the second reader seldom looks. `--split dev` scores the unvaried pictures too.
+- Detection class: **silent wrong read**. Instrument: `tests.test_open_games` (`test_a_piece_that_has_landed_on_its_mark_is_hardly_doubted`), `read_snapshot.py record --split dev`. Named green run: `runs/suite-checkpoint-r273-job.json`.

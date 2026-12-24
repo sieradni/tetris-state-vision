@@ -136,6 +136,16 @@ class SecondReaderTests(unittest.TestCase):
                         score=clean_open.LEAST_SCORE_WEAK - 0.1)
         with mock.patch.object(clean_open, "read_open", lambda *_: middling):
             self.assertIs(clean_open.second_opinion(np.asarray(image), landed, info)[0], landed)
+        # One that sees the same board but no preview empties the queue, unless it stands above.
+        few = replace(state, queue=replace(state.queue, items=state.queue.items[:1]))
+        same = dict(middling, score=6.0, queue=[], hold=None, active=set(state.active.cells), ghost=None,
+                    locked=frozenset((column, row) for row, line in enumerate(state.board.rows)
+                                     for column, cell in enumerate(line) if cell.occupied))
+        with mock.patch.object(clean_open, "read_open", lambda *_: same):
+            for above in (True, False):
+                with mock.patch.object(clean_open, "_shown_above", lambda *_: above):
+                    taken = clean_open.second_opinion(np.asarray(image), few, info)[0]
+                self.assertEqual(taken is few, above)
         # Nor does one that stands a row lower.
         left, bottom, wide, tall = middling["frame"]
         lower = dict(middling, frame=(left, bottom + tall, wide, tall), other_rank=30.0)
@@ -280,6 +290,12 @@ class PreviewTests(unittest.TestCase):
         self.assertEqual(self.read(
             ("T", 400, 60, self.RED), ("S", 400, 60 + step, self.GREEN),
             ("L", 400, 60 + 2 * step, self.BLUE))[0], ["T", "S", "L"])
+
+    def test_a_preview_above_the_field_is_seen_when_asked_for(self):
+        picture = paper_with((("T", 200, 60, self.RED),), size=(700, 1000)).astype(np.uint8)
+        frame = (100, 640, 26, 26)
+        self.assertTrue(clean_open._shown_above(picture, frame, "T"))
+        self.assertFalse(clean_open._shown_above(picture, frame, "S"))
 
     def test_a_preview_far_from_the_field_is_found(self):
         self.assertEqual(self.read(("L", 1100, 100, self.BLUE), size=(1300, 600))[0], ["L"])

@@ -20936,3 +20936,36 @@ Pre-registered 2026-12-24, before any parser read of `open-games-r3` and before 
 - Kill: against EXP-256, fewer held games of `open-games-r3` right; under `12/27` on `open-games-r1`; held changed images under `1,199` or more than `3` lost; held unchanged images under `116`; scorecard under `138`; six desktops under `642`; `number` under `213`, `sparks` / `word` / `word-plain` under `110` / `99` / `91`; exact `audit` fields under `172`; guards under `112/27/21/30`; share of inexact admitted held reads over `0.0874`; paired read time over `1.08` by median; of `15` generated demonstration pictures fewer than `9` boards, `10` queues, `8` holds or `9` falling pieces right.
 - A refused candidate may be repaired from development evidence only and is scored under a new card, which says how often the held games were scored.
 - Cost: `4,096` MiB, `2,700` s, `4` one-thread workers. A run refused for memory is repeated under a new receipt name. Disk: `18.3` MB of pictures and under `40` MiB of reports under `runs/`.
+
+**Result (2026-12-24): refused.** Candidate `5c3996a`, suite `runs/suite-checkpoint-r272-job.json` green with `4,476` tests. (`r270` failed on six tests before any held picture was read, V-520; `r271` was refused by the budget guard and ran nothing. The card's label "Kill, against EXP-256:" was set to "Kill: against EXP-256," for the card check; no bar moved.)
+
+| | `0.5.11` | EXP-256 | candidate | bar |
+|---|---|---|---|---|
+| held games of `open-games-r3`, of `96` | `7` | `47` | `54` (`11` gained, `4` lost) | `57` to claim, `47` to live |
+| held games of `open-games-r1`, of `27` | `0` | `12` | `15` | `12` |
+| held changed images, of `1,309` | | `1,199` | `1,205` (`2` lost) | `1,199` |
+| held unchanged, of `119` | | `116` | `116` | `116` |
+| **scorecard, of `154`** | | `138` | **`136`** | `138` |
+| six desktops, of `714` | | `644` | `655` | `642` |
+| `number` / `sparks` / `word` / `word-plain` | | `215/112/101/93` | `218/112/101/92` | `213/110/99/91` |
+| guards | | `112/27/21/30` | `112/27/21/30` | the same |
+| **exact `audit` fields, of `182`** | | `172` | **`169`** | `172` |
+
+It fails two bars. `audit`: on one drawn client two boards and their falling pieces were lost. Scorecard: two development frames of one video lost their queue (V-523). The gain on new games, `7`, is under the `10` this population resolves, so it is not shown. The held pictures stay unopened; only these totals were looked at. Next: EXP-258.
+
+## EXP-258 - blocks the first reader leaves out, and shaded rows (new card, follows EXP-257)
+
+Pre-registered 2026-12-24, before any held or `audit` picture is read by the new candidate.
+
+- Question: does the candidate of EXP-257 pass once the faults seen on the `training` clients and on development frames are repaired?
+- Mechanism: (1) the first reader can report a block as empty and raise no doubt; a cell that is filled and looks like a block of the same board now calls the second reader. (2) The shadow of a frame on the top rows was read as a row of blocks; it is the same along a row and fades downwards, so it is taken off. (3) A single icon that stands much further below the queue than the previews from each other is no preview. (4) A second read without previews no longer empties a queue that stands above the field (V-523).
+- Information: the pixels show the cell, the shadow and the gap in full.
+- Generalization: found on drawn `training` clients, checked on `155` unfamiliar development games and on all development pictures. Deciding sets are not among them.
+- Learning-path check: no training. Deterministic second reader and the join of the two reads; no `occupancy_*` flag, no named colour, no assumption on how a stack is built.
+- Development evidence: `training` clients `200` (EXP-256), `226` (EXP-257), `263` of `280` pictures wholly right; unfamiliar development games `82`, `110`, `110` of `155`; development pictures `1,194`, `1,198`, `1,199` of `1,287`, and on desktops and under covers `971`, `977`, `979`. Of `327` right reads of real pictures where a cell differs from an empty one, the new doubt names none.
+- Population: the deciding sets of EXP-257. The `96` held games of `open-games-r3` are scored a second time and none has been opened; those of `open-games-r1` a ninth time.
+- Resolution: as in EXP-257, `10` of `96` games.
+- Admission: the full suite green at the candidate's commit before the first held run; at least `10` more held games of `open-games-r3` wholly right than EXP-256's code (`47`), to claim an improvement over it.
+- Kill: against EXP-256, the bars of EXP-257 unchanged: held games of `open-games-r3` under `47`; under `12/27` on `open-games-r1`; held changed images under `1,199` or more than `3` lost; held unchanged under `116`; scorecard under `138`; six desktops under `642`; `number` under `213`, `sparks` / `word` / `word-plain` under `110` / `99` / `91`; exact `audit` fields under `172`; guards under `112/27/21/30`; share of inexact admitted held reads over `0.0874`; paired read time over `1.08` by median; demonstration pictures under `9` boards, `10` queues, `8` holds or `9` falling pieces of `15`.
+- A refused candidate may be repaired from development evidence only and is scored under a new card.
+- Cost: `4,096` MiB, `2,700` s, `4` one-thread workers; repeated under a new receipt name if refused for memory. Disk: under `40` MiB of reports under `runs/`.

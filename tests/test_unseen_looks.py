@@ -451,5 +451,39 @@ class UnseenClientTests(unittest.TestCase):
                 self.assertEqual(([k for k, good in fields.items() if not good], wrong), ([], []))
 
 
+class DrawnGameTests(unittest.TestCase):
+    """Training clients of the generator whose fields were read wrong before EXP-258."""
+
+    def fields(self, name, index):
+        client, world, rendered = zoo.draw("training", name, index)
+        state, _ = clean.read_clean(rendered.image)
+        return zoo.score(client, world, rendered.state, state)[0]
+
+    def test_a_block_left_out_by_the_first_reader_is_found(self):
+        self.assertTrue(all(self.fields("web_grid_v4", 4).values()))
+
+    def test_a_shadow_on_the_top_rows_is_no_row_of_blocks(self):
+        self.assertTrue(self.fields("handheld_light_v4", 0)["board"])
+
+    def test_a_hold_box_below_the_queue_is_no_further_preview(self):
+        fields = self.fields("minimal_pixel_v4", 6)
+        self.assertTrue(fields["queue"] and fields["hold"])
+
+    def test_only_a_cell_that_looks_like_a_block_counts_as_left_out(self):
+        from dataclasses import replace
+        image = board((0, 0, 0), (20, 22, 26))
+        state, info = clean.read_clean(image)
+        self.assertIn((0, 0), occupied(state))
+        self.assertNotIn("blocks-left-out", clean_open.doubts(np.asarray(image), state, info))
+        rows = [list(row) for row in state.board.rows]
+        rows[0][0] = replace(rows[0][0], occupied=False)
+        fewer = replace(state, board=replace(state.board, rows=tuple(map(tuple, rows))))
+        self.assertIn("blocks-left-out", clean_open.doubts(np.asarray(image), fewer, info))
+        # A plate in no block's paint, as lies under a number, is not a block left out.
+        x, y = LEFT + 2 * CELL, BOTTOM - 10 * CELL
+        ImageDraw.Draw(image).rectangle((x, y, x + CELL - 1, y + CELL - 1), fill=(255, 255, 255))
+        self.assertNotIn("blocks-left-out", clean_open.doubts(np.asarray(image), state, info))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -155,6 +155,25 @@ class ZooTests(unittest.TestCase):
                                       if box[0] < layout.board[2] and box[2] > layout.board[0]
                                       and box[1] < layout.board[3] and box[3] > layout.board[1]])
 
+    def test_another_source_tree_reads_with_all_its_own_modules(self):
+        # Until EXP-258 only clean.py came from the other tree; its second reader came from here.
+        import tempfile
+        from tetris_vision import clean
+        folder = Path(tempfile.mkdtemp()) / "tetris_vision"
+        folder.mkdir()
+        (folder / "__init__.py").write_text("")
+        (folder / "clean_open.py").write_text("NAME = 'other'\n")
+        (folder / "clean.py").write_text(
+            "def read_clean(image):\n    from .clean_open import NAME\n    return NAME, {}\n")
+        kept, modules = clean.read_clean, set(sys.modules)
+        try:
+            zoo._use_parser(folder.parent)
+            self.assertEqual(clean.read_clean(None)[0], "other")
+        finally:
+            clean.read_clean = kept
+            for name in set(sys.modules) - modules:
+                del sys.modules[name]
+
     def test_the_scored_only_splits_share_no_client_with_training(self):
         seen = set(zoo.clients("training"))
         for split in ("development", "audit"):

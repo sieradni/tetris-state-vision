@@ -100,8 +100,9 @@ def population(split, variants, games=None, as_labelled=False):
             place = places.get(f"{entry['fixture']}/{entry['frame']['sample_id']}")
             cases += [({**entry, "place": place} if name in metamorphic_real.COVERS else entry, name)
                       for name in variants if place or name not in metamorphic_real.COVERS]
-    if split == "both":
-        cases += [(entry, "identity") for entry in metamorphic_real.load_frames(PLAIN_FIXTURES, as_labelled)]
+    if split == "both" or (split == "dev" and "identity" in variants):
+        cases += [(entry, "identity") for entry in metamorphic_real.load_frames(PLAIN_FIXTURES, as_labelled)
+                  if split in (entry["split"], "both")]
     return cases
 
 

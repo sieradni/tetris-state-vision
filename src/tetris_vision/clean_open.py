@@ -44,6 +44,7 @@ FEW_PREVIEWS, HOLLOW = 3, 4  # previews, and locked cells like empty ones, that 
 # Least gap between a piece and its mark, as a share of the gap between the piece and an empty
 # cell.  Over 130 true marks of development pictures the smallest is 0.48.
 LEAST_MARK = 0.3
+SAME_PAINT = 45.0  # largest distance between two blocks of one game that count as alike
 GREY = 15.0  # largest gap between the channels of a grey
 UNLIKE_EMPTY = 15.0  # levels by which a part of a cell differs from an empty one
 LEAST_FILL, FILLED = 0.6, 0.85  # share of a cell that differs: at most for lettering, usual for blocks
@@ -423,11 +424,33 @@ class _Frames:
 
 # ---------------------------------------------------------------- what the cells hold
 
+def _shadow(looks, shaded):
+    """The shade that a frame casts on the top rows, as levels to add to an empty cell, or `None`.
+
+    It is the same all along a row, and it fades from row to row until nothing is left of it.
+    """
+    apart = (looks - shaded).reshape(ROWS, COLUMNS, *looks.shape[1:])
+    cast, last = np.zeros_like(apart), None
+    for row in range(ROWS - 1, ROWS - 5, -1):
+        # A block, or the glow around one, stands out further than the shade does.
+        faint = np.argsort(np.abs(apart[row]).max(-1).mean((-1, -2)))[:COLUMNS // 2]
+        shade = np.median(apart[row][faint], 0).mean(1, keepdims=True)
+        depth = float(np.abs(shade).max(-1).mean())
+        if last is not None and depth < 3:
+            return cast.reshape(looks.shape) if row < ROWS - 2 else None
+        alike = _distance(apart[row], shade[None]) < 9
+        if alike.sum() < COLUMNS // 2 - 1 or (last is not None and depth > 0.7 * last):
+            return None
+        cast[row], last = shade, depth
+    return None
+
+
 def _empty_look(looks, seen):
     """Distance of every cell to the look of an empty cell, the share of each cell that differs
     from it, and which cells are plainly empty.
 
     A field may shade slowly from one side to the other, so the look is one pattern plus a slope.
+    Its frame may cast a shadow on the top rows as well.
     """
     groups = [group[seen[group]] for group, _ in _alike(looks, 9.0)]
     empty = np.zeros(CELLS, bool)
@@ -450,6 +473,11 @@ def _empty_look(looks, seen):
         if (again == empty).all():
             break
         empty = again
+    if seen.all():
+        cast = _shadow(looks, shaded)
+        if cast is not None:
+            shaded = shaded + cast
+            gap = _distance(looks, shaded)
     share = (np.abs(looks - shaded).max(-1) > UNLIKE_EMPTY).mean((1, 2))
     return np.where(seen, gap, 0.0), share, empty
 
@@ -889,6 +917,10 @@ def _columns(icons):
                 index = min(near)[1]
                 used.add(index)
                 chain = [icons[index]] + chain if up else chain + [icons[index]]
+        steps = [a["y"] - b["y"] for a, b in zip(chain, chain[1:])]
+        if len(steps) > 1 and steps[-1] > 1.7 * max(steps[:-1]):
+            used.discard(next(i for i, icon in enumerate(icons) if icon is chain[-1]))
+            chain = chain[:-1]  # it stands apart: a hold below the queue
         found.append(chain)
     return found
 
@@ -1077,19 +1109,24 @@ def _landing(state):
 
 
 def _against_the_picture(array, state, frame):
-    """Whether the ghost of a read looks like the empty cells around it, and how many of its
-    locked cells do.
+    """Whether the ghost of a read looks like the empty cells around it, how many of its locked
+    cells do, and how many of its empty cells look like its blocks instead.
 
     Where something covers the field the empty cells do not look alike and nothing is claimed.
     """
     left, bottom, wide, tall = frame
-    spots = np.array([0.03, 0.14, 0.32, 0.5, 0.68, 0.86, 0.97])
-    rows = np.round(bottom - (np.arange(ROWS)[:, None] + 1) * tall + spots * tall).astype(int)
-    columns = np.round(left + np.arange(COLUMNS)[:, None] * wide + spots * wide).astype(int)
-    look = array[np.clip(rows, 0, array.shape[0] - 1).ravel()][
-        :, np.clip(columns, 0, array.shape[1] - 1).ravel()]
-    look = look.reshape(ROWS, len(spots), COLUMNS, len(spots), 3)
-    look = look.transpose(0, 2, 1, 3, 4).astype(np.float32)
+    tops = bottom - (np.arange(ROWS)[:, None] + 1) * tall
+    lefts = left + np.arange(COLUMNS)[:, None] * wide
+
+    def looks(spots):
+        spots = np.array(spots)
+        rows = np.clip(np.round(tops + spots * tall).astype(int), 0, array.shape[0] - 1)
+        columns = np.clip(np.round(lefts + spots * wide).astype(int), 0, array.shape[1] - 1)
+        look = array[rows.ravel()][:, columns.ravel()]
+        look = look.reshape(ROWS, len(spots), COLUMNS, len(spots), 3)
+        return look.transpose(0, 2, 1, 3, 4).astype(np.float32)
+
+    look = looks([0.03, 0.14, 0.32, 0.5, 0.68, 0.86, 0.97])
     locked = np.array([[bool(cell.occupied) for cell in line] for line in state.board.rows[:ROWS]])
     taken, mark = locked.copy(), np.zeros_like(locked)
     for kept, piece in ((mark, state.ghost), (taken, state.active)):
@@ -1097,16 +1134,28 @@ def _against_the_picture(array, state, frame):
             if 0 <= row < ROWS and 0 <= column < COLUMNS:
                 kept[row, column] = True
     mark &= ~taken
-    seen = rows[:, :1] >= 0
+    seen = np.round(tops + 0.03 * tall) >= 0
     empty = ~taken & ~mark & seen
     if empty.sum() < 12:
-        return False, 0
-    gap = _distance(look, np.median(look[empty], 0))
+        return False, 0, 0
+    usual_look = np.median(look[empty], 0)
+    left_out = 0
+    if locked.any():
+        inner = looks([0.24, 0.32, 0.41, 0.5, 0.59, 0.68, 0.76])  # clear of grid lines and gaps
+        bare = np.median(inner[empty], 0)
+        unlike = _distance(inner, bare)
+        least = max(UNLIKE_EMPTY, float(np.median(unlike[locked])) / 2,
+                    3 * float(np.percentile(unlike[empty], 75)))
+        # A digit or a letter over the field fills its cells in part and looks like no block.
+        full = (np.abs(inner - bare).max(-1) > UNLIKE_EMPTY).mean((-1, -2)) > 0.7
+        left_out = sum(float(_distance(inner[row, column][None], inner[locked]).min()) < SAME_PAINT
+                       for row, column in np.argwhere(empty & full & (unlike > least)))
+    gap = _distance(look, usual_look)
     usual = float(np.percentile(gap[empty], 90))
     if usual >= 12:
-        return False, 0
+        return False, 0, left_out
     unseen = bool(mark.any()) and float(np.median(gap[mark])) < max(3.0, 1.5 * usual)
-    return unseen, int((locked & seen & (gap < 5)).sum())
+    return unseen, int((locked & seen & (gap < 5)).sum()), left_out
 
 
 def doubts(array, state, info):
@@ -1118,7 +1167,7 @@ def doubts(array, state, info):
         return []  # this reader knows upright games only
     frame = (*lattice.origin, lattice.u[0], -lattice.v[1])
     found = []
-    unseen, hollow = _against_the_picture(array, state, frame)
+    unseen, hollow, left_out = _against_the_picture(array, state, frame)
     if state.ghost.status != "observed":
         found.append("no-ghost")
     elif len(state.active.cells) == 4 and max(row for _, row in state.active.cells) < ROWS:
@@ -1131,6 +1180,8 @@ def doubts(array, state, info):
             found.append("ghost-unseen")
     if hollow >= HOLLOW:
         found.append("locked-like-empty")
+    if left_out:
+        found.append("blocks-left-out")
     pieces = [icon.piece for icon in state.queue.items]
     room = (info.get("features") or {}).get("right_room_cells", 0.0)
     if not pieces and (not info.get("board_only") or room > 4):
@@ -1156,6 +1207,16 @@ def _leaves_out(state, frame):
                                       and bottom - ROWS * tall < y < bottom):
                 rows[row] = rows.get(row, 0) + 1
     return rows
+
+
+def _shown_above(array, frame, piece):
+    """Whether a preview of this piece stands above the field, where this reader seldom looks."""
+    left, bottom, wide, tall = frame
+    top = int(bottom - ROWS * tall)
+    strip = array[int(max(0, top - 4 * tall)):max(0, top),
+                  int(max(0, left - wide)):int(max(0, left + (COLUMNS + 3) * wide))]
+    return any(icon["piece"] == piece and _belief(icon, []) > 0.75
+               for icon in _region_icons(strip.astype(np.float32), wide, tall / wide))
 
 
 def _part_of(pieces, queue):
@@ -1228,7 +1289,11 @@ def second_opinion(array, state, info):
     drops = (bool(lost) and read["other_rank"] is not None
              and read["rank"] - read["other_rank"] < CLEARLY_BETTER
              and (set(reasons) <= WEAK_DOUBTS or min(lost.values()) < COLUMNS))
-    if read["score"] >= least and not confirmed and not drops:
+    # Nor does a reader that sees the same board and no preview speak against one above the field.
+    nothing_new = (agrees and not read["queue"] and bool(state.queue.items)
+                   and not {"blocks-for-pieces", "counts-for-previews"} & set(reasons)
+                   and _shown_above(array, frame, state.queue.items[0].piece))
+    if read["score"] >= least and not confirmed and not drops and not nothing_new:
         kept = dict(info) if same else {}  # what was measured on another frame says nothing here
         queue, hold = read["queue"], read["hold"] or "empty"
         if (state is not None and "blocks-for-pieces" not in reasons
