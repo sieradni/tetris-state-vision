@@ -28,7 +28,7 @@ VARIANT_FIXTURES = ("corpus", "independent", "independent-r2", "independent-r3",
 PLAIN_FIXTURES = ("diagram-r1", "video-match-r1", "video-match-r2", "video-match-r3",
                   "video-varied-r1", "calibration-r2", "holdout-r1", "holdout-r2", "robustness-r1")
 # Real screenshots of games no other fixture holds.  They are their own population (`--games`).
-GAME_FIXTURES = ("open-games-r1", "open-games-r2")
+GAME_FIXTURES = ("open-games-r1", "open-games-r2", "open-games-r3")
 FIELDS = ("board", "queue", "hold", "active", "ghost")
 _STATE = {}
 

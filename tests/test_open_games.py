@@ -289,21 +289,32 @@ class LabelCorrectionTests(unittest.TestCase):
         self.assertEqual(ghosts, ["Z", None])
         self.assertIn("open-games-r1", read_snapshot.GAME_FIXTURES)
 
-    def test_the_second_draw_of_games_is_new_and_only_scored(self):
-        first, second = (json.loads(FIXTURE.with_name(f"open-games-{name}-expected.json").read_text("utf-8"))
-                         for name in ("r1", "r2"))
-        games = [{frame["client_family"] for frame in item["frames"]} for item in (first, second)]
-        self.assertFalse(games[0] & games[1])
-        self.assertEqual({frame["split"] for frame in second["frames"]}, {"held"})
-        for frame in second["frames"]:
-            path = ROOT / second["image_root"] / frame["image"]
-            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), frame["image_sha256"])
-            locked = {(c, r) for r, row in enumerate(frame["board_rows_bottom_first"])
-                      for c, kind in enumerate(row) if kind != "."}
-            self.assertFalse(locked & {tuple(cell) for cell in frame["active"]["cells"]
-                                       + frame["ghost"]["cells"]}, frame["sample_id"])
-        self.assertEqual(len(read_snapshot.population("held", ["identity"], "open-games-r2")),
-                         len(second["frames"]))
+    def test_every_draw_of_games_is_new_and_legal(self):
+        seen = set()
+        for name, splits in (("r1", None), ("r2", {"held": 28}), ("r3", {"held": 96, "development": 84})):
+            fixture = json.loads(FIXTURE.with_name(f"open-games-{name}-expected.json").read_text("utf-8"))
+            games = {frame["client_family"].lower() for frame in fixture["frames"]}
+            self.assertFalse(seen & games)
+            seen |= games
+            if splits is None:
+                continue
+            self.assertEqual(Counter(frame["split"] for frame in fixture["frames"]), splits)
+            self.assertEqual(len(games), len(fixture["frames"]))
+            for frame in fixture["frames"]:
+                path = ROOT / fixture["image_root"] / frame["image"]
+                self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), frame["image_sha256"])
+                locked = {(c, r) for r, row in enumerate(frame["board_rows_bottom_first"])
+                          for c, kind in enumerate(row) if kind != "."}
+                self.assertFalse(locked & {tuple(cell) for cell in frame["active"]["cells"]
+                                           + frame["ghost"]["cells"]}, frame["sample_id"])
+            self.assertEqual(len(read_snapshot.population("held", ["identity"], f"open-games-{name}")),
+                             splits["held"])
+
+    def test_the_third_draw_is_split_by_the_name_of_the_game(self):
+        fixture = json.loads(FIXTURE.with_name("open-games-r3-expected.json").read_text("utf-8"))
+        for frame in fixture["frames"]:
+            odd = hashlib.sha256(("exp257:" + frame["client_family"]).encode()).digest()[0] % 2
+            self.assertEqual(frame["split"], "held" if odd else "development")
 
 
 if __name__ == "__main__":

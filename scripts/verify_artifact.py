@@ -111,6 +111,29 @@ def install(environment: pathlib.Path, target: str) -> None:
     print(f"installed {target} into {environment.name}")
 
 
+# The review rows the console check can fill in by itself.
+RECORDABLE = frozenset({"untyped_occupied_cells", "hold_status"})
+
+
+def board_errors(state: dict, truth: dict) -> int:
+    """Cells of a read that are not as the generator drew them; an unsettled cell counts."""
+    return sum(read["occupied"] is not drawn["occupied"]
+               for read_row, drawn_row in zip(state["board"]["rows"], truth["board"]["rows"], strict=True)
+               for read, drawn in zip(read_row, drawn_row, strict=True))
+
+
+def picture_with_work(records: list) -> pathlib.Path | None:
+    """The first picture of a batch whose read leaves a person a slot this check can fill in.
+
+    No fixed picture will do: a better read leaves less to review, and may leave nothing (V-518).
+    """
+    for record in records:
+        rows = record.get("review", {}).get("unresolved", ())
+        if rows and rows[0]["abstention"] in RECORDABLE:
+            return pathlib.Path(record["input"])
+    return None
+
+
 def fact(document: dict) -> dict:
     return {"exit": document["exit"], "schema_version": document["schema_version"],
             "decision": document["decision"], "reason": document["reason"],
@@ -322,12 +345,30 @@ def main(argv=None) -> int:
         check(typed > 0, "the shipped demo read named no occupied cell's type")
         check(not any(cell["occupied"] is None and cell["semantic"] is not None
                       for cell in cells), "a refused cell was given a type")
-        check(document["review"]["unresolved"], "the review request names no slot")
+        truth = json.loads((image.parent / "state.json").read_text(encoding="utf-8"))
+        errors = board_errors(state, truth)
+        check(errors == 0, f"the shipped demo read has {errors} cells unlike the picture")
         print("cli", code, document["schema_version"], document["decision"],
               document["review"]["status"], len(document["review"]["unresolved"]),
-              "settled", settled, "typed", typed)
+              "settled", settled, "typed", typed, "board exact")
 
-        console_facts = console_flow(scratch, full_python, image, version)
+        batch_path = scratch / "batch.json"
+        code, out, err = run([cli, "read", generated, "--checkpoint", EXAMPLE,
+                              "--out", batch_path], cwd=scratch)
+        batch = json.loads(batch_path.read_text(encoding="utf-8"))
+        check(code == 0, f"the batch exited {code}")
+        check(batch["schema_version"] == "1.4", "the batch document schema is not 1.4")
+        check(batch["summary"]["excluded"] == 61,
+              f"the batch excluded {batch['summary']['excluded']} pages, expected 61")
+        check(sum(batch["summary"]["by_review"].values()) == batch["summary"]["images"],
+              "every batch record's review status is counted")
+        print("batch", batch["summary"]["images"], batch["summary"]["excluded"],
+              batch["summary"]["by_review"])
+
+        to_review = picture_with_work(batch["records"])
+        check(to_review is not None, "no read of the batch names a slot to review")
+        console_facts = console_flow(scratch, full_python, to_review, version)
+        console_facts["picture"] = to_review.parent.name
         print("console", console_facts["exit"], console_facts["review_rows"], "rows,",
               "1 reviewed, exported pair valid")
 
@@ -386,19 +427,6 @@ def main(argv=None) -> int:
                 check(not out.strip(), f"{reason} printed a document it never wrote")
             matrix[reason] = code
         print("exit matrix", matrix)
-
-        batch_path = scratch / "batch.json"
-        code, out, err = run([cli, "read", generated, "--checkpoint", EXAMPLE,
-                              "--out", batch_path], cwd=scratch)
-        batch = json.loads(batch_path.read_text(encoding="utf-8"))
-        check(code == 0, f"the batch exited {code}")
-        check(batch["schema_version"] == "1.4", "the batch document schema is not 1.4")
-        check(batch["summary"]["excluded"] == 61,
-              f"the batch excluded {batch['summary']['excluded']} pages, expected 61")
-        check(sum(batch["summary"]["by_review"].values()) == batch["summary"]["images"],
-              "every batch record's review status is counted")
-        print("batch", batch["summary"]["images"], batch["summary"]["excluded"],
-              batch["summary"]["by_review"])
 
         code, out, err = run([base_python, "-c", "import tetris_vision; "
                                                  "print(tetris_vision.__version__)"], cwd=scratch)

@@ -20920,3 +20920,19 @@ Pre-registered 2026-12-23, before any `held` or `audit` read of this candidate, 
 - The confidence gate admits one read of the second draw, and that read is wrong. On the first draw it admits `2`, both right. It was fitted on familiar games and says little about others.
 - Against `0.5.11`: median `500.3` ms against `1,534.1` ms on a loaded machine, `3.27` times faster by the paired median (`3.38` for EXP-252 on a quieter one).
 - Evidence: `docs/evidence/exp256/`; the reads of the second draw by EXP-249 and `0.5.11` are in `docs/evidence/exp255/`.
+
+## EXP-257 - a wide draw of unfamiliar games, half of it to learn from (new card, follows EXP-256)
+
+Pre-registered 2026-12-24, before any parser read of `open-games-r3` and before any picture or reason of `open-games-r2` was looked at.
+
+- Question: does tuning on many unfamiliar games, instead of `43` pictures, make the parser read more games that nobody tuned on?
+- Mechanism: EXP-256 reads `31/43` of the games it was made on and `8/28` of new ones, so its second reader fits the few games it saw. `112` more games show which of its assumptions are wrong in general: where a field ends, how previews are laid out, how a piece and its mark are painted. Each repair must answer a cause, not a picture.
+- Information: every accepted picture was read by eye from the image, so the pixels settle the state.
+- Generalization: deciding games come from other repositories than all development games, by the hash of the name.
+- Learning-path check: no training. The changes are to the deterministic second reader and the join of the two reads. No per-image rule, no colour named, no `occupancy_*` flag, no assumption that a stack is made of whole pieces.
+- Population: development, `43` pictures of `open-games-r1`, all `28` of `open-games-r2` (scored three times until now, opened from here on and never again a scoring set) and `84` of `open-games-r3`. Deciding, the `96` held games of `open-games-r3`, one picture each, scored once by the final candidate, by EXP-256's code (`8aa30f7`, V-518 included) and by `0.5.11`. Beside them the `27` held games of `open-games-r1` and the older held, `audit`, scorecard and guard sets.
+- Resolution: `96` paired games with a spread of `0.36` resolve a change of about `0.103`, `10` games (`tools/power_check.py`). A smaller gain is reported as not shown.
+- Admission: the full suite green at the candidate's commit before the first held run; at least `10` more held games of `open-games-r3` wholly right than EXP-256's code, to claim an improvement.
+- Kill, against EXP-256: fewer held games of `open-games-r3` right; under `12/27` on `open-games-r1`; held changed images under `1,199` or more than `3` lost; held unchanged images under `116`; scorecard under `138`; six desktops under `642`; `number` under `213`, `sparks` / `word` / `word-plain` under `110` / `99` / `91`; exact `audit` fields under `172`; guards under `112/27/21/30`; share of inexact admitted held reads over `0.0874`; paired read time over `1.08` by median; of `15` generated demonstration pictures fewer than `9` boards, `10` queues, `8` holds or `9` falling pieces right.
+- A refused candidate may be repaired from development evidence only and is scored under a new card, which says how often the held games were scored.
+- Cost: `4,096` MiB, `2,700` s, `4` one-thread workers. A run refused for memory is repeated under a new receipt name. Disk: `18.3` MB of pictures and under `40` MiB of reports under `runs/`.
