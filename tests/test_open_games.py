@@ -149,6 +149,12 @@ class SecondReaderTests(unittest.TestCase):
             self.assertIs(clean_open.second_opinion(np.asarray(image), bare, info)[0], bare)
         with mock.patch.object(clean_open, "read_open", lambda *_: middling):
             self.assertIn("open_read", clean_open.second_opinion(np.asarray(image), bare, info)[1])
+        # Previews read block by block show a wrong size of block, so there the ghost may be wrong too.
+        square = replace(state.queue.items[0], piece="O")
+        blocky = replace(state, queue=replace(state.queue, items=(square,) * 4))
+        with mock.patch.object(clean_open, "read_open", lambda *_: blind):
+            other, _ = clean_open.second_opinion(np.asarray(image), blocky, info)
+        self.assertNotEqual(other.ghost.status, "observed")
         aside = replace(state, ghost=replace(state.ghost, cells=state.active.cells))
         self.assertEqual(clean_open.doubts(np.asarray(image), aside, info), ["ghost-elsewhere"])
 

@@ -9668,3 +9668,10 @@ fails if the rule cannot find it - the case the real frames alone would not dist
 - Root cause: the EXP-253 card says a grey group among coloured blocks is a falling piece only with a landing mark. The code skipped such a group before it looked for a faint or outlined mark, so a grey piece with an outlined ghost was never a candidate. Found by reading the code against the card; the held picture was not opened.
 - Repair: the mark is looked for first. Test: `SecondReaderTests.test_a_grey_piece_among_coloured_blocks_needs_a_mark_however_faint`, which fails on the EXP-254 code.
 - Detection class: **off-distribution regression guard**. Instrument: the `held` split, which refused the candidate twice and needed no repair. Named green run: `runs/exp255-dev-games-job.json`.
+
+## V-517 - previews read block by block were treated as a weak hint
+
+- Symptom: EXP-253, EXP-254 and EXP-255 each read `11` of `27` held new games, one short of EXP-252. V-515 and V-516 were real defects but not the cause.
+- Root cause: since EXP-253 the doubt `blocks-for-pieces` counted as weak, so a second read without a ghost had to score `5`. A read without a ghost cannot pass about `3.7`, so the rule was a ban. That doubt is no weak hint: the first read takes each cell of a preview for a whole piece, so it has the size of a block wrong. In one of the two games it claimed `196` filled cells of `200`.
+- Repair: only a piece on its own mark and a missing queue are weak. Test: `SecondReaderTests.test_a_piece_that_has_landed_on_its_mark_is_hardly_doubted`, last part.
+- Detection class: **off-distribution regression guard**. Instrument: the `held` split, which refused three candidates and needed no repair. The cause was found only by looking at the recorded reasons of two held games, `abdulahshoaib-tetris-260` and `innashpota-tetris-267`, which count as opened from here on. Named green run: `runs/exp256-dev-games-job.json`.

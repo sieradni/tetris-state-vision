@@ -20877,3 +20877,19 @@ Pre-registered 2026-12-23, before any `held` or `audit` read of this candidate.
 - Admission: the full suite green at the candidate's commit before the first held read; at least `12/27` on the held games of `open-games-r1`; on `open-games-r2` at least `6` more exact than EXP-249 with none lost.
 - Kill: as EXP-252, against EXP-249.
 - Cost: `4,096` MiB, `2,700` s, `4` one-thread workers. A run refused for memory is repeated under a new receipt name. Disk: under `40` MiB of reports under `runs/`.
+
+**Result of EXP-255 (2026-12-23): refused at admission. Clean `9f13ee4`.** The full suite passed (`runs/suite-checkpoint-r268-job.json`, `4,462` tests). `11/27` held games of `open-games-r1`, under the bar of `12` (V-517). On `open-games-r2` it read `8/28`, against `2/28` for EXP-249 and `2/28` for `0.5.11`, none lost; the board alone `12`, `9` and `8`. The remaining runs were stopped. Evidence: `docs/evidence/exp255/`.
+
+## EXP-256 - a wrong size of block is no weak doubt (new card, replaces EXP-255)
+
+Pre-registered 2026-12-23, before any `held` or `audit` read of this candidate, except that its reads of the two opened games below were looked at while it was made.
+
+- Change against EXP-255: previews read block by block no longer count as a weak doubt, so a second read without a ghost may replace such a read at the ordinary score of `2.6` (V-517). Nothing else.
+- Question, mechanism, information, learning-path check, label corrections and board assumptions: as EXP-254.
+- Population: as EXP-254, `27` held games of `open-games-r1`, `28` of `open-games-r2`, and the older held, `audit`, scorecard and guard sets. Two held games of `open-games-r1` are now opened (`abdulahshoaib-tetris-260`, `innashpota-tetris-267`); the count without them is reported beside the full one.
+- Honest limit: this change answers two held games of `open-games-r1`, so passing its bar of `12/27` shows only that nothing was lost against EXP-252. The bar is kept, not lowered. The figure to quote for a game nobody tuned on is the first score of `open-games-r2`, `8/28`; no picture or reason of that set has been looked at.
+- Development figures: `31/43` new games, `1,194/1,287` variants, guards `112/27/21/30`, all as EXP-255. Covers, desktops and synthetic clients were not run again on the development side.
+- Resolution: as EXP-254.
+- Admission: the full suite green at the candidate's commit before the first held run; at least `12/27` on the held games of `open-games-r1`; on `open-games-r2` at least `6` more exact than EXP-249 with none lost. The reads of `open-games-r2` by EXP-249 and `0.5.11` are reused from EXP-255.
+- Kill: as EXP-252, against EXP-249.
+- Cost: `4,096` MiB, `2,700` s, `4` one-thread workers. A run refused for memory is repeated under a new receipt name. Disk: under `40` MiB of reports under `runs/`.
