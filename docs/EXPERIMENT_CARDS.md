@@ -20869,7 +20869,8 @@ Pre-registered 2026-12-23, before any `held` or `audit` read of this candidate a
 Pre-registered 2026-12-23, before any `held` or `audit` read of this candidate.
 
 - Change against EXP-254: a grey group among coloured blocks is a falling piece where it has any landing mark, a faint or outlined one included, as the EXP-253 card meant (V-516). Nothing else.
-- Question, mechanism, information, learning-path check, label corrections, board assumptions and population: as EXP-254.
+- Question, mechanism, information, learning-path check, label corrections and board assumptions: as EXP-254.
+- Population: as EXP-254, `27` held games of `open-games-r1`, `28` of `open-games-r2`, and the older held, `audit`, scorecard and guard sets.
 - Honest limit: the held games of `open-games-r1` are scored for the sixth time and those of `open-games-r2` for the second. For a new game quote the first score of the second draw, `8/28`, beside whatever this run gives.
 - Development figures: `31/43` new games, `1,194/1,287` variants, `433/475` covers, `538/594` desktops, `119/160` synthetic training clients, guards `112/27/21/30`; every read is right or wrong as it was in EXP-254.
 - Resolution: as EXP-254.
